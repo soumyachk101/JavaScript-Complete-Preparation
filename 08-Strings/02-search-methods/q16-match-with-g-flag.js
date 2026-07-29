@@ -1,0 +1,33 @@
+/* =============================================================
+   08-Strings / 02-search-methods / Q16
+   ============================================================= */
+
+// ---- QUESTION ----
+// How does adding the g flag change what match() returns?
+
+// ---- BEKKHA (Bangla) ----
+// g flag dile match() sob match-er ekta simple array dey.
+// Kintu tokhon capture group, .index ar .input sob hariye jay.
+// Trap: student bhabe g dile beshi info pabe -- ulta, kom info pay.
+// Count dorkar hole g version-er .length use kora sob theke sohoj.
+
+// ---- CODE ----
+const fruitLine = "apple, banana, apple, cherry, apple";
+const allApples = fruitLine.match(/apple/g);
+const oneApple = fruitLine.match(/apple/);
+
+console.log("line ->", fruitLine);
+console.log("with g flag ->", allApples);
+console.log("how many ->", allApples.length);
+console.log("g flag index property ->", allApples.index);
+console.log("without g index property ->", oneApple.index);
+
+// ---- OUTPUT ----
+// line -> apple, banana, apple, cherry, apple
+// with g flag -> [ 'apple', 'apple', 'apple' ]
+// how many -> 3
+// g flag index property -> undefined
+// without g index property -> 0
+
+// ---- UTTOR (short answer) ----
+// g dile sob match-er flat array ashe, kintu group ar .index thake na.

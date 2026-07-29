@@ -1,0 +1,56 @@
+/* =============================================================
+   07-Arrays / 03-search-and-check / Q10
+   ============================================================= */
+
+// ---- QUESTION ----
+// Use findIndex() to locate the position of the first failing test score, and show
+// the difference between find() returning undefined and findIndex() returning -1.
+
+// ---- BEKKHA (Bangla) ----
+// findIndex() predicate ney kintu ELEMENT-er bodole tar INDEX dey.
+// Kichu match na korle -1 dey, thik indexOf()-er moto, undefined noy.
+// Index lagbe tokhon jokhon oi position-e update ba splice korte hobe.
+// Trap: value 0 valid index, tai if (foundIndex) likhle prothom element miss hoy.
+// Sob somoy foundIndex !== -1 diye check korte hobe, khali truthiness noy.
+
+// ---- CODE ----
+const testScores = [88, 72, 35, 91, 20];
+const passingMark = 40;
+
+console.log("Step 1 - test scores:", testScores);
+console.log("Step 2 - passing mark:", passingMark);
+
+const firstFailIndex = testScores.findIndex((score) => score < passingMark);
+console.log("Step 3 - index of first failing score:", firstFailIndex);
+console.log("Step 4 - that score is:", testScores[firstFailIndex]);
+
+const firstNegativeIndex = testScores.findIndex((score) => score < 0);
+console.log("Step 5 - index of first negative score:", firstNegativeIndex);
+
+const firstNegativeValue = testScores.find((score) => score < 0);
+console.log("Step 6 - find() for the same thing:", firstNegativeValue);
+
+const topScoreIndex = testScores.findIndex((score) => score > 80);
+console.log("Step 7 - index of first score above 80:", topScoreIndex);
+console.log("Step 8 - wrong check if(topScoreIndex):", Boolean(topScoreIndex));
+console.log("Step 9 - right check topScoreIndex !== -1:", topScoreIndex !== -1);
+
+const updatedScores = [...testScores];
+updatedScores[firstFailIndex] = passingMark;
+console.log("Step 10 - scores after fixing the first fail:", updatedScores);
+
+// ---- OUTPUT ----
+// Step 1 - test scores: [ 88, 72, 35, 91, 20 ]
+// Step 2 - passing mark: 40
+// Step 3 - index of first failing score: 2
+// Step 4 - that score is: 35
+// Step 5 - index of first negative score: -1
+// Step 6 - find() for the same thing: undefined
+// Step 7 - index of first score above 80: 0
+// Step 8 - wrong check if(topScoreIndex): false
+// Step 9 - right check topScoreIndex !== -1: true
+// Step 10 - scores after fixing the first fail: [ 88, 72, 40, 91, 20 ]
+
+// ---- UTTOR (short answer) ----
+// findIndex() index dey ar na pele -1 dey, find() element dey ar na pele undefined dey.
+// Index 0 valid, tai truthiness noy, `!== -1` diye check kora badhyotamulok.
