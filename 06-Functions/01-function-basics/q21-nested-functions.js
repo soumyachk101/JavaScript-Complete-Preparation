@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Can an inner function be called from outside the function that contains it?
 
-// ---- BEKKHA (Bangla) ----
-// Na. Bhitorer function outer function-er scope-e bandha thake.
-// Outer function chalale-o bhitorer function baire visible hoy na.
-// Kintu ulto-ta hoy - inner function outer-er variable porte pare (scope chain).
-// Ei bhabe helper function-take private rakha jay.
-// Bug: keu bhabe outer call korle inner-o global hoye gelo - ta hoy na.
+// ---- EXPLANATION ----
+// No. An inner function is bound to the outer function's scope.
+// Even after running the outer function, the inner function is not visible outside.
+// But the reverse works - an inner function can read the outer function's variables (scope chain).
+// This way, helper functions can be kept private.
+// Bug: someone might think that calling the outer function also makes the inner one global - it does not.
 
 // ---- CODE ----
 function processOrder(orderAmount) {
@@ -31,13 +31,13 @@ console.log(processOrder(500));
 try {
   applyServiceCharge(100);
 } catch (caughtError) {
-  console.log("baire theke inner call ->", caughtError.message);
+  console.log("calling inner from outside ->", caughtError.message);
 }
 
 function outerCounter() {
   const startValue = 10;
   function readOuterVariable() {
-    return "inner outer-er value porte parche: " + startValue;
+    return "inner can read outer's value: " + startValue;
   }
   return readOuterVariable();
 }
@@ -46,8 +46,8 @@ console.log(outerCounter());
 
 // ---- OUTPUT ----
 // Total: Rs 520
-// baire theke inner call -> applyServiceCharge is not defined
-// inner outer-er value porte parche: 10
+// calling inner from outside -> applyServiceCharge is not defined
+// inner can read outer's value: 10
 
-// ---- UTTOR (short answer) ----
-// Inner function baire theke access hoy na, kintu se outer-er variable porte pare.
+// ---- ANSWER ----
+// An inner function can't be accessed from outside, but it can read the outer function's variables.

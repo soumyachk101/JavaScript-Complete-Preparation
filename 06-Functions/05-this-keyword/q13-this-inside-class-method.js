@@ -5,11 +5,10 @@
 // ---- QUESTION ----
 // What does `this` refer to inside a class method called on an instance?
 
-// ---- BEKKHA (Bangla) ----
-// Class method-o asole object method, tai instance.method() call korle this hoy
-// sei instance. constructor-e this.property = value diye instance-er data set hoy.
-// Class-er sob code automatically strict mode-e chole - eta pore important hobe
-// jokhon method detach korbe.
+// ---- EXPLANATION ----
+// A class method is actually an object method too, so calling instance.method() makes this that instance.
+// In the constructor, this.property = value sets the instance's data.
+// All code in a class automatically runs in strict mode - this will matter later when a method is detached.
 
 // ---- CODE ----
 class UserProfile {
@@ -18,17 +17,17 @@ class UserProfile {
   }
 
   showName() {
-    console.log("class method-e this.userName =", this.userName);
+    console.log("inside class method, this.userName =", this.userName);
   }
 }
 
 const soumyaProfile = new UserProfile("Soumya");
 soumyaProfile.showName();
-console.log("this instance-i ->", soumyaProfile.userName);
+console.log("this is the instance itself ->", soumyaProfile.userName);
 
 // ---- OUTPUT ----
-// class method-e this.userName = Soumya
-// this instance-i -> Soumya
+// inside class method, this.userName = Soumya
+// this is the instance itself -> Soumya
 
-// ---- UTTOR (short answer) ----
-// Class method-e this mane je instance-er upor call kora hoyeche sei instance.
+// ---- ANSWER ----
+// In a class method, `this` is the instance the method was called on.

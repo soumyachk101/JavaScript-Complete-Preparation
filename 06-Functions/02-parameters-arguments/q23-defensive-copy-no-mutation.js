@@ -6,15 +6,15 @@
 // How do you make a defensive copy of an object or array parameter so the
 // caller's data is never mutated?
 
-// ---- BEKKHA (Bangla) ----
-// Defensive copy mane function er suru tei parameter er ekta copy banano ar
-// shudhu sei copy tei kaj kora -- tahole caller er data nirapod thake.
-// Shallow copy ({...obj} ba [...arr]) top level bachay, kintu nested object
-// tokhono share thake -- setai lukono bug.
-// Deep copy dorkar hole modern structuredClone() use koro; JSON.parse(JSON.stringify())
-// purono trick kintu Date, undefined, Map, function nosto kore dey.
-// Common bug: shallow copy kore bhaba sob safe, tarpor nested field change kore
-// caller er data noshto kora.
+// ---- EXPLANATION ----
+// A defensive copy means making a copy of the parameter right at the start of
+// the function and only working on that copy -- this way the caller's data stays safe.
+// A shallow copy ({...obj} or [...arr]) protects the top level, but nested
+// objects are still shared -- that's the hidden bug.
+// For a deep copy, use the modern structuredClone(); JSON.parse(JSON.stringify())
+// is an old trick but it destroys Date, undefined, Map, and functions.
+// Common bug: making a shallow copy and assuming everything is safe, then
+// changing a nested field and corrupting the caller's data.
 
 // ---- CODE ----
 // Shallow copy protects the top level
@@ -74,6 +74,6 @@ console.log("JSON copy createdAt type:", typeof jsonCopy.createdAt, "| noteText 
 // returned movedOrder: {"orderId":8,"customer":{"cityName":"Pune"}}
 // JSON copy createdAt type: string | noteText key kept? false
 
-// ---- UTTOR (short answer) ----
-// Function er suru tei parameter copy koro ({...obj} / [...arr]) tahole caller er data safe.
-// Nested data thakle shallow copy jothesto noy -- structuredClone() use koro.
+// ---- ANSWER ----
+// Copy the parameter right at the start of the function ({...obj} / [...arr]) to keep the caller's data safe.
+// For nested data, a shallow copy is not enough -- use structuredClone().

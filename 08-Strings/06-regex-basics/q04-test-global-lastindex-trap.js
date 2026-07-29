@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why does calling test() repeatedly on a /g regex give alternating results?
 
-// ---- BEKKHA (Bangla) ----
-// /g flag thakle regex object ekta lastIndex mone rakhe - por-er bar
-// oikhan theke khoja shuru kore. Tai same text-e barbar test() dile
-// true, true, false, true erokom ashe.
-// Ei jonno reusable validation-e KOKHONO /g flag rakhbe na.
-// Fix: hoy /g bad dao, na hoy prottek bar pattern.lastIndex = 0 koro.
+// ---- EXPLANATION ----
+// With the /g flag, the regex object remembers a lastIndex — the next
+// search starts from there. So calling test() repeatedly on the same text
+// gives true, true, false, true, and so on.
+// Because of this, NEVER keep the /g flag on a regex used for reusable validation.
+// Fix: either drop /g, or reset pattern.lastIndex = 0 every time.
 
 // ---- CODE ----
 const globalCatPattern = /cat/g;
@@ -29,7 +29,13 @@ globalCatPattern.lastIndex = 0;
 console.log("after manual reset ->", globalCatPattern.test(catText));
 
 // ---- OUTPUT ----
-// placeholder
+// call 1 -> true | lastIndex = 3
+// call 2 -> true | lastIndex = 7
+// call 3 -> false | lastIndex = 0
+// call 4 -> true | lastIndex = 3
+// no-g call 1 -> true
+// no-g call 2 -> true
+// after manual reset -> true
 
-// ---- UTTOR (short answer) ----
-// /g regex lastIndex mone rakhe, tai test() stateful; validation-e /g dio na.
+// ---- ANSWER ----
+// A /g regex remembers lastIndex, making test() stateful; don't use /g for validation.

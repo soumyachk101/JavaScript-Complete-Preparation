@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you use a computed (dynamic) key directly inside an object literal?
 
-// ---- BEKKHA (Bangla) ----
-// Object literal-er bhitor [expression]: value likhle expression-er RESULT key hoy.
-// Bracket chara likhle expression-er naam-tai literal key hoye jabe - eta trap.
-// Template string, function call, joto khushi expression bracket-er bhitor dite paro.
-// Duita computed key same result dile porer ta agger take overwrite kore.
+// ---- EXPLANATION ----
+// Inside an object literal, writing [expression]: value makes the
+// expression's RESULT become the key.
+// Without the brackets, the expression's name itself becomes the literal key — that's the trap.
+// You can put a template string, a function call, any expression you want inside the brackets.
+// If two computed keys produce the same result, the later one overwrites the earlier one.
 
 // ---- CODE ----
 const fieldPrefix = "user";
@@ -19,14 +20,20 @@ const formValues = {
   [dynamicKeyName]: "soumya@example.com",
   [fieldPrefix + "Id"]: 101,
   [`${fieldPrefix}Role`]: "admin",
-  dynamicKeyName: "bracket chara literal key",
+  dynamicKeyName: "a literal key without brackets",
 };
 
 console.log("object =", formValues);
 console.log("keys =", Object.keys(formValues));
 
 // ---- OUTPUT ----
-//__AUTO__
+// object = {
+//   email: 'soumya@example.com',
+//   userId: 101,
+//   userRole: 'admin',
+//   dynamicKeyName: 'a literal key without brackets'
+// }
+// keys = [ 'email', 'userId', 'userRole', 'dynamicKeyName' ]
 
-// ---- UTTOR (short answer) ----
-// [expr]: value likhle expr-er result key hoy; bracket chara naam-tai literal key.
+// ---- ANSWER ----
+// [expr]: value makes expr's result the key; without brackets, the name itself becomes a literal key.

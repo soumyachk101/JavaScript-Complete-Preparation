@@ -6,11 +6,11 @@
 // How does putting a ternary directly inside a return statement shorten a
 // function that only decides between two values?
 
-// ---- BEKKHA (Bangla) ----
-// return-e ternary dile ek line-ei kaj shesh, temporary variable lage na.
-// if / else diye lekhle 5-6 line lage, ternary-te 1 line.
-// Kintu logic complicated hole if / else-i porishkar thake.
-// Mone rakho: return-er por ternary evaluate hoye tar value return hoy.
+// ---- EXPLANATION ----
+// Putting a ternary in a return finishes the job in one line, no temporary variable needed.
+// Writing it with if/else takes 5-6 lines, the ternary takes 1.
+// But if the logic gets complicated, if/else stays clearer.
+// Remember: after return, the ternary is evaluated and its value is returned.
 
 // ---- CODE ----
 // Long version
@@ -43,6 +43,6 @@ console.log("best    (10) ->", isAdultBest(10));
 // best    (20) -> true
 // best    (10) -> false
 
-// ---- UTTOR (short answer) ----
-// return condition ? a : b likhle function ek line-e neme ashe.
-// Sudhu true / false lagle comparison-tai direct return koro.
+// ---- ANSWER ----
+// Writing return condition ? a : b brings the function down to one line.
+// If you just need true/false, return the comparison directly.

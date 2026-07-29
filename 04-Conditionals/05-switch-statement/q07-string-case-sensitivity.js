@@ -6,11 +6,11 @@
 // When you switch on a string, does letter case matter? How do you handle user
 // input like "Admin", "ADMIN" and "admin" safely?
 
-// ---- BEKKHA (Bangla) ----
-// String comparison case sensitive, tai "Admin" ar "admin" alada value.
-// Switch === use kore, tai boro-hater ekta letter thakleo match fail korbe.
-// Safe habit: switch (userInput.toLowerCase()) likhe normalize kore nao.
-// Extra safety-r jonno .trim() diye space-o sariye newa jay.
+// ---- EXPLANATION ----
+// String comparison is case sensitive, so "Admin" and "admin" are different values.
+// switch uses ===, so even one uppercase letter causes the match to fail.
+// Safe habit: write `switch (userInput.toLowerCase())` to normalize it first.
+// For extra safety, `.trim()` can also remove leading/trailing spaces.
 
 // ---- CODE ----
 const typedRole = "  ADMIN ";
@@ -19,26 +19,31 @@ console.log("typedRole =", JSON.stringify(typedRole));
 console.log("--- WRONG WAY (raw string) ---");
 switch (typedRole) {
   case "admin":
-    console.log("admin panel khullo");
+    console.log("admin panel opened");
     break;
   default:
-    console.log("match holo na -> default");
+    console.log("no match -> default");
 }
 
 const cleanRole = typedRole.trim().toLowerCase();
-console.log("--- RIGHT WAY (normalize kora) ---");
+console.log("--- RIGHT WAY (normalized) ---");
 console.log("cleanRole =", JSON.stringify(cleanRole));
 switch (cleanRole) {
   case "admin":
-    console.log("admin panel khullo");
+    console.log("admin panel opened");
     break;
   default:
-    console.log("match holo na -> default");
+    console.log("no match -> default");
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// typedRole = "  ADMIN "
+// --- WRONG WAY (raw string) ---
+// no match -> default
+// --- RIGHT WAY (normalized) ---
+// cleanRole = "admin"
+// admin panel opened
 
-// ---- UTTOR (short answer) ----
-// String case sensitive, "ADMIN" ar "admin" alada.
-// switch (value.trim().toLowerCase()) diye normalize korle safe.
+// ---- ANSWER ----
+// Strings are case sensitive, "ADMIN" and "admin" are different.
+// Normalizing with switch (value.trim().toLowerCase()) makes it safe.

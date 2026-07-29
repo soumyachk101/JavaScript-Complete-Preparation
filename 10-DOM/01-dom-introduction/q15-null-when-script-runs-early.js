@@ -5,35 +5,35 @@
 // ---- QUESTION ----
 // Why does selecting an element sometimes return `null` even though the element exists in the HTML?
 
-// ---- BEKKHA (Bangla) ----
-// Karon script-ta oi element-er AGE run hoyeche. Sei muhurte element
-// ekhono DOM-e ashe ni, tai selector null dey.
-// Fix: script body-r sesh-e rakho, ba defer dao, ba DOMContentLoaded-er
-// bhitore code rakho.
-// Trap: null-er upor .textContent boshale TypeError, page-er baki JS-o thome jay.
+// ---- EXPLANATION ----
+// Because the script ran BEFORE that element. At that moment the element
+// hasn't entered the DOM yet, so the selector gives null.
+// Fix: put the script at the end of body, or use defer, or put the code
+// inside DOMContentLoaded.
+// Trap: setting .textContent on null throws a TypeError, and it stops the
+// rest of the page's JS too.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const notYetInPageElement = document.getElementById("futureBox");
-  console.log("Ekhono nei emon element:", notYetInPageElement);
+  console.log("Element that doesn't exist yet:", notYetInPageElement);
 
   if (notYetInPageElement === null) {
-    console.log("null pele age check koro, tarpor use koro.");
+    console.log("If you get null, check first before using it.");
   } else {
-    notYetInPageElement.textContent = "Paoa gelo";
+    notYetInPageElement.textContent = "Found it";
   }
 
   const realElement = document.getElementById("outputBox");
-  realElement.textContent = "Ei element ta ache, tai safe.";
+  realElement.textContent = "This element exists, so it's safe.";
 }
 
 // ---- OUTPUT ----
-// Browser: #outputBox-er lekha bodle "Ei element ta ache, tai safe." hobe.
-// Console: Ekhono nei emon element: null
-//          null pele age check koro, tarpor use koro.
+// Browser: #outputBox's text changes to "This element exists, so it's safe."
+// Console: Element that doesn't exist yet: null
+//          If you get null, check first before using it.
 
-// ---- UTTOR (short answer) ----
-// Script element-er age chelele DOM-e element thake na -> null; defer ba
-// body-r sesh-e rakhle thik hoy.
+// ---- ANSWER ----
+// If the script runs before the element, the element isn't in the DOM yet -> null; defer or putting it at the end of body fixes this.

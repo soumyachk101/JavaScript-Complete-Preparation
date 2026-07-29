@@ -5,32 +5,32 @@
 // ---- QUESTION ----
 // How is the `load` event different from `DOMContentLoaded`?
 
-// ---- BEKKHA (Bangla) ----
-// DOMContentLoaded -> sudhu HTML/DOM ready.
-// load -> DOM + image + CSS + font, mane SOB resource load sesh.
-// Tai load onek deri-te ashe. Image-er width/height mapte hole load lage,
-// nahole DOMContentLoaded-i jothesto ar druto.
+// ---- EXPLANATION ----
+// DOMContentLoaded -> only the HTML/DOM is ready.
+// load -> DOM + images + CSS + fonts, meaning ALL resources finished loading.
+// So load fires much later. If you need to measure an image's
+// width/height, you need load; otherwise DOMContentLoaded is enough and faster.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const mainImageElement = document.getElementById("mainImage");
-  console.log("Ekhon image width:", mainImageElement.width);
+  console.log("Image width right now:", mainImageElement.width);
 
   window.addEventListener("load", function () {
-    console.log("load fire holo - image-o ready.");
-    console.log("Load-er por image width:", mainImageElement.width);
+    console.log("load fired - the image is ready too.");
+    console.log("Image width after load:", mainImageElement.width);
   });
 
-  console.log("Ei line load-er ageei chapa hoy.");
+  console.log("This line prints before load.");
 }
 
 // ---- OUTPUT ----
-// Console: Ekhon image width: 240 (ba 0, jodi ekhono load na hoy)
-//          Ei line load-er ageei chapa hoy.
-//          load fire holo - image-o ready.
-//          Load-er por image width: 240
+// Console: Image width right now: 240 (or 0, if not loaded yet)
+//          This line prints before load.
+//          load fired - the image is ready too.
+//          Image width after load: 240
 
-// ---- UTTOR (short answer) ----
-// DOMContentLoaded = DOM ready; load = image soho sob resource ready.
+// ---- ANSWER ----
+// DOMContentLoaded = DOM ready; load = everything ready, including images.

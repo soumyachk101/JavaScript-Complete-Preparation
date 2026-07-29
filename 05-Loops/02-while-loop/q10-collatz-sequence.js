@@ -6,9 +6,10 @@
 // Collatz: start from n. If even, halve it. If odd, do 3n+1. Repeat until 1.
 // Count how many steps it takes.
 
-// ---- BEKKHA (Bangla) ----
-// Ei problem-e koto step lagbe seta age theke bola ASOMBHOB — tai while-i
-// ekmatro thik chhoise (for diye korte hole koto bar seta janna lagto).
+// ---- EXPLANATION ----
+// For this problem, it's IMPOSSIBLE to know in advance how many steps it
+// will take — so while is the only right choice (a for loop would require
+// knowing the count beforehand).
 
 // ---- CODE ----
 function collatzSteps(startNumber) {
@@ -28,7 +29,7 @@ function collatzSteps(startNumber) {
   return stepCount;
 }
 
-console.log("6 theke koto step:", collatzSteps(6));
+console.log("steps starting from 6:", collatzSteps(6));
 
 // ---- OUTPUT ----
 //   step 1 -> currentNumber = 3
@@ -39,7 +40,7 @@ console.log("6 theke koto step:", collatzSteps(6));
 //   step 6 -> currentNumber = 4
 //   step 7 -> currentNumber = 2
 //   step 8 -> currentNumber = 1
-// 6 theke koto step: 8
+// steps starting from 6: 8
 
-// ---- UTTOR (short answer) ----
-// while (n !== 1) — even hole n/2, odd hole 3n+1. 6-er jonno 8 step.
+// ---- ANSWER ----
+// while (n !== 1) — if even, n/2; if odd, 3n+1. For 6, it takes 8 steps.

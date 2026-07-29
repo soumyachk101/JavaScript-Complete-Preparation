@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What does a negated character class like [^0-9] match?
 
-// ---- BEKKHA (Bangla) ----
-// Class-er SHURUTE ^ dile mane ulto hoy: "ei gulo chara jekono character".
-// [^0-9] tai digit chara shob - letter, space, dash, symbol shob dhorbe.
-// Ei jonno replace(/[^0-9]/g, "") diye kono text theke shudhu digit
-// tene ana jay.
-// Trap: ^ shudhu class-er PROTHOM position-e negation; class-er bhitor
-// onno jaygay ^ mane just ekta literal caret character.
+// ---- EXPLANATION ----
+// Putting ^ at the START of a class negates it: "any character except these".
+// So [^0-9] matches anything that's not a digit — letters, spaces,
+// dashes, symbols, all of it.
+// This is why replace(/[^0-9]/g, "") is used to pull only the digits out of some text.
+// Trap: ^ only negates at the FIRST position of the class; anywhere else
+// inside the class, ^ is just a literal caret character.
 
 // ---- CODE ----
 const mixedText = "a1b2c3";
@@ -25,7 +25,11 @@ console.log("caret first = negation ->", /[^abc]/.test("a"));
 console.log("caret later = literal  ->", /[a^]/.test("^"));
 
 // ---- OUTPUT ----
-// placeholder
+// non-digit chars -> ["a","b","c"]
+// digits kept     -> 123
+// clean phone     -> 01712345678
+// caret first = negation -> false
+// caret later = literal  -> true
 
-// ---- UTTOR (short answer) ----
-// [^...] mane oi set-er baire-r character; ^ shudhu prothom position-e negation.
+// ---- ANSWER ----
+// [^...] matches any character outside that set; ^ only negates at the first position.

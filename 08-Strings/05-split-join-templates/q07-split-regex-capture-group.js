@@ -5,24 +5,28 @@
 // ---- QUESTION ----
 // What extra items appear in the result when the split regex has a capture group?
 
-// ---- BEKKHA (Bangla) ----
-// Normal regex separator result-e thake na, hariye jay. Kintu regex-e
-// capture group ( ) thakle separator-o array-te dhuke jay.
-// Eta khub kaje lage jokhon operator-gulo dorkar, jemon calculator input.
-// Trap: index count double hoye jay - even index value, odd index separator.
+// ---- EXPLANATION ----
+// With a normal regex separator, it doesn't appear in the result — it's discarded.
+// But if the regex has a capture group ( ), the separator itself gets
+// included in the array too.
+// This is very useful when you need the operators, like for a calculator input.
+// Trap: the index count doubles — even indexes are values, odd indexes are separators.
 
 // ---- CODE ----
 const formulaText = "12+7-3";
 const withoutGroup = formulaText.split(/[+-]/);
 const withGroup = formulaText.split(/([+-])/);
 
-console.log("group chhara    :", JSON.stringify(withoutGroup));
-console.log("group soho      :", JSON.stringify(withGroup));
-console.log("shudhu number   :", JSON.stringify(withGroup.filter((_, index) => index % 2 === 0)));
-console.log("shudhu operator :", JSON.stringify(withGroup.filter((_, index) => index % 2 === 1)));
+console.log("without a group    :", JSON.stringify(withoutGroup));
+console.log("with a group      :", JSON.stringify(withGroup));
+console.log("numbers only   :", JSON.stringify(withGroup.filter((_, index) => index % 2 === 0)));
+console.log("operators only :", JSON.stringify(withGroup.filter((_, index) => index % 2 === 1)));
 
 // ---- OUTPUT ----
-// placeholder
+// without a group    : ["12","7","3"]
+// with a group      : ["12","+","7","-","3"]
+// numbers only   : ["12","7","3"]
+// operators only : ["+","-"]
 
-// ---- UTTOR (short answer) ----
-// Capture group thakle separator-gulo-o result array-te rakha hoy, majhkhane majhkhane.
+// ---- ANSWER ----
+// With a capture group, the separators are kept in the result array too, interleaved with the values.

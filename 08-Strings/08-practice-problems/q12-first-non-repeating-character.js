@@ -6,12 +6,13 @@
 // Write a function that returns the first character in a string that does
 // not repeat anywhere else, or null when every character repeats.
 
-// ---- BEKKHA (Bangla) ----
-// Duita pass lagbe. Prothom pass-e frequency count banao, ditiyo pass-e
-// original order-e ghure prothom je character-er count 1, take return koro.
-// Ei duita pass-er order-i asol - noyto "first" garanty thake na.
-// Trap: ek pass-e indexOf === lastIndexOf check korleo cholbe kintu seta
-// boro string-e onek slow hoy.
+// ---- EXPLANATION ----
+// You need two passes. The first pass builds a frequency count, the second
+// pass walks the original order and returns the first character whose
+// count is 1. The order of these two passes is what really matters —
+// otherwise "first" isn't guaranteed.
+// Trap: checking indexOf === lastIndexOf in one pass also works, but it's
+// much slower on a large string.
 
 // ---- CODE ----
 function findFirstNonRepeatingCharacter(inputText) {
@@ -35,7 +36,10 @@ console.log("Test 3 (javascript):", findFirstNonRepeatingCharacter("javascript")
 console.log("Test 4 (relevel):", findFirstNonRepeatingCharacter("relevel"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (swiss): w
+// Test 2 (aabbcc): null
+// Test 3 (javascript): j
+// Test 4 (relevel): r
 
-// ---- UTTOR (short answer) ----
-// Ek pass-e count banao, arek pass-e original order-e count === 1 khojo.
+// ---- ANSWER ----
+// Build a count in one pass, then in another pass find the first character with count === 1.

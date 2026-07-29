@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How do you build a counter factory using a closure so the count survives between calls without a global variable?
 
-// ---- BEKKHA (Bangla) ----
-// createCounter er bhitor counterValue ekta local variable, kintu return kora function ta oke closure e dhore rakhe.
-// Tai protita call e value bache thake ar bare, global variable lagey na.
-// Global counter er problem: onno kono code seta accidentally change kore dite pare.
-// Common bug: counterValue ke return kore dewa (number copy) - tokhon update ar bahire dekha jay na, function return korte hoy.
-// Ekhane increment ar reset dutoi same closure variable e kaj kore.
+// ---- EXPLANATION ----
+// Inside createCounter, counterValue is a local variable, but the returned function holds it via closure.
+// So its value survives and grows across calls, without needing a global variable.
+// The problem with a global counter: other code could accidentally change it.
+// Common bug: returning counterValue itself (a number copy) - then updates
+// aren't visible outside, a function must be returned instead.
+// Here, both increment and reset work on the same closure variable.
 
 // ---- CODE ----
 function createCounter(startValue) {
@@ -45,5 +46,5 @@ try {
 // page counter still its own -> 4
 // counterValue is private -> counterValue is not defined
 
-// ---- UTTOR (short answer) ----
-// Closure counterValue ke bachiye rakhe, tai global chara counter kaj kore ar baire theke ta touch kora jay na.
+// ---- ANSWER ----
+// A closure keeps counterValue alive, so the counter works without a global, and it can't be touched from outside.

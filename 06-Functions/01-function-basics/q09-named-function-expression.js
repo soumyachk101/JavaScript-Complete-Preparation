@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // In a named function expression, where can the inner name be used?
 
-// ---- BEKKHA (Bangla) ----
-// Named function expression mane `const outer = function innerName() {}`.
-// Ei `innerName` shudhu function-er nijer bhitore dekha jay - baire noy.
-// Bhitore theke recursion kora jay, ar stack trace-e bhalo naam ashe.
-// Bug: keu baire theke `innerName()` call korte gele ReferenceError khay.
+// ---- EXPLANATION ----
+// A named function expression is `const outer = function innerName() {}`.
+// This `innerName` is only visible inside the function itself - not outside.
+// It can be used for recursion internally, and gives a better name in stack traces.
+// Bug: if someone tries to call `innerName()` from outside, they get a ReferenceError.
 
 // ---- CODE ----
 const calculateFactorial = function factorialHelper(currentNumber) {
@@ -20,18 +20,18 @@ const calculateFactorial = function factorialHelper(currentNumber) {
 };
 
 console.log("factorial 5 ->", calculateFactorial(5));
-console.log("function-er naam ->", calculateFactorial.name);
+console.log("function name ->", calculateFactorial.name);
 
 try {
   factorialHelper(3);
 } catch (caughtError) {
-  console.log("baire theke call ->", caughtError.message);
+  console.log("call from outside ->", caughtError.message);
 }
 
 // ---- OUTPUT ----
 // factorial 5 -> 120
-// function-er naam -> factorialHelper
-// baire theke call -> factorialHelper is not defined
+// function name -> factorialHelper
+// call from outside -> factorialHelper is not defined
 
-// ---- UTTOR (short answer) ----
-// Inner naam shudhu function-er nijer scope-e bache, baire theke access nei.
+// ---- ANSWER ----
+// The inner name only lives in the function's own scope, it's not accessible from outside.

@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // What is a nested loop and how many times does the inner body run?
 
-// ---- BEKKHA (Bangla) ----
-// Loop-er bhitor loop. Baire-r loop-er PROTTEK round-e bhitorer loop PUROTA
-// cholé.
-// Moot koto bar = outer count x inner count. 3 x 4 = 12 bar.
+// ---- EXPLANATION ----
+// A loop inside a loop. On EVERY round of the outer loop, the inner loop
+// runs COMPLETELY.
+// Total runs = outer count x inner count. 3 x 4 = 12 times.
 
 // ---- CODE ----
 let innerRunCount = 0;
@@ -19,12 +19,12 @@ for (let outerIndex = 1; outerIndex <= 3; outerIndex++) {
   }
 }
 
-console.log("outer chollo: 3 bar");
-console.log("inner body chollo:", innerRunCount, "bar (3 x 4)");
+console.log("outer ran: 3 times");
+console.log("inner body ran:", innerRunCount, "times (3 x 4)");
 
 // ---- OUTPUT ----
-// outer chollo: 3 bar
-// inner body chollo: 12 bar (3 x 4)
+// outer ran: 3 times
+// inner body ran: 12 times (3 x 4)
 
-// ---- UTTOR (short answer) ----
-// Inner body cholé outer x inner bar — ekhane 12 bar.
+// ---- ANSWER ----
+// The inner body runs outer x inner times — 12 times here.

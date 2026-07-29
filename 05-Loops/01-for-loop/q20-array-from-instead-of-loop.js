@@ -5,10 +5,11 @@
 // ---- QUESTION ----
 // How can `Array.from` replace a for loop that builds an array?
 
-// ---- BEKKHA (Bangla) ----
-// Array.from({ length: n }, (value, index) => ...) — n ta element banay,
-// prottek bar index dey (0 theke shuru).
-// Prothom parameter (value) undefined thake, tai _ likhe ignore kora hoy.
+// ---- EXPLANATION ----
+// Array.from({ length: n }, (value, index) => ...) creates n elements,
+// providing the index each time (starting from 0).
+// The first parameter (value) is undefined, so it's conventionally named
+// _ to signal it's ignored.
 
 // ---- CODE ----
 // for loop version
@@ -17,15 +18,15 @@ for (let number = 1; number <= 5; number++) {
   squaresWithLoop.push(number * number);
 }
 
-// Array.from version — ek line
+// Array.from version — one line
 const squaresWithArrayFrom = Array.from({ length: 5 }, (_, index) => (index + 1) ** 2);
 
-console.log("loop diye     :", squaresWithLoop);
-console.log("Array.from diye:", squaresWithArrayFrom);
+console.log("with loop      :", squaresWithLoop);
+console.log("with Array.from:", squaresWithArrayFrom);
 
 // ---- OUTPUT ----
-// loop diye     : [ 1, 4, 9, 16, 25 ]
-// Array.from diye: [ 1, 4, 9, 16, 25 ]
+// with loop      : [ 1, 4, 9, 16, 25 ]
+// with Array.from: [ 1, 4, 9, 16, 25 ]
 
-// ---- UTTOR (short answer) ----
-// Array.from({length: n}, (_, i) => ...) — choto array banate loop-er bikolpo.
+// ---- ANSWER ----
+// Array.from({length: n}, (_, i) => ...) — an alternative to a loop for building small arrays.

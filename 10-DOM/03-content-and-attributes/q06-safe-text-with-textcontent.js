@@ -5,18 +5,18 @@
 // ---- QUESTION ----
 // How do you safely show user-typed text that may contain HTML characters?
 
-// ---- BEKKHA (Bangla) ----
-// Sob theke shohoj ar safe: textContent = userText. Browser nijei
-// "<", ">", "&" ke escape kore dey - tumi kichu korte hobe na.
-// Tag soho design lagle: element banao (createElement) ar sudhu text-ta
-// textContent-e boshao.
-// Trap: nijer hate string replace kore "sanitize" korte jeo na - vul hobei.
+// ---- EXPLANATION ----
+// The easiest and safest way: textContent = userText. The browser itself
+// escapes "<", ">", "&" - you don't need to do anything.
+// Need it wrapped with a tag? Create an element (createElement) and put
+// just the text into its textContent.
+// Trap: don't try to "sanitize" by manually replacing strings - it will be wrong.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
-  const userTypedText = "Ami <b>bold</b> & special char likhchi";
+  const userTypedText = "I'm typing <b>bold</b> & a special character";
   const outputBoxElement = document.getElementById("outputBox");
 
   const messageParagraph = document.createElement("p");
@@ -26,14 +26,14 @@ if (typeof document === "undefined") {
   outputBoxElement.textContent = "";
   outputBoxElement.appendChild(messageParagraph);
 
-  console.log("Dekhano text:", messageParagraph.textContent);
-  console.log("Browser-er escape kora markup:", messageParagraph.innerHTML);
+  console.log("Displayed text:", messageParagraph.textContent);
+  console.log("Browser's escaped markup:", messageParagraph.innerHTML);
 }
 
 // ---- OUTPUT ----
-// Browser: #outputBox-e literally lekha - Ami <b>bold</b> & special char likhchi
-// Console: Dekhano text: Ami <b>bold</b> & special char likhchi
-//          Browser-er escape kora markup: Ami &lt;b&gt;bold&lt;/b&gt; &amp; special char likhchi
+// Browser: #outputBox literally shows - I'm typing <b>bold</b> & a special character
+// Console: Displayed text: I'm typing <b>bold</b> & a special character
+//          Browser's escaped markup: I'm typing &lt;b&gt;bold&lt;/b&gt; &amp; a special character
 
-// ---- UTTOR (short answer) ----
-// Element banao + textContent-e user text boshao - browser nijei escape kore dey.
+// ---- ANSWER ----
+// Create an element + put the user text into its textContent - the browser escapes it automatically.

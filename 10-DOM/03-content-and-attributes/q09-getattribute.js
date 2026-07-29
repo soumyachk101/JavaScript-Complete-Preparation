@@ -5,15 +5,15 @@
 // ---- QUESTION ----
 // How do you read any HTML attribute with `getAttribute`?
 
-// ---- BEKKHA (Bangla) ----
-// getAttribute("nam") HTML-e LEKHA value-ta string hishebe dey.
-// Attribute na thakle null dey.
-// Return SOB SOMOY string - number chaile Number() korte hobe.
-// Custom attribute (data-price) porhteo eta kaj kore.
+// ---- EXPLANATION ----
+// getAttribute("name") gives the value WRITTEN in the HTML, as a string.
+// If the attribute doesn't exist, it gives null.
+// The return is ALWAYS a string - use Number() if you need a number.
+// This also works for reading a custom attribute (data-price).
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const productCardElement = document.getElementById("productCard");
 
@@ -21,8 +21,8 @@ if (typeof document === "undefined") {
   console.log("class:", productCardElement.getAttribute("class"));
   console.log("data-price:", productCardElement.getAttribute("data-price"));
   console.log("Type:", typeof productCardElement.getAttribute("data-price"));
-  console.log("Number kore:", Number(productCardElement.getAttribute("data-price")) * 2);
-  console.log("Nei emon attribute:", productCardElement.getAttribute("data-discount"));
+  console.log("converted to a number:", Number(productCardElement.getAttribute("data-price")) * 2);
+  console.log("an attribute that doesn't exist:", productCardElement.getAttribute("data-discount"));
 }
 
 // ---- OUTPUT ----
@@ -30,8 +30,8 @@ if (typeof document === "undefined") {
 //          class: card
 //          data-price: 499
 //          Type: string
-//          Number kore: 998
-//          Nei emon attribute: null
+//          converted to a number: 998
+//          an attribute that doesn't exist: null
 
-// ---- UTTOR (short answer) ----
-// getAttribute string dey (na thakle null) - number lagle nije convert koro.
+// ---- ANSWER ----
+// getAttribute gives a string (or null if missing) - convert it yourself if you need a number.

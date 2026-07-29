@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How does the optional second argument of forEach (thisArg) set `this` inside the callback?
 
-// ---- BEKKHA (Bangla) ----
-// forEach, map, filter egulo ekta optional dwitiyo argument ney - thisArg.
-// Oi value-i callback-er bhitore this hoy. Arrow function-e eta kaaj kore NA,
-// karon arrow-er nijer this-i nei. Tai thisArg use korte hole normal function
-// lekhte hobe - eta ekta common bhul.
+// ---- EXPLANATION ----
+// forEach, map, filter take an optional second argument - thisArg.
+// That value becomes this inside the callback.
+// This does NOT work with an arrow function, because an arrow has no own this.
+// So to use thisArg, a normal function must be written - this is a common mistake.
 
 // ---- CODE ----
 const priceFormatter = {
@@ -27,5 +27,5 @@ priceFormatter.formatAll([100, 250]);
 // INR 100
 // INR 250
 
-// ---- UTTOR (short answer) ----
-// forEach-er dwitiyo argument callback-er this set kore, kintu arrow-e kaaj kore na.
+// ---- ANSWER ----
+// forEach's second argument sets the callback's this, but it doesn't work with an arrow.

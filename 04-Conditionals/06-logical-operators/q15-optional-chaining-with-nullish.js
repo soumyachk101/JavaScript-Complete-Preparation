@@ -6,11 +6,12 @@
 // How do optional chaining `?.` and nullish coalescing `??` work together to
 // read a deeply nested value safely and still give a sensible default?
 
-// ---- BEKKHA (Bangla) ----
-// ?. mane: bam pash null ba undefined hole puro expression undefined dey, crash na kore.
-// Kintu undefined display korle bhalo dekhay na, tai sathe ?? diye default dao.
-// obj?.a?.b ?? "default" -> chain-er kothao missing hole default pabe.
-// ?. chain-ke choto kore, purono obj && obj.a && obj.a.b likhon-er bodole.
+// ---- EXPLANATION ----
+// `?.` means: if the left side is null or undefined, the entire expression
+// gives undefined instead of crashing.
+// But displaying undefined doesn't look good, so pair it with `??` to give a default.
+// `obj?.a?.b ?? "default"` -> if anything in the chain is missing, you get the default.
+// `?.` shortens the chain, replacing the old `obj && obj.a && obj.a.b` style.
 
 // ---- CODE ----
 const orderWithAddress = { customer: { address: { city: "Kolkata" } } };
@@ -28,8 +29,13 @@ const configuredCity = orderWithAddress.customer?.address?.city ?? "city unknown
 console.log("configuredCity =", configuredCity);
 
 // ---- OUTPUT ----
-// TO_FILL
+// old style: Kolkata
+// new style: Kolkata
+// missing address -> undefined
+// missing address + default -> city unknown
+// null order + default      -> city unknown
+// configuredCity = Kolkata
 
-// ---- UTTOR (short answer) ----
-// ?. missing hole crash na kore undefined dey, ?? sei undefined-ke default-e bodle dey.
-// Jodi obj?.a?.b ?? "default" - ei jugol shobcheye kaje lage.
+// ---- ANSWER ----
+// ?. gives undefined instead of crashing when something is missing, ?? replaces that undefined with a default.
+// The combo obj?.a?.b ?? "default" is the most useful pattern here.

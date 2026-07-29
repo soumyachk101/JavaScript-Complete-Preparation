@@ -6,14 +6,14 @@
 // What are the practical differences between a rest parameter and the
 // arguments object?
 
-// ---- BEKKHA (Bangla) ----
-// Rest parameter ekta REAL array -> map, filter, reduce, sort sob sorasori kaj kore.
-// arguments holo array-LIKE object -> shudhu index ar length ache, array method nai,
-// ar seta arrow function e kaj kore na.
-// Aro difference: arguments e SOB argument ase, rest e shudhu named parameter er
-// PORE jegulo ache segulo ase.
-// Common bug: arguments.map(...) likhe "arguments.map is not a function" TypeError
-// khawa -- modern code e rest parameter use korlei ei problem ase na.
+// ---- EXPLANATION ----
+// A rest parameter is a REAL array -> map, filter, reduce, sort all work directly.
+// arguments is an array-LIKE object -> it only has index and length, no array
+// methods, and it doesn't work in arrow functions.
+// Another difference: arguments contains ALL arguments, while rest only
+// contains the ones AFTER the named parameters.
+// Common bug: writing arguments.map(...) and getting an "arguments.map is not
+// a function" TypeError -- using a rest parameter in modern code avoids this.
 
 // ---- CODE ----
 function withArguments(discountRate) {
@@ -52,6 +52,6 @@ console.log("arrowWithRest ->", arrowWithRest(5, 15, 25, 8));
 // rest contains: [ 'Pen', 'Bag' ]
 // arrowWithRest -> [ 15, 25 ]
 
-// ---- UTTOR (short answer) ----
-// Rest parameter real array, arguments shudhu array-like -- tai rest e map/filter sorasori chole.
-// arguments e sob argument thake ar arrow function e thake na, rest sob jaygay chole.
+// ---- ANSWER ----
+// A rest parameter is a real array, arguments is only array-like -- so map/filter work directly on rest.
+// arguments holds all arguments and doesn't exist in arrow functions, rest works everywhere.

@@ -5,29 +5,30 @@
 // ---- QUESTION ----
 // How do you put a quote character inside a string without breaking the string?
 
-// ---- BEKKHA (Bangla) ----
-// String jei quote diye shuru hoy, sei same quote bhitore thakle engine
-// mone kore string ekhanei sesh, tai syntax error hoy.
-// Somadhan duita: onno type-er quote diye wrap koro, na hoy backslash
-// diye escape koro. Trap holo doubleQuote-er bhitore double quote
-// escape na kore likhe fela, seta code-i chalbe na.
+// ---- EXPLANATION ----
+// If the same quote character that starts a string appears inside it,
+// the engine thinks the string ends there, causing a syntax error.
+// There are two solutions: wrap the string in the other type of quote,
+// or escape the quote character with a backslash. The trap is forgetting
+// to escape a double quote inside a double-quoted string — that code
+// simply won't run.
 
 // ---- CODE ----
 const withSingleOutside = 'He said "JavaScript is fun"';
 const withDoubleOutside = "It's Soumya's notebook";
-const escapedDouble = "He said \"escape kore likhlam\"";
+const escapedDouble = "He said \"escaped like this\"";
 const escapedSingle = 'It\'s escaped too';
 
-console.log("onno quote diye wrap ->", withSingleOutside);
-console.log("onno quote diye wrap ->", withDoubleOutside);
+console.log("wrapped in the other quote ->", withSingleOutside);
+console.log("wrapped in the other quote ->", withDoubleOutside);
 console.log("backslash escape ->", escapedDouble);
 console.log("backslash escape ->", escapedSingle);
 
 // ---- OUTPUT ----
-// onno quote diye wrap -> He said "JavaScript is fun"
-// onno quote diye wrap -> It's Soumya's notebook
-// backslash escape -> He said "escape kore likhlam"
+// wrapped in the other quote -> He said "JavaScript is fun"
+// wrapped in the other quote -> It's Soumya's notebook
+// backslash escape -> He said "escaped like this"
 // backslash escape -> It's escaped too
 
-// ---- UTTOR (short answer) ----
-// Hoy onno type-er quote diye wrap koro, na hoy backslash diye escape koro.
+// ---- ANSWER ----
+// Either wrap it in the other type of quote, or escape it with a backslash.

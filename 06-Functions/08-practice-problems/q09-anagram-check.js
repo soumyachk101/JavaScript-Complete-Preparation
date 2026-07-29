@@ -6,13 +6,14 @@
 // Write a function that checks whether two pieces of text are anagrams of each
 // other, ignoring spaces, punctuation and letter case.
 
-// ---- BEKKHA (Bangla) ----
-// Anagram mane ek e letter gulo onno order e. Sob theke soja upay: dui text ke
-// normalize (lowercase + non-letter remove) kore letter gulo sort kore milao.
-// Sort korar age clean na korle "Dirty Room" er space letter hisebe count hoye
-// jabe ar answer false ashbe.
-// Common bug: `sort()` sorasori string e call kora -- string e sort nei,
-// tai split("") kore array banate hobe.
+// ---- EXPLANATION ----
+// An anagram means the same letters in a different order. The simplest
+// approach: normalize both texts (lowercase + remove non-letters), sort the
+// letters, and compare.
+// If not cleaned before sorting, "Dirty Room"'s space would get counted as a
+// letter and the answer would come back false.
+// Common bug: calling `sort()` directly on a string -- strings don't have
+// sort, so split("") is needed to make an array first.
 
 // ---- CODE ----
 function normalizeWord(wordText) {
@@ -38,11 +39,11 @@ console.log("hello / world ->", areAnagrams("hello", "world"));
 // ---- OUTPUT ----
 // normalized: eilnst vs eilnst
 // listen / silent -> true
-// normalized: dimoortty vs dimoortty
+// normalized: dimoorrty vs dimoorrty
 // Dormitory / Dirty Room -> true
 // normalized: ehllo vs dlorw
 // hello / world -> false
 
-// ---- UTTOR (short answer) ----
-// Clean koro, letter sort koro, tarpor dui string compare koro.
-// Space ar punctuation age na sorale answer bhul ashbe.
+// ---- ANSWER ----
+// Clean them up, sort the letters, then compare the two strings.
+// If spaces and punctuation aren't removed first, the answer will be wrong.

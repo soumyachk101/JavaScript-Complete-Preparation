@@ -5,15 +5,15 @@
 // ---- QUESTION ----
 // What is the difference between using `let` and `var` as the loop counter?
 
-// ---- BEKKHA (Bangla) ----
-// let prottek iteration-e NOTUN binding banay — tai prottek callback nijer
-// alada value mone rakhe.
-// var puro function-e EKTA-i variable banay — sob callback eki variable dekhe,
-// ar loop sesh hoar por tar value 3.
-// Ei parthokko sudhu tokhon dhora pore jokhon callback (setTimeout) use kori.
+// ---- EXPLANATION ----
+// let creates a NEW binding on every iteration — so each callback remembers
+// its own separate value.
+// var creates only ONE variable for the whole function — every callback sees
+// the same variable, and after the loop ends its value is 3.
+// This difference only becomes visible when using callbacks (like setTimeout).
 
 // ---- CODE ----
-console.log("var diye:");
+console.log("Using var:");
 for (var varCounter = 0; varCounter < 3; varCounter++) {
   setTimeout(function () {
     console.log("  varCounter =", varCounter);
@@ -21,7 +21,7 @@ for (var varCounter = 0; varCounter < 3; varCounter++) {
 }
 
 setTimeout(function () {
-  console.log("let diye:");
+  console.log("Using let:");
   for (let letCounter = 0; letCounter < 3; letCounter++) {
     setTimeout(function () {
       console.log("  letCounter =", letCounter);
@@ -30,15 +30,15 @@ setTimeout(function () {
 }, 20);
 
 // ---- OUTPUT ----
-// var diye:
+// Using var:
 //   varCounter = 3
 //   varCounter = 3
 //   varCounter = 3
-// let diye:
+// Using let:
 //   letCounter = 0
 //   letCounter = 1
 //   letCounter = 2
 
-// ---- UTTOR (short answer) ----
-// let = prottek iteration-e notun binding. var = ekta-i, tai sob 3 dey.
-// Loop-e sob somoy let use koro.
+// ---- ANSWER ----
+// let = a new binding per iteration. var = only one, so all callbacks see 3.
+// Always use let in loops.

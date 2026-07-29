@@ -6,13 +6,13 @@
 // Write a function that checks whether a piece of text is a palindrome,
 // ignoring spaces, punctuation and letter case.
 
-// ---- BEKKHA (Bangla) ----
-// Prothome text clean koro: lowercase + regex diye letter ar digit chara sob
-// baad dao. Tarpor reverse kore original er sathe milao.
-// Clean na korle "A man, a plan, a canal: Panama" false ashbe, karon comma ar
-// space reverse e ulta jaygay chole jay.
-// Common bug: `reverse()` string e nei -- ota Array method, tai split -> reverse
-// -> join korte hoy.
+// ---- EXPLANATION ----
+// First clean the text: lowercase + remove everything except letters and
+// digits with a regex. Then reverse it and compare with the original.
+// Without cleaning, "A man, a plan, a canal: Panama" would come back false,
+// because the comma and space end up in reversed positions.
+// Common bug: `reverse()` doesn't exist on strings -- it's an Array method, so
+// split -> reverse -> join must be used.
 
 // ---- CODE ----
 function isPalindrome(inputText) {
@@ -35,6 +35,6 @@ console.log("javascript ->", isPalindrome("javascript"));
 // cleaned: javascript | reversed: tpircsavaj
 // javascript -> false
 
-// ---- UTTOR (short answer) ----
-// Clean koro, split-reverse-join koro, tarpor compare koro.
-// String e sorasori reverse() nei, array te ache.
+// ---- ANSWER ----
+// Clean it up, split-reverse-join, then compare.
+// Strings have no direct reverse(), arrays do.

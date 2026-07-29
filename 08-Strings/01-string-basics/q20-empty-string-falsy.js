@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // Is an empty string truthy or falsy, and how does that affect checks like if (userInput)?
 
-// ---- BEKKHA (Bangla) ----
-// Empty string "" falsy, tai if-er bhitore false-er moto behave kore.
-// Kintu " " mane ekta space wala string truthy, karon tate character ache.
-// "0" o truthy, karon eta khali noy - number 0 ar string "0" alada.
-// Trap holo: || diye default dile "" ke "missing" dhore niye user-er
-// intentional empty value hariye jay; ekhane ?? kaj kore na karon ""
-// null ba undefined noy.
+// ---- EXPLANATION ----
+// An empty string "" is falsy, so it behaves like false inside an if.
+// But " " — a string with just a space — is truthy, because it contains a character.
+// "0" is also truthy, because it isn't empty — the number 0 and the string
+// "0" are different things.
+// The trap is that using || for a default treats "" as "missing", losing
+// the user's intentional empty value; ?? doesn't help here either since ""
+// is not null or undefined.
 
 // ---- CODE ----
 const emptyInput = "";
@@ -23,9 +24,9 @@ console.log('Boolean(" ") ->', Boolean(spaceInput));
 console.log('Boolean("0") ->', Boolean(zeroTextInput));
 
 if (emptyInput) {
-  console.log("empty string if-e dhukse");
+  console.log("entered the if for an empty string");
 } else {
-  console.log("empty string if-e dhoke ni");
+  console.log("did not enter the if for an empty string");
 }
 
 console.log('"" || "default" ->', emptyInput || "default");
@@ -37,11 +38,11 @@ console.log('"" === false ->', emptyInput === false);
 // Boolean("") -> false
 // Boolean(" ") -> true
 // Boolean("0") -> true
-// empty string if-e dhoke ni
+// did not enter the if for an empty string
 // "" || "default" -> default
 // "" ?? "default" -> 
 // "" == false -> true
 // "" === false -> false
 
-// ---- UTTOR (short answer) ----
-// "" falsy, kintu " " ar "0" truthy; || diye default dile "" hariye jete pare.
+// ---- ANSWER ----
+// "" is falsy, but " " and "0" are truthy; using || for a default can lose an intentional "".

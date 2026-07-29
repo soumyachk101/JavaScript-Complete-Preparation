@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What happens when you assign to a variable inside a function without using var, let, or const?
 
-// ---- BEKKHA (Bangla) ----
-// Non-strict mode e keyword chara assign korle JavaScript chupchap ekta GLOBAL variable baniye dey.
-// Sei variable function ses hoyeo bache thake ar globalThis e boshe thake - eta i "accidental global".
-// Ekta typo ba bhule jaowa let pura app er onno jaygar same naam er value overwrite kore dite pare.
-// Common bug: loop e "counter = 0" likha, tarpor duita function er counter mishe giye wrong result.
-// "use strict" dile ei jinis ReferenceError dey, tai strict mode ba ESLint on rakha bhalo.
+// ---- EXPLANATION ----
+// In non-strict mode, assigning without a keyword silently creates a GLOBAL variable in JavaScript.
+// That variable stays alive even after the function ends and sits on globalThis - this is an "accidental global".
+// A typo or a forgotten let can overwrite a same-named value used elsewhere across the whole app.
+// Common bug: writing "counter = 0" in a loop, then two functions' counters mix together, giving a wrong result.
+// With "use strict", this throws a ReferenceError instead, so it's good to keep strict mode or ESLint on.
 
 // ---- CODE ----
 function saveSettings() {
@@ -49,6 +49,6 @@ saveSettingsStrict();
 // value silently overwritten -> light
 // strict mode blocks it -> ReferenceError: strictTheme is not defined
 
-// ---- UTTOR (short answer) ----
-// Keyword chara assign korle non-strict mode e accidental global toiri hoy, ja onno code er value overwrite kore.
-// "use strict" dile ta ReferenceError hoye jay.
+// ---- ANSWER ----
+// Assigning without a keyword creates an accidental global in non-strict mode, which can overwrite other code's values.
+// With "use strict", this becomes a ReferenceError.

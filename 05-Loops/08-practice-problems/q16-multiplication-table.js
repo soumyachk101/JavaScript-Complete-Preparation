@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Print the multiplication table of 7, and a small 3x3 grid table.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta table = ekta simple loop. Ekadhik table = nested loop, jekhane
-// bahirer loop ROW ar bhitorer loop COLUMN. Trap: grid print korte gele
-// bhitorer loop-e log korle sob alada line-e chole jabe — tai row-er
-// string banao, tarpor print. padStart() diye column soja rakha jay.
+// ---- EXPLANATION ----
+// One table = a simple loop. Multiple tables = nested loops, where the
+// outer loop is the ROW and the inner loop is the COLUMN. Trap: logging
+// inside the inner loop for a grid puts everything on separate lines — so
+// build the row's string first, then print it. padStart() keeps columns aligned.
 
 // ---- CODE ----
 const tableNumber = 7;
@@ -37,5 +37,5 @@ for (let rowNumber = 1; rowNumber <= 3; rowNumber++) {
 //    2   4   6
 //    3   6   9
 
-// ---- UTTOR (short answer) ----
-// Ek table = ek loop; grid = nested loop + row string, padStart() diye align.
+// ---- ANSWER ----
+// One table = one loop; a grid = nested loops + a row string, aligned with padStart().

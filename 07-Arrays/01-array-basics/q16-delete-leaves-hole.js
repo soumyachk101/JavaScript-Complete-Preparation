@@ -6,13 +6,13 @@
 // Use delete on an array index and show that it leaves a hole instead of removing
 // the element, then compare it with splice().
 
-// ---- BEKKHA (Bangla) ----
-// delete operator object-er property mucher jonno banano, array-er jonno noy.
-// delete cartItems[1] korle index 1 muche jay kintu length same thake -
-// result ekta hole, mane fanka jayga, ar baki element shift hoy na.
-// Thik upay holo splice(index, 1) - eta element sorai, baki gulo shift kore
-// ar length komay - mane array densely packed thake.
-// Trap: delete er por length dekhe mone hoy element ache, kintu nei.
+// ---- EXPLANATION ----
+// The delete operator was designed to remove object properties, not for arrays.
+// Doing delete cartItems[1] removes index 1 but the length stays the same -
+// the result is a hole, an empty slot, and the remaining elements don't shift.
+// The correct way is splice(index, 1) - this removes the element, shifts the rest,
+// and reduces the length - keeping the array densely packed.
+// Trap: after delete, the length makes it look like the element is still there, but it isn't.
 
 // ---- CODE ----
 const cartItems = ["pen", "book", "bag", "cap"];
@@ -38,6 +38,6 @@ console.log("has index 1 after splice ->", 1 in spliceItems);
 // after splice -> [ 'pen', 'bag', 'cap' ] | length -> 3
 // has index 1 after splice -> true
 
-// ---- UTTOR (short answer) ----
-// delete array-e hole rekhe jay, length komay na.
-// Element sorate splice(index, 1) use koro.
+// ---- ANSWER ----
+// delete leaves a hole in the array, it does not reduce the length.
+// To actually remove an element, use splice(index, 1).

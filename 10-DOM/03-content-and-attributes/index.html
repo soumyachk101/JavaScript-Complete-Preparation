@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Demo page for 10-DOM / 03-content-and-attributes.
+     Point the <script src> below at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>10-DOM / 03 - Content and Attributes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; max-width: 640px; }
+    #productCard, #outputBox, #insertTarget { border: 1px solid #999; padding: 10px; margin: 12px 0; }
+    #panel-about { display: none; }
+    #profileChip { display: inline-block; background: #eee; padding: 4px 8px; }
+    img { width: 80px; height: 60px; }
+  </style>
+</head>
+<body>
+  <h1>Content and Attributes</h1>
+
+  <div id="productCard" class="card" data-price="499">
+    <h2 class="card-title">Product Card</h2>
+    <p class="card-text">This text is some sample text.</p>
+    <img src="product.png" alt="Product photo">
+    <button id="cardButton">Card Action</button>
+  </div>
+
+  <ul id="taskList">
+    <li class="task">Learn selectors</li>
+    <li class="task">Learn events</li>
+    <li class="task">Learn attributes</li>
+  </ul>
+
+  <div id="panel-about">About panel</div>
+
+  <div id="outputBox">Output appears here.</div>
+
+  <div id="insertTarget">Original target text</div>
+
+  <p><label for="userNameInput">Name:</label>
+     <input type="text" id="userNameInput" placeholder="Your name"></p>
+
+  <p><label for="agreeCheckbox">I agree:</label>
+     <input type="checkbox" id="agreeCheckbox"></p>
+
+  <p><button id="submitButton">Submit</button></p>
+
+  <p><a id="docsLink" href="pages/docs.html">Read the docs</a></p>
+
+  <p><span id="profileChip" data-user-id="42" data-signup-date="2026-01-15">Ada L.</span></p>
+
+  <p id="hiddenNotice" hidden>This notice starts hidden.</p>
+
+  <script src="q01-textcontent-basics.js"></script>
+</body>
+</html>

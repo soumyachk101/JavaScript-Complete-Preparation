@@ -6,12 +6,12 @@
 // Write a function that counts how many vowels are present in a sentence,
 // treating uppercase and lowercase letters the same.
 
-// ---- BEKKHA (Bangla) ----
-// Vowel count korte hole prothome puro text ke lowercase kore nite hoy,
-// noyto "A" ar "a" alada dhora pore ar count kom ashe.
-// Ekta vowel string rekhe `includes()` diye check korlei kaj hoye jay.
-// Common bug: `for (const c of text)` er bodole index bhul kore `text[i+1]`
-// dhora, ba lowercase na kora -> "Bangladesh" er B er por A miss hoye jay.
+// ---- EXPLANATION ----
+// To count vowels, first lowercase the whole text, otherwise "A" and "a" would
+// be treated differently and the count would come out too low.
+// Keeping a vowel string and checking with `includes()` does the job.
+// Common bug: using a wrong index like `text[i+1]` instead of `for (const c of
+// text)`, or not lowercasing -- missing the A after B in "Bangladesh".
 
 // ---- CODE ----
 function countVowels(sentenceText) {
@@ -37,6 +37,6 @@ console.log("empty string ->", countVowels(""));
 // rhythm -> 0
 // empty string -> 0
 
-// ---- UTTOR (short answer) ----
-// Lowercase kore protita character vowel list e ache kina check koro.
-// Simple loop + includes = kaj shesh.
+// ---- ANSWER ----
+// Lowercase it, then check whether each character is in the vowel list.
+// A simple loop + includes = done.

@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Find the maximum and minimum of an array with a single loop.
 
-// ---- BEKKHA (Bangla) ----
-// Suru-te max = -Infinity ar min = +Infinity dao — tahole prothom element-i
-// dutoi replace kore debe. Trap: 0 diye suru korle negative-only array-e
-// max bhul ashe. Math.max(...list) sohoj, kintu khub boro array-e (~100k+)
-// spread stack overflow ghotay — tokhon loop-i bhorosha.
+// ---- EXPLANATION ----
+// Start with max = -Infinity and min = +Infinity — that way the first
+// element replaces both immediately. Trap: starting at 0 gives a wrong max
+// for an all-negative array. Math.max(...list) is convenient, but on very
+// large arrays (~100k+), spread can cause a stack overflow — then a loop
+// is the reliable choice.
 
 // ---- CODE ----
 const numberList = [-5, -12, -3, -40];
@@ -23,20 +24,20 @@ for (const currentNumber of numberList) {
 
 console.log("Max:", maximumNumber);
 console.log("Min:", minimumNumber);
-console.log("Math.max diye:", Math.max(...numberList));
+console.log("using Math.max:", Math.max(...numberList));
 
-// 0 diye suru korle
+// Starting at 0
 let wrongMax = 0;
 for (const currentNumber of numberList) {
   if (currentNumber > wrongMax) wrongMax = currentNumber;
 }
-console.log("0 theke suru korle bhul max:", wrongMax);
+console.log("wrong max when starting at 0:", wrongMax);
 
 // ---- OUTPUT ----
 // Max: -3
 // Min: -40
-// Math.max diye: -3
-// 0 theke suru korle bhul max: 0
+// using Math.max: -3
+// wrong max when starting at 0: 0
 
-// ---- UTTOR (short answer) ----
-// max = -Infinity, min = Infinity theke suru koro; 0 diye suru korle negative-e bhul hobe.
+// ---- ANSWER ----
+// Start max at -Infinity, min at Infinity; starting at 0 breaks for negative arrays.

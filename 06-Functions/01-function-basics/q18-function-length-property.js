@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does fn.length count, and which parameters does it ignore?
 
-// ---- BEKKHA (Bangla) ----
-// `fn.length` bole function koyta parameter expect kore.
-// Kintu eta shudhu prothom default value ba rest parameter porjonto gone.
-// Default value ba `...rest` ashar por-er kono parameter count-e dhora pore na.
-// Bug: keu bhabe length = "koyta argument dilam" - na, ota arguments.length.
+// ---- EXPLANATION ----
+// `fn.length` tells how many parameters a function expects.
+// But it only counts up to the first default value or rest parameter.
+// Any parameter after a default value or `...rest` is not included in the count.
+// Bug: someone might think length means "how many arguments were passed" - no, that's arguments.length.
 
 // ---- CODE ----
 function calculateTotal(unitPrice, quantity) {
@@ -25,21 +25,21 @@ function sumAllValues(firstValue, ...restValues) {
 }
 
 function noParameters() {
-  return "kichu nei";
+  return "nothing here";
 }
 
-console.log("duto normal param ->", calculateTotal.length);
-console.log("ekta default ache ->", greetWithDefault.length);
-console.log("rest param ache ->", sumAllValues.length);
-console.log("kono param nei ->", noParameters.length);
-console.log("beshi argument dile-o length same ->", calculateTotal(10, 2, 99), calculateTotal.length);
+console.log("two normal params ->", calculateTotal.length);
+console.log("has a default ->", greetWithDefault.length);
+console.log("has a rest param ->", sumAllValues.length);
+console.log("no params ->", noParameters.length);
+console.log("length stays the same even with extra arguments ->", calculateTotal(10, 2, 99), calculateTotal.length);
 
 // ---- OUTPUT ----
-// duto normal param -> 2
-// ekta default ache -> 1
-// rest param ache -> 1
-// kono param nei -> 0
-// beshi argument dile-o length same -> 20 2
+// two normal params -> 2
+// has a default -> 1
+// has a rest param -> 1
+// no params -> 0
+// length stays the same even with extra arguments -> 20 2
 
-// ---- UTTOR (short answer) ----
-// fn.length = default/rest ashar age porjonto parameter-er sonkha.
+// ---- ANSWER ----
+// fn.length = the number of parameters before a default/rest parameter appears.

@@ -6,11 +6,11 @@
 // Apply a discount slab to a purchase amount: 0 percent below 1000, 5 percent
 // from 1000, 10 percent from 5000 and 20 percent from 10000.
 
-// ---- BEKKHA (Bangla) ----
-// Slab mane range, tai if / else if chain boro theke choto order-e likhte hobe.
-// Ulta order dile 15000 taka-o 5 percent discount pabe, classic bug.
-// Discount ar final amount alada kore print korle student bujhte pare.
-// toFixed(2) diye print korchi jate decimal predictable thake.
+// ---- EXPLANATION ----
+// A slab means a range, so the if / else if chain must be written from largest to smallest.
+// Writing it in reverse order would give even 15000 taka a 5 percent discount, a classic bug.
+// Printing the discount and final amount separately helps a student understand it.
+// Printing with toFixed(2) keeps the decimals predictable.
 
 // ---- CODE ----
 function findDiscountPercent(totalPurchaseAmount) {
@@ -41,6 +41,5 @@ for (const totalPurchaseAmount of amountsToTest) {
 // amount = 9999 | discount = 10% = 999.90 | payable = 8999.10
 // amount = 15000 | discount = 20% = 3000.00 | payable = 12000.00
 
-// ---- UTTOR (short answer) ----
-// Slab chain boro theke choto order-e likho, na hole boro amount-o kom
-// discount pabe.
+// ---- ANSWER ----
+// Write a slab chain from largest to smallest, otherwise a larger amount would get a smaller discount.

@@ -6,12 +6,12 @@
 // How do you correctly write chained range checks in an `if / else if` chain
 // using the `&&` operator?
 
-// ---- BEKKHA (Bangla) ----
-// Range check-e sob somoy duita alada comparison && diye jora lagate hoy.
-// Jemon: `userAge >= 18 && userAge <= 60` -- duitai true hole tobei true.
-// Chain-e uporer branch already boro value chheke ney, tai niche upper bound
-// bar bar lekha lage na, kintu likhle code aro poriskar hoy.
-// Niche prottek age-er jonno loop chalie chain-er result print korlam.
+// ---- EXPLANATION ----
+// For a range check, you always need to combine two separate comparisons with &&.
+// For example: `userAge >= 18 && userAge <= 60` -- true only if both are true.
+// In a chain, an earlier branch already filters out larger values, so the upper
+// bound doesn't need to be repeated below - but writing it makes the code clearer.
+// Below, we loop through each age and print the chain's result.
 
 // ---- CODE ----
 const ageList = [5, 17, 18, 40, 60, 61, 95];
@@ -37,8 +37,8 @@ for (let index = 0; index < ageList.length; index++) {
 }
 
 const testAge = 95;
-console.log("Bhul way (18 <= testAge <= 60) =", 18 <= testAge <= 60);
-console.log("Thik way (testAge >= 18 && testAge <= 60) =", testAge >= 18 && testAge <= 60);
+console.log("Wrong way (18 <= testAge <= 60) =", 18 <= testAge <= 60);
+console.log("Right way (testAge >= 18 && testAge <= 60) =", testAge >= 18 && testAge <= 60);
 
 // ---- OUTPUT ----
 // ageList = 5, 17, 18, 40, 60, 61, 95
@@ -49,9 +49,9 @@ console.log("Thik way (testAge >= 18 && testAge <= 60) =", testAge >= 18 && test
 // userAge 60 -> adult
 // userAge 61 -> senior
 // userAge 95 -> senior
-// Bhul way (18 <= testAge <= 60) = true
-// Thik way (testAge >= 18 && testAge <= 60) = false
+// Wrong way (18 <= testAge <= 60) = true
+// Right way (testAge >= 18 && testAge <= 60) = false
 
-// ---- UTTOR (short answer) ----
-// Range check mane duita comparison && diye jora: value >= low && value <= high.
-// Chain-e prottek branch-e ei form use korle result sob age-er jonno thik ase.
+// ---- ANSWER ----
+// A range check means combining two comparisons with &&: value >= low && value <= high.
+// Using this form in each branch of the chain gives correct results for every age.

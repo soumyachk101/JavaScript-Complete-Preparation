@@ -6,56 +6,56 @@
 // What is the guard clause (early return) pattern inside a function, and how
 // does it keep code flatter than deeply nested `if` statements?
 
-// ---- BEKKHA (Bangla) ----
-// Guard clause mane function-er sururei bhul/khali case gulo check kore
-// sathe sathe return kore dewa.
-// Ete main logic ta shesh-e ek dom flat thake - nested if-er pahar lage na.
-// return hitte function tokhoni thame, nicher kono line ar cholé na.
-// Poro-r protita guard age-r guard pass korar por-i evaluate hoy.
-// Eta boro function-e read korte ar debug korte onek soja kore dey.
+// ---- EXPLANATION ----
+// A guard clause means checking for bad/empty cases right at the start of a
+// function and returning immediately.
+// This keeps the main logic flat at the end - no mountain of nested ifs needed.
+// Once a `return` executes, the function stops right there, no line after it runs.
+// Each later guard is only evaluated after the earlier guards have passed.
+// This makes larger functions much easier to read and debug.
 
 // ---- CODE ----
 function getDiscount(userAge, isMember) {
   if (typeof userAge !== "number") {
-    console.log("Guard 1: userAge number noy -> early return");
+    console.log("Guard 1: userAge is not a number -> early return");
     return 0;
   }
 
   if (userAge < 0) {
-    console.log("Guard 2: userAge negative -> early return");
+    console.log("Guard 2: userAge is negative -> early return");
     return 0;
   }
 
   if (!isMember) {
-    console.log("Guard 3: member noy -> early return");
+    console.log("Guard 3: not a member -> early return");
     return 0;
   }
 
-  console.log("Sob guard pass -> main logic cholé");
+  console.log("All guards passed -> main logic runs");
   if (userAge >= 60) {
     return 30;
   }
   return 10;
 }
 
-console.log("Result 1:", getDiscount("bish", true));
+console.log("Result 1:", getDiscount("twenty", true));
 console.log("Result 2:", getDiscount(-5, true));
 console.log("Result 3:", getDiscount(25, false));
 console.log("Result 4:", getDiscount(25, true));
 console.log("Result 5:", getDiscount(70, true));
 
 // ---- OUTPUT ----
-// Guard 1: userAge number noy -> early return
+// Guard 1: userAge is not a number -> early return
 // Result 1: 0
-// Guard 2: userAge negative -> early return
+// Guard 2: userAge is negative -> early return
 // Result 2: 0
-// Guard 3: member noy -> early return
+// Guard 3: not a member -> early return
 // Result 3: 0
-// Sob guard pass -> main logic cholé
+// All guards passed -> main logic runs
 // Result 4: 10
-// Sob guard pass -> main logic cholé
+// All guards passed -> main logic runs
 // Result 5: 30
 
-// ---- UTTOR (short answer) ----
-// Guard clause mane kharap case age dhore sathe sathe return kore dewa.
-// Ete nesting kome jay ar main logic function-er sese flat hoye thake.
+// ---- ANSWER ----
+// A guard clause catches bad cases early and returns immediately.
+// This reduces nesting and keeps the main logic flat at the end of the function.

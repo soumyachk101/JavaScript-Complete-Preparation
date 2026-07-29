@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How can you flatten callback hell by extracting each step into its own named function?
 
-// ---- BEKKHA (Bangla) ----
-// Pyramid theke bachar sohoj upay: protita anonymous callback ke ekta named function
-// banao ar sudhu tar naam pathao - nesting sathe sathe flat hoye jay.
-// Labh: protita step alada kore test kora jay, stack trace e asol naam dekha jay,
-// ar error handling ek jaygay rakha jay (handleStepError).
-// Common bug: naam pathanor somoy paren () lagiye deoa - tokhon ekhoni run kore jabe.
-// Mone rakho: eta same logic, sudhu shape alada - Promise/async-await er age er step.
+// ---- EXPLANATION ----
+// An easy way to avoid the pyramid: turn each anonymous callback into a named
+// function and just pass its name - the nesting flattens immediately.
+// Benefits: each step can be tested separately, the real name shows in stack
+// traces, and error handling can be kept in one place (handleStepError).
+// Common bug: adding parentheses () when passing the name - then it runs immediately.
+// Remember: this is the same logic, just a different shape - a step before Promises/async-await.
 
 // ---- CODE ----
 function loginUser(userName, resultCallback) {
@@ -53,8 +53,13 @@ loginUser("soumya", onLoginDone);
 console.log("sync code finished");
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// starting the flattened flow ...
+// sync code finished
+// step 1 - logged in as soumya
+// step 2 - first order id: 101
+// step 3 - items: pen, notebook, eraser
+// flat code - every step sits at the same indentation level
 
-// ---- UTTOR (short answer) ----
-// Protita callback ke named function banao ar naam pathao - pyramid flat hoye jay.
-// Test kora ar error handle kora onek sohoj hoy.
+// ---- ANSWER ----
+// Turn each callback into a named function and pass its name - the pyramid flattens.
+// Testing and error handling become much easier.

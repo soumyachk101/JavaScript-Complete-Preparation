@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Print a centered pyramid of stars with 4 rows.
 
-// ---- BEKKHA (Bangla) ----
-// Prottek row-e duita jinis lage:
-//   space  = totalRows - rowNumber       (upore beshi, niche kom)
-//   star   = 2 * rowNumber - 1           (1, 3, 5, 7 — bijor sonkhya)
-// Ei duita formula mone rakhle jekono pyramid banano jay.
+// ---- EXPLANATION ----
+// Each row needs two things:
+//   spaces = totalRows - rowNumber       (more at the top, fewer at the bottom)
+//   stars  = 2 * rowNumber - 1           (1, 3, 5, 7 — odd numbers)
+// Remember these two formulas and you can build any pyramid.
 
 // ---- CODE ----
 const totalRows = 4;
@@ -27,5 +27,5 @@ for (let rowNumber = 1; rowNumber <= totalRows; rowNumber++) {
 //  *****
 // *******
 
-// ---- UTTOR (short answer) ----
-// space = totalRows - row, star = 2 * row - 1.
+// ---- ANSWER ----
+// spaces = totalRows - row, stars = 2 * row - 1.

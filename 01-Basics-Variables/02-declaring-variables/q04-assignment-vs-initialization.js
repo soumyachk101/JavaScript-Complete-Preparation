@@ -5,12 +5,14 @@
 // ---- QUESTION ----
 // What is the difference between initialization and assignment?
 
-// ---- BEKKHA (Bangla) ----
-// Initialization = variable toirir SOMOY prothom value deoa (let score = 0).
-// Assignment = pore kono ek somoy notun value deoa (score = 10).
-// Initialization ek bar-i hoy, assignment jotobar khushi.
-// const-er khetre initialization BADHYOTAMULOK, karon pore assignment kora
-// jabe na -- ei karone const declare kore fanka rakha jay na.
+// ---- EXPLANATION ----
+// Initialization = giving the first value WHEN the variable is created
+// (let score = 0).
+// Assignment = giving a new value at some point later (score = 10).
+// Initialization happens only once, assignment can happen as many times
+// as needed.
+// For const, initialization is MANDATORY, because assignment can't happen
+// later -- which is why you can't declare a const and leave it empty.
 
 // ---- CODE ----
 let matchScore = 0; // initialization
@@ -34,5 +36,6 @@ console.log("Assigned later:", playerName);
 // Declared without initialization: undefined
 // Assigned later: Soumya
 
-// ---- UTTOR (short answer) ----
-// Initialization prothom bar value deoa, assignment pore value badlano.
+// ---- ANSWER ----
+// Initialization is giving the first value, assignment is changing the
+// value later.

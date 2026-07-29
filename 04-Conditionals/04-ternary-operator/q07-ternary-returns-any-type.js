@@ -6,11 +6,12 @@
 // Can the two branches of a ternary return different data types, and how can
 // you check what type actually came back?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, JavaScript-e dui branch-e alada type dite paro, kono error hobe na.
-// Kintu eta bipojjonok: result-er type unpredictable hoye jay.
-// Practice-e dutoi branch-e ek type rakhai bhalo, na hole pore bug hoy.
-// typeof diye check kore dekhte paro ki type asholo.
+// ---- EXPLANATION ----
+// Yes, in JavaScript the two branches can return different types, no error occurs.
+// But this is risky: the result's type becomes unpredictable.
+// In practice it's better to keep both branches the same type, otherwise bugs
+// show up later.
+// You can check what type actually came back using typeof.
 
 // ---- CODE ----
 const isDiscountActive = true;
@@ -21,7 +22,7 @@ const isDiscountActiveOff = false;
 const discountValueOff = isDiscountActiveOff ? 50 : "no discount";
 console.log("discountValueOff =", discountValueOff, "| typeof =", typeof discountValueOff);
 
-// Better: dutoi branch same type
+// Better: both branches same type
 const safeDiscount = isDiscountActiveOff ? 50 : 0;
 console.log("safeDiscount =", safeDiscount, "| typeof =", typeof safeDiscount);
 
@@ -30,6 +31,6 @@ console.log("safeDiscount =", safeDiscount, "| typeof =", typeof safeDiscount);
 // discountValueOff = no discount | typeof = string
 // safeDiscount = 0 | typeof = number
 
-// ---- UTTOR (short answer) ----
-// Ha, alada type dewa jay kintu type unpredictable hoye jay.
-// Dutoi branch-e ek type rakhle code safe thake.
+// ---- ANSWER ----
+// Yes, different types can be returned, but that makes the type unpredictable.
+// Keeping both branches the same type keeps the code safe.

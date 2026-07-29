@@ -6,37 +6,43 @@
 // What do the logical assignment operators `||=`, `&&=` and `??=` do, and how
 // do they differ from each other?
 
-// ---- BEKKHA (Bangla) ----
-// x ||= y  -> x falsy hole tobe-i x = y.
-// x &&= y  -> x truthy hole tobe-i x = y.
-// x ??= y  -> x sudhu undefined ba null hole tobe-i x = y.
-// Egulo short circuit kore, mane condition na milley assignment-i hoy na.
+// ---- EXPLANATION ----
+// `x ||= y` -> x = y only happens when x is falsy.
+// `x &&= y` -> x = y only happens when x is truthy.
+// `x ??= y` -> x = y only happens when x is exactly undefined or null.
+// These short circuit too, meaning if the condition doesn't match, the assignment doesn't even happen.
 
 // ---- CODE ----
 const userSettings = { theme: "", fontSize: 0, language: null, userName: "Soumya" };
 console.log("start:", userSettings);
 
 userSettings.theme ||= "light";
-console.log("theme ||= 'light'      ->", userSettings.theme, "<- khali string chhilo, bodle gelo");
+console.log("theme ||= 'light'      ->", userSettings.theme, "<- was an empty string, changed");
 
 userSettings.fontSize ??= 14;
-console.log("fontSize ??= 14        ->", userSettings.fontSize, "<- 0 valid, taai roye gelo");
+console.log("fontSize ??= 14        ->", userSettings.fontSize, "<- 0 is valid, so it stayed");
 
 userSettings.language ??= "en";
-console.log("language ??= 'en'      ->", userSettings.language, "<- null chhilo, bodle gelo");
+console.log("language ??= 'en'      ->", userSettings.language, "<- was null, changed");
 
 userSettings.userName &&= userSettings.userName.toUpperCase();
-console.log("userName &&= upperCase ->", userSettings.userName, "<- truthy chhilo, tai chollo");
+console.log("userName &&= upperCase ->", userSettings.userName, "<- was truthy, so it ran");
 
 let missingName = "";
 missingName &&= missingName.toUpperCase();
-console.log("khali name &&= upperCase ->", JSON.stringify(missingName), "<- falsy chhilo, kichhu holo na");
+console.log("empty name &&= upperCase ->", JSON.stringify(missingName), "<- was falsy, nothing happened");
 
-console.log("shesh:", userSettings);
+console.log("final:", userSettings);
 
 // ---- OUTPUT ----
-// TO_FILL
+// start: { theme: '', fontSize: 0, language: null, userName: 'Soumya' }
+// theme ||= 'light'      -> light <- was an empty string, changed
+// fontSize ??= 14        -> 0 <- 0 is valid, so it stayed
+// language ??= 'en'      -> en <- was null, changed
+// userName &&= upperCase -> SOUMYA <- was truthy, so it ran
+// empty name &&= upperCase -> "" <- was falsy, nothing happened
+// final: { theme: 'light', fontSize: 0, language: 'en', userName: 'SOUMYA' }
 
-// ---- UTTOR (short answer) ----
-// ||= falsy hole boshay, &&= truthy hole boshay, ??= sudhu null / undefined hole boshay.
-// Condition na milley assignment-i skip hoy.
+// ---- ANSWER ----
+// ||= assigns when falsy, &&= assigns when truthy, ??= assigns only when null/undefined.
+// If the condition doesn't match, the assignment is skipped entirely.

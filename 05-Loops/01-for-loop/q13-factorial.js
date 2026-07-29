@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // Calculate the factorial of a number (5! = 5 x 4 x 3 x 2 x 1) using a for loop.
 
-// ---- BEKKHA (Bangla) ----
-// Sum-er khetre accumulator 0 theke shuru hoy, kintu GUN-er khetre 1 theke.
-// 0 theke shuru korle sob gun kore 0 hoye jabe — ei bhul-ta khub common.
+// ---- EXPLANATION ----
+// For a sum, the accumulator starts at 0, but for a PRODUCT it starts at 1.
+// Starting at 0 would make every multiplication result in 0 — this is a very common mistake.
 
 // ---- CODE ----
 function factorial(inputNumber) {
-  let result = 1;                 // 0 noy!
+  let result = 1;                 // not 0!
 
   for (let multiplier = 2; multiplier <= inputNumber; multiplier++) {
     result = result * multiplier;
@@ -21,11 +21,11 @@ function factorial(inputNumber) {
 }
 
 console.log("5! =", factorial(5));
-console.log("0! =", factorial(0));   // 1 (definition onujayi)
+console.log("0! =", factorial(0));   // 1 (by definition)
 
 // ---- OUTPUT ----
 // 5! = 120
 // 0! = 1
 
-// ---- UTTOR (short answer) ----
-// result = 1 theke shuru koro, tarpor prottek bar multiply koro.
+// ---- ANSWER ----
+// Start result at 1, then multiply it on each iteration.

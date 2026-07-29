@@ -6,12 +6,12 @@
 // Show why indexOf() and includes() fail to find an object inside an array of objects
 // when you pass a look-alike object literal, and fix the search with findIndex().
 
-// ---- BEKKHA (Bangla) ----
-// Object-er khetre === reference compare kore, value compare kore na.
-// Duita object-er property ek rokom hoileo tara alada memory address, tai === false.
-// Tai indexOf({ id: 2 }) sob somoy -1 debe - notun object literal notun reference.
-// Trap: same array theke neya reference dile kintu indexOf thik kaj kore, seta confuse kore.
-// Solution: findIndex() ba find() diye ekta predicate lekha, jemon item.id === targetId.
+// ---- EXPLANATION ----
+// For objects, === compares by reference, not by value.
+// Even if two objects have identical properties, they're different memory addresses, so === is false.
+// So indexOf({ id: 2 }) will always return -1 - a new object literal is a new reference.
+// Trap: passing a reference taken from the same array does make indexOf work correctly, which can be confusing.
+// Solution: use findIndex() or find() with a predicate, like item.id === targetId.
 
 // ---- CODE ----
 const productList = [
@@ -50,6 +50,6 @@ console.log("Step 9 - some() by name for monitor:", hasMonitor);
 // Step 8 - product at that index: { id: 2, name: 'mouse', price: 600 }
 // Step 9 - some() by name for monitor: true
 
-// ---- UTTOR (short answer) ----
-// Object-er jonno indexOf/includes reference milay, tai look-alike object -1/false dey.
-// Object array-te khujte holo findIndex()/find()/some() e predicate diye khujte hobe.
+// ---- ANSWER ----
+// For objects, indexOf/includes match by reference, so a look-alike object gives -1/false.
+// To search an array of objects, use findIndex()/find()/some() with a predicate.

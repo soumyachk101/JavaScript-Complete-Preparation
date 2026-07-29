@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What is the practical difference between for...in and Object.keys()?
 
-// ---- BEKKHA (Bangla) ----
-// for...in prototype chain-er enumerable property-o dekhay, Object.keys() sudhu own.
-// Tai jodi keu prototype-e kichu jog kore dey, for...in loop-e extra key dhuke jabe.
-// Object.keys() nirapod ar array dey, tai map/filter chain kora jay.
-// Modern rule: object loop-e Object.keys/entries use koro, for...in ediye chalo.
+// ---- EXPLANATION ----
+// for...in also shows enumerable properties from the prototype chain;
+// Object.keys() only shows own properties.
+// So if something is added to the prototype, a for...in loop picks up that extra key too.
+// Object.keys() is safer and gives an array, so you can chain map/filter on it.
+// Modern rule: use Object.keys/entries for looping over objects, avoid for...in.
 
 // ---- CODE ----
 const baseTemplate = { sharedFlag: true };
@@ -22,10 +23,12 @@ for (const currentKey in derivedConfig) forInKeys.push(currentKey);
 
 console.log("for...in keys =", forInKeys);
 console.log("Object.keys  =", Object.keys(derivedConfig));
-console.log("sharedFlag pawa gelo for-in-e ->", forInKeys.includes("sharedFlag"));
+console.log("sharedFlag showed up in for-in ->", forInKeys.includes("sharedFlag"));
 
 // ---- OUTPUT ----
-//__AUTO__
+// for...in keys = [ 'ownName', 'ownVersion', 'sharedFlag' ]
+// Object.keys  = [ 'ownName', 'ownVersion' ]
+// sharedFlag showed up in for-in -> true
 
-// ---- UTTOR (short answer) ----
-// for...in inherited key-o ane, Object.keys sudhu own key-r array dey.
+// ---- ANSWER ----
+// for...in also picks up inherited keys, Object.keys gives an array of only own keys.

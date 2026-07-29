@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you check that a word exists as a whole word and not just as part of a bigger word?
 
-// ---- BEKKHA (Bangla) ----
-// includes() substring dekhe, tai "Java" khujle "JavaScript"-eo true ashe.
-// Whole word match-er jonno regex word boundary \b use korte hoy.
-// \b mane word character ar non-word character-er majhkhan-er jayga.
-// Trap: dynamic word diye RegExp banale special character escape kora lage.
+// ---- EXPLANATION ----
+// includes() checks for a substring, so searching for "Java" also matches inside "JavaScript".
+// For a whole-word match, you need the regex word boundary \b.
+// \b means the position between a word character and a non-word character.
+// The trap: when building a RegExp from a dynamic word, you need to escape
+// special characters.
 
 // ---- CODE ----
 const firstNote = "I love JavaScript frameworks";
@@ -38,5 +39,5 @@ console.log("dynamic test on note 2 ->", wholeWordPattern.test(secondNote));
 // dynamic pattern -> /\bJava\b/
 // dynamic test on note 2 -> true
 
-// ---- UTTOR (short answer) ----
-// includes() partial match dhore; whole word chaile /\bword\b/ regex use koro.
+// ---- ANSWER ----
+// includes() matches partial substrings; for a whole word use the /\bword\b/ regex.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Does map() modify the original array, and how can you prove it?
 
-// ---- BEKKHA (Bangla) ----
-// map() NON-MUTATING method -> original array-ke sporsho kore na.
-// Notun ekta array return kore, tai purono reference alada-i thake.
-// Proof: === diye compare korle false ashbe, karon duita alada object.
-// Trap: map()-er result variable-e dhora na porle kaj-ta hariye jabe.
+// ---- EXPLANATION ----
+// map() is a NON-MUTATING method -> it does not touch the original array.
+// It returns a brand-new array, so the old reference remains separate.
+// Proof: comparing with === gives false, because they're two different objects.
+// Trap: if you don't capture map()'s result in a variable, the work is lost.
 
 // ---- CODE ----
 const studentScores = [40, 55, 90];
@@ -24,13 +24,13 @@ console.log("same array reference? ->", studentScores === bonusScores);
 studentScores.map(function (currentScore) {
   return currentScore + 1000;
 });
-console.log("result na dhorle kichui bodlay na ->", studentScores);
+console.log("result not captured, nothing changes ->", studentScores);
 
 // ---- OUTPUT ----
 // studentScores after map -> [ 40, 55, 90 ]
 // bonusScores -> [ 45, 60, 95 ]
 // same array reference? -> false
-// result na dhorle kichui bodlay na -> [ 40, 55, 90 ]
+// result not captured, nothing changes -> [ 40, 55, 90 ]
 
-// ---- UTTOR (short answer) ----
-// map() original-ke bodlay na, notun array return kore - result dhorte hobe.
+// ---- ANSWER ----
+// map() doesn't change the original, it returns a new array - you must capture the result.

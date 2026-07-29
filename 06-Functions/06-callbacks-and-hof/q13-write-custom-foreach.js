@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you write your own version of forEach that calls a callback with element, index and the whole array?
 
-// ---- BEKKHA (Bangla) ----
-// forEach nijer hate banale bojha jay eta sudhu ekta for loop + callback call.
-// Protita step e callback ke (element, index, wholeArray) tinta pathate hoy.
-// forEach kono value return kore na - tai amader version o undefined return korbe.
-// Common bug: callback er return value collect korar chesta kora - oita map er kaj.
-// Aro ekta bug: index bhule na pathano, tokhon callback e index undefined ase.
+// ---- EXPLANATION ----
+// Building forEach by hand shows it's just a for loop + callback call.
+// At each step, the callback needs (element, index, wholeArray) passed to it.
+// forEach doesn't return any value - so our version returns undefined too.
+// Common bug: trying to collect the callback's return value - that's map's job.
+// Another bug: forgetting to pass the index, then index is undefined in the callback.
 
 // ---- CODE ----
 function customForEach(inputArray, callbackFunction) {
@@ -45,8 +45,16 @@ cityList.forEach((cityName, cityIndex) => builtInLog.push(cityIndex + ":" + city
 console.log("built-in forEach produced:", builtInLog.join(" | "));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// index 0 city Dhaka
+// index 1 city Kolkata
+// index 2 city Delhi
+// totalCharacterCount: 17
+// customForEach return value: undefined
+// value 10 out of array length 3
+// value 20 out of array length 3
+// value 30 out of array length 3
+// built-in forEach produced: 0:Dhaka | 1:Kolkata | 2:Delhi
 
-// ---- UTTOR (short answer) ----
-// customForEach = for loop + callback(element, index, array), return undefined.
-// Value chaile forEach na, map lagbe.
+// ---- ANSWER ----
+// customForEach = a for loop + callback(element, index, array), returns undefined.
+// If you need a value, forEach isn't right, use map.

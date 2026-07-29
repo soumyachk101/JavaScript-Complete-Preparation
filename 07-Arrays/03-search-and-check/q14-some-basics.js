@@ -6,12 +6,12 @@
 // Use some() to check whether at least one item in a shopping cart is out of stock,
 // and show that some() stops scanning as soon as it finds a match.
 
-// ---- BEKKHA (Bangla) ----
-// some() true dey jodi KOM POKKHE EKTA element predicate pass kore, nahole false.
-// Prothom true paowa matroi thame - baki element gulo ar visit kore na (short-circuit).
-// Eta "kono ekta ache ki?" ei rokom prosno-r direct uttor, index niye matha ghamate hoy na.
-// Trap: some() sob somoy boolean dey, element dey na - element chaile find() lagbe.
-// Aro trap: predicate theke return na korle undefined return hoy, mane sob somoy false.
+// ---- EXPLANATION ----
+// some() returns true if AT LEAST ONE element passes the predicate, otherwise false.
+// It stops as soon as it finds the first true - it doesn't visit the remaining elements (short-circuit).
+// This directly answers "does at least one exist?" type questions, without worrying about indexes.
+// Trap: some() always returns a boolean, not the element - if you need the element, use find().
+// Another trap: if the predicate doesn't return anything, it returns undefined, meaning always false.
 
 // ---- CODE ----
 const cartItems = [
@@ -58,6 +58,6 @@ console.log("Step 8 - find() gives the element:", outOfStockItem.name);
 // Step 7 - some() gives boolean: true
 // Step 8 - find() gives the element: eraser
 
-// ---- UTTOR (short answer) ----
-// some() true dey jodi kom pokkhe ekta element condition meets kore, ar sathe sathe thame.
-// Boolean dorkar hole some(), element dorkar hole find() use korte hobe.
+// ---- ANSWER ----
+// some() returns true if at least one element matches the condition, and stops right away.
+// Use some() when you need a boolean, use find() when you need the element.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Print a multiplication table for 1 to 3 (each up to 5) using nested loops.
 
-// ---- BEKKHA (Bangla) ----
-// Baire-r loop = kon ghor (1, 2, 3)
-// Bhitorer loop = koto porjonto (1 theke 5)
-// Prottek row-ke ekta string-e joma kore ek bar print korlam — na hole
-// prottek gun alada line-e jeto.
+// ---- EXPLANATION ----
+// Outer loop = which table (1, 2, 3)
+// Inner loop = how far to go (1 to 5)
+// Each row is accumulated into a string and printed once — otherwise each
+// multiplication would go on a separate line.
 
 // ---- CODE ----
 for (let tableNumber = 1; tableNumber <= 3; tableNumber++) {
@@ -27,5 +27,5 @@ for (let tableNumber = 1; tableNumber <= 3; tableNumber++) {
 // 2x1=2  2x2=4  2x3=6  2x4=8  2x5=10
 // 3x1=3  3x2=6  3x3=9  3x4=12  3x5=15
 
-// ---- UTTOR (short answer) ----
-// Outer = kon ghor, inner = koto porjonto. Row string-e joma kore print koro.
+// ---- ANSWER ----
+// Outer = which table, inner = how far to go. Accumulate the row into a string and print it.

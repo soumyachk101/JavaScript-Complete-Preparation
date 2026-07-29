@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does the second argument (fromIndex) of includes() do?
 
-// ---- BEKKHA (Bangla) ----
-// includes(search, fromIndex) mane oi index theke shuru kore khoja hobe.
-// Age-r ongsho purota ignore hoy, tai age-r match ta ganona hoy na.
-// Trap: fromIndex string-er length theke boro hole always false ashe.
-// Eta useful jokhon tumi first match-er por-er ongshe abar khujte chao.
+// ---- EXPLANATION ----
+// includes(search, fromIndex) means the search starts from that index.
+// Everything before it is ignored entirely, so a match before that point
+// doesn't count. The trap: if fromIndex is larger than the string's
+// length, it always returns false. This is useful when you want to search
+// again in the part after the first match.
 
 // ---- CODE ----
 const repeatedText = "cat dog cat bird";
@@ -27,5 +28,5 @@ console.log("from 100 ->", repeatedText.includes("cat", 100));
 // from 9 -> false
 // from 100 -> false
 
-// ---- UTTOR (short answer) ----
-// fromIndex theke search shuru hoy; tar age-r match dhora pore na.
+// ---- ANSWER ----
+// The search starts from fromIndex; a match before that point is not detected.

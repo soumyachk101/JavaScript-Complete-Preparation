@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // If you call the same factory function twice, do the two returned closures share state or keep separate state?
 
-// ---- BEKKHA (Bangla) ----
-// Protibar factory function call korle ekta EKDOM notun lexical environment toiri hoy.
-// Tai duita closure er variable alada alada, ekta change korle onno tay kono effect pore na.
-// Ei jonno i closure diye "instance" er moto jinis banano jay, class chara.
-// Common bug: factory er BAIRE variable rekhe dewa - tokhon shob instance same variable share kore ar count mishe jay.
-// Test korar sohoj upay: duita counter chaliye dekho value alada ki na.
+// ---- EXPLANATION ----
+// Every time the factory function is called, a COMPLETELY new lexical environment is created.
+// So the two closures' variables are separate, changing one has no effect on the other.
+// This is how closures can be used to create "instance"-like things, without a class.
+// Common bug: keeping the variable OUTSIDE the factory - then all instances
+// share the same variable and the counts get mixed up.
+// Easy way to test: run two counters and see if the values are separate.
 
 // ---- CODE ----
 function createScoreKeeper(playerName) {
@@ -61,6 +62,6 @@ console.log(brokenTwo.addPoints(1));
 // PlayerOne sees shared score -> 10
 // PlayerTwo sees shared score -> 11
 
-// ---- UTTOR (short answer) ----
-// Protita factory call notun environment banay, tai closure gulo alada state rakhe.
-// Variable factory er baire rakhle sobai share kore fele - seta i bug.
+// ---- ANSWER ----
+// Every factory call creates a new environment, so closures keep separate state.
+// Keeping the variable outside the factory makes everyone share it - that's the bug.

@@ -6,13 +6,13 @@
 // Write a wrapper that counts how many times the wrapped function was called,
 // and also write a function that counts its own calls using a property on itself.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript e function o ekta object, tai tar upor property boshano jay --
-// `countedFunction.callCount = 0`.
-// Wrapper version e counter function er property hisebe thake, tai bairer theke
-// porte para jay; closure e rakhle lukano thakto.
-// Common bug: arrow function er upor property boshiye tar bhitor theke `this.callCount`
-// dhorar chesta kora -- kaj korbe na, function er nijer NAME diye access koro.
+// ---- EXPLANATION ----
+// A function is also an object in JavaScript, so properties can be set on it -- `countedFunction.callCount = 0`.
+// In the wrapper version, the counter is a property of the function, so it can
+// be read from outside; keeping it in a closure would hide it.
+// Common bug: putting a property on an arrow function and trying to access
+// `this.callCount` from inside -- it won't work, access it using the
+// function's own NAME instead.
 
 // ---- CODE ----
 function createCallCounter(targetFunction) {
@@ -48,6 +48,6 @@ console.log("timesCalled ->", selfCountingGreet.timesCalled);
 // hi Rahim (call #2)
 // timesCalled -> 2
 
-// ---- UTTOR (short answer) ----
-// Function o object, tai tar upor `callCount` property rakha jay.
-// Bhitor theke nijer name diye access koro, `this` diye noy.
+// ---- ANSWER ----
+// A function is also an object, so a `callCount` property can be kept on it.
+// Access it from inside using its own name, not with `this`.

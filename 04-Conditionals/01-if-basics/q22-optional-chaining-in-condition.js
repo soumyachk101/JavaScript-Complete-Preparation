@@ -6,13 +6,14 @@
 // How do you safely read a nested object property inside an `if` condition,
 // and what does optional chaining `?.` do when a middle level is missing?
 
-// ---- BEKKHA (Bangla) ----
-// guestProfile.address.city likhle, address jodi undefined hoy -> TypeError.
-// Purono somadhan: && diye ek ek kore guard kora (a && a.b && a.b.c).
-// Notun somadhan: optional chaining ?. - majher kono step null/undefined hole
-// pura expression sathe sathe undefined dey, error thromay na.
-// undefined === "Kolkata" false, tai if block chup kore skip hoy.
-// TypeError ekta runtime error, tai try/catch diye dhora jay - niche dekhano holo.
+// ---- EXPLANATION ----
+// Writing `guestProfile.address.city` throws a TypeError if `address` is undefined.
+// Old solution: guard step by step with `&&` (a && a.b && a.b.c).
+// New solution: optional chaining `?.` - if any step in the middle is
+// null/undefined, the whole expression immediately returns undefined instead
+// of throwing an error.
+// `undefined === "Kolkata"` is false, so the if block silently skips.
+// TypeError is a runtime error, so it can be caught with try/catch - shown below.
 
 // ---- CODE ----
 const userProfile = {
@@ -29,36 +30,36 @@ const guestProfile = {
 console.log("userProfile.address.city =", userProfile.address.city);
 
 if (userProfile.address && userProfile.address.city === "Kolkata") {
-  console.log("Purono way: && diye guard kore check");
+  console.log("Old way: check by guarding with &&");
 }
 
 if (userProfile?.address?.city === "Kolkata") {
-  console.log("Optional chaining: ?. diye ek line-e safe check");
+  console.log("Optional chaining: safe check in one line with ?.");
 }
 
 console.log("guestProfile?.address?.city =", guestProfile?.address?.city);
 
 if (guestProfile?.address?.city === "Kolkata") {
-  console.log("Ei line chhapbe na, value undefined");
+  console.log("This line won't print, value is undefined");
 }
 
 try {
   if (guestProfile.address.city === "Kolkata") {
-    console.log("Ei line-o chhapbe na");
+    console.log("This line won't print either");
   }
 } catch (error) {
-  console.log("?. chhara error:", error.name);
+  console.log("Error without ?.:", error.name);
   console.log("Message:", error.message);
 }
 
 // ---- OUTPUT ----
 // userProfile.address.city = Kolkata
-// Purono way: && diye guard kore check
-// Optional chaining: ?. diye ek line-e safe check
+// Old way: check by guarding with &&
+// Optional chaining: safe check in one line with ?.
 // guestProfile?.address?.city = undefined
-// ?. chhara error: TypeError
+// Error without ?.: TypeError
 // Message: Cannot read properties of undefined (reading 'city')
 
-// ---- UTTOR (short answer) ----
-// ?. majher step missing hole undefined dey, error dey na.
-// Tai nested property condition-e ?. use kore safe bhabe check koro.
+// ---- ANSWER ----
+// ?. returns undefined when a step in the middle is missing, instead of throwing an error.
+// So use ?. to safely check nested properties in a condition.

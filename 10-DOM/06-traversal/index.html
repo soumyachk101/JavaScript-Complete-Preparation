@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>10-DOM / 06-traversal</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.5; }
+    .card { border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; }
+    .card-title { margin: 0 0 6px; }
+    .done { text-decoration: line-through; color: #888; }
+    #outputBox { border: 1px dashed #999; padding: 12px; margin-top: 16px;
+                 white-space: pre; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+<!-- Demo page for 10-DOM / 06-traversal.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console.
+
+     The indentation in this file is deliberate: those newlines become text nodes,
+     which is exactly what the childNodes / firstChild questions are about. -->
+
+<h1 id="pageTitle">Traversal Practice Page</h1>
+
+<div id="cardContainer">
+  <div class="card" data-card-id="1">
+    <h3 class="card-title">First card</h3>
+    <p class="card-text">The first card's description.</p>
+    <button class="card-button">Open first</button>
+  </div>
+  <div class="card" data-card-id="2">
+    <h3 class="card-title">Second card</h3>
+    <p class="card-text">The second card's description.</p>
+    <button class="card-button">Open second</button>
+  </div>
+  <div class="card" data-card-id="3">
+    <h3 class="card-title">Third card</h3>
+    <p class="card-text">The third card's description.</p>
+    <button class="card-button">Open third</button>
+  </div>
+</div>
+
+<ul id="taskList">
+  <li class="task">Buy milk</li>
+  <li class="task done">Write notes
+    <ul id="subTaskList">
+      <li class="task">Sub task one</li>
+      <li class="task">Sub task two</li>
+    </ul>
+  </li>
+  <li class="task">Call the plumber</li>
+</ul>
+
+<div id="outputBox"></div>
+
+<script src="q01-parentelement-vs-parentnode.js"></script>
+
+</body>
+</html>

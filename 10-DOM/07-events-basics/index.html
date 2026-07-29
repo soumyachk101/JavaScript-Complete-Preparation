@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10-DOM / 07-events-basics</title>
+<!-- Demo page for 10-DOM / 07-events-basics.
+     Point the <script src> below at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  #outerBox { padding: 20px; background: #eef; }
+  #innerBox { padding: 20px; background: #dde; }
+  #scrollBox { height: 90px; overflow-y: scroll; border: 1px solid #999; padding: 8px; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Events Basics</h1>
+
+<section>
+  <button id="actionButton">Action</button>
+  <button id="removeMeButton">Remove me</button>
+  <button id="onceButton">Run once</button>
+  <button id="inlineButton" onclick="console.log('inline onclick attribute');">Inline onclick</button>
+</section>
+
+<section>
+  <h2>Task list (delegation)</h2>
+  <ul id="taskList">
+    <li class="task">Write the notes <button class="delete-button" data-task-id="t1"><span class="button-label">Delete</span></button></li>
+    <li class="task">Buy milk <button class="delete-button" data-task-id="t2"><span class="button-label">Delete</span></button></li>
+    <li class="task">Ship the code <button class="delete-button" data-task-id="t3"><span class="button-label">Delete</span></button></li>
+  </ul>
+</section>
+
+<section>
+  <a id="demoLink" href="https://example.com">A link to example.com</a>
+</section>
+
+<section>
+  <form id="demoForm">
+    <input id="userNameInput" type="text" placeholder="Your name">
+    <select id="colorSelect">
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<section>
+  <div id="outerBox">
+    outer box
+    <div id="innerBox">
+      inner box
+      <button id="innerButton">Inner button</button>
+    </div>
+  </div>
+</section>
+
+<section id="counterWidget">
+  <h2>Counter</h2>
+  <button data-step="1">Plus one</button>
+  <button data-step="-1">Minus one</button>
+  <button data-step="5">Plus five</button>
+  <a id="resetLink" href="https://example.com">Reset</a>
+  <span id="counterValue">0</span>
+</section>
+
+<section>
+  <div id="scrollBox">
+    <p>Scroll line one.</p>
+    <p>Scroll line two.</p>
+    <p>Scroll line three.</p>
+    <p>Scroll line four.</p>
+    <p>Scroll line five.</p>
+    <p>Scroll line six.</p>
+    <p>Scroll line seven.</p>
+    <p>Scroll line eight.</p>
+  </div>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-addeventlistener-basics.js"></script>
+</body>
+</html>

@@ -5,14 +5,14 @@
 // ---- QUESTION ----
 // How do rest parameters let a function accept an unlimited number of arguments?
 
-// ---- BEKKHA (Bangla) ----
-// Rest parameter (...naam) function signature e likhle baki SHOB extra argument
-// ekta real array hisebe collect hoy.
-// Eta arguments object er modern replacement -- ekhane sorasori map, filter,
-// reduce use kora jay, ar arrow function eo kaj kore.
-// Common bug: mone kora rest parameter e sob argument ase -- na, tar age jei
-// named parameter gulo ache segulo bad diye baki gulo ase.
-// Aro ekta bug: rest parameter kokhono fn.length e count hoy na.
+// ---- EXPLANATION ----
+// Writing a rest parameter (...name) in a function signature collects ALL
+// remaining extra arguments as a real array.
+// It's the modern replacement for the arguments object -- map, filter, reduce
+// can be used directly on it, and it also works in arrow functions.
+// Common bug: assuming the rest parameter contains all arguments -- no, it
+// excludes the named parameters before it and only contains the rest.
+// Another bug: a rest parameter is never counted in fn.length.
 
 // ---- CODE ----
 function calculateBill(customerName, ...itemPrices) {
@@ -60,6 +60,6 @@ listTags("js", "node");
 // tags joined: []
 // tags joined: [js, node]
 
-// ---- UTTOR (short answer) ----
-// Rest parameter baki sob argument ke ekta real array te collect kore.
-// Argument na dile empty array pao, undefined noy -- tai array method safe.
+// ---- ANSWER ----
+// A rest parameter collects all remaining arguments into a real array.
+// If no arguments are given, you get an empty array, not undefined -- so array methods stay safe.

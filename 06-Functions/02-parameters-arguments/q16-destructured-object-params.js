@@ -6,14 +6,14 @@
 // How do you destructure an object directly in the parameter list, and why is
 // it better than many positional parameters?
 
-// ---- BEKKHA (Bangla) ----
-// Parameter list e { userName, userEmail } likhle function call er somoy pathano
-// object theke sorasori field gulo alada variable hoye jay.
-// Sujog: order mone rakhte hoy na, call site e naam gulo dekha jay, ar notun field
-// add korte purono call gulo bhange na.
-// Common bug 1: property name spelling bhul -> chup chap undefined pao.
-// Common bug 2: kono argument na diye call korle "Cannot destructure property ...
-// of undefined" TypeError ase -- tai = {} default deoa dorkar.
+// ---- EXPLANATION ----
+// Writing { userName, userEmail } in the parameter list directly pulls fields
+// from the object passed at call time into separate variables.
+// Benefit: no need to remember the order, names are visible at the call site,
+// and adding a new field doesn't break old calls.
+// Common bug 1: misspelling a property name -> silently getting undefined.
+// Common bug 2: calling with no argument at all gives "Cannot destructure
+// property ... of undefined" TypeError -- so a "= {}" default is needed.
 
 // ---- CODE ----
 // Positional version -> hard to read at the call site
@@ -63,6 +63,6 @@ printProduct({ productName: "Laptop", unitPrice: 75000 });
 // safe -> userName: Anita
 // displayTitle: Laptop | priceInRupees: 75000
 
-// ---- UTTOR (short answer) ----
-// Parameter e object destructure korle order mone rakhte hoy na ar call site poriskar hoy.
-// Kintu argument na dile TypeError ase, tai "= {}" default dite bhulbe na.
+// ---- ANSWER ----
+// Destructuring an object in a parameter removes the need to remember order and keeps the call site clean.
+// But calling with no argument throws a TypeError, so don't forget the "= {}" default.

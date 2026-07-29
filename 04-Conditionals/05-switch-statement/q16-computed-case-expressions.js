@@ -6,16 +6,16 @@
 // Must a `case` label be a literal value, or can it be a computed expression
 // like a variable or a calculation?
 
-// ---- BEKKHA (Bangla) ----
-// Case label jekono expression hote pare -> variable, calculation, function call.
-// Switch cholar somoy proti case-er expression evaluate kore, tar por === milay.
-// Important: case-gulo upor theke niche ek ek kore evaluate hoy, sob age noy.
-// Tai case-e function call rakhle sei function-er side effect-o cholte pare.
+// ---- EXPLANATION ----
+// A case label can be any expression -> a variable, a calculation, a function call.
+// While the switch runs, each case's expression is evaluated, then matched with ===.
+// Important: cases are evaluated one by one from top to bottom, not all at once beforehand.
+// So if a case contains a function call, that function's side effects can run too.
 
 // ---- CODE ----
 const baseLimit = 100;
 function getBonusLimit() {
-  console.log("  getBonusLimit() call holo");
+  console.log("  getBonusLimit() was called");
   return baseLimit * 3;
 }
 
@@ -24,21 +24,23 @@ console.log("requestedLimit =", requestedLimit);
 
 switch (requestedLimit) {
   case baseLimit:
-    console.log("baseLimit case match korlo");
+    console.log("baseLimit case matched");
     break;
   case baseLimit * 2:
-    console.log("baseLimit * 2 case match korlo");
+    console.log("baseLimit * 2 case matched");
     break;
   case getBonusLimit():
-    console.log("getBonusLimit() case match korlo ->", requestedLimit);
+    console.log("getBonusLimit() case matched ->", requestedLimit);
     break;
   default:
-    console.log("kono case match koreni");
+    console.log("no case matched");
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// requestedLimit = 300
+//   getBonusLimit() was called
+// getBonusLimit() case matched -> 300
 
-// ---- UTTOR (short answer) ----
-// Case-e literal chhara variable ba calculation-o dewa jay.
-// Case gulo upor theke niche ek ek kore evaluate hoy, tar por === compare.
+// ---- ANSWER ----
+// A case can hold a variable or calculation, not just a literal.
+// Cases are evaluated one by one from top to bottom, then compared with ===.

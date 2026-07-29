@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- Demo page for 10-DOM / 05-create-insert-remove.
+     Point the <script src> below at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>10-DOM / 05-create-insert-remove</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.5; }
+    h2 { font-size: 15px; text-transform: uppercase; color: #666; margin-top: 28px; }
+    #taskList { padding-left: 20px; }
+    .task { margin: 4px 0; }
+    .task-urgent { background: #ffe9c7; }
+    .task-done { text-decoration: line-through; color: #888; }
+    #outputBox, #cardContainer, #benchBox {
+      border: 1px dashed #bbb; padding: 10px; min-height: 32px; margin-bottom: 8px;
+    }
+    #benchBox { max-height: 160px; overflow: auto; }
+    .card { border: 1px solid #ccc; padding: 8px; margin-bottom: 8px; }
+    .card-title { margin: 0 0 4px; font-size: 16px; }
+    .card-body { margin: 0; color: #555; }
+  </style>
+</head>
+<body>
+  <h1 id="pageTitle">Create, Insert and Remove</h1>
+
+  <h2>Task list</h2>
+  <ul id="taskList">
+    <li class="task">Buy milk</li>
+    <li class="task">Walk the dog</li>
+    <li class="task">Write code</li>
+  </ul>
+
+  <h2>Output box</h2>
+  <div id="outputBox"></div>
+
+  <h2>Card container</h2>
+  <div id="cardContainer">
+    <div class="card" id="sourceCard">
+      <h3 class="card-title">Source card</h3>
+      <p class="card-body">This card gets cloned in the cloneNode questions.</p>
+    </div>
+  </div>
+
+  <h2>Bench box</h2>
+  <div id="benchBox"></div>
+
+  <script src="q01-create-element.js"></script>
+</body>
+</html>

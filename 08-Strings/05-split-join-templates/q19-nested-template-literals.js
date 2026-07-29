@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How can a template literal contain another template literal inside its ${ }?
 
-// ---- BEKKHA (Bangla) ----
-// ${ } er bhitore je kono expression choley, ar template literal nijei
-// ekta expression - tai bhitore arek backtick string bosano jay.
-// Bhalo use case: map() diye list banano, jekhane proti item nijei template.
-// Trap: beshi nesting korle line pora kothin hoy, tai variable-e bhenge nin.
+// ---- EXPLANATION ----
+// Any expression works inside ${ }, and a template literal is itself an
+// expression — so you can put another backtick string inside it.
+// A good use case: building a list with map(), where each item is itself a template.
+// Trap: too much nesting makes the line hard to read, so break it into variables.
 
 // ---- CODE ----
 const userName = "Soumya";
@@ -19,11 +19,13 @@ const greetingCard = `Hello ${`dear ${userName}`}, welcome back`;
 const scoreReport = `Scores: ${scoreList.map((score) => `[${score}/100]`).join(" ")}`;
 
 console.log("nested greeting :", greetingCard);
-console.log("map soho nested :", scoreReport);
-console.log("bhenge lekha    :", `Hello ${"dear " + userName}, welcome back`);
+console.log("nested with map :", scoreReport);
+console.log("without nesting    :", `Hello ${"dear " + userName}, welcome back`);
 
 // ---- OUTPUT ----
-// placeholder
+// nested greeting : Hello dear Soumya, welcome back
+// nested with map : Scores: [90/100] [75/100]
+// without nesting    : Hello dear Soumya, welcome back
 
-// ---- UTTOR (short answer) ----
-// ${ } expression ney, ar template literal nijei expression - tai nesting valid.
+// ---- ANSWER ----
+// ${ } accepts an expression, and a template literal is itself an expression — so nesting is valid.

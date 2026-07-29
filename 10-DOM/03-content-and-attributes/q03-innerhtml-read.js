@@ -5,29 +5,29 @@
 // ---- QUESTION ----
 // What do you get when you read `element.innerHTML`?
 
-// ---- BEKKHA (Bangla) ----
-// innerHTML porhle bhitorer HTML markup-ta STRING hishebe pao - tag soho.
-// Debug korte ba template copy korte kaje lage.
-// Trap: eta browser-er normalize kora version - tomar likha HTML-er sathe
-// hubohu na-o milte pare (quote, self-closing tag).
+// ---- EXPLANATION ----
+// Reading innerHTML gives you the inner HTML markup as a STRING - tags included.
+// It's useful for debugging or copying a template.
+// Trap: this is the browser's normalized version - it may not exactly
+// match what you wrote (quotes, self-closing tags).
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskListElement = document.getElementById("taskList");
 
   console.log("innerHTML type:", typeof taskListElement.innerHTML);
   console.log("innerHTML:", taskListElement.innerHTML.trim().slice(0, 60));
   console.log("textContent:", taskListElement.textContent.trim().slice(0, 60));
-  console.log("innerHTML-e tag ache?", taskListElement.innerHTML.includes("<li"));
+  console.log("does innerHTML have a tag?", taskListElement.innerHTML.includes("<li"));
 }
 
 // ---- OUTPUT ----
 // Console: innerHTML type: string
 //          innerHTML: <li class="task" data-id="1">Learn selectors</li>
 //          textContent: Learn selectors
-//          innerHTML-e tag ache? true
+//          does innerHTML have a tag? true
 
-// ---- UTTOR (short answer) ----
-// innerHTML bhitorer markup string dey (tag soho), textContent sudhu text dey.
+// ---- ANSWER ----
+// innerHTML gives the inner markup as a string (tags included), textContent gives only the text.

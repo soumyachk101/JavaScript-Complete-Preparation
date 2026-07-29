@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // What is the syntax of a do-while loop?
 
-// ---- BEKKHA (Bangla) ----
+// ---- EXPLANATION ----
 // do { body } while (condition);
-// Khyal koro — shesh-e SEMICOLON lagbe. Eta-i ekmatro loop jekhane semicolon
-// baddhotamulok.
+// Notice — a SEMICOLON is required at the end. This is the only loop where
+// the semicolon is mandatory.
 
 // ---- CODE ----
 let menuChoice = 1;
@@ -18,13 +18,13 @@ do {
   menuChoice++;
 } while (menuChoice <= 3);
 
-console.log("menu sesh");
+console.log("menu finished");
 
 // ---- OUTPUT ----
 // menu option: 1
 // menu option: 2
 // menu option: 3
-// menu sesh
+// menu finished
 
-// ---- UTTOR (short answer) ----
-// do { ... } while (condition);  — shesh-e semicolon obossoi.
+// ---- ANSWER ----
+// do { ... } while (condition);  — a semicolon at the end is required.

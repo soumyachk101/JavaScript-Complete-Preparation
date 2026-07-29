@@ -6,12 +6,12 @@
 // Use toSpliced() to delete, insert and replace items in a booking list, and prove
 // that the original list stays exactly the same after every call.
 
-// ---- BEKKHA (Bangla) ----
-// toSpliced() holo splice()-er non-mutating version, Node 20+ / modern browser-e ache.
-// Argument gulo splice()-er sathe HUBHU ek: (start, deleteCount, ...newItems).
-// Boro difference: eta NOTUN array return kore, remove kora item na - splice ulta.
-// Tai original array kokhono bodlay na, chain kore likha-o jay.
-// Remove kora item lagle purano splice() lagbe, toSpliced() seta dey na.
+// ---- EXPLANATION ----
+// toSpliced() is the non-mutating version of splice(), available in Node 20+ / modern browsers.
+// The arguments are EXACTLY the same as splice(): (start, deleteCount, ...newItems).
+// Big difference: it returns a NEW array, not the removed items - the opposite of splice.
+// So the original array never changes, and it can also be written in a chain.
+// If you need the removed items, you'll still need the classic splice(); toSpliced() doesn't provide that.
 
 // ---- CODE ----
 const bookingList = ["seat-A1", "seat-A2", "seat-A3", "seat-A4"];
@@ -35,6 +35,6 @@ console.log("Chained example ->", bookingList.toSpliced(0, 1).toSpliced(-1, 1));
 // Original still length -> 4
 // Chained example -> [ 'seat-A2', 'seat-A3' ]
 
-// ---- UTTOR (short answer) ----
-// toSpliced() = splice()-er niyom, kintu notun array return kore ar original bachay.
-// Removed items lagle purano splice() chhara upay nei.
+// ---- ANSWER ----
+// toSpliced() = splice()'s behavior, but returns a new array and keeps the original safe.
+// If you need the removed items, there's no way around the original splice().

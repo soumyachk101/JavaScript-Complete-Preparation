@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Why is an arrow function *inside* a normal method actually a good thing?
 
-// ---- BEKKHA (Bangla) ----
-// Ekhane ulta hisheb. Normal method-er bhitore this thik ache (object).
-// Sei method-er bhitor arrow likhle arrow bairer this dhar kore - mane object-i pay.
-// Tai map/filter/forEach callback-e arrow use korle this hariye jay na.
-// Purono din-e log-ra `const self = this` likhto, ekhon arrow-i kaj sare.
+// ---- EXPLANATION ----
+// This is the reverse situation. Inside a normal method, this is correct (the object).
+// Writing an arrow function inside that method makes the arrow borrow this
+// from the outside — meaning it gets the object.
+// So using an arrow function in a map/filter/forEach callback doesn't lose this.
+// Older code used to write `const self = this`, but now an arrow does the job.
 
 // ---- CODE ----
 const quizPaper = {
@@ -25,7 +26,7 @@ const quizPaper = {
 console.log(quizPaper.listAll());
 
 // ---- OUTPUT ----
-//__AUTO__
+// [ 'Physics -> Q1', 'Physics -> Q2', 'Physics -> Q3' ]
 
-// ---- UTTOR (short answer) ----
-// Method-er bhitor arrow bairer this (object) dhar kore, tai callback-e safe.
+// ---- ANSWER ----
+// An arrow inside a method borrows the outer this (the object), making it safe in callbacks.

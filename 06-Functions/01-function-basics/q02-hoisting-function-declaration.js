@@ -5,25 +5,25 @@
 // ---- QUESTION ----
 // Can you call a function declaration before the line where it is written?
 
-// ---- BEKKHA (Bangla) ----
-// Han, para jay. Function declaration puro function-tai hoisting-e uporey
-// uthe jay - shudhu naam noy, body soho.
-// Tai file-er niche define kora function-o uporey theke call kora jay.
-// Ei jinis ta shudhu declaration-er khetre khate, expression-e noy.
-// Bug ashe jokhon keu bhabe expression-o eki bhabe kaj korbe.
+// ---- EXPLANATION ----
+// Yes, you can. A function declaration is fully hoisted to the top -
+// not just the name, but the body along with it.
+// So a function defined lower in the file can still be called from above.
+// This behavior only applies to declarations, not expressions.
+// A bug happens when someone assumes an expression would behave the same way.
 
 // ---- CODE ----
-console.log("define korar age call ->", calculateTotalPrice(100, 2));
+console.log("call before defining ->", calculateTotalPrice(100, 2));
 
 function calculateTotalPrice(unitPrice, quantity) {
   return unitPrice * quantity;
 }
 
-console.log("define korar pore call ->", calculateTotalPrice(50, 3));
+console.log("call after defining ->", calculateTotalPrice(50, 3));
 
 // ---- OUTPUT ----
-// define korar age call -> 200
-// define korar pore call -> 150
+// call before defining -> 200
+// call after defining -> 150
 
-// ---- UTTOR (short answer) ----
-// Function declaration body soho hoisted hoy, tai age call kora safe.
+// ---- ANSWER ----
+// Function declarations are hoisted along with their body, so calling them early is safe.

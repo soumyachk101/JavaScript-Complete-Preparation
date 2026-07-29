@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Does the filter() callback have to return exactly true or false?
 
-// ---- BEKKHA (Bangla) ----
-// Na, filter() return value-ke truthy/falsy hisebe dekhe.
-// 0, "", null, undefined, NaN -> falsy, tai element bad jabe.
-// Non-zero number ba non-empty string -> truthy, tai element thakbe.
-// Trap: length return korle 0-length string chup-chap bad hoye jabe.
+// ---- EXPLANATION ----
+// No, filter() treats the return value as truthy/falsy.
+// 0, "", null, undefined, NaN -> falsy, so the element gets dropped.
+// A non-zero number or non-empty string -> truthy, so the element stays.
+// Trap: returning length means a 0-length string silently gets dropped.
 
 // ---- CODE ----
 const cityNames = ["Kolkata", "", "Delhi", "", "Siliguri"];
@@ -21,14 +21,14 @@ const strictFiltered = cityNames.filter(function (currentCity) {
   return currentCity.length > 0;
 });
 
-console.log("length return korle ->", truthyFiltered);
-console.log("boolean return korle ->", strictFiltered);
-console.log("dutoi eki result? ->", truthyFiltered.length === strictFiltered.length);
+console.log("returning length ->", truthyFiltered);
+console.log("returning boolean ->", strictFiltered);
+console.log("are both the same result? ->", truthyFiltered.length === strictFiltered.length);
 
 // ---- OUTPUT ----
-// length return korle -> [ 'Kolkata', 'Delhi', 'Siliguri' ]
-// boolean return korle -> [ 'Kolkata', 'Delhi', 'Siliguri' ]
-// dutoi eki result? -> true
+// returning length -> [ 'Kolkata', 'Delhi', 'Siliguri' ]
+// returning boolean -> [ 'Kolkata', 'Delhi', 'Siliguri' ]
+// are both the same result? -> true
 
-// ---- UTTOR (short answer) ----
-// filter() truthy/falsy dekhe, tai 0 ba "" return korlei element bad jay.
+// ---- ANSWER ----
+// filter() checks truthy/falsy, so returning 0 or "" will drop the element.

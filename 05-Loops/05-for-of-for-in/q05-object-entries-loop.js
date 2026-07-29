@@ -5,27 +5,27 @@
 // ---- QUESTION ----
 // What is the modern way to loop over an object's keys AND values together?
 
-// ---- BEKKHA (Bangla) ----
-// Object.entries(obj) — [key, value] jorar array dey.
-// Sathe destructuring [key, value] likhle duitoi ek sathe pawa jay.
-// Eta for...in-er cheye bhalo: inherited property ashe na, ar value-o
-// hate-hate pawa jay.
+// ---- EXPLANATION ----
+// Object.entries(obj) gives an array of [key, value] pairs.
+// Combined with destructuring [key, value], you get both at once.
+// This is better than for...in: inherited properties aren't included, and
+// you get the value directly.
 
 // ---- CODE ----
 const subjectMarks = { math: 90, english: 75, science: 82 };
 
-console.log("entries dekhte kemon:", Object.entries(subjectMarks));
+console.log("what entries looks like:", Object.entries(subjectMarks));
 
 for (const [subjectName, obtainedMark] of Object.entries(subjectMarks)) {
-  const status = obtainedMark >= 80 ? "bhalo" : "aro cheshta koro";
+  const status = obtainedMark >= 80 ? "good" : "needs more effort";
   console.log(subjectName, "->", obtainedMark, "|", status);
 }
 
 // ---- OUTPUT ----
-// entries dekhte kemon: [ [ 'math', 90 ], [ 'english', 75 ], [ 'science', 82 ] ]
-// math -> 90 | bhalo
-// english -> 75 | aro cheshta koro
-// science -> 82 | bhalo
+// what entries looks like: [ [ 'math', 90 ], [ 'english', 75 ], [ 'science', 82 ] ]
+// math -> 90 | good
+// english -> 75 | needs more effort
+// science -> 82 | good
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // for (const [key, value] of Object.entries(obj))

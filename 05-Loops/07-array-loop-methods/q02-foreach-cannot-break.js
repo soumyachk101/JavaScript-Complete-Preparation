@@ -5,34 +5,34 @@
 // ---- QUESTION ----
 // Can you stop a forEach loop early with break or return?
 
-// ---- BEKKHA (Bangla) ----
-// Na. forEach-er bhitore break likhle SyntaxError hoy, karon break shudhu
-// real loop-er bhitore chole. Ar return likhle shudhu SEI callback-tai
-// sesh hoy, puro loop cholte thake — mane "continue"-r moto kaj kore.
-// Early exit dorkar hole for...of + break, ba some() / find() use koro.
+// ---- EXPLANATION ----
+// No. Writing break inside forEach causes a SyntaxError, because break only
+// works inside a real loop. Writing return only ends THAT callback, the
+// whole loop keeps going — meaning it behaves like "continue".
+// If you need an early exit, use for...of + break, or some() / find().
 
 // ---- CODE ----
 const numberList = [1, 2, 3, 4, 5];
 
-// return = shudhu ek bar skip, loop thame na
+// return = skips just once, doesn't stop the loop
 numberList.forEach((currentNumber) => {
   if (currentNumber === 3) return;
-  console.log("forEach dekhchhe:", currentNumber);
+  console.log("forEach sees:", currentNumber);
 });
 
-// Sotti thamate hole for...of
+// To actually stop, use for...of
 for (const currentNumber of numberList) {
   if (currentNumber === 3) break;
-  console.log("for...of dekhchhe:", currentNumber);
+  console.log("for...of sees:", currentNumber);
 }
 
 // ---- OUTPUT ----
-// forEach dekhchhe: 1
-// forEach dekhchhe: 2
-// forEach dekhchhe: 4
-// forEach dekhchhe: 5
-// for...of dekhchhe: 1
-// for...of dekhchhe: 2
+// forEach sees: 1
+// forEach sees: 2
+// forEach sees: 4
+// forEach sees: 5
+// for...of sees: 1
+// for...of sees: 2
 
-// ---- UTTOR (short answer) ----
-// forEach thamano jay na; return = continue. Break dorkar hole for...of use koro.
+// ---- ANSWER ----
+// forEach can't be stopped; return = continue. Use for...of if you need break.

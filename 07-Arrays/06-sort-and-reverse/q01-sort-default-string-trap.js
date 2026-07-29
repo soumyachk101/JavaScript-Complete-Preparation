@@ -6,13 +6,13 @@
 // What does [10, 9, 100, 25, 3].sort() return when you call sort() with no
 // comparator function, and why is the result not what most people expect?
 
-// ---- BEKKHA (Bangla) ----
-// sort() by default number-ke number hisebe compare kore na.
-// Prottek element-ke age String()-e convert kore, tarpor UTF-16 code unit
-// onujayi compare kore - mane dictionary order, size order noy.
-// Tai 100 chole ase 9-er age, karon "100" string-ta "9" string-er age pore.
-// Trap: chhoto array-te bhul-ta chokhe pore na, boro data-te bug hoye jay.
-// Number sort korte hole always nijer comparator dite hobe.
+// ---- EXPLANATION ----
+// By default, sort() does not compare numbers as numbers.
+// It first converts each element to a String(), then compares them
+// according to UTF-16 code units - meaning dictionary order, not size order.
+// So 100 comes before 9, because the string "100" comes before the string "9".
+// Trap: the mistake isn't noticeable on a small array, but it becomes a bug on large data.
+// To sort numbers, you must always provide your own comparator.
 
 // ---- CODE ----
 const mixedNumbers = [10, 9, 100, 25, 3];
@@ -33,8 +33,11 @@ const correctlySortedNumbers = [...mixedNumbers].sort(function (firstNumber, sec
 console.log("Step 4 - sort() with a numeric comparator ->", correctlySortedNumbers);
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - original mixedNumbers -> [ 10, 9, 100, 25, 3 ]
+// Step 2 - sort() with no comparator -> [ 10, 100, 25, 3, 9 ]
+// Step 3 - what sort() actually compares -> [ '10', '9', '100', '25', '3' ]
+// Step 4 - sort() with a numeric comparator -> [ 3, 9, 10, 25, 100 ]
 
-// ---- UTTOR (short answer) ----
-// Default sort() element-ke string banie compare kore, tai 100 chole ase 9-er age.
-// Number-er jonno comparator (firstNumber - secondNumber) dite-i hobe.
+// ---- ANSWER ----
+// The default sort() compares elements as strings, so 100 comes before 9.
+// For numbers, you must provide a comparator (firstNumber - secondNumber).

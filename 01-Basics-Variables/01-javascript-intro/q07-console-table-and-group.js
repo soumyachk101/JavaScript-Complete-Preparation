@@ -6,11 +6,12 @@
 // How do console.table and console.group make a list of objects easier to read
 // than plain console.log?
 
-// ---- BEKKHA (Bangla) ----
-// console.table object-er array-ke ekta sundor table-e dekhay, column soho --
-// row bhore data dekhte onek soja hoy. console.group niche-r log gulo indent
-// kore ekta group-e rakhe, ar groupEnd diye sesh korte hoy.
-// groupEnd dite bhule gele porer sob log-o indent hoye thake -- ei bhul-ta common.
+// ---- EXPLANATION ----
+// console.table shows an array of objects as a nice table, with columns --
+// it's much easier to read row-by-row data. console.group indents the logs
+// below it into a group, and groupEnd needs to be called to close it.
+// Forgetting groupEnd means all following logs stay indented -- this is a
+// common mistake.
 
 // ---- CODE ----
 const studentMarks = [
@@ -38,6 +39,6 @@ console.log("back to normal indentation");
 //   Highest marks: 91
 // back to normal indentation
 
-// ---- UTTOR (short answer) ----
-// table array-of-objects ke table banay, group log gulo indent kore -- ar
-// groupEnd dite bhulbe na.
+// ---- ANSWER ----
+// table turns an array of objects into a table, group indents the logs --
+// and don't forget to call groupEnd.

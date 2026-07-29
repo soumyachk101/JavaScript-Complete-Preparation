@@ -6,12 +6,12 @@
 // Use findLastIndex() to find the position of the last error line in a log array,
 // then slice everything that happened after that error.
 
-// ---- BEKKHA (Bangla) ----
-// findLastIndex() sesh theke khoje ar sob sesh match-er INDEX dey, na pele -1 dey.
-// Index paowar por slice()/splice() diye oi position theke kaj kora jay.
-// findLast() ar findLastIndex() jora - ekta element dey, onnota position dey.
-// Trap: -1 pele slice(-1 + 1) mane slice(0) hoy, mane PUROTA array chole ashe.
-// Tai slice korar age sob somoy index !== -1 check kore nite hobe.
+// ---- EXPLANATION ----
+// findLastIndex() searches from the end and gives the INDEX of the last match, or -1 if not found.
+// Once you have the index, you can work from that position using slice()/splice().
+// findLast() and findLastIndex() are a pair - one gives the element, the other gives the position.
+// Trap: if you get -1, slice(-1 + 1) becomes slice(0), meaning the WHOLE array comes back.
+// So always check index !== -1 before slicing.
 
 // ---- CODE ----
 const serverLogLines = ["info start", "error timeout", "info retry", "error crash", "info done"];
@@ -49,6 +49,6 @@ console.log("Step 10 - at(-1) shows the final line:", serverLogLines.at(-1));
 // Step 9 - findLast pairs with it: error crash
 // Step 10 - at(-1) shows the final line: info done
 
-// ---- UTTOR (short answer) ----
-// findLastIndex() sesh match-er index dey, na pele -1 dey.
-// -1 ke slice-e barasa bhabe use korle purota array chole ashe, tai age guard korte hobe.
+// ---- ANSWER ----
+// findLastIndex() gives the last match's index, or -1 if not found.
+// Using -1 directly with slice pulls in the whole array, so guard against it first.

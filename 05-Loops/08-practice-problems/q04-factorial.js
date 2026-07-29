@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Calculate the factorial of a number using a loop.
 
-// ---- BEKKHA (Bangla) ----
-// Factorial = 1 theke n porjonto sob gun. Sum-er khetre accumulator 0
-// diye suru koro, kintu gun-er khetre 1 diye — 0 dile sob kichu 0 hoye
-// jabe. Ei ekta trap. Ar 0! = 1 (niyom), loop cholei na tai 1-i thake.
-// Boro number-e (21 er upor) result imprecise hoye jay, tokhon BigInt lage.
+// ---- EXPLANATION ----
+// Factorial multiplies everything from 1 up to n. For a sum, start the
+// accumulator at 0, but for a product, start it at 1 — starting at 0
+// would make everything become 0. This is one trap. Also 0! = 1 (by
+// definition), and since the loop doesn't run at all, it stays 1. For
+// large numbers (above 21), the result becomes imprecise and needs BigInt.
 
 // ---- CODE ----
 function calculateFactorial(inputNumber) {
@@ -31,5 +32,5 @@ console.log("10! =", calculateFactorial(10));
 // 1! = 1
 // 10! = 3628800
 
-// ---- UTTOR (short answer) ----
-// Gun-er accumulator 1 theke suru koro; 0! ar 1! dutoi 1 hoy.
+// ---- ANSWER ----
+// Start the product accumulator at 1; both 0! and 1! equal 1.

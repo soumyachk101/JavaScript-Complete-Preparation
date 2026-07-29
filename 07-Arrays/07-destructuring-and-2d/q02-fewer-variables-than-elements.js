@@ -6,11 +6,11 @@
 // Destructure only the first two items out of a five item array and show that
 // the remaining items are simply ignored, not lost from the original array.
 
-// ---- BEKKHA (Bangla) ----
-// Destructuring-e joto variable chao toto nao, baki gulo chup kore pore thake.
-// JS kono error dey na, karon pattern-ta "at least" match korle-i cholbe.
-// Eta khub kajer jokhon tomar sudhu top 2 ba first item dorkar.
-// Trap: element gulo array theke muche jay na, sudhu tumi dhorcho na.
+// ---- EXPLANATION ----
+// With destructuring you take as many variables as you want, the rest are simply left alone.
+// JS doesn't throw an error, because the pattern is fine as long as it matches "at least" that much.
+// This is very useful when you only need the top 2 or first item.
+// Trap: the elements aren't removed from the array, you're just not capturing them.
 
 // ---- CODE ----
 const monthlySalesReport = [1200, 950, 800, 640, 310];
@@ -22,7 +22,7 @@ const [topSeller, runnerUpSeller] = monthlySalesReport;
 console.log("Step 3 - topSeller     :", topSeller);
 console.log("Step 3 - runnerUpSeller:", runnerUpSeller);
 
-// Sudhu prothom ta chai? Sudhu ekta variable dao.
+// Only want the first one? Just provide one variable.
 const [highestSaleOnly] = monthlySalesReport;
 console.log("Step 4 - highestSaleOnly:", highestSaleOnly);
 
@@ -30,8 +30,14 @@ console.log("Step 5 - array is still complete:", monthlySalesReport);
 console.log("Step 5 - length still:", monthlySalesReport.length);
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - full report: [ 1200, 950, 800, 640, 310 ]
+// Step 2 - total items: 5
+// Step 3 - topSeller     : 1200
+// Step 3 - runnerUpSeller: 950
+// Step 4 - highestSaleOnly: 1200
+// Step 5 - array is still complete: [ 1200, 950, 800, 640, 310 ]
+// Step 5 - length still: 5
 
-// ---- UTTOR (short answer) ----
-// Kom variable dile baki element gulo ignore hoy, error hoy na.
-// Original array ojotha thake, kichu delete hoy na.
+// ---- ANSWER ----
+// Fewer variables means the remaining elements are ignored, no error occurs.
+// The original array stays intact, nothing gets deleted.

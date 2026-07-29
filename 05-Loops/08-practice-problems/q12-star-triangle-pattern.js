@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Print a right-angled star triangle of 5 rows.
 
-// ---- BEKKHA (Bangla) ----
-// Pattern-e nested loop lage: bahirer loop ROW gone, bhitorer loop sei
-// row-er star gone. Trap: bhitorer loop-e console.log likhle protita star
-// alada line-e chole jabe. Tai ekta string banao, ar row sesh hole ekbar
-// print koro. Ba repeat() diye ek line-ei kaj sesh.
+// ---- EXPLANATION ----
+// This pattern needs nested loops: the outer loop counts ROWS, the inner
+// loop counts the stars for that row. Trap: putting console.log inside the
+// inner loop would put every star on a separate line. So build a string
+// instead, and print it once the row is finished. Or use repeat() to
+// finish it in one line.
 
 // ---- CODE ----
 const totalRow = 5;
@@ -22,7 +23,7 @@ for (let rowNumber = 1; rowNumber <= totalRow; rowNumber++) {
   console.log(rowText);
 }
 
-console.log("repeat() diye:");
+console.log("using repeat():");
 for (let rowNumber = 1; rowNumber <= 3; rowNumber++) {
   console.log("*".repeat(rowNumber));
 }
@@ -33,10 +34,10 @@ for (let rowNumber = 1; rowNumber <= 3; rowNumber++) {
 // ***
 // ****
 // *****
-// repeat() diye:
+// using repeat():
 // *
 // **
 // ***
 
-// ---- UTTOR (short answer) ----
-// Bhitorer loop-e string banao, row sesh hole ek bar print koro.
+// ---- ANSWER ----
+// Build a string in the inner loop, print it once the row is finished.

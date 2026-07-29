@@ -5,35 +5,36 @@
 // ---- QUESTION ----
 // What is `this` inside a setTimeout callback, and how does an arrow function change it?
 
-// ---- BEKKHA (Bangla) ----
-// setTimeout-er callback-ke timer system nijei call kore, tomar object diye noy.
-// Tai normal function callback-e this outer object hoy na (Node-e eta Timeout
-// object) ar this.boxName undefined ashe. Arrow function outer method theke this
-// dhar kore, tai thik value pay. Mone rakho: sync line gulo age chole.
+// ---- EXPLANATION ----
+// The timer system itself calls setTimeout's callback, not your object.
+// So in a normal function callback, this isn't the outer object (in Node it's
+// a Timeout object) and this.boxName comes back undefined.
+// An arrow function borrows this from the outer method, so it gets the correct value.
+// Remember: sync lines run first.
 
 // ---- CODE ----
 const timerBox = {
   boxName: "Soumya box",
   startWithNormalCallback: function () {
     setTimeout(function () {
-      console.log("normal callback-e this.boxName =", this.boxName);
+      console.log("inside normal callback, this.boxName =", this.boxName);
     }, 0);
   },
   startWithArrowCallback: function () {
     setTimeout(() => {
-      console.log("arrow callback-e this.boxName =", this.boxName);
+      console.log("inside arrow callback, this.boxName =", this.boxName);
     }, 0);
   },
 };
 
 timerBox.startWithNormalCallback();
 timerBox.startWithArrowCallback();
-console.log("sync line age chole");
+console.log("sync lines run first");
 
 // ---- OUTPUT ----
-// sync line age chole
-// normal callback-e this.boxName = undefined
-// arrow callback-e this.boxName = Soumya box
+// sync lines run first
+// inside normal callback, this.boxName = undefined
+// inside arrow callback, this.boxName = Soumya box
 
-// ---- UTTOR (short answer) ----
-// setTimeout-e normal callback this hariye fele, arrow callback outer this rakhe.
+// ---- ANSWER ----
+// In setTimeout, a normal callback loses this, an arrow callback keeps the outer this.

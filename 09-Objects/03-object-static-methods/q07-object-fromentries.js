@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How does Object.fromEntries() reverse Object.entries()?
 
-// ---- BEKKHA (Bangla) ----
-// fromEntries [key, value] pair-er list neye abar object banay - entries-er ulto.
-// Ei duita mile ekta powerful pattern: entries -> map/filter -> fromEntries.
-// Mane object-er upor array-r shob tool use kore abar object-e phire asha.
-// Duplicate key thakle sesher tai jite jay.
+// ---- EXPLANATION ----
+// fromEntries takes a list of [key, value] pairs and builds an object from
+// them — the reverse of entries.
+// Together, these two form a powerful pattern: entries -> map/filter -> fromEntries.
+// This means you can use all of an array's tools on an object and come
+// back to an object at the end.
+// If there's a duplicate key, the last one wins.
 
 // ---- CODE ----
 const pairList = [
@@ -19,16 +21,17 @@ const pairList = [
 ];
 
 const builtObject = Object.fromEntries(pairList);
-console.log("banano object =", builtObject);
+console.log("built object =", builtObject);
 
 const priceTable = { pen: 10, book: 200, bag: 900 };
 const doubledPrices = Object.fromEntries(
   Object.entries(priceTable).map(([itemName, price]) => [itemName, price * 2])
 );
-console.log("double kora =", doubledPrices);
+console.log("doubled =", doubledPrices);
 
 // ---- OUTPUT ----
-//__AUTO__
+// built object = { language: 'TypeScript', year: 1995 }
+// doubled = { pen: 20, book: 400, bag: 1800 }
 
-// ---- UTTOR (short answer) ----
-// fromEntries pair-list theke object banay; entries -> map -> fromEntries strong combo.
+// ---- ANSWER ----
+// fromEntries builds an object from a pair-list; entries -> map -> fromEntries is a strong combo.

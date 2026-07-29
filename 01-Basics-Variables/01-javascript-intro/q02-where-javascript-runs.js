@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Where does JavaScript code actually run, and what is a JavaScript engine?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript nije nije chole na -- eke ekta ENGINE lage. Chrome-e sei engine
-// holo V8, Firefox-e SpiderMonkey. Node.js-o sei same V8 engine use kore,
-// kintu browser-er bahire. Tai jei code browser-e chole, seta prai purotai
-// Node-eo chole -- SUDHU document/window-er moto browser-only jinis chara.
-// Ei file-ta Node-e cholche, tai ekhane document nei.
+// ---- EXPLANATION ----
+// JavaScript doesn't run on its own -- it needs an ENGINE. In Chrome that
+// engine is V8, in Firefox it's SpiderMonkey. Node.js also uses that same
+// V8 engine, but outside the browser. So code that runs in the browser
+// mostly runs in Node too -- except for browser-only things like
+// document/window. This file runs in Node, so there's no document here.
 
 // ---- CODE ----
 const engineNamesByHost = {
@@ -34,6 +34,6 @@ console.log("Node version running this file:", typeof process.version);
 // Is this a browser environment? false
 // Node version running this file: string
 
-// ---- UTTOR (short answer) ----
-// JS ekta engine (jemon V8) er upor chole; sei engine browser-eo ache,
-// Node-eo ache.
+// ---- ANSWER ----
+// JS runs on top of an engine (like V8); that same engine exists in the
+// browser and in Node.

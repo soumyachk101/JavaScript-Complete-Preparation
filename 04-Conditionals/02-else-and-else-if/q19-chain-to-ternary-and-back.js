@@ -6,12 +6,12 @@
 // How do you rewrite an `if / else if / else` chain as a nested ternary, and
 // when should you go back to the `if` chain instead?
 
-// ---- BEKKHA (Bangla) ----
-// Ternary form: condition ? valueIfTrue : valueIfFalse.
-// Chain-ke ternary banate hoy else-er jaygay arekta ternary bosiye.
-// Duita branch obdi ternary sundor. Tin-char branch hole porte kosto hoy.
-// Ternary ekta EXPRESSION -- value dey, tai direct const-e assign kora jay.
-// if/else ekta STATEMENT -- value dey na, tai age let declare korte hoy.
+// ---- EXPLANATION ----
+// Ternary form: `condition ? valueIfTrue : valueIfFalse`.
+// To turn a chain into a ternary, put another ternary where the else would be.
+// Two branches are fine as a ternary. Three or four branches become hard to read.
+// A ternary is an EXPRESSION -- it produces a value, so it can be assigned directly to a const.
+// if/else is a STATEMENT -- it doesn't produce a value, so you need to declare `let` first.
 
 // ---- CODE ----
 const examScore = 74;
@@ -36,18 +36,18 @@ const gradeFromTernary =
   "F";
 console.log("ternary -> grade:", gradeFromTernary);
 
-console.log("Duita same kina:", gradeFromChain === gradeFromTernary);
+console.log("Are both the same:", gradeFromChain === gradeFromTernary);
 
 const isPass = examScore >= 50 ? "pass" : "fail";
-console.log("Ekta simple ternary (2 branch) ->", isPass);
+console.log("A simple ternary (2 branches) ->", isPass);
 
 // ---- OUTPUT ----
 // examScore = 74
 // if chain -> grade: C
 // ternary -> grade: C
-// Duita same kina: true
-// Ekta simple ternary (2 branch) -> pass
+// Are both the same: true
+// A simple ternary (2 branches) -> pass
 
-// ---- UTTOR (short answer) ----
-// Chain-ke ternary banate hoy else-er jaygay arekta ternary chain kore.
-// Duita branch obdi ternary bhalo, tar beshi hole if chain-e fire jaowa uchit.
+// ---- ANSWER ----
+// To turn a chain into a ternary, chain another ternary where the else would go.
+// A ternary is fine for two branches, beyond that it's better to go back to an if chain.

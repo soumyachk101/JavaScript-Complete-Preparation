@@ -6,11 +6,11 @@
 // Which of `&&` and `||` has higher precedence, and how does that silently
 // change the meaning of a condition written without parentheses?
 
-// ---- BEKKHA (Bangla) ----
-// && er precedence || theke beshi, mane && age group hoy.
-// A || B && C ke JS pore A || (B && C) hishebe.
-// Onek beginner bhabe (A || B) && C - sekhanei bug.
-// Niyom: mishano condition-e bracket dao, guess korte diyo na.
+// ---- EXPLANATION ----
+// && has higher precedence than ||, meaning && groups first.
+// JS reads `A || B && C` as `A || (B && C)`.
+// Many beginners think it's `(A || B) && C` - that's exactly where the bug is.
+// Rule: use parentheses in a combined condition, don't leave it to guessing.
 
 // ---- CODE ----
 const isMember = true;
@@ -32,8 +32,14 @@ console.log("false || true && false =", false || true && false);
 console.log("(false || true) && false =", (false || true) && false);
 
 // ---- OUTPUT ----
-// TO_FILL
+// isMember = true | hasCoupon = false | isFirstOrder = true
+// isMember || hasCoupon && isFirstOrder   = true
+// isMember || (hasCoupon && isFirstOrder) = true
+// (isMember || hasCoupon) && isFirstOrder = true
+// noBrackets === asJsReadsIt -> true
+// false || true && false = false
+// (false || true) && false = false
 
-// ---- UTTOR (short answer) ----
-// && age bandhe, tai A || B && C mane A || (B && C).
-// Bracket na dile mane bodle jete pare - always bracket dao.
+// ---- ANSWER ----
+// && binds first, so A || B && C means A || (B && C).
+// Without parentheses, the meaning can change - always add parentheses.

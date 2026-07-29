@@ -5,22 +5,22 @@
 // ---- QUESTION ----
 // What happens if the loop condition is already false on the first check?
 
-// ---- BEKKHA (Bangla) ----
-// Body ek bar-o cholé na. for loop ke "pre-test loop" bole — age check, pore
-// kaj. (do-while ulto: age kaj, pore check.)
+// ---- EXPLANATION ----
+// The body never runs, not even once. A for loop is called a "pre-test loop"
+// — it checks first, then acts. (do-while is the opposite: acts first, then checks.)
 
 // ---- CODE ----
 let executionCount = 0;
 
 for (let index = 10; index < 5; index++) {
   executionCount++;
-  console.log("eta kokhono print hobe na");
+  console.log("this will never print");
 }
 
-console.log("body koy bar chollo:", executionCount);
+console.log("times body ran:", executionCount);
 
 // ---- OUTPUT ----
-// body koy bar chollo: 0
+// times body ran: 0
 
-// ---- UTTOR (short answer) ----
-// Ek bar-o cholé na — for loop age condition check kore.
+// ---- ANSWER ----
+// It never runs — a for loop checks the condition before doing anything.

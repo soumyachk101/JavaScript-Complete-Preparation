@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // How do you build up a string step by step in a loop using the += operator?
 
-// ---- BEKKHA (Bangla) ----
-// += mane holo purono value-r sathe notun tukro joda kore abar oi
-// variable-e rakha, tai loop-e chalale string bara thake.
-// String immutable, tai protibar notun string toiri hoy ar variable
-// notun ta point kore.
-// Trap holo: const diye declare korle += error dey, ar shuru-te
-// variable-ke "" na diye undefined rakhle "undefined" text dhuke jay.
+// ---- EXPLANATION ----
+// += means taking the old value, joining a new piece onto it, and storing
+// it back into the same variable, so running it in a loop grows the string.
+// Strings are immutable, so a new string is created each time and the
+// variable points to that new one.
+// The trap is that declaring with const causes += to throw an error, and
+// if the variable starts as undefined instead of "", the text "undefined"
+// ends up mixed in.
 
 // ---- CODE ----
 const wordList = ["JavaScript", "is", "fun"];
@@ -19,21 +20,21 @@ let sentenceBuilder = "";
 
 for (const singleWord of wordList) {
   sentenceBuilder += singleWord + " ";
-  console.log("ekhon obostha ->", JSON.stringify(sentenceBuilder));
+  console.log("current state ->", JSON.stringify(sentenceBuilder));
 }
 
-console.log("trim korar por ->", sentenceBuilder.trim());
+console.log("after trim ->", sentenceBuilder.trim());
 
 let brokenBuilder;
 brokenBuilder += "start";
-console.log("initialize na korle ->", brokenBuilder);
+console.log("without initializing ->", brokenBuilder);
 
 // ---- OUTPUT ----
-// ekhon obostha -> "JavaScript "
-// ekhon obostha -> "JavaScript is "
-// ekhon obostha -> "JavaScript is fun "
-// trim korar por -> JavaScript is fun
-// initialize na korle -> undefinedstart
+// current state -> "JavaScript "
+// current state -> "JavaScript is "
+// current state -> "JavaScript is fun "
+// after trim -> JavaScript is fun
+// without initializing -> undefinedstart
 
-// ---- UTTOR (short answer) ----
-// += purono string-er sathe joda kore rakhe; shuru-te "" diye init korte hoy.
+// ---- ANSWER ----
+// += appends onto the old string; you must initialize it with "" first.

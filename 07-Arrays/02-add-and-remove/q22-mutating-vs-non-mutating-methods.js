@@ -7,12 +7,12 @@
 // splice, sort, reverse, fill) and every non-mutating one (slice, concat, map, filter,
 // toSpliced, with, toSorted, toReversed), proving which ones change the original array.
 
-// ---- BEKKHA (Bangla) ----
-// Mutating method original array-ke bodle dey: push, pop, shift, unshift, splice, sort, reverse, fill.
-// Non-mutating method notun array dey: slice, concat, map, filter, toSpliced, with, toSorted, toReversed.
-// Sohoj niyom: "to" diye suru howa notun method gulo (toSorted, toReversed, toSpliced) sob safe.
-// Boro trap: sort() ar reverse() dekhte "return kore" mone hoy kintu asole original-i bodle dey.
-// Ei demo-te protita test er age array ta fresh kore neya hochhe, tai result compare kora sohoj.
+// ---- EXPLANATION ----
+// Mutating methods change the original array: push, pop, shift, unshift, splice, sort, reverse, fill.
+// Non-mutating methods return a new array: slice, concat, map, filter, toSpliced, with, toSorted, toReversed.
+// Easy rule: the newer methods starting with "to" (toSorted, toReversed, toSpliced) are all safe.
+// Big trap: sort() and reverse() look like they "return" something, but they actually mutate the original.
+// In this demo, the array is freshly recreated before every test, making it easy to compare results.
 
 // ---- CODE ----
 function makeFreshList() {
@@ -79,6 +79,6 @@ for (const [methodName, runMethod] of nonMutatingChecks) {
 //   toSorted   result [10,20,30] | original [30,10,20] | changed: false
 //   toReversed result [20,10,30] | original [30,10,20] | changed: false
 
-// ---- UTTOR (short answer) ----
-// push, pop, shift, unshift, splice, sort, reverse, fill original bodle dey.
-// slice, concat, map, filter, toSpliced, with, toSorted, toReversed notun array dey.
+// ---- ANSWER ----
+// push, pop, shift, unshift, splice, sort, reverse, fill change the original.
+// slice, concat, map, filter, toSpliced, with, toSorted, toReversed give a new array.

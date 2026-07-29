@@ -7,13 +7,13 @@
 // really present (not just truthy), and how does it behave against every falsy
 // value plus empty strings, arrays and objects?
 
-// ---- BEKKHA (Bangla) ----
-// Bastob project-e "value ache ki na" mane sudhu truthy noy.
-// null, undefined -> nei. NaN -> nei (failed calculation).
-// Sudhu space-er string -> nei. Khali array/object -> nei.
-// Kintu 0, false, "0" -> egulo ashol value, egulo THAKA dhorte hobe.
-// Ei niyom gulo ek jaygay likhle sob jaygay ek rokom behaviour pabe.
-// Sesh-e protita falsy value diye test kore niyom-ta prove kore nichhi.
+// ---- EXPLANATION ----
+// In a real project, "does the value exist" doesn't just mean truthy.
+// null, undefined -> missing. NaN -> missing (failed calculation).
+// A string with only spaces -> missing. An empty array/object -> missing.
+// But 0, false, "0" -> these are real values, they should be treated as PRESENT.
+// Writing these rules in one place gives consistent behavior everywhere.
+// Finally, we test the rule against every falsy value to prove it.
 
 // ---- CODE ----
 function hasValue(candidate) {
@@ -43,7 +43,7 @@ for (let index = 0; index < testValues.length; index++) {
   );
 }
 
-console.log("Fark ase je jaygay gulo te:");
+console.log("Where the difference shows up:");
 console.log('  0 -> truthy false, hasValue', hasValue(0));
 console.log('  false -> truthy false, hasValue', hasValue(false));
 console.log('  "   " -> truthy true, hasValue', hasValue("   "));
@@ -68,13 +68,13 @@ console.log("  {} -> truthy true, hasValue", hasValue({}));
 // 42         | truthy: true  | hasValue: true
 // "hi"       | truthy: true  | hasValue: true
 // function   | truthy: true  | hasValue: true
-// Fark ase je jaygay gulo te:
+// Where the difference shows up:
 //   0 -> truthy false, hasValue true
 //   false -> truthy false, hasValue true
 //   "   " -> truthy true, hasValue false
 //   [] -> truthy true, hasValue false
 //   {} -> truthy true, hasValue false
 
-// ---- UTTOR (short answer) ----
-// hasValue() null/undefined/NaN/khali string/khali array/khali object -> false dey,
-// kintu 0 ar false-ke ashol value hishebe rakhe - jeta khali truthiness parey na.
+// ---- ANSWER ----
+// hasValue() returns false for null/undefined/NaN/empty string/empty array/empty object,
+// but treats 0 and false as real values - something plain truthiness can't do.

@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // Calculate each student's total and average from a 2D marks array.
 
-// ---- BEKKHA (Bangla) ----
-// Prottek row = ek jon student. Tai row-er sum ta INNER loop-e hobe, ar
-// sei sum-er variable-ta OUTER loop-er bhitore reset korte hobe —
-// na hole sob student-er marks eke opore joma hoye jabe.
+// ---- EXPLANATION ----
+// Each row = one student. So the row sum happens in the INNER loop, and
+// that sum variable must be reset INSIDE the OUTER loop — otherwise every
+// student's marks would pile up on top of each other.
 
 // ---- CODE ----
 const studentNames = ["Soumya", "Rahul"];
@@ -18,7 +18,7 @@ const marksMatrix = [
 ];
 
 for (let studentIndex = 0; studentIndex < marksMatrix.length; studentIndex++) {
-  let studentTotal = 0;               // prottek student-er jonno reset
+  let studentTotal = 0;               // reset for each student
 
   for (const currentMark of marksMatrix[studentIndex]) {
     studentTotal += currentMark;
@@ -36,5 +36,5 @@ for (let studentIndex = 0; studentIndex < marksMatrix.length; studentIndex++) {
 // Soumya -> total: 240 | average: 80.00
 // Rahul -> total: 200 | average: 66.67
 
-// ---- UTTOR (short answer) ----
-// Row-er accumulator outer loop-er bhitore reset koro, inner loop-e jog koro.
+// ---- ANSWER ----
+// Reset the row accumulator inside the outer loop, add to it in the inner loop.

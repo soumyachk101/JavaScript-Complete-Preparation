@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How can a setter validate data before storing it?
 
-// ---- BEKKHA (Bangla) ----
-// Setter-er bhitor if-check bosiye kharap value reject kora jay.
-// Asol data ekta alada "private-ish" key-te rakha hoy (jemon _age),
-// ar bairer duniya sudhu age dekhe. Ei ke encapsulation bole.
-// Mone rakho: setter-e nijer property-r naam-e-i assign korle infinite loop hoy.
+// ---- EXPLANATION ----
+// Putting an if-check inside a setter lets you reject bad values.
+// The actual data is kept in a separate "private-ish" key (like _age), and
+// the outside world only sees age. This is called encapsulation.
+// Remember: assigning inside a setter to the same property name causes an infinite loop.
 
 // ---- CODE ----
 const studentAge = {
@@ -19,7 +19,7 @@ const studentAge = {
   },
   set age(newAge) {
     if (typeof newAge !== "number" || newAge < 0) {
-      console.log("reject korlam:", newAge);
+      console.log("rejected:", newAge);
       return;
     }
     this._ageValue = newAge;
@@ -29,12 +29,16 @@ const studentAge = {
 studentAge.age = 21;
 console.log("valid set =", studentAge.age);
 studentAge.age = -5;
-console.log("invalid-er por age ekhono =", studentAge.age);
-studentAge.age = "kuri";
-console.log("string-er por age ekhono =", studentAge.age);
+console.log("age after invalid input is still =", studentAge.age);
+studentAge.age = "twenty";
+console.log("age after a string is still =", studentAge.age);
 
 // ---- OUTPUT ----
-//__AUTO__
+// valid set = 21
+// rejected: -5
+// age after invalid input is still = 21
+// rejected: twenty
+// age after a string is still = 21
 
-// ---- UTTOR (short answer) ----
-// Setter-e check bosiye kharap value block kora jay, asol data _key-te rakho.
+// ---- ANSWER ----
+// Putting a check inside a setter blocks bad values; keep the real data in a _key.

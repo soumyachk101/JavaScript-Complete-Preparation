@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // Is a default parameter like [] or {} created once, or fresh on every call?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript e default parameter expression ta protibar call er somoy notun kore
-// evaluate hoy -- tai cartItems = [] mane protyek call e ekdom fresh array.
-// Python er moto "mutable default shared thake" bug ekhane hoy NA.
-// Kintu jodi tumi nijei function er baire ekta array banao ar seta default hisebe
-// dao, tokhon sob call sei ek array share korbe -- setai asol bug.
-// Common bug: shared default array e push korte thaka, ar purono data joma hote thaka.
+// ---- EXPLANATION ----
+// In JavaScript, a default parameter expression like [] or {} is evaluated
+// freshly on every call -- so cartItems = [] means a completely fresh array each time.
+// The "mutable default shared across calls" bug from Python does NOT happen here.
+// But if you create an array yourself outside the function and give it as the
+// default, then all calls will share that same array -- that's the real bug.
+// Common bug: pushing into a shared default array, causing old data to accumulate.
 
 // ---- CODE ----
 // SAFE -> fresh array on every call
@@ -57,6 +57,6 @@ console.log("Final defaultRunCount:", defaultRunCount);
 // orderId: 500 | default expression ran 2 time(s)
 // Final defaultRunCount: 2
 
-// ---- UTTOR (short answer) ----
-// Default expression protibar call e notun kore chole, tai [] mane fresh array.
-// Baire declare kora array default hisebe dile sob call seta share kore -- setai bug.
+// ---- ANSWER ----
+// The default expression runs fresh on every call, so [] means a fresh array each time.
+// If an array declared outside is used as the default, all calls share it -- that's the bug.

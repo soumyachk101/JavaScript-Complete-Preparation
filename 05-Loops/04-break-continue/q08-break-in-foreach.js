@@ -5,36 +5,36 @@
 // ---- QUESTION ----
 // Can you use `break` inside `forEach`? If not, what should you use?
 
-// ---- BEKKHA (Bangla) ----
-// forEach-e break dile SyntaxError — karon body-ta ekta callback function,
-// loop noy. forEach puro array ghurbei.
-// Bikolpo:
-//   - for...of  -> break cholé
-//   - some()    -> true return korle theme jay
-//   - find()    -> prothom match peye theme jay
+// ---- EXPLANATION ----
+// Using break inside forEach causes a SyntaxError — because the body is a
+// callback function, not a loop. forEach will always iterate the whole array.
+// Alternatives:
+//   - for...of  -> break works
+//   - some()    -> stops when it returns true
+//   - find()    -> stops when it finds the first match
 
 // ---- CODE ----
 const numberList = [1, 2, 3, 4, 5];
 let visitedCount = 0;
 
-// forEach — thamano jay na
+// forEach — cannot be stopped
 numberList.forEach(function (currentNumber) {
   visitedCount++;
-  if (currentNumber === 3) return;    // sudhu ei callback theke bere ashe
+  if (currentNumber === 3) return;    // only exits this callback
 });
-console.log("forEach koyta element dekhlo:", visitedCount);
+console.log("elements forEach visited:", visitedCount);
 
-// for...of — thamano jay
+// for...of — can be stopped
 visitedCount = 0;
 for (const currentNumber of numberList) {
   visitedCount++;
   if (currentNumber === 3) break;
 }
-console.log("for...of koyta element dekhlo:", visitedCount);
+console.log("elements for...of visited:", visitedCount);
 
 // ---- OUTPUT ----
-// forEach koyta element dekhlo: 5
-// for...of koyta element dekhlo: 3
+// elements forEach visited: 5
+// elements for...of visited: 3
 
-// ---- UTTOR (short answer) ----
-// forEach-e break cholé na. for...of, some(), ba find() use koro.
+// ---- ANSWER ----
+// break doesn't work in forEach. Use for...of, some(), or find() instead.

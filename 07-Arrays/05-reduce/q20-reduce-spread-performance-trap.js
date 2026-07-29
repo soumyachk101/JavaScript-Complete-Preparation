@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why is spreading the accumulator ({ ...accumulator }) inside reduce() a performance trap?
 
-// ---- BEKKHA (Bangla) ----
-// { ...acc } protibar puro object COPY kore - n ta step-e n ta copy, mane O(n^2).
-// 10 ta item-e bojha jay na, kintu 10,000 item-e page freeze hoye jabe.
-// Accumulator ta reduce()-er nijer jinis, bair theke keu dekhe na - tai mutate kora safe.
-// Sothik: acc[key] = value; return acc;
+// ---- EXPLANATION ----
+// { ...acc } copies the WHOLE object on every step - n copies over n steps, meaning O(n^2).
+// You won't notice it with 10 items, but with 10,000 items the page will freeze.
+// The accumulator belongs to reduce() itself, no one outside sees it - so mutating it is safe.
+// Correct approach: acc[key] = value; return acc;
 
 // ---- CODE ----
 const wordList = ["ek", "dui", "ek", "tin", "dui", "ek"];
@@ -29,14 +29,14 @@ const fastResult = wordList.reduce(function (countMap, currentWord) {
 
 console.log("slowResult ->", slowResult);
 console.log("fastResult ->", fastResult);
-console.log("spread-e koto key copy holo ->", spreadCopyCount);
-console.log("mutate-e koto write holo ->", mutateWriteCount);
+console.log("how many keys got copied with spread ->", spreadCopyCount);
+console.log("how many writes with mutation ->", mutateWriteCount);
 
 // ---- OUTPUT ----
 // slowResult -> { ek: 3, dui: 2, tin: 1 }
 // fastResult -> { ek: 3, dui: 2, tin: 1 }
-// spread-e koto key copy holo -> 11
-// mutate-e koto write holo -> 6
+// how many keys got copied with spread -> 11
+// how many writes with mutation -> 6
 
-// ---- UTTOR (short answer) ----
-// Spread protibar puro object copy kore (O(n^2)); accumulator mutate kora-i sothik.
+// ---- ANSWER ----
+// Spread copies the whole object every time (O(n^2)); mutating the accumulator is the correct approach.

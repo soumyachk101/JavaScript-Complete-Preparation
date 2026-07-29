@@ -6,15 +6,15 @@
 // When you pass a primitive to a function and reassign the parameter inside,
 // does the caller's variable change?
 
-// ---- BEKKHA (Bangla) ----
-// Primitive (number, string, boolean, null, undefined, symbol, bigint) always
-// pass-by-VALUE -- function ekta COPY pay.
-// Tai parameter ke bhitore reassign korle shudhu local copy bodlay, baire er
-// original variable ekdom age er motoi thake.
-// Common bug: mone kora function er bhitore counter++ korle baire er counter
-// barbe -- barbe na. Function theke notun value RETURN kore baire assign korte hobe.
-// Ei rule object er khetreo prozojjo -- parameter reassign korle caller er
-// variable bodlay na (dekho Q21 ar Q22).
+// ---- EXPLANATION ----
+// Primitives (number, string, boolean, null, undefined, symbol, bigint) are
+// always passed by VALUE -- the function gets a COPY.
+// So reassigning the parameter inside only changes the local copy; the
+// original variable outside stays exactly the same.
+// Common bug: assuming counter++ inside a function increases the outer counter
+// -- it doesn't. You must RETURN the new value from the function and assign it outside.
+// This rule also applies to objects -- reassigning the parameter doesn't
+// change the caller's variable (see Q21 and Q22).
 
 // ---- CODE ----
 let totalScore = 100;
@@ -65,6 +65,6 @@ console.log("after replaceCart -> cartItems:", cartItems, "(unchanged)");
 //   inside -> itemList: [ 'Pen', 'Bag' ]
 // after replaceCart -> cartItems: [ 'Book' ] (unchanged)
 
-// ---- UTTOR (short answer) ----
-// Primitive copy hisebe jay, tai parameter reassign korle caller er variable bodlay na.
-// Notun value chaile function theke return kore baire assign koro.
+// ---- ANSWER ----
+// A primitive is passed as a copy, so reassigning the parameter doesn't change the caller's variable.
+// To get a new value, return it from the function and assign it outside.

@@ -5,32 +5,32 @@
 // ---- QUESTION ----
 // What is the `DOMContentLoaded` event and when does it fire?
 
-// ---- BEKKHA (Bangla) ----
-// DOMContentLoaded fire hoy jokhon HTML puro parse hoye DOM tree toiri
-// hoye jay - image/CSS load-er jonno opekkha kore na.
-// Script <head>-e rakhte holeo, ei event-er bhitore code likhle safe.
-// Trap: event already fire hoye gele porer listener ar chole na - tai
-// document.readyState check kora bhalo.
+// ---- EXPLANATION ----
+// DOMContentLoaded fires when HTML is fully parsed and the DOM tree is
+// built - it doesn't wait for images/CSS to load.
+// Even if the script has to be in <head>, writing code inside this event is safe.
+// Trap: if the event already fired, a listener added afterward never runs
+// - so checking document.readyState is a good idea.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
-  console.log("Script chalu holo. readyState:", document.readyState);
+  console.log("Script started. readyState:", document.readyState);
 
   document.addEventListener("DOMContentLoaded", function () {
-    console.log("DOMContentLoaded fire holo!");
+    console.log("DOMContentLoaded fired!");
   });
 
   if (document.readyState !== "loading") {
-    console.log("DOM already ready - tai upor-er listener ar nao chalte pare.");
+    console.log("DOM already ready - so the listener above may not run.");
   }
 }
 
 // ---- OUTPUT ----
-// Console: Script chalu holo. readyState: interactive
-//          DOM already ready - tai upor-er listener ar nao chalte pare.
-// (Script-ta jodi <head>-e thakto, tokhon "DOMContentLoaded fire holo!" dekhte pete.)
+// Console: Script started. readyState: interactive
+//          DOM already ready - so the listener above may not run.
+// (If the script were in <head>, you would see "DOMContentLoaded fired!")
 
-// ---- UTTOR (short answer) ----
-// DOMContentLoaded = HTML parse sesh, DOM ready - image-er jonno wait kore na.
+// ---- ANSWER ----
+// DOMContentLoaded = HTML parsing done, DOM ready - it doesn't wait for images.

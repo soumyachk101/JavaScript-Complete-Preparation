@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What error do you get when you read a let or const variable before its declaration line, and why?
 
-// ---- BEKKHA (Bangla) ----
-// let ar const o hoist hoy, kintu tader value initialize hoy na - tara Temporal Dead Zone (TDZ) te thake.
-// TDZ er bhitor read korle ReferenceError: Cannot access 'name' before initialization ashe.
-// Ei message ta "is not defined" theke alada - mane variable ache kintu ekhono ready noy.
-// Common bug: file er upore ekta function call kore fela, ja niche declare kora const config use kore -> TDZ crash.
-// Eta asole helpful - var er undefined er cheye TDZ error taratari bug dhore dey.
+// ---- EXPLANATION ----
+// let and const are also hoisted, but their values aren't initialized - they stay in the Temporal Dead Zone (TDZ).
+// Reading inside the TDZ gives ReferenceError: Cannot access 'name' before initialization.
+// This message is different from "is not defined" - it means the variable exists but isn't ready yet.
+// Common bug: calling a function at the top of the file that uses a const
+// config declared lower down -> TDZ crash.
+// This is actually helpful - a TDZ error catches bugs faster than var's undefined.
 
 // ---- CODE ----
 try {
@@ -46,6 +47,6 @@ try {
 // after declaration, maxRetryCount -> 3
 // never declared message -> neverDeclaredValue is not defined
 
-// ---- UTTOR (short answer) ----
-// let/const declaration line er age TDZ e thake, tai "Cannot access before initialization" ReferenceError ashe.
-// Kokhono declare i na korle "is not defined" ashe.
+// ---- ANSWER ----
+// Before the declaration line, let/const are in the TDZ, so a "Cannot access before initialization" ReferenceError appears.
+// If never declared at all, "is not defined" appears instead.

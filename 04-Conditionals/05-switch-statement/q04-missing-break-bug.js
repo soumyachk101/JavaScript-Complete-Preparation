@@ -6,16 +6,16 @@
 // What happens when you forget to write `break` at the end of a case? Show the
 // buggy version and the fixed version.
 
-// ---- BEKKHA (Bangla) ----
-// break bhule gele JS porer case-er code-o chaliye dey -> ei ke fallthrough bole.
-// Important: porer case-er value ar check hoy na, sudhu code cholte thake.
-// Beginner-der sobcheye common switch bug ei ta.
-// Fix: proti case-er sesh-e break likho (ba return use koro).
+// ---- EXPLANATION ----
+// Forgetting break makes JS keep running the next case's code too -> this is called fallthrough.
+// Important: the next case's value isn't checked again, its code just keeps running.
+// This is the most common switch bug for beginners.
+// Fix: write break at the end of every case (or use return).
 
 // ---- CODE ----
 const selectedPlan = "basic";
 
-console.log("--- WRONG WAY (break nei) ---");
+console.log("--- WRONG WAY (no break) ---");
 switch (selectedPlan) {
   case "basic":
     console.log("basic plan -> 100 taka");
@@ -25,7 +25,7 @@ switch (selectedPlan) {
     console.log("elite plan -> 900 taka");
 }
 
-console.log("--- RIGHT WAY (break ache) ---");
+console.log("--- RIGHT WAY (has break) ---");
 switch (selectedPlan) {
   case "basic":
     console.log("basic plan -> 100 taka");
@@ -39,8 +39,13 @@ switch (selectedPlan) {
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// --- WRONG WAY (no break) ---
+// basic plan -> 100 taka
+// pro plan -> 300 taka
+// elite plan -> 900 taka
+// --- RIGHT WAY (has break) ---
+// basic plan -> 100 taka
 
-// ---- UTTOR (short answer) ----
-// break na dile match-er por-er sob case-er code-o cholé (fallthrough bug).
-// Proti case-er sesh-e break dile sudhu ekta case cholé.
+// ---- ANSWER ----
+// Without a break, all the following cases' code runs too after a match (fallthrough bug).
+// With a break at the end of each case, only one case runs.

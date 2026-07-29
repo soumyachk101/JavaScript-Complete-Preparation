@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Why do functions created inside a for loop with var all report the same final loop value?
 
-// ---- BEKKHA (Bangla) ----
-// var loop e ekta matro variable toiri hoy pura loop er jonno, protita iteration er jonno alada noy.
-// Loop er bhitor banano shob function oi EKTA variable ke i closure e dhore rakhe.
-// Loop ses hole oi variable er value hoye jay limit (ekhane 3), tai shob function 3 i dekhay.
-// Common bug: button click handler ba callback e index pathanor chesta -> shob handler ses index pay.
-// Mone rakho closure value copy kore na, variable ke reference kore - ei jaygatei bhul hoy.
+// ---- EXPLANATION ----
+// With var in a loop, only one variable is created for the whole loop, not a separate one for each iteration.
+// Every function created inside the loop holds onto that SAME variable via closure.
+// Once the loop ends, that variable's value becomes the limit (3 here), so every function shows 3.
+// Common bug: trying to pass an index to a button click handler or callback ->
+// every handler gets the final index.
+// Remember: closure doesn't copy the value, it references the variable - this is exactly where the mistake happens.
 
 // ---- CODE ----
 const varCallbackList = [];
@@ -46,5 +47,5 @@ console.log("broken printer 1 ->", brokenPrinterList[1]());
 // broken printer 0 -> 3 -> undefined
 // broken printer 1 -> 3 -> undefined
 
-// ---- UTTOR (short answer) ----
-// var loop e ekta i variable thake, shob closure sei ekta ke dhore, tai sobai loop ses er value (3) dekhay.
+// ---- ANSWER ----
+// With var, the loop has just one variable, and all closures hold onto that same one, so all of them show the final loop value (3).

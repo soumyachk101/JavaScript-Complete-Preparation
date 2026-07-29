@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does endsWith() check the tail of a string?
 
-// ---- BEKKHA (Bangla) ----
-// endsWith() string-er sesh ongsho miliye true/false dey.
-// File extension ba suffix validate korar jonno perfect.
-// Trap: ".PNG" ar ".png" alada, tai upload validation-e lowercase kore nao.
-// Middle-e substring thakleo endsWith() false-i dibe -- sesh-e thakte hobe.
+// ---- EXPLANATION ----
+// endsWith() checks the end portion of a string and returns true/false.
+// It's perfect for validating a file extension or suffix.
+// The trap: ".PNG" and ".png" are different, so lowercase things first in
+// upload validation. Even if the substring exists in the middle, endsWith()
+// still gives false — it must be at the very end.
 
 // ---- CODE ----
 const uploadedFile = "holiday-photo.PNG";
@@ -27,5 +28,5 @@ console.log("ends with photo ->", uploadedFile.endsWith("photo"));
 // safe check -> true
 // ends with photo -> false
 
-// ---- UTTOR (short answer) ----
-// endsWith() suffix match kore; case-safe korte age toLowerCase() lagao.
+// ---- ANSWER ----
+// endsWith() matches the suffix; apply toLowerCase() first to make it case-safe.

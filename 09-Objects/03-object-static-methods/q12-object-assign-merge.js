@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // When merging several objects, which source wins for a duplicate key?
 
-// ---- BEKKHA (Bangla) ----
-// Object.assign(target, a, b, c) baa theke dan dike ek ek kore copy kore.
-// Tai same key thakle SESH-er source jite jay - por-er ta age-r take chape dey.
-// Default value + user override pattern-e ei order-tai kaje lage:
+// ---- EXPLANATION ----
+// Object.assign(target, a, b, c) copies from left to right, one at a time.
+// So for a duplicate key, the LAST source wins — a later one overrides an earlier one.
+// This exact order is useful for the "defaults + user override" pattern:
 // Object.assign({}, defaults, userChoices).
 
 // ---- CODE ----
@@ -20,10 +20,11 @@ const finalConfig = Object.assign({}, defaultConfig, teamConfig, userConfig);
 console.log("final =", finalConfig);
 
 const reversedOrder = Object.assign({}, userConfig, defaultConfig);
-console.log("order ulte dile =", reversedOrder);
+console.log("with the order reversed =", reversedOrder);
 
 // ---- OUTPUT ----
-//__AUTO__
+// final = { theme: 'dark', language: 'bn', debug: false }
+// with the order reversed = { theme: 'light', language: 'en', debug: false }
 
-// ---- UTTOR (short answer) ----
-// Baa theke dan copy hoy, tai duplicate key-te sesher source jite jay.
+// ---- ANSWER ----
+// Copying happens left to right, so for a duplicate key, the last source wins.

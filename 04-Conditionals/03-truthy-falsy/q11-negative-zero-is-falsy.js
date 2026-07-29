@@ -6,13 +6,13 @@
 // Are both `0` and `-0` falsy in JavaScript, and how can `-0` be told apart
 // from `0` when `===` says they are equal?
 
-// ---- BEKKHA (Bangla) ----
-// JS-e -0 boleo ekta alada number ache (IEEE 754 floating point-er karone).
-// 0 ar -0 dujon-i falsy, tai if-er bhitore kono fark nei.
-// 0 === -0 -> true, tai normal comparison diye alada kora jay na.
-// Object.is(0, -0) -> false, ei ek-matro shohoj upay alada dekhar.
-// 1 / -0 -> -Infinity, eta diyeo dhora jay.
-// Practical code-e ei fark kom-i lage, kintu interview-e ashe.
+// ---- EXPLANATION ----
+// JS actually has a distinct -0 value (because of IEEE 754 floating point).
+// Both 0 and -0 are falsy, so inside an if there's no difference at all.
+// `0 === -0` -> true, so a normal comparison can't tell them apart.
+// `Object.is(0, -0)` -> false, this is the one easy way to distinguish them.
+// `1 / -0` -> -Infinity, this can also be used to detect it.
+// This difference rarely matters in practical code, but it does come up in interviews.
 
 // ---- CODE ----
 const positiveZero = 0;
@@ -28,7 +28,7 @@ console.log("1 / positiveZero =", 1 / positiveZero);
 console.log("1 / negativeZero =", 1 / negativeZero);
 
 if (!negativeZero) {
-  console.log("-0 falsy -> ! diye true pelam");
+  console.log("-0 is falsy -> got true using !");
 }
 
 // ---- OUTPUT ----
@@ -38,8 +38,8 @@ if (!negativeZero) {
 // Object.is(positiveZero, negativeZero) -> false
 // 1 / positiveZero = Infinity
 // 1 / negativeZero = -Infinity
-// -0 falsy -> ! diye true pelam
+// -0 is falsy -> got true using !
 
-// ---- UTTOR (short answer) ----
-// 0 ar -0 dujon-i falsy ebong === diye soman.
-// Alada korte Object.is(0, -0) (false dey) ba 1 / value use koro.
+// ---- ANSWER ----
+// Both 0 and -0 are falsy and equal using ===.
+// To tell them apart, use Object.is(0, -0) (gives false) or 1 / value.

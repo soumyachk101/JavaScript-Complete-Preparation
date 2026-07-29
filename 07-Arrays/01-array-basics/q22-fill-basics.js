@@ -6,14 +6,14 @@
 // Use fill() to set every element of an array to the same value, and show that
 // fill() changes the original array and also fills holes.
 
-// ---- BEKKHA (Bangla) ----
-// fill(value) array-er shob index-e ek-i value bosiye dey.
-// Eta mutating method - notun array dey na, purano array-tai bodle dey ar
-// sei same array return kore, tai chain kora jay.
-// Boro subidha: fill() hole-o bhorat kore, tai new Array(4).fill(0) ekdom valid
-// pattern - eta diye default value wala array banano jay.
-// Trap: object diye fill korle protita index-e ek-i reference boshe,
-// mane ek jaygay change korle shob jaygay dekha jay.
+// ---- EXPLANATION ----
+// fill(value) sets every index of the array to the same value.
+// It's a mutating method - it doesn't return a new array, it changes the original array and
+// returns that same array, so it can be chained.
+// Big advantage: fill() also fills holes, so new Array(4).fill(0) is a completely valid
+// pattern - it can be used to build an array with default values.
+// Trap: filling with an object puts the same reference at every index,
+// meaning a change in one place shows up everywhere.
 
 // ---- CODE ----
 const attendanceFlags = [true, true, true];
@@ -37,6 +37,6 @@ console.log("shared object trap ->", sharedRows);
 // real keys -> [ '0', '1', '2', '3' ]
 // shared object trap -> [ { totalPrice: 500 }, { totalPrice: 500 }, { totalPrice: 500 } ]
 
-// ---- UTTOR (short answer) ----
-// fill() original array-ke bodlay ar hole-o bhorat kore.
-// Object diye fill korle shob index ek-i reference share kore.
+// ---- ANSWER ----
+// fill() changes the original array and also fills holes.
+// Filling with an object makes all indexes share the same reference.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What makes a function pure, and how can you test that it is pure?
 
-// ---- BEKKHA (Bangla) ----
-// Pure function-er duto niyom: eki input dile sob somoy eki output, ar
-// baire-r kono jinis change kore na.
-// Test kora sohoj - eki argument diye baar baar call koro, result eki thakle pure.
-// Pure function test kora ar cache kora onek sohoj, tai eta preferred.
-// Date.now() ba Math.random() bhitore dhukale function ar pure thake na.
+// ---- EXPLANATION ----
+// A pure function follows two rules: the same input always gives the same output, and
+// it does not change anything outside itself.
+// Testing is easy - call it repeatedly with the same argument, and if the result stays the same, it's pure.
+// Pure functions are much easier to test and cache, which is why they're preferred.
+// Using Date.now() or Math.random() inside a function makes it no longer pure.
 
 // ---- CODE ----
 function calculateAreaOfRectangle(lengthValue, widthValue) {
@@ -29,14 +29,14 @@ const updatedCart = addItemPure(originalCart, "bag");
 
 console.log("original cart ->", originalCart);
 console.log("updated cart ->", updatedCart);
-console.log("original bodlay ni ->", originalCart.length === 2);
+console.log("original unchanged ->", originalCart.length === 2);
 
 // ---- OUTPUT ----
 // call 1 -> 20
 // call 2 -> 20
 // original cart -> [ 'pen', 'book' ]
 // updated cart -> [ 'pen', 'book', 'bag' ]
-// original bodlay ni -> true
+// original unchanged -> true
 
-// ---- UTTOR (short answer) ----
-// Pure function = eki input-e eki output, ar baire kichu change kore na.
+// ---- ANSWER ----
+// Pure function = same input gives same output, and it doesn't change anything outside.

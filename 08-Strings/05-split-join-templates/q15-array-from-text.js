@@ -5,23 +5,26 @@
 // ---- QUESTION ----
 // How does Array.from(text) convert a string into an array?
 
-// ---- BEKKHA (Bangla) ----
-// Array.from() je kono iterable ba array-like jinis theke real array banay.
-// String iterable, tai Array.from(text) spread-er motoi character array dey.
-// Suvidha: eta function call, tai map ba pipeline-e sohoje bosano jay.
-// Result er upore array-r sob method (map, filter, sort) chalate paren.
+// ---- EXPLANATION ----
+// Array.from() builds a real array from any iterable or array-like thing.
+// Strings are iterable, so Array.from(text) gives a character array, just like spread.
+// Advantage: it's a function call, so it fits easily into a pipeline or map.
+// You can run any array method (map, filter, sort) on the result.
 
 // ---- CODE ----
 const languageName = "swift";
 const charactersFromText = Array.from(languageName);
 
-console.log("mul string      :", languageName);
+console.log("original string      :", languageName);
 console.log("Array.from      :", JSON.stringify(charactersFromText));
-console.log("spread-er sathe same?:", JSON.stringify(charactersFromText) === JSON.stringify([...languageName]));
-console.log("sort kore        :", JSON.stringify(Array.from(languageName).sort()));
+console.log("same as spread?:", JSON.stringify(charactersFromText) === JSON.stringify([...languageName]));
+console.log("sorted        :", JSON.stringify(Array.from(languageName).sort()));
 
 // ---- OUTPUT ----
-// placeholder
+// original string      : swift
+// Array.from      : ["s","w","i","f","t"]
+// same as spread?: true
+// sorted        : ["f","i","s","t","w"]
 
-// ---- UTTOR (short answer) ----
-// Array.from(text) string-ke character array kore, spread [...text]-er same result dey.
+// ---- ANSWER ----
+// Array.from(text) turns a string into a character array, giving the same result as spread [...text].

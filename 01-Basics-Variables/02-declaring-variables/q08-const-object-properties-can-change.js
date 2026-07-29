@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // If a const holds an object, why can you still change the object's properties?
 
-// ---- BEKKHA (Bangla) ----
-// const NAAM ar REFERENCE-er jora lock kore, object-er bhitor-ta noy.
-// Variable-e object-er thikana (reference) thake -- sei thikana badlano jabe na,
-// kintu oi thikanay giye bhitorer property badlano purota legal.
-// Ei jaygay-i sob theke beshi confusion hoy: "const mane to change howa uchit na!"
-// -- na, const mane REASSIGN kora jabe na.
+// ---- EXPLANATION ----
+// const locks the pairing of NAME and REFERENCE, not the inside of the
+// object. The variable holds the object's address (reference) -- that
+// address can't be changed, but going to that address and changing the
+// properties inside is completely legal.
+// This is where most confusion happens: "const means nothing should be
+// able to change!" -- no, const means it can't be REASSIGNED.
 
 // ---- CODE ----
 const currentUser = { userName: "Soumya", isLoggedIn: false };
@@ -38,6 +39,6 @@ try {
 // Deleted a property: { userName: 'Soumya', lastLoginCity: 'Kolkata' }
 // But reassigning the whole object threw: TypeError
 
-// ---- UTTOR (short answer) ----
-// const reference-take lock kore, object-er bhitor noy -- tai property
-// badlano jay kintu reassign kora jay na.
+// ---- ANSWER ----
+// const locks the reference, not the inside of the object -- properties
+// can be changed but the object itself can't be reassigned.

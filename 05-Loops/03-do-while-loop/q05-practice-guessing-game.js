@@ -6,10 +6,10 @@
 // Simulate a number guessing game with do-while: keep guessing until the
 // guess matches the secret number, and report how many guesses it took.
 
-// ---- BEKKHA (Bangla) ----
-// Asol game-e prompt() diye user-er input nito. Ekhane sei jaygay ekta
-// fixed list-er guess use kora holo, jate node-e cholé.
-// do-while thik karon prothom guess-ta korte-i hobe.
+// ---- EXPLANATION ----
+// In a real game, prompt() would take user input. Here a fixed list of
+// guesses is used instead, so it runs fine in Node.
+// do-while fits well because the first guess must happen no matter what.
 
 // ---- CODE ----
 const secretNumber = 7;
@@ -24,21 +24,21 @@ do {
   guessCount++;
 
   if (currentGuess < secretNumber) {
-    console.log(currentGuess, "-> aro boro number bhabo");
+    console.log(currentGuess, "-> try a bigger number");
   } else if (currentGuess > secretNumber) {
-    console.log(currentGuess, "-> aro choto number bhabo");
+    console.log(currentGuess, "-> try a smaller number");
   } else {
-    console.log(currentGuess, "-> thik dhorecho!");
+    console.log(currentGuess, "-> correct guess!");
   }
 } while (currentGuess !== secretNumber && guessIndex < guessList.length);
 
-console.log("moot guess laglo:", guessCount);
+console.log("total guesses taken:", guessCount);
 
 // ---- OUTPUT ----
-// 3 -> aro boro number bhabo
-// 9 -> aro choto number bhabo
-// 7 -> thik dhorecho!
-// moot guess laglo: 3
+// 3 -> try a bigger number
+// 9 -> try a smaller number
+// 7 -> correct guess!
+// total guesses taken: 3
 
-// ---- UTTOR (short answer) ----
-// do { guess nao; compare koro } while (mele ni ar guess baki ache);
+// ---- ANSWER ----
+// do { take a guess; compare } while (not matched and guesses remain);

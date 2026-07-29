@@ -6,11 +6,11 @@
 // Write a small menu driven calculator that uses a switch on the operator symbol
 // and also handles divide by zero and unknown operators.
 
-// ---- BEKKHA (Bangla) ----
-// Calculator switch-er classic example: operator symbol-er upor switch.
-// Proti case-e return dile break lagbe na ar code choto thake.
-// Edge case gulo bhulo na -> divide by zero ar unknown operator.
-// Division-e 0 check na korle JS Infinity dey, error dey na.
+// ---- EXPLANATION ----
+// A calculator is a classic switch example: switching on the operator symbol.
+// Using return in each case means no break is needed, keeping the code short.
+// Don't forget the edge cases -> divide by zero and unknown operators.
+// Without checking for 0 in division, JS gives Infinity instead of an error.
 
 // ---- CODE ----
 function calculate(firstNumber, operatorSymbol, secondNumber) {
@@ -23,7 +23,7 @@ function calculate(firstNumber, operatorSymbol, secondNumber) {
       return firstNumber * secondNumber;
     case "/":
       if (secondNumber === 0) {
-        return "error: zero diye bhag kora jay na";
+        return "error: cannot divide by zero";
       }
       return firstNumber / secondNumber;
     case "%":
@@ -48,8 +48,14 @@ for (const [firstNumber, operatorSymbol, secondNumber] of menuInputs) {
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// 12 + 3 = 15
+// 12 - 3 = 9
+// 12 * 3 = 36
+// 12 / 3 = 4
+// 12 / 0 = error: cannot divide by zero
+// 12 % 5 = 2
+// 12 ^ 2 = error: unknown operator ^
 
-// ---- UTTOR (short answer) ----
-// Operator symbol-er upor switch koro ar proti case-e return dao.
-// Divide by zero ar unknown operator alada kore handle korte hobe.
+// ---- ANSWER ----
+// Switch on the operator symbol and return from each case.
+// Handle divide by zero and unknown operators separately.

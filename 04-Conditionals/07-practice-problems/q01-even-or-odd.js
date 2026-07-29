@@ -6,11 +6,11 @@
 // Write a function that takes a number and reports whether it is even or odd,
 // and test it with positive numbers, negative numbers and zero.
 
-// ---- BEKKHA (Bangla) ----
-// Remainder operator % diye 2 diye bhag korle baki koto seta pai.
-// Baki 0 hole even, na hole odd.
-// Trap: negative number-e -7 % 2 hoy -1, 1 noy. Tai === 1 diye check korle bhul.
-// Tai always "=== 0 hole even, na hole odd" ei niyom use koro.
+// ---- EXPLANATION ----
+// The remainder operator % tells you what's left after dividing by 2.
+// If the remainder is 0, it's even, otherwise it's odd.
+// Trap: for a negative number, `-7 % 2` gives -1, not 1. So checking `=== 1` is wrong.
+// Always use the rule "=== 0 means even, otherwise odd".
 
 // ---- CODE ----
 function checkEvenOrOdd(inputNumber) {
@@ -32,6 +32,6 @@ for (const inputNumber of numbersToTest) {
 // number = -4 | remainder = -0 -> even
 // number = -7 | remainder = -1 -> odd
 
-// ---- UTTOR (short answer) ----
-// number % 2 === 0 hole even, na hole odd.
-// Negative-e remainder negative ashe, tai === 1 diye check korio na.
+// ---- ANSWER ----
+// If number % 2 === 0, it's even, otherwise it's odd.
+// A negative number's remainder comes out negative, so don't check with === 1.

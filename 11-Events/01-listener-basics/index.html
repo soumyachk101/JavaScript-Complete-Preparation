@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 01-listener-basics</title>
+<!-- Demo page for 11-Events / 01-listener-basics.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  #captureBox { padding: 20px; background: #eef; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Listener Basics</h1>
+
+<section>
+  <h2>Buttons</h2>
+  <button id="actionButton">Action</button>
+  <button id="saveButton">Save</button>
+  <button id="propertyButton">Property</button>
+  <button id="removeMeButton">Remove me</button>
+  <button id="anonButton">Anon</button>
+  <button id="onceButton">Run once</button>
+  <button id="dupButton">Duplicate</button>
+  <button id="scopeButton">Scope</button>
+  <button id="lateButton">Late</button>
+  <button id="recapButton">Recap</button>
+  <button id="inlineButton" onclick="console.log('inline onclick attribute fired');">Inline onclick</button>
+</section>
+
+<section>
+  <h2>Capture demo</h2>
+  <div id="captureBox">
+    capture box
+    <button id="captureChild">Capture child</button>
+  </div>
+</section>
+
+<section id="menuBar">
+  <h2>Menu</h2>
+  <button class="menu-button" data-section="home">Home</button>
+  <button class="menu-button" data-section="products">Products</button>
+  <button class="menu-button" data-section="contact">Contact</button>
+</section>
+
+<section>
+  <h2>Greetings</h2>
+  <button class="greet-button" data-name="Ada">Greet Ada</button>
+  <button class="greet-button" data-name="Grace">Greet Grace</button>
+</section>
+
+<section>
+  <h2>Counter</h2>
+  <button id="counterButton">Count me</button>
+  <span id="counterValue">0</span>
+</section>
+
+<section>
+  <h2>Dynamic list</h2>
+  <div id="dynamicList">
+    <button class="dynamic-item">Existing item</button>
+  </div>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-addeventlistener-basics.js"></script>
+</body>
+</html>

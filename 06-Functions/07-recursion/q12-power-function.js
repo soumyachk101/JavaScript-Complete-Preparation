@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write a recursive power function that computes baseNumber raised to exponentNumber.
 
-// ---- BEKKHA (Bangla) ----
-// Rule: power(base, exp) = base * power(base, exp - 1), ar power(base, 0) = 1.
-// Base case 0 hote hobe, karon jekono sonkhar 0 power holo 1.
-// Fast version e exp even hole power(base, exp/2) er square nile call onek kome jay.
-// WHY: eta dekhay ekei problem er alada alada recursive breakdown thakte pare.
-// Common bug: base case `exp === 1` rakha -> exp = 0 dile infinite recursion.
+// ---- EXPLANATION ----
+// Rule: power(base, exp) = base * power(base, exp - 1), and power(base, 0) = 1.
+// The base case must be 0, because any number raised to the power 0 is 1.
+// In the fast version, if exp is even, squaring power(base, exp/2) reduces the number of calls a lot.
+// WHY: this shows the same problem can have different recursive breakdowns.
+// Common bug: keeping the base case as `exp === 1` -> passing exp = 0 causes infinite recursion.
 
 // ---- CODE ----
 function powerOf(baseNumber, exponentNumber) {
@@ -46,6 +46,6 @@ console.log("fastPowerOf used only " + fastCallCount + " calls instead of 17");
 // fastPowerOf(2, 16) = 65536
 // fastPowerOf used only 6 calls instead of 17
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // power(base, exp) = base * power(base, exp-1), base case exp === 0 -> 1.
-// Even exponent half kore korle call sonkha log(n) hoye jay.
+// Halving even exponents brings the call count down to log(n).

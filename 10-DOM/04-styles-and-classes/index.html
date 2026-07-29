@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Demo page for 10-DOM / 04-styles-and-classes.
+     Point the <script src> below at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DOM - Styles and Classes</title>
+  <style>
+    :root {
+      --accent-color: #0b5fff;
+    }
+
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 20px;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+
+    .box {
+      border: 1px solid #cccccc;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    /* q03, q04, q15 read these from the stylesheet, NOT from an inline style. */
+    .card {
+      color: rgb(20, 20, 90);
+      background-color: rgb(240, 244, 255);
+      font-size: 18px;
+    }
+
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .rounded {
+      border-radius: 12px;
+    }
+
+    .shadow {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .theme-light {
+      background-color: #ffffff;
+      color: #222222;
+    }
+
+    .theme-dark {
+      background-color: #222222;
+      color: #f5f5f5;
+    }
+
+    .accent-border {
+      border: 4px solid var(--accent-color);
+    }
+
+    /* q05: a percentage width and an em font-size, so getComputedStyle can
+       show them resolved to px, and a named colour resolved to rgb(). */
+    #resolvedBox {
+      width: 50%;
+      font-size: 1.5em;
+      color: red;
+    }
+
+    /* q17: a custom property scoped to a single element. */
+    #variableBox {
+      --panel-gap: 24px;
+      padding: var(--panel-gap);
+      border-left: 6px solid var(--accent-color);
+    }
+
+    /* q19: the transition lives here, JavaScript only adds the class. */
+    .fade-target {
+      opacity: 0.15;
+      transform: translateY(12px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .fade-in {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    /* q21: a bar whose width is a runtime number, so it belongs inline. */
+    .progress-track {
+      background-color: #eeeeee;
+      height: 18px;
+    }
+
+    .progress-bar {
+      background-color: var(--accent-color);
+      height: 18px;
+      width: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Styles and Classes</h1>
+
+  <div class="box" id="styleBox">q01 - a plain box for inline style basics.</div>
+  <div class="box" id="camelCaseBox">q02 - camelCase property names.</div>
+  <div class="box card" id="stylesheetBox">q03 - my colour comes from the stylesheet.</div>
+  <div class="box card" id="computedBox">q04 - getComputedStyle reads me.</div>
+  <div class="box" id="resolvedBox">q05 - percentages and em resolved to px.</div>
+  <div class="box" id="assignBox">q06 - Object.assign on the style object.</div>
+  <div class="box" id="cssTextBox" style="border: 3px solid green;">q07 - I already have an inline style.</div>
+  <div class="box" id="propertyBox">q08 - setProperty and removeProperty.</div>
+
+  <div class="box" id="addClassBox">q09 - classList.add.</div>
+  <div class="box card highlight" id="removeClassBox">q10 - classList.remove.</div>
+  <div class="box" id="toggleBox">q11 - classList.toggle.</div>
+  <div class="box" id="forceToggleBox">q12 - toggle with the force flag.</div>
+  <div class="box highlight" id="containsBox">q13 - classList.contains.</div>
+  <div class="box theme-light" id="replaceBox">q14 - classList.replace.</div>
+  <div class="box card highlight" id="classNameBox">q15 - className vs classList.</div>
+  <div class="box" id="multiClassBox">q16 - adding several classes at once.</div>
+
+  <div class="box" id="variableBox">q17 - I own a --panel-gap variable.</div>
+  <div class="box accent-border" id="setVariableBox">q18 - my border follows --accent-color.</div>
+  <div class="box fade-target" id="fadeBox">q19 - I fade in when a class is added.</div>
+
+  <div class="box" id="displayNoneBox">q20 - display: none.</div>
+  <div class="box" id="visibilityBox">q20 - visibility: hidden.</div>
+  <div class="box" id="hiddenAttributeBox">q20 - the hidden attribute.</div>
+
+  <div class="box" id="guidanceBox">q21 - style vs class.</div>
+  <div class="progress-track">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="box accent-border theme-light" id="themePanel">
+    q22 - theme panel. Click the button to flip me.
+  </div>
+  <button type="button" id="themeToggleButton">Switch to dark</button>
+
+  <script src="q01-inline-style-basics.js"></script>
+</body>
+</html>

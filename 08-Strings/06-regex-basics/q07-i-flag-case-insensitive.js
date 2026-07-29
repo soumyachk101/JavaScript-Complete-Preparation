@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What does the i flag do, and how does it change matching of upper and lower case text?
 
-// ---- BEKKHA (Bangla) ----
-// Default-e regex case-sensitive - "java" ar "Java" alada.
-// /i flag dile case ignore hoy, tai user je bhabei likhuk match hobe.
-// Search box, command name, email domain - eshob-e /i khub kaje lage.
-// Trap: /i match-er ORIGINAL text-i return kore, lowercase kore dey na.
-// Flag combine kora jay: /gi mane global + case-insensitive.
+// ---- EXPLANATION ----
+// By default, regex is case-sensitive — "java" and "Java" are different.
+// With the /i flag, case is ignored, so it matches regardless of how the
+// user typed it. This is very useful for search boxes, command names, and email domains.
+// Trap: /i returns the ORIGINAL matched text as-is — it doesn't lowercase it.
+// Flags can be combined: /gi means global + case-insensitive.
 
 // ---- CODE ----
 const nameText = "Soumya loves JavaScript and javascript";
@@ -22,7 +22,11 @@ console.log("all with /gi ->", JSON.stringify(nameText.match(/javascript/gi)));
 console.log("words starting with s ->", JSON.stringify(nameText.match(/\bs\w+/gi)));
 
 // ---- OUTPUT ----
-// placeholder
+// strict /javascript/  -> true
+// with i /javascript/i -> true
+// matched text kept as-is -> JavaScript
+// all with /gi -> ["JavaScript","javascript"]
+// words starting with s -> ["Soumya"]
 
-// ---- UTTOR (short answer) ----
-// i flag case ignore kore, kintu match-e original casing-i thake.
+// ---- ANSWER ----
+// The i flag ignores case, but the matched text keeps its original casing.

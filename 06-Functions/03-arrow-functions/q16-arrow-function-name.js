@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does an arrow function get a value for its `name` property, since arrow functions are always anonymous?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function nijei anonymous -- tar kono name syntax nei.
-// Kintu jokhon take ekta variable ba property te assign kora hoy, JS engine oi name ta bosiye dey.
-// Ei feature ke bole "named evaluation" -- ta shudhu direct assignment er khetre kaj kore.
-// Common bug: shorasori callback hishebe pathale name khali string ("") thake,
-// fole stack trace e "anonymous" dekhay ar debug kora kothin hoye jay.
+// ---- EXPLANATION ----
+// An arrow function is itself anonymous -- it has no name syntax of its own.
+// But when it's assigned to a variable or property, the JS engine assigns that name to it.
+// This feature is called "named evaluation" -- it only works for direct assignment.
+// Common bug: passing it directly as a callback leaves the name as an empty
+// string (""), so the stack trace shows "anonymous" and debugging becomes harder.
 
 // ---- CODE ----
 const formatLabel = (labelText) => labelText.trim();
@@ -34,6 +34,6 @@ runAndReportName((oneValue) => oneValue);
 // name seen inside caller: "formatLabel"
 // name seen inside caller: ""
 
-// ---- UTTOR (short answer) ----
-// Arrow function anonymous, kintu variable/property te assign korle sei name peye jay.
-// Shorasori inline pathale name khali thake, debug e onubidha hoy.
+// ---- ANSWER ----
+// An arrow function is anonymous, but assigning it to a variable/property gives it that name.
+// Passed inline directly, the name stays empty, causing debugging trouble.

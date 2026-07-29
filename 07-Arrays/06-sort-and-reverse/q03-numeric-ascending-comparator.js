@@ -6,12 +6,12 @@
 // How do you sort an array of numbers in ascending (small to large) order
 // using a comparator function?
 
-// ---- BEKKHA (Bangla) ----
-// Ascending-er jonno comparator likho: (firstNumber - secondNumber).
-// firstNumber chhoto hole result negative -> firstNumber age boshe.
-// firstNumber boro hole result positive -> firstNumber pore boshe.
-// Subtraction trick ta kaj kore karon sort() sudhu sign-ta dekhe, value noy.
-// Mone rakho: negative floating point value-o cholbe, sudhu sign matter kore.
+// ---- EXPLANATION ----
+// For ascending order, write the comparator: (firstNumber - secondNumber).
+// If firstNumber is smaller, the result is negative -> firstNumber goes first.
+// If firstNumber is larger, the result is positive -> firstNumber goes later.
+// The subtraction trick works because sort() only looks at the sign, not the value.
+// Remember: negative floating point values work fine too, only the sign matters.
 
 // ---- CODE ----
 const examScores = [72, 5, 100, 5.5, -12, 40];
@@ -30,8 +30,12 @@ console.log("Step 4 - smallest ->", ascendingScores[0]);
 console.log("Step 5 - largest ->", ascendingScores[ascendingScores.length - 1]);
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - original examScores -> [ 72, 5, 100, 5.5, -12, 40 ]
+// Step 2 - ascending -> [ -12, 5, 5.5, 40, 72, 100 ]
+// Step 3 - same thing with arrow function -> [ -12, 5, 5.5, 40, 72, 100 ]
+// Step 4 - smallest -> -12
+// Step 5 - largest -> 100
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // Ascending sort = list.sort((firstNumber, secondNumber) => firstNumber - secondNumber).
-// sort() sudhu return value-r sign dekhe, tai subtraction-i jothesto.
+// sort() only looks at the sign of the return value, so subtraction alone is enough.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How can bind be used to pre-fill some arguments of a function (partial application)?
 
-// ---- BEKKHA (Bangla) ----
-// bind-er prothom argument this, kintu tar pore je argument dao segulo
-// permanently samne boshe jay. Ei technique-ke partial application bole.
-// Jekhane this lagey na sekhane prothom argument null dewa hoy. Ekhane theke
-// specialised function banano jay, jemon withGstEighteen.
+// ---- EXPLANATION ----
+// bind's first argument is this, but any arguments given after it get
+// permanently locked in place. This technique is called partial application.
+// Where this isn't needed, null is given as the first argument.
+// This lets you create specialized functions, like withGstEighteen.
 
 // ---- CODE ----
 function calculatePriceWithTax(taxRate, basePrice) {
@@ -26,5 +26,5 @@ console.log("500 taka + 5% GST ->", withGstFive(500));
 // 500 taka + 18% GST -> 590
 // 500 taka + 5% GST -> 525
 
-// ---- UTTOR (short answer) ----
-// bind(null, arg) diye argument age theke fix kore choto specialised function banano jay.
+// ---- ANSWER ----
+// bind(null, arg) locks an argument in ahead of time, creating a small specialized function.

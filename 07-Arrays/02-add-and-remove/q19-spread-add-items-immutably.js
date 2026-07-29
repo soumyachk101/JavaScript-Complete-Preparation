@@ -6,12 +6,12 @@
 // Add an item to the end, to the front, and into the middle of a list using the
 // spread operator only, so the original array is never mutated.
 
-// ---- BEKKHA (Bangla) ----
-// Spread (...) purano array-er sob item ekta notun array-e chhoriye dey.
-// [...list, item] = sesh-e add, [item, ...list] = samne add - kono mutation nei.
-// Majhkhane dhokate slice diye du bhag kore majhe item boshiye dite hoy.
-// React state ba Redux-e mutation nishiddho, tai ei pattern-i standard.
-// Trap: eta shallow, bhitorer object gulo ekhono share hoy, ar boro array-e ektu slow.
+// ---- EXPLANATION ----
+// Spread (...) spreads all the items of an existing array into a new array.
+// [...list, item] = add at the end, [item, ...list] = add at the front - no mutation at all.
+// To insert in the middle, use slice to split it into two parts and place the item in between.
+// In React state or Redux, mutation is forbidden, so this pattern is the standard.
+// Trap: this is shallow, the inner objects are still shared, and it can be a bit slower on large arrays.
 
 // ---- CODE ----
 const baseSkillList = ["html", "css", "js"];
@@ -39,6 +39,6 @@ console.log("New array is a different object? ->", baseSkillList !== appendedSki
 // Original untouched? -> true
 // New array is a different object? -> true
 
-// ---- UTTOR (short answer) ----
-// Spread diye [...list, item] ba [item, ...list] likhle original array ekdom safe thake.
-// Majhe dhokate slice diye du tukro kore majhkhane item boshate hoy.
+// ---- ANSWER ----
+// Writing [...list, item] or [item, ...list] with spread keeps the original array completely safe.
+// To insert in the middle, split with slice into two parts and place the item in between.

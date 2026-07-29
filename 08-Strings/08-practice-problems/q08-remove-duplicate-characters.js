@@ -6,12 +6,12 @@
 // Write a function that removes duplicate characters from a string, keeping
 // only the first occurrence of each character in its original order.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta result string rakho, tarpor loop-e protita character-er jonno dekho
-// result-e already ache kina includes() diye. Na thakle add koro.
-// Ei bhabe original order thik thake.
-// Trap: age sort kore duplicate sarale order noshto hoye jay - question-e
-// order rakhte bola hoyeche.
+// ---- EXPLANATION ----
+// Keep a result string, then for each character in a loop, check whether
+// it's already in the result using includes(). If not, add it.
+// This way, the original order is preserved.
+// Trap: sorting first and then removing duplicates would destroy the
+// order — the question asks to preserve it.
 
 // ---- CODE ----
 function removeDuplicateCharacters(inputText) {
@@ -31,8 +31,10 @@ console.log("Test 3 (hello world):", removeDuplicateCharacters("hello world"));
 console.log("Test 4 (abcd):", removeDuplicateCharacters("abcd"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (programming): progamin
+// Test 2 (aabbcc): abc
+// Test 3 (hello world): helo wrd
+// Test 4 (abcd): abcd
 
-// ---- UTTOR (short answer) ----
-// Result string-e character add koro shudhu jodi age theke na thake -
-// tahole order-o thik thake, duplicate-o baad jay.
+// ---- ANSWER ----
+// Add a character to the result only if it's not already there — this keeps order and drops duplicates.

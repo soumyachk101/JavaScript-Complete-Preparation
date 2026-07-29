@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // When do you need findIndex instead of indexOf?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf ekta VALUE khoje ar === diye compare kore, tai object-er bhitore
-// dekhte pare na. findIndex ekta CONDITION khoje, tai object array-te
-// perfect. Dutoi na pele -1 dey — ei -1 check korte bhulo na, karon
-// list[-1] undefined hoye chup-chap bug banabe.
+// ---- EXPLANATION ----
+// indexOf looks for a VALUE and compares with ===, so it can't look inside
+// objects. findIndex looks for a CONDITION, making it perfect for arrays of
+// objects. Both give -1 if nothing is found — don't forget to check for -1,
+// because list[-1] silently gives undefined and creates a bug.
 
 // ---- CODE ----
 const taskList = [
@@ -20,23 +20,23 @@ const taskList = [
 const doneTaskIndex = taskList.findIndex((currentTask) => currentTask.isDone);
 const missingIndex = taskList.findIndex((currentTask) => currentTask.taskTitle === "deploy");
 
-console.log("Done task-er index:", doneTaskIndex);
-console.log("Na paoya gele:", missingIndex);
+console.log("index of done task:", doneTaskIndex);
+console.log("when not found:", missingIndex);
 
 const colorList = ["red", "green", "blue"];
 console.log("indexOf('blue'):", colorList.indexOf("blue"));
 console.log("indexOf('pink'):", colorList.indexOf("pink"));
 
 if (missingIndex === -1) {
-  console.log("-1 check korlam, tai bug hoyni");
+  console.log("checked for -1, so no bug happened");
 }
 
 // ---- OUTPUT ----
-// Done task-er index: 1
-// Na paoya gele: -1
+// index of done task: 1
+// when not found: -1
 // indexOf('blue'): 2
 // indexOf('pink'): -1
-// -1 check korlam, tai bug hoyni
+// checked for -1, so no bug happened
 
-// ---- UTTOR (short answer) ----
-// Value khujte indexOf, condition khujte findIndex. Dutoi na pele -1.
+// ---- ANSWER ----
+// Use indexOf to find a value, findIndex to find a condition. Both give -1 if not found.

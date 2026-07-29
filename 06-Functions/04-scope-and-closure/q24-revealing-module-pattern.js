@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How does the revealing module pattern use an IIFE and closure to expose only some functions while keeping the rest private?
 
-// ---- BEKKHA (Bangla) ----
-// Revealing module pattern e ekta IIFE chaliye tar bhitorer sob variable/function private rakha hoy.
-// Ses e shudhu jegulo baire dorkar segulo ekta object e "reveal" kore return kora hoy.
-// Baki sob - internal helper, raw data - closure er bhitor lukono thake, tai keu bhul kore change korte pare na.
-// Common bug: private array take direct return kore dewa -> baire theke push/pop kore state noshto kore fela jay.
-// Tai copy (slice) return kora ba shudhu function return kora nirapod.
+// ---- EXPLANATION ----
+// In the revealing module pattern, an IIFE is run and all variables/functions inside it stay private.
+// At the end, only the ones needed outside are "revealed" through an object that's returned.
+// Everything else - internal helpers, raw data - stays hidden inside the closure, so no one can accidentally change it.
+// Common bug: returning a private array directly -> then it can be
+// pushed/popped from outside, corrupting the state.
+// So returning a copy (slice) or only returning functions is safer.
 
 // ---- CODE ----
 const shoppingCartModule = (function () {
@@ -71,5 +72,5 @@ console.log("outside push did not change module ->", shoppingCartModule.getItemC
 // cartItemList exposed? -> true
 // outside push did not change module -> 2
 
-// ---- UTTOR (short answer) ----
-// IIFE er bhitor sob private thake, shudhu return kora function gulo public - eta i revealing module pattern.
+// ---- ANSWER ----
+// Everything stays private inside an IIFE, only the returned functions are public - this is the revealing module pattern.

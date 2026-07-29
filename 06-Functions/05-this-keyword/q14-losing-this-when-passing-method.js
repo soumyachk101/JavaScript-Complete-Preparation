@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens when you store a class method in a variable and call it directly?
 
-// ---- BEKKHA (Bangla) ----
-// Method-ke variable-e rakhle sudhu function-ta copy hoy, object-er sathe connection
-// hariye jay. Call-site-e ar kono dot nei, tai this undefined (class strict mode).
-// Ei bug-ta khub common jokhon method-ke callback hishebe pass kora hoy.
-// Solution: bind kora ba arrow diye wrap kora.
+// ---- EXPLANATION ----
+// Storing a method in a variable only copies the function, losing its connection to the object.
+// At the call site there's no dot anymore, so this is undefined (class strict mode).
+// This bug is very common when passing a method as a callback.
+// Solution: bind it, or wrap it with an arrow.
 
 // ---- CODE ----
 class UserProfile {
@@ -29,12 +29,12 @@ const detachedShowName = soumyaProfile.showName;
 try {
   detachedShowName();
 } catch (caughtError) {
-  console.log("error dhora porlo ->", caughtError.message);
+  console.log("error caught ->", caughtError.message);
 }
 
 // ---- OUTPUT ----
 // this.userName = Soumya
-// error dhora porlo -> Cannot read properties of undefined (reading 'userName')
+// error caught -> Cannot read properties of undefined (reading 'userName')
 
-// ---- UTTOR (short answer) ----
-// Method detach korle object-er link chhute jay, this undefined hoye jay.
+// ---- ANSWER ----
+// Detaching a method breaks the link with the object, so this becomes undefined.

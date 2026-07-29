@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // Loop over an array using while instead of for.
 
-// ---- BEKKHA (Bangla) ----
-// index variable baire banate hobe, ar bhitore index++ korte hobe.
-// Kaj eki, kintu for-e sob ek line-e thake bole array-r jonno for beshi
-// bhalo — bhul kom hoy.
+// ---- EXPLANATION ----
+// The index variable must be created outside, and index++ must be done inside.
+// The result is the same, but since for keeps everything in one line, it's
+// generally preferred for arrays — fewer mistakes.
 
 // ---- CODE ----
 const cityList = ["Kolkata", "Delhi", "Mumbai"];
@@ -24,5 +24,5 @@ while (index < cityList.length) {
 // 1 -> Delhi
 // 2 -> Mumbai
 
-// ---- UTTOR (short answer) ----
-// let index = 0 baire, while (index < arr.length) { ...; index++ }.
+// ---- ANSWER ----
+// let index = 0 outside, while (index < arr.length) { ...; index++ }.

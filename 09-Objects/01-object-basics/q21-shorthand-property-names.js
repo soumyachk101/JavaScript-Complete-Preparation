@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What is object shorthand property syntax and when can you use it?
 
-// ---- BEKKHA (Bangla) ----
-// Jodi key-r naam ar variable-er naam ek-i hoy, tahole {name: name} na likhe
-// sudhu {name} likhle-i hoy. ES6-er shorthand.
-// Eta sudhu tokhon-i cholbe jokhon duito naam hubohu ek. Alada hole purono style lagbe.
-// Function theke object return korar somoy ei syntax code onek chhoto kore.
+// ---- EXPLANATION ----
+// If the key's name and the variable's name are identical, you can write
+// {name} instead of {name: name}. This is ES6 shorthand.
+// It only works when the two names are exactly the same. If they differ,
+// you need the older style.
+// When returning an object from a function, this syntax makes the code much shorter.
 
 // ---- CODE ----
 const productName = "Mouse";
@@ -19,12 +20,14 @@ const stockCount = 12;
 const longWay = { productName: productName, productPrice: productPrice };
 const shortWay = { productName, productPrice, stockCount };
 
-console.log("purono style =", longWay);
+console.log("old style =", longWay);
 console.log("shorthand    =", shortWay);
-console.log("mix korao jay =", { productName, discount: 10 });
+console.log("you can mix them too =", { productName, discount: 10 });
 
 // ---- OUTPUT ----
-//__AUTO__
+// old style = { productName: 'Mouse', productPrice: 450 }
+// shorthand    = { productName: 'Mouse', productPrice: 450, stockCount: 12 }
+// you can mix them too = { productName: 'Mouse', discount: 10 }
 
-// ---- UTTOR (short answer) ----
-// Key ar variable naam ek hole {name} likhlei {name: name} hoye jay.
+// ---- ANSWER ----
+// When the key and variable name match, {name} becomes shorthand for {name: name}.

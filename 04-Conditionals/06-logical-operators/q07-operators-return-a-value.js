@@ -6,11 +6,11 @@
 // Do `&&` and `||` always return `true` or `false`? Show what value each
 // operator actually hands back.
 
-// ---- BEKKHA (Bangla) ----
-// JS-e && ar || boolean banay na, tara ekta operand-er value return kore.
-// && : bam pash falsy hole bam pash-er value, na hole dan pash-er value.
-// || : bam pash truthy hole bam pash-er value, na hole dan pash-er value.
-// Tai typeof dekhle string, number, null - je kono type ashte pare.
+// ---- EXPLANATION ----
+// In JS, && and || don't produce a boolean, they return an operand's value.
+// && : if the left side is falsy, its value is returned; otherwise the right side's value.
+// || : if the left side is truthy, its value is returned; otherwise the right side's value.
+// So checking with typeof, you might get a string, number, null - any type at all.
 
 // ---- CODE ----
 console.log("'hello' && 'world' =", "hello" && "world");
@@ -26,12 +26,20 @@ const orResult = 0 || 42;
 console.log("typeof andResult =", typeof andResult);
 console.log("typeof orResult  =", typeof orResult);
 
-// Boolean lagle nije convert koro
+// Convert to a boolean yourself if needed
 console.log("Boolean(0 && 'world') =", Boolean(0 && "world"));
 
 // ---- OUTPUT ----
-// TO_FILL
+// 'hello' && 'world' = world
+// 0 && 'world'       = 0
+// null && 'world'    = null
+// '' || 'fallback'    = fallback
+// 'set' || 'fallback' = set
+// 0 || 42             = 42
+// typeof andResult = string
+// typeof orResult  = number
+// Boolean(0 && 'world') = false
 
-// ---- UTTOR (short answer) ----
-// && ar || boolean noy, operand-er value return kore.
-// Pakka boolean lagle Boolean(...) ba !! use koro.
+// ---- ANSWER ----
+// && and || don't give a boolean, they return an operand's value.
+// Use Boolean(...) or !! to force a real boolean when needed.

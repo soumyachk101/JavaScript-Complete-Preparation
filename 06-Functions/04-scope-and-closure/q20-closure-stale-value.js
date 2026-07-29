@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // When does a closure hold a stale value, and how is capturing a parameter different from capturing an outer variable?
 
-// ---- BEKKHA (Bangla) ----
-// Closure variable ke reference kore, kintu function parameter ta call er somoy ekta COPY nite ney.
-// Tai parameter capture korle pore original change hole o closure purano (stale) value i dekhabe.
-// Ulto dike bairer let variable capture korle closure sob somoy latest value dekhe.
-// Common bug: config value function e pathiye dewa hoyeche age, pore config update holo, kintu callback purano value use kore.
-// Fix: latest chaile variable/object reference capture koro, snapshot chaile parameter copy i thik.
+// ---- EXPLANATION ----
+// A closure references a variable, but a function parameter takes a COPY at call time.
+// So if you capture a parameter, the closure will show the old (stale) value even after the original changes.
+// On the other hand, capturing an outer let variable means the closure always sees the latest value.
+// Common bug: a config value was passed into a function earlier, later the
+// config was updated, but the callback still uses the old value.
+// Fix: capture the variable/object reference if you want the latest value, capturing the parameter as a copy is fine for a snapshot.
 
 // ---- CODE ----
 let productPrice = 100;
@@ -59,6 +60,6 @@ console.log("object theme after mutation ->", readTheme());
 // object theme before -> dark
 // object theme after mutation -> light
 
-// ---- UTTOR (short answer) ----
-// Parameter capture kore closure snapshot rakhe (stale), variable capture korle latest value pay.
-// Object hole reference same thake, tai mutation dekha jay.
+// ---- ANSWER ----
+// Capturing a parameter gives the closure a stale snapshot; capturing the variable itself gets the latest value.
+// For objects, the reference stays the same, so mutations are visible.

@@ -6,28 +6,28 @@
 // How can an `else if` branch become unreachable dead code, and why does
 // JavaScript never warn you about it?
 
-// ---- BEKKHA (Bangla) ----
-// Jodi uporer condition niche-r condition-ke puro cover kore fele, tahole
-// niche-r branch kokhono cholbe na -- oita unreachable dead code.
-// Jemon `total > 100` ager branch-e thakle `total > 200` kokhono match korbe na,
-// karon 200-er beshi sob value already 100-er beshi.
-// JS ei bhul dhore na, run-time-e chup thake; sudhu output bhul ase.
-// Fix: bishesh (specific / boro) condition age, general condition pore.
+// ---- EXPLANATION ----
+// If an earlier condition fully covers a later condition, then the later
+// branch never runs -- that's unreachable dead code.
+// For example, if `total > 100` comes before `total > 200`, the latter never
+// matches, because every value above 200 is already above 100.
+// JS doesn't catch this mistake, it stays silent at runtime; only the output is wrong.
+// Fix: put specific (larger) conditions first, general conditions later.
 
 // ---- CODE ----
 const cartTotal = 500;
 console.log("cartTotal =", cartTotal);
 
-console.log("--- Unreachable branch wala chain ---");
+console.log("--- Chain with an unreachable branch ---");
 if (cartTotal > 100) {
   console.log("Shipping tier: standard (100+)");
 } else if (cartTotal > 200) {
-  console.log("Shipping tier: express (200+) -- ei line kokhono chhapbe na");
+  console.log("Shipping tier: express (200+) -- this line will never print");
 } else {
   console.log("Shipping tier: basic");
 }
 
-console.log("--- Sothik order-e chain ---");
+console.log("--- Chain in the correct order ---");
 if (cartTotal > 200) {
   console.log("Shipping tier: express (200+)");
 } else if (cartTotal > 100) {
@@ -40,19 +40,19 @@ const testValues = [50, 150, 500];
 for (let index = 0; index < testValues.length; index++) {
   const total = testValues[index];
   const reachedExpress = !(total > 100) && total > 200;
-  console.log("total " + total + " -> bhul chain-e express-e pouchay:", reachedExpress);
+  console.log("total " + total + " -> reaches express in the wrong chain:", reachedExpress);
 }
 
 // ---- OUTPUT ----
 // cartTotal = 500
-// --- Unreachable branch wala chain ---
+// --- Chain with an unreachable branch ---
 // Shipping tier: standard (100+)
-// --- Sothik order-e chain ---
+// --- Chain in the correct order ---
 // Shipping tier: express (200+)
-// total 50 -> bhul chain-e express-e pouchay: false
-// total 150 -> bhul chain-e express-e pouchay: false
-// total 500 -> bhul chain-e express-e pouchay: false
+// total 50 -> reaches express in the wrong chain: false
+// total 150 -> reaches express in the wrong chain: false
+// total 500 -> reaches express in the wrong chain: false
 
-// ---- UTTOR (short answer) ----
-// Uporer general condition niche-r specific condition-ke geele oi branch dead hoy.
-// JS warn kore na, tai nijei boro/specific condition age likhte hobe.
+// ---- ANSWER ----
+// If an earlier general condition swallows a later specific condition, that branch is dead.
+// JS doesn't warn about this, so you must write larger/specific conditions first yourself.

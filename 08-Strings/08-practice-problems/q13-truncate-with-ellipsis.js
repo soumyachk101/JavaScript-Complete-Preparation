@@ -6,12 +6,11 @@
 // Write a function that truncates a string to a maximum length and adds
 // "..." at the end, so the final result never exceeds that maximum length.
 
-// ---- BEKKHA (Bangla) ----
-// Age check koro string maxLength theke boro kina. Na hole jemon ache
-// temon return koro.
-// Boro hole slice(0, maxLength - 3) niye "..." jog koro - tin character
-// baad na dile final result maxLength ceriye jabe.
-// Trap: slice(0, maxLength) + "..." likhle length maxLength + 3 hoye jay.
+// ---- EXPLANATION ----
+// First check if the string is longer than maxLength. If not, return it as-is.
+// If it is longer, take slice(0, maxLength - 3) and add "..." — you must
+// drop those three characters first, or the final result would exceed maxLength.
+// Trap: writing slice(0, maxLength) + "..." makes the length maxLength + 3.
 
 // ---- CODE ----
 function truncateText(inputText, maxLength) {
@@ -30,8 +29,10 @@ console.log("Test 2 (limit 100):", truncateText(longHeadline, 100));
 console.log("Test 3 (short text):", truncateText("hello", 10));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (limit 20): JavaScript string...
+// Test 1 length: 20
+// Test 2 (limit 100): JavaScript strings are immutable
+// Test 3 (short text): hello
 
-// ---- UTTOR (short answer) ----
-// slice(0, maxLength - 3) + "..." - tin character age-i chhete dile total
-// length maxLength-er moddhei thake.
+// ---- ANSWER ----
+// slice(0, maxLength - 3) + "..." — dropping those 3 characters first keeps the total length within maxLength.

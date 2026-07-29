@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // Should you cache `array.length` in a variable before the loop?
 
-// ---- BEKKHA (Bangla) ----
-// Modern JS engine eta nije optimize kore, tai speed-er jonno dorkar nei.
-// Kintu ekta jaygay dorkar — jodi loop-er bhitore array-te element ADD koro,
-// tahole length barte thakbe ar loop kokhono thambe na.
+// ---- EXPLANATION ----
+// Modern JS engines already optimize this, so it isn't needed for speed.
+// But there's one place it matters — if you ADD elements to the array inside
+// the loop, the length keeps growing and the loop will never stop.
 
 // ---- CODE ----
 const numberList = [1, 2, 3];
@@ -16,15 +16,15 @@ const numberList = [1, 2, 3];
 // Cached length — safe
 const totalItems = numberList.length;
 for (let index = 0; index < totalItems; index++) {
-  numberList.push(numberList[index] * 10);   // array barche
+  numberList.push(numberList[index] * 10);   // array is growing
 }
 
-console.log("Cached length diye:", numberList);
-console.log("Loop thik moto thamlo, length:", numberList.length);
+console.log("Using cached length:", numberList);
+console.log("Loop stopped correctly, length:", numberList.length);
 
 // ---- OUTPUT ----
-// Cached length diye: [ 1, 2, 3, 10, 20, 30 ]
-// Loop thik moto thamlo, length: 6
+// Using cached length: [ 1, 2, 3, 10, 20, 30 ]
+// Loop stopped correctly, length: 6
 
-// ---- UTTOR (short answer) ----
-// Speed-er jonno dorkar nei, kintu loop-er bhitore array bodlale cache koro.
+// ---- ANSWER ----
+// Not needed for speed, but cache it if you modify the array inside the loop.

@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Give a realistic use case where do-while is the right choice.
 
-// ---- BEKKHA (Bangla) ----
-// Jekhane kaj-ta onto ek bar korte-i hobe, tarpor bojha jabe abar lagbe kina:
-//   - menu dekhano (age to dekhate hobe, tarpor user chose korbe)
-//   - input chaowa (age to chaite hobe)
-//   - retry logic (age to ekbar try korte hobe)
-// Niche retry-r simulation.
+// ---- EXPLANATION ----
+// Cases where the action must happen at least once before you can decide if
+// it needs to happen again:
+//   - showing a menu (it must be shown first, then the user chooses)
+//   - asking for input (you must ask first)
+//   - retry logic (you must try at least once first)
+// Below is a simulation of retry logic.
 
 // ---- CODE ----
 const serverResponses = ["error", "error", "success"];
@@ -21,17 +22,17 @@ let tryCount = 0;
 do {
   currentResponse = serverResponses[responseIndex];
   tryCount++;
-  console.log("try", tryCount, "-> server bollo:", currentResponse);
+  console.log("try", tryCount, "-> server said:", currentResponse);
   responseIndex++;
 } while (currentResponse !== "success" && responseIndex < serverResponses.length);
 
-console.log("moot try:", tryCount);
+console.log("total tries:", tryCount);
 
 // ---- OUTPUT ----
-// try 1 -> server bollo: error
-// try 2 -> server bollo: error
-// try 3 -> server bollo: success
-// moot try: 3
+// try 1 -> server said: error
+// try 2 -> server said: error
+// try 3 -> server said: success
+// total tries: 3
 
-// ---- UTTOR (short answer) ----
-// Onto ek bar korte-i hobe emon kaj-e (menu, input, retry) do-while thik.
+// ---- ANSWER ----
+// For tasks that must run at least once (menu, input, retry), do-while fits well.

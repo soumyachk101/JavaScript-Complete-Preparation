@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How can one method call another method of the same object?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta method-er bhitor theke onno method call korte hole this.otherMethod() likho.
-// Sudhu otherMethod() likhle JS take global scope-e khujbe ar ReferenceError debe.
-// this. lagano mane "ei object-er bhitor theke nao".
-// Ei bhabe boro kaj chhoto chhoto method-e bhag kore rakha jay.
+// ---- EXPLANATION ----
+// To call another method from inside a method, write this.otherMethod().
+// Writing just otherMethod() makes JS look for it in the global scope and
+// throw a ReferenceError.
+// Adding this. means "take it from inside this object".
+// This way, a big task can be broken up into smaller methods.
 
 // ---- CODE ----
 const invoiceBuilder = {
@@ -30,7 +31,9 @@ console.log("tax =", invoiceBuilder.taxAmount());
 console.log("grand total =", invoiceBuilder.grandTotal());
 
 // ---- OUTPUT ----
-//__AUTO__
+// subtotal = 400
+// tax = 40
+// grand total = 440
 
-// ---- UTTOR (short answer) ----
-// Bhitor theke onno method call korte this.methodName() likhte hobe.
+// ---- ANSWER ----
+// To call another method from inside one, write this.methodName().

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is the difference between call, apply and bind?
 
-// ---- BEKKHA (Bangla) ----
-// call ar apply function-ta EKHONI chalay ar result ferot dey. bind kichu-i
-// chalay na, sudhu ekta notun function ferot dey jeta pore chalate hoy.
-// Beginner-ra prai bind() likhe bhabe kaaj hoye gelo - kintu bind-er return
-// value ke call na korle kichu-i hoy na.
+// ---- EXPLANATION ----
+// call and apply run the function RIGHT NOW and return the result. bind
+// doesn't run anything, it just returns a new function to be run later.
+// Beginners often write bind() and think the job is done - but nothing
+// happens unless the return value of bind is called.
 
 // ---- CODE ----
 function calculateTotal(taxRate) {
@@ -22,14 +22,14 @@ console.log("call ->", calculateTotal.call(productItem, 0.1));
 console.log("apply ->", calculateTotal.apply(productItem, [0.1]));
 
 const boundCalculate = calculateTotal.bind(productItem);
-console.log("bind ekhoni chalay na, typeof ->", typeof boundCalculate);
-console.log("bind pore chalale ->", boundCalculate(0.1));
+console.log("bind doesn't run immediately, typeof ->", typeof boundCalculate);
+console.log("bind run later ->", boundCalculate(0.1));
 
 // ---- OUTPUT ----
 // call -> 1100
 // apply -> 1100
-// bind ekhoni chalay na, typeof -> function
-// bind pore chalale -> 1100
+// bind doesn't run immediately, typeof -> function
+// bind run later -> 1100
 
-// ---- UTTOR (short answer) ----
-// call/apply ekhoni chalay, bind pore chalanor jonno notun function dey.
+// ---- ANSWER ----
+// call/apply run immediately, bind gives a new function to run later.

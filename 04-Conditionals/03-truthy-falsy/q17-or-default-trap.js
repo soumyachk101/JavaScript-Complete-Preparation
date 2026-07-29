@@ -6,39 +6,39 @@
 // What is the `||` default-value trap, and why does `const count = input || 10`
 // break when the real input is `0` or an empty string?
 
-// ---- BEKKHA (Bangla) ----
-// a || b mane: a truthy hole a, na hole b.
-// Onek somoy default dite eta likha hoy: const limit = userLimit || 10.
-// Kintu userLimit = 0 hole 0 falsy -> default 10 boshe jay, jeta bhul.
-// Same bug "" (empty string) ar false-er khetreo hoy.
-// Mane || "value nei" ar "value ache kintu falsy" - ei duita alada korte pare na.
-// Ei somossar thik samadhan ?? (nullish coalescing) - porer question-e.
+// ---- EXPLANATION ----
+// `a || b` means: if a is truthy, use a, otherwise use b.
+// It's often used to set a default like this: `const limit = userLimit || 10`.
+// But if userLimit = 0, 0 is falsy -> the default 10 takes over, which is wrong.
+// The same bug happens with "" (empty string) and false.
+// So || can't tell apart "value is missing" from "value exists but is falsy".
+// The correct fix for this is ?? (nullish coalescing) - covered in the next question.
 
 // ---- CODE ----
 const userLimit = 0;
 const limitWithOr = userLimit || 10;
 console.log("userLimit =", userLimit);
-console.log("userLimit || 10 =", limitWithOr, "(BUG: user 0 chaichilo)");
+console.log("userLimit || 10 =", limitWithOr, "(BUG: the user wanted 0)");
 
 const userNickname = "";
 const nicknameWithOr = userNickname || "Guest";
 console.log("userNickname =", JSON.stringify(userNickname));
-console.log('userNickname || "Guest" =', nicknameWithOr, "(BUG: khali naam-o overwrite holo)");
+console.log('userNickname || "Guest" =', nicknameWithOr, "(BUG: the empty name got overwritten too)");
 
 const isSubscribed = false;
-console.log("isSubscribed || true =", isSubscribed || true, "(BUG: false hariye gelo)");
+console.log("isSubscribed || true =", isSubscribed || true, "(BUG: false got lost)");
 
 const missingLimit = undefined;
-console.log("missingLimit || 10 =", (missingLimit || 10), "(ekhane || thik-i kaj korlo)");
+console.log("missingLimit || 10 =", (missingLimit || 10), "(here || worked correctly)");
 
 // ---- OUTPUT ----
 // userLimit = 0
-// userLimit || 10 = 10 (BUG: user 0 chaichilo)
+// userLimit || 10 = 10 (BUG: the user wanted 0)
 // userNickname = ""
-// userNickname || "Guest" = Guest (BUG: khali naam-o overwrite holo)
-// isSubscribed || true = true (BUG: false hariye gelo)
-// missingLimit || 10 = 10 (ekhane || thik-i kaj korlo)
+// userNickname || "Guest" = Guest (BUG: the empty name got overwritten too)
+// isSubscribed || true = true (BUG: false got lost)
+// missingLimit || 10 = 10 (here || worked correctly)
 
-// ---- UTTOR (short answer) ----
-// || sob falsy value-ke "nei" mone kore, tai 0, "" ar false-o default diye replace hoy.
-// Sudhu tokhon-i || use koro jokhon sob falsy value-ke sotti-i "nei" dhorte chao.
+// ---- ANSWER ----
+// || treats every falsy value as "missing", so 0, "" and false get replaced by the default too.
+// Only use || when you genuinely want every falsy value treated as "missing".

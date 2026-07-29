@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you collect a variable number of arguments in an arrow function using rest parameters?
 
-// ---- BEKKHA (Bangla) ----
-// Jehetu arrow function e `arguments` kaj kore na, tar bodole rest parameter `...name` use koro.
-// Rest parameter ekta ASHOL array dey, tai map/filter/reduce shorasori chalano jay.
-// `arguments` chilo array-like object -- tate array method chilo na, convert korte hoto.
-// Common bug: rest param ke majhkhane rakha -- `(...items, taxRate)` SyntaxError,
-// rest param shob shomoy shesh e thakte hobe.
+// ---- EXPLANATION ----
+// Since `arguments` doesn't work in an arrow function, use a rest parameter `...name` instead.
+// A rest parameter gives a REAL array, so map/filter/reduce can be run directly on it.
+// `arguments` was an array-like object -- it had no array methods, conversion was needed.
+// Common bug: putting the rest param in the middle -- `(...items, taxRate)` is
+// a SyntaxError, a rest param must always be last.
 
 // ---- CODE ----
 const sumAllPrices = (...priceList) => priceList.reduce((runningTotal, onePrice) => runningTotal + onePrice, 0);
@@ -30,6 +30,6 @@ console.log("rest gives a real array:", Array.isArray(collectedList), collectedL
 // order description: Soumya ordered 3 items: pen, book, bag
 // rest gives a real array: true [ 1, 2, 3 ]
 
-// ---- UTTOR (short answer) ----
-// Arrow function e `arguments` er bodle rest parameter `...name` use koro.
-// Rest param sotti array dey ar seta shob shomoy parameter list er shesh e boshe.
+// ---- ANSWER ----
+// Use a rest parameter `...name` instead of `arguments` in arrow functions.
+// A rest param gives a real array and must always be placed at the end of the parameter list.

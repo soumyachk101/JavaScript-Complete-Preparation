@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How do you convert a normal function declaration into an equivalent arrow function?
 
-// ---- BEKKHA (Bangla) ----
-// Convert korar niyom: `function name(params) { return X; }` ke
-// `const name = (params) => X;` banao.
-// Step: `function` keyword muche dao, name ke const e rakho, params er por `=>` boshao,
-// ar shudhu ekta return thakle braces + return duitai muche dao.
-// Common bug: arrow function `const` e thake, tai hoisting hoy na --
-// declare korar age call korle ReferenceError khabe.
+// ---- EXPLANATION ----
+// The conversion rule: turn `function name(params) { return X; }` into
+// `const name = (params) => X;`.
+// Steps: remove the `function` keyword, put the name in a const, put `=>`
+// after the params, and if there's only a return, remove both the braces and the return.
+// Common bug: an arrow function lives in a `const`, so it's not hoisted --
+// calling it before it's declared throws a ReferenceError.
 
 // ---- CODE ----
 function calculateAreaNormal(rectWidth, rectHeight) {
@@ -39,6 +39,6 @@ console.log("after declaration:", notDeclaredYet(2));
 // hoisting problem: Cannot access 'notDeclaredYet' before initialization
 // after declaration: 4
 
-// ---- UTTOR (short answer) ----
-// `function` sorao, `=>` boshao, ek line return hole braces baad dao.
-// Mone rakho arrow function hoist hoy na, age declare korte hobe.
+// ---- ANSWER ----
+// Remove `function`, add `=>`, drop the braces if there's a single-line return.
+// Remember: an arrow function isn't hoisted, it must be declared first.

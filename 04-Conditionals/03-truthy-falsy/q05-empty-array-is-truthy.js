@@ -6,12 +6,12 @@
 // Is an empty array `[]` truthy or falsy in JavaScript, and why does
 // `if (cartItems)` fail to detect an empty cart?
 
-// ---- BEKKHA (Bangla) ----
-// [] holo ek-ta object, ar JS-e SOB object truthy.
-// Bhitore item ache ki nei, tate array-r truthiness bodlay na.
-// Tai if (cartItems) khali cart-eo true dey -> classic bug.
-// Khali ki na jante hole cartItems.length dekhte hobe.
-// Mone rakho: falsy list-e array nei, tai array kokhono falsy noy.
+// ---- EXPLANATION ----
+// `[]` is an object, and in JS EVERY object is truthy.
+// Whether it has items inside or not doesn't change the array's truthiness.
+// So `if (cartItems)` gives true even for an empty cart -> a classic bug.
+// To know if it's empty, you need to check `cartItems.length`.
+// Remember: arrays are not in the falsy list, so an array is never falsy.
 
 // ---- CODE ----
 const emptyCart = [];
@@ -21,28 +21,28 @@ console.log("emptyCart =", emptyCart, "-> Boolean =", Boolean(emptyCart));
 console.log("filledCart =", filledCart, "-> Boolean =", Boolean(filledCart));
 
 if (emptyCart) {
-  console.log("Bhul way -> if (emptyCart) true, mone hocche cart-e jinis ache");
+  console.log("Wrong way -> if (emptyCart) is true, looks like the cart has items");
 }
 
 console.log("emptyCart.length =", emptyCart.length, "-> Boolean =", Boolean(emptyCart.length));
 if (emptyCart.length) {
-  console.log("Ei line ashbe na");
+  console.log("This line won't print");
 } else {
-  console.log("Thik way -> emptyCart.length 0, cart khali");
+  console.log("Correct way -> emptyCart.length is 0, the cart is empty");
 }
 
 if (filledCart.length) {
-  console.log("Thik way -> filledCart-e ache", filledCart.length, "ta item");
+  console.log("Correct way -> filledCart has", filledCart.length, "items");
 }
 
 // ---- OUTPUT ----
 // emptyCart = [] -> Boolean = true
 // filledCart = [ 'book', 'pen' ] -> Boolean = true
-// Bhul way -> if (emptyCart) true, mone hocche cart-e jinis ache
+// Wrong way -> if (emptyCart) is true, looks like the cart has items
 // emptyCart.length = 0 -> Boolean = false
-// Thik way -> emptyCart.length 0, cart khali
-// Thik way -> filledCart-e ache 2 ta item
+// Correct way -> emptyCart.length is 0, the cart is empty
+// Correct way -> filledCart has 2 items
 
-// ---- UTTOR (short answer) ----
-// [] truthy, karon array-o ek-ta object ar object mattroi truthy.
-// Khali ki na bujhte array.length check koro, array-take noy.
+// ---- ANSWER ----
+// [] is truthy, because an array is an object too and every object is truthy.
+// To know if it's empty, check array.length, not the array itself.

@@ -6,14 +6,14 @@
 // Use Array.from({ length: 5 }) with and without a map function to generate a
 // filled array, and explain why this works while new Array(5).map() does not.
 
-// ---- BEKKHA (Bangla) ----
-// Array.from() array-like object niteo pare - {length: 5} holo array-like,
-// karon tar length property ache.
-// Array.from ei khetre 0 theke 4 porjonto protita index nije poRe, tai hole thake na -
-// shob index real hoye jay (value undefined thakleo).
-// Second argument-e map function dile sathe sathe value banano jay, jemon serial number.
-// Trap: new Array(5).map(...) kaj kore na karon map hole skip kore - array-ta
-// hole bhora thake, tai purano ta ferot ashe.
+// ---- EXPLANATION ----
+// Array.from() can also take an array-like object - {length: 5} is array-like,
+// because it has a length property.
+// In this case Array.from fills every index from 0 to 4 itself, so there are no holes -
+// every index becomes real (even though the value is undefined).
+// Passing a map function as the second argument lets you generate values right away, like serial numbers.
+// Trap: new Array(5).map(...) doesn't work because map skips holes - the array
+// stays full of holes, so you get the original array back.
 
 // ---- CODE ----
 const undefinedSlots = Array.from({ length: 5 });
@@ -40,6 +40,6 @@ console.log("new Array(5).map ->", brokenAttempt);
 // squareValues -> [ 0, 1, 4, 9, 16 ]
 // new Array(5).map -> [ <5 empty items> ]
 
-// ---- UTTOR (short answer) ----
-// Array.from({length:n}, fn) hole-mukto bhora array banay.
-// new Array(n).map kaj kore na karon map hole skip kore.
+// ---- ANSWER ----
+// Array.from({length:n}, fn) creates a hole-free, fully populated array.
+// new Array(n).map doesn't work because map skips holes.

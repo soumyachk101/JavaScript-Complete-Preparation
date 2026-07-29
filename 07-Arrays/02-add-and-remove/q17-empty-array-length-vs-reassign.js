@@ -6,12 +6,12 @@
 // Empty an array in two ways - by setting length = 0 and by reassigning to a new []
 // - and show how the two behave differently when another variable points to the array.
 
-// ---- BEKKHA (Bangla) ----
-// Array ekta reference type, tai duita variable ek-i array ke point korte pare.
-// list.length = 0 SEI array take-i khali kore, tai jara point korche sobai khali dekhe.
-// list = [] ekdom NOTUN array banay ar sudhu oi variable ta notun ta te point kore.
-// Purano variable ta ekhono age-r bhora array dhore rakhe - eta silent bug er karon.
-// Shared data clear korte hole length = 0 (ba splice(0)) use korte hoy, reassign na.
+// ---- EXPLANATION ----
+// An array is a reference type, so two variables can point to the same array.
+// list.length = 0 empties that SAME array, so everyone pointing to it sees it as empty.
+// list = [] creates a completely NEW array and only points that one variable to the new one.
+// The old variable still holds the old, full array - this is the source of a silent bug.
+// To clear shared data you need length = 0 (or splice(0)), not reassignment.
 
 // ---- CODE ----
 const sharedBasket = ["pen", "book", "bag"];
@@ -49,6 +49,6 @@ console.log("Caller list untouched ->", callerList);
 // Inside function returned -> []
 // Caller list untouched -> [ 'a-item', 'b-item' ]
 
-// ---- UTTOR (short answer) ----
-// length = 0 asol array take khali kore, tai sob reference khali dekhe.
-// = [] sudhu oi variable-ke notun array dey, purano reference bhora-i theke jay.
+// ---- ANSWER ----
+// length = 0 empties the actual array, so every reference sees it as empty.
+// = [] only points that one variable to a new array; the old reference still holds the full array.

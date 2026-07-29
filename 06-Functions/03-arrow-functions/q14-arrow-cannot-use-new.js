@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What happens if you try to use an arrow function as a constructor with the `new` keyword?
 
-// ---- BEKKHA (Bangla) ----
-// `new` kaj korar jonno function er ekta [[Construct]] internal method lagey.
-// Arrow function e seta nei -- tar nijer `this` nei, prototype nei, tai constructor hote pare na.
-// `new ArrowFn()` likhle sathe sathe TypeError: X is not a constructor.
-// Common bug: purono code e `function Person(){}` ke arrow e convert kore fela --
-// tokhon `new Person()` bhenge jay. Object banate hole normal function ba `class` use koro.
+// ---- EXPLANATION ----
+// For `new` to work, a function needs an internal [[Construct]] method.
+// An arrow function doesn't have that -- it has no own `this`, no prototype, so it can't be a constructor.
+// Writing `new ArrowFn()` immediately throws TypeError: X is not a constructor.
+// Common bug: converting old code like `function Person(){}` into an arrow --
+// then `new Person()` breaks. Use a normal function or `class` to create objects.
 
 // ---- CODE ----
 function NormalUser(userName) {
@@ -36,6 +36,6 @@ try {
 // caught error name: TypeError
 // caught error message: ArrowUser is not a constructor
 
-// ---- UTTOR (short answer) ----
-// Arrow function ke `new` diye call kora jay na, TypeError: not a constructor ashe.
-// Object banate hole normal function ba class use koro.
+// ---- ANSWER ----
+// An arrow function cannot be called with `new`, it gives TypeError: not a constructor.
+// Use a normal function or a class to create objects.

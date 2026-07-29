@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why does split("") break an emoji apart while the spread operator keeps it whole?
 
-// ---- BEKKHA (Bangla) ----
-// split("") string-ke code unit dhore kete dey, tai surrogate pair bhenge
-// duita ordha character hoye jay - print korle broken box dekha jay.
-// Spread [...text] string iterator use kore, ar sei iterator code point
-// dhore chole - tai emoji ek tukro thake.
-// Reverse ba shuffle korte gele ei difference-tai bug-er root.
+// ---- EXPLANATION ----
+// split("") cuts the string treating it as code units, so a surrogate pair
+// breaks into two half-characters — printing it shows a broken box.
+// Spread [...text] uses the string's iterator, and that iterator works on
+// code points — so the emoji stays as one piece.
+// This difference is exactly the root of bugs when reversing or shuffling text.
 
 // ---- CODE ----
 const partyText = "Hi\u{1F389}";
@@ -36,6 +36,6 @@ console.log("safe reverse ->", [...partyText].reverse().join(""));
 // spread last piece code point -> 127881
 // safe reverse -> 🎉iH
 
-// ---- UTTOR (short answer) ----
-// split("") code unit dhore kate, tai emoji bhenge jay.
-// [...text] iterator use kore code point dhore kate, emoji ashto thake.
+// ---- ANSWER ----
+// split("") cuts by code unit, so an emoji breaks apart.
+// [...text] uses the iterator based on code points, so the emoji stays whole.

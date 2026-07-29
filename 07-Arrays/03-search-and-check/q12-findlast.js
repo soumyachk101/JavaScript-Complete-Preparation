@@ -6,12 +6,12 @@
 // Use findLast() to get the most recent transaction that was a withdrawal, and
 // compare it with what find() returns on the same array.
 
-// ---- BEKKHA (Bangla) ----
-// findLast() array-ke sesh theke shuru-r dike scan kore ar prothom match-er ELEMENT dey.
-// Na pele undefined dey, thik find()-er moto - index chaile findLastIndex() lagbe.
-// Chronological data-te (log, transaction, history) "sob sesher ta" ber korte eta perfect.
-// Trap: age manush reverse().find() likhto, kintu reverse() original array bodle dey.
-// findLast() original array-ke sposhto vabe unchanged rakhe, tai eta nirapod.
+// ---- EXPLANATION ----
+// findLast() scans the array from the end toward the beginning and returns the first match's ELEMENT.
+// If not found it returns undefined, just like find() - if you need the index, use findLastIndex().
+// For chronological data (logs, transactions, history), this is perfect for finding "the most recent one".
+// Trap: people used to write reverse().find(), but reverse() mutates the original array.
+// findLast() explicitly leaves the original array unchanged, so it's safer.
 
 // ---- CODE ----
 const transactionHistory = [
@@ -52,6 +52,6 @@ console.log("Step 8 - original array untouched, first day:", transactionHistory[
 // Step 7 - but the copy got mutated, first day is now: 5
 // Step 8 - original array untouched, first day: 1
 
-// ---- UTTOR (short answer) ----
-// findLast() sesh theke khoje ar sob sesher matching element dey, na pele undefined.
-// reverse().find()-er moto array mutate kore na, tai eta nirapod ar poriskar.
+// ---- ANSWER ----
+// findLast() searches from the end and gives the last matching element, or undefined if not found.
+// Unlike reverse().find(), it does not mutate the array, so it's safer and cleaner.

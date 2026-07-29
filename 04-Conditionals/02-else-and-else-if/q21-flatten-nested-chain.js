@@ -6,12 +6,12 @@
 // How do you refactor a deeply nested `if / else` tree into a flat
 // `if / else if / else` chain without changing the result?
 
-// ---- BEKKHA (Bangla) ----
-// Deep nesting hoy jokhon prottek else-er bhitore abar notun if bosano hoy.
-// Kintu prottek case jodi mutually exclusive hoy, tahole nesting-er dorkar-i nei.
-// Prottek nested condition-ke ekta && diye jora sorto banie flat chain kora jay.
-// Flat chain-e ekhon prottek branch ek najore bojha jay, brace-o kome jay.
-// Proman: duita version-e SOB input-er jonno output ek ki na loop kore mililam.
+// ---- EXPLANATION ----
+// Deep nesting happens when a new if is placed inside every else.
+// But if each case is mutually exclusive, there's no need for nesting at all.
+// Each nested condition can be combined with && to form a flat chain.
+// In a flat chain, every branch can be understood at a glance, and braces are reduced too.
+// Proof: we loop through both versions with EVERY input to check the outputs match.
 
 // ---- CODE ----
 function ticketPriceNested(passengerAge, isStudent) {
@@ -65,6 +65,6 @@ for (let index = 0; index < cases.length; index++) {
 // age 30, student true -> nested: 120 | flat: 120 | match: true
 // age 70, student false -> nested: 60 | flat: 60 | match: true
 
-// ---- UTTOR (short answer) ----
-// Nested condition gulo && diye jora diye flat if chain-e namie ana jay.
-// Behaviour ek thake, kintu nesting kome ar code onek beshi porar joggo hoy.
+// ---- ANSWER ----
+// Nested conditions can be combined with && and brought down into a flat if chain.
+// The behavior stays the same, but nesting is reduced and the code is much more readable.

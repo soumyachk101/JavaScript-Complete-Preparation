@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does the `default` case do in a switch statement, and when does it run?
 
-// ---- BEKKHA (Bangla) ----
-// default holo switch-er else. Kono case match na korle default cholé.
-// Eta unknown ba bhul input handle korar jonno khub kaje lage.
-// default-eo break dewa bhalo obhyash, jodio sadharoncoto seta sesh-e thake.
-// default na thakle ar match na hole switch chup kore kichhui kore na.
+// ---- EXPLANATION ----
+// default is switch's version of else. If no case matches, default runs.
+// It's really useful for handling unknown or bad input.
+// Adding a break in default is good practice too, even though it's usually last anyway.
+// Without a default and no match, the switch does nothing at all, silently.
 
 // ---- CODE ----
 function describeRole(userRole) {
@@ -21,7 +21,7 @@ function describeRole(userRole) {
       console.log(userRole, "-> can edit content");
       break;
     default:
-      console.log(userRole, "-> unknown role, guest access dilam");
+      console.log(userRole, "-> unknown role, giving guest access");
       break;
   }
 }
@@ -31,8 +31,10 @@ describeRole("editor");
 describeRole("hacker");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// admin -> full access
+// editor -> can edit content
+// hacker -> unknown role, giving guest access
 
-// ---- UTTOR (short answer) ----
-// default cholé jokhon kono case match kore na, eta switch-er else.
-// Unknown input handle korar jonno default rakha uchit.
+// ---- ANSWER ----
+// default runs when no case matches, it's switch's version of else.
+// It should be kept to handle unknown input.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does map() sometimes return an array full of undefined values?
 
-// ---- BEKKHA (Bangla) ----
-// Callback jodi kichu return na kore, JavaScript nijei undefined return kore.
-// map() sei undefined-gulo niye array banay -> [undefined, undefined, ...].
-// Ei bug ta beginner-der number-one bhul, karon kono error dekhay na.
-// Rule: map()-er callback-e "return" thakte-i hobe.
+// ---- EXPLANATION ----
+// If the callback doesn't return anything, JavaScript automatically returns undefined.
+// map() builds an array out of those undefined values -> [undefined, undefined, ...].
+// This is the number-one beginner mistake, because it doesn't show any error.
+// Rule: the callback passed to map() must always have a "return".
 
 // ---- CODE ----
 const numberList = [1, 2, 3];
@@ -21,12 +21,12 @@ const fixedResult = numberList.map(function (currentNumber) {
   return currentNumber * 2;
 });
 
-console.log("return chhara ->", brokenResult);
-console.log("return dile ->", fixedResult);
+console.log("without return ->", brokenResult);
+console.log("with return ->", fixedResult);
 
 // ---- OUTPUT ----
-// return chhara -> [ undefined, undefined, undefined ]
-// return dile -> [ 2, 4, 6 ]
+// without return -> [ undefined, undefined, undefined ]
+// with return -> [ 2, 4, 6 ]
 
-// ---- UTTOR (short answer) ----
-// return na dile callback undefined dey, tai map() undefined-er array banay.
+// ---- ANSWER ----
+// Without a return the callback gives undefined, so map() builds an array of undefined values.

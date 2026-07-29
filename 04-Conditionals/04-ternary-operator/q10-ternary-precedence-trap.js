@@ -6,11 +6,11 @@
 // Why does mixing string concatenation with a ternary give the wrong result
 // unless you add parentheses?
 
-// ---- BEKKHA (Bangla) ----
-// + operator-er precedence ternary-r cheye beshi.
-// Tai "Status: " + isActive ? "on" : "off" prothome string join kore.
-// Sei joined string sob somoy truthy, tai always "on" pao.
-// Fix: ternary-ke bracket-er bhitore rakho, tahole age evaluate hobe.
+// ---- EXPLANATION ----
+// The `+` operator has higher precedence than the ternary.
+// So `"Status: " + isActive ? "on" : "off"` first joins the string.
+// That joined string is always truthy, so you always get "on".
+// Fix: wrap the ternary in parentheses, so it evaluates first.
 
 // ---- CODE ----
 const isActive = false;
@@ -35,6 +35,6 @@ console.log("right ->", rightLabel);
 // that string is truthy -> true
 // right -> Status: off
 
-// ---- UTTOR (short answer) ----
-// + er precedence ternary-r cheye beshi, tai age concat hoye jay.
-// Ternary-ke bracket-e mure dao: "Status: " + (isActive ? "on" : "off").
+// ---- ANSWER ----
+// + has higher precedence than the ternary, so concatenation happens first.
+// Wrap the ternary in parentheses: "Status: " + (isActive ? "on" : "off").

@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What happens when you call a function with fewer arguments than it declares?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript e function call korar somoy argument count match kora badhyotamulok noy.
-// Jei parameter er jonno argument dao nai, seta automatic undefined hoye jay --
-// kono error hoy na, ekdom chup chap.
-// Common bug: undefined diye math korle NaN ase, ar undefined er property porte
-// gele "Cannot read properties of undefined" TypeError ase.
-// Tai always check koro ba default parameter use koro.
+// ---- EXPLANATION ----
+// In JavaScript, matching the argument count when calling a function is not mandatory.
+// Whichever parameter doesn't get an argument automatically becomes undefined --
+// no error, completely silent.
+// Common bug: doing math with undefined gives NaN, and reading a property of
+// undefined gives a "Cannot read properties of undefined" TypeError.
+// So always check for it or use a default parameter.
 
 // ---- CODE ----
 function calculateTotal(itemPrice, quantity, shippingCost) {
@@ -52,6 +52,6 @@ printCity();
 // userName === undefined ? true
 // Caught error: Cannot read properties of undefined (reading 'city')
 
-// ---- UTTOR (short answer) ----
-// Kom argument dile baki parameter gulo undefined hoye jay, error hoy na.
-// Undefined niye kaj korle NaN ba TypeError ase, tai default value dao.
+// ---- ANSWER ----
+// Passing fewer arguments makes the remaining parameters undefined, no error occurs.
+// Working with undefined gives NaN or a TypeError, so provide a default value.

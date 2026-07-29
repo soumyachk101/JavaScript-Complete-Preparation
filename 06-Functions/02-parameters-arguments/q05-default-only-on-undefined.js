@@ -6,14 +6,14 @@
 // Does a default parameter fire when you pass null, and how is that different
 // from passing undefined?
 
-// ---- BEKKHA (Bangla) ----
-// Default parameter shudhu tokhoni fire kore jokhon argument undefined hoy.
-// null pathale default fire kore NA -- null nijei ekta valid value, tai parameter
-// er moddhe null-i thake.
-// Common bug: API ba database theke asa field null hoy (missing mane null), tumi
-// default likhecho kintu default kaj korche na, ar pore null.length ba
-// null.toUpperCase() TypeError dey.
-// Fix: nullish coalescing (??) use koro function er bhitore.
+// ---- EXPLANATION ----
+// A default parameter only fires when the argument is undefined.
+// Passing null does NOT trigger the default -- null is itself a valid value,
+// so the parameter keeps holding null.
+// Common bug: a field coming from an API or database is null (missing means
+// null), you wrote a default but it doesn't work, and later null.length or
+// null.toUpperCase() throws a TypeError.
+// Fix: use nullish coalescing (??) inside the function.
 
 // ---- CODE ----
 function showNickName(nickName = "Guest") {
@@ -52,6 +52,6 @@ console.log("RIGHT ->", greetRight(apiResponse.userName));
 // WRONG -> Caught error: Cannot read properties of null (reading 'toUpperCase')
 // RIGHT -> Hello GUEST
 
-// ---- UTTOR (short answer) ----
-// Default parameter shudhu undefined dekhe fire kore, null dekhle kore na.
-// Null handle korte function er bhitore ?? (nullish coalescing) use koro.
+// ---- ANSWER ----
+// A default parameter fires only for undefined, not for null.
+// To handle null, use ?? (nullish coalescing) inside the function.

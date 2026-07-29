@@ -6,11 +6,11 @@
 // Take a hard to read negated condition like `!(isDraft || isArchived ||
 // isBanned)` and rewrite it so a human can read it at a glance.
 
-// ---- BEKKHA (Bangla) ----
-// Boro NOT-er bhitore onek || thakle mathay dhorte kosto hoy.
-// De Morgan diye NOT bhitore dhukao: !(A || B || C) -> !A && !B && !C.
-// Tarpor prottek tukro-ke naam dao, ba puro jinish-ke ekta positive naam dao.
-// Lokkho: code-ta jeno inglish bakko-r moto pora jay.
+// ---- EXPLANATION ----
+// A big NOT wrapped around several ||s is hard to keep in your head.
+// Use De Morgan to push the NOT inside: `!(A || B || C) -> !A && !B && !C`.
+// Then give each piece a name, or give the whole thing one positive name.
+// Goal: the code should read like an English sentence.
 
 // ---- CODE ----
 const isDraft = false;
@@ -25,17 +25,21 @@ console.log("de morgan !isDraft && !isArchived && !isBanned =", deMorganVersion)
 
 const isVisibleToPublic = !isDraft && !isArchived && !isBanned;
 console.log("named     isVisibleToPublic                    =", isVisibleToPublic);
-console.log("tinta version-i same ->", hardToRead === deMorganVersion && deMorganVersion === isVisibleToPublic);
+console.log("are all three versions the same ->", hardToRead === deMorganVersion && deMorganVersion === isVisibleToPublic);
 
 if (isVisibleToPublic) {
-  console.log("Post publicly dekhano jabe");
+  console.log("The post can be shown publicly");
 } else {
-  console.log("Post lukono thakbe");
+  console.log("The post will stay hidden");
 }
 
 // ---- OUTPUT ----
-// TO_FILL
+// original  !(isDraft || isArchived || isBanned) = true
+// de morgan !isDraft && !isArchived && !isBanned = true
+// named     isVisibleToPublic                    = true
+// are all three versions the same -> true
+// The post can be shown publicly
 
-// ---- UTTOR (short answer) ----
-// De Morgan diye NOT-ke bhitore niye jao, tarpor result-ke ekta positive naam
-// dao (jemon isVisibleToPublic). Mane ek-i, porte onek shohoj.
+// ---- ANSWER ----
+// Use De Morgan to push the NOT inside, then give the result a positive name
+// (like isVisibleToPublic). The meaning is the same, but it's much easier to read.

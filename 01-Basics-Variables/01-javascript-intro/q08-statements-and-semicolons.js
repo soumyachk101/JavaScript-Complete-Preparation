@@ -6,12 +6,13 @@
 // What is a statement in JavaScript, and can you put more than one statement on
 // a single line?
 
-// ---- BEKKHA (Bangla) ----
-// Statement holo ekta purno kaj -- jemon ekta variable banano ba ekta log kora.
-// Ek line-e ekadhik statement lekha jay, kintu tokhon majhe semicolon LAGBEI.
-// Alada line-e likhle JavaScript nijei semicolon dhore ney (ASI), tai tokhon
-// optional. Tobu semicolon deoa-r obhyash rakha bhalo, karon kichu case-e
-// ASI bhul jaygay semicolon boshiye dey.
+// ---- EXPLANATION ----
+// A statement is one complete action -- like creating a variable or writing
+// a log. You can write more than one statement on a single line, but then
+// a semicolon is REQUIRED between them. On separate lines, JavaScript
+// inserts the semicolon itself (ASI), so it's optional there. Still, it's
+// good practice to always add semicolons, because in some cases ASI puts
+// the semicolon in the wrong place.
 
 // ---- CODE ----
 let itemCount = 2; let unitPrice = 50; let totalPrice = itemCount * unitPrice;
@@ -29,6 +30,6 @@ console.log("An extra semicolon is just an empty statement:", isEmptyStatementLe
 // Without semicolons it still worked, grandTotal = 130
 // An extra semicolon is just an empty statement: true
 
-// ---- UTTOR (short answer) ----
-// Ek statement = ek kaj; ek line-e onek statement dile semicolon lagbei,
-// alada line-e ASI kaj chaliye dey.
+// ---- ANSWER ----
+// One statement = one action; writing many statements on one line requires
+// semicolons, while separate lines let ASI take care of it.

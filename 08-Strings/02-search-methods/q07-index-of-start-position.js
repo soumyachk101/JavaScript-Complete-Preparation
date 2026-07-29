@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How does the second argument of indexOf() change where the search begins?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf(search, fromIndex) fromIndex theke khoja shuru kore.
-// Return kintu purota string-er absolute index, slice-er local index noy.
-// Trap: onek student bhabe returned index ta fromIndex theke gona -- ta noy.
-// Ei behaviour-i loop-e sob occurrence ber korar base.
+// ---- EXPLANATION ----
+// indexOf(search, fromIndex) starts searching from fromIndex.
+// The return value, though, is still the absolute index within the whole
+// string, not a local index relative to the slice.
+// The trap: many students think the returned index is counted from
+// fromIndex — it's not. This behavior is the basis for finding all
+// occurrences in a loop.
 
 // ---- CODE ----
 const logLine = "error: disk error at sector";
@@ -28,5 +30,5 @@ console.log("third error at ->", logLine.indexOf("error", secondHit + 1));
 // second error at -> 12
 // third error at -> -1
 
-// ---- UTTOR (short answer) ----
-// fromIndex theke search chole, kintu index purno string-er hisebe absolute thake.
+// ---- ANSWER ----
+// The search starts from fromIndex, but the returned index stays absolute for the whole string.

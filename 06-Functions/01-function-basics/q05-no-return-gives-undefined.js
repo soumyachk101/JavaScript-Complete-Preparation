@@ -5,19 +5,19 @@
 // ---- QUESTION ----
 // What value comes back from a function that has no return statement?
 
-// ---- BEKKHA (Bangla) ----
-// Jodi function-e return na thake, JavaScript nijei `undefined` ferot dey.
-// Khali `return;` likhleo eki - undefined ashe.
-// Bug ashe jokhon keu ei undefined-er upor `.length` ba math chalay,
-// karon undefined * 2 hoy NaN, ar undefined.length hoy TypeError.
+// ---- EXPLANATION ----
+// If a function has no return, JavaScript automatically returns `undefined`.
+// Even writing just `return;` gives the same result - undefined.
+// A bug happens when someone runs `.length` or math operations on this undefined,
+// because undefined * 2 is NaN, and undefined.length throws a TypeError.
 
 // ---- CODE ----
 function saveUserProfile(userName) {
-  console.log("profile save hocche:", userName);
+  console.log("saving profile:", userName);
 }
 
 function stopEarly(userName) {
-  console.log("stop kora hocche:", userName);
+  console.log("stopping:", userName);
   return;
 }
 
@@ -26,7 +26,7 @@ const stopResult = stopEarly("Rahul");
 
 console.log("saveResult ->", saveResult);
 console.log("stopResult ->", stopResult);
-console.log("undefined niye math ->", saveResult * 2);
+console.log("math on undefined ->", saveResult * 2);
 
 try {
   console.log(saveResult.length);
@@ -35,12 +35,12 @@ try {
 }
 
 // ---- OUTPUT ----
-// profile save hocche: Soumya
-// stop kora hocche: Rahul
+// saving profile: Soumya
+// stopping: Rahul
 // saveResult -> undefined
 // stopResult -> undefined
-// undefined niye math -> NaN
+// math on undefined -> NaN
 // caught -> Cannot read properties of undefined (reading 'length')
 
-// ---- UTTOR (short answer) ----
-// return na thakle function undefined ferot dey, tai hishab korle NaN ba error.
+// ---- ANSWER ----
+// Without a return, a function returns undefined, so calculations on it give NaN or an error.

@@ -6,13 +6,13 @@
 // Show that arrayName[-1] does NOT return the last element in JavaScript the way
 // it does in Python, and explain what -1 actually becomes.
 
-// ---- BEKKHA (Bangla) ----
-// Python-e list[-1] mane shesh element, kintu JavaScript-e eta kaj kore na.
-// Karon array ekta object, ar object-er key shob somoy string - tai -1 hoye jay "-1"
-// naam-er ekta normal property, index noy.
-// Prothom bar porle undefined pabe; ar chaile tumi seta set-o korte paro,
-// kintu tokhon-o length bare na - proman je eta index hisebe count hocche na.
-// Trap: Python theke asha student ei jaygay shob theke beshi atke jay.
+// ---- EXPLANATION ----
+// In Python, list[-1] means the last element, but this doesn't work in JavaScript.
+// This is because an array is an object, and object keys are always strings - so -1 becomes
+// a normal property named "-1", not an index.
+// Reading it the first time gives you undefined; you can also set it,
+// but even then the length doesn't increase - proof that it isn't being counted as an index.
+// Trap: students coming from Python get stuck on this the most.
 
 // ---- CODE ----
 const temperatureLog = [30, 32, 29];
@@ -32,6 +32,6 @@ console.log("keys of array ->", Object.keys(temperatureLog));
 // array printed -> [ 30, 32, 29, '-1': 999 ]
 // keys of array -> [ '0', '1', '2', '-1' ]
 
-// ---- UTTOR (short answer) ----
-// JS-e array[-1] shesh element noy, eta "-1" naam-er normal property.
-// Set korleo length bare na.
+// ---- ANSWER ----
+// In JS, array[-1] is not the last element, it's a normal property named "-1".
+// Even setting it does not increase the length.

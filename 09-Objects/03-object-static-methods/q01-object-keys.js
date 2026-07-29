@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // What does Object.keys() return, and in what order?
 
-// ---- BEKKHA (Bangla) ----
-// Object.keys(obj) object-er nijer (own) enumerable key gulor ekta ARRAY dey.
-// Array pele array-r shob method (map, filter, length) use kora jay - eta-i mul subidha.
-// Order: integer-like key age (choto theke boro), tarpor baki string key insertion order-e.
-// Prototype theke asa key ba symbol key ekhane ashe na.
+// ---- EXPLANATION ----
+// Object.keys(obj) gives an ARRAY of the object's own enumerable keys.
+// Getting an array means you can use all array methods (map, filter,
+// length) — that's the main benefit.
+// Order: integer-like keys first (smallest to largest), then the rest of
+// the string keys in insertion order.
+// Keys from the prototype or symbol keys are not included here.
 
 // ---- CODE ----
 const studentMarks = {
@@ -20,12 +22,15 @@ const studentMarks = {
 
 const markKeys = Object.keys(studentMarks);
 console.log("keys array =", markKeys);
-console.log("type =", Array.isArray(markKeys));
-console.log("koyta subject =", markKeys.length);
-console.log("prothom key =", markKeys[0]);
+console.log("is an array =", Array.isArray(markKeys));
+console.log("number of subjects =", markKeys.length);
+console.log("first key =", markKeys[0]);
 
 // ---- OUTPUT ----
-//__AUTO__
+// keys array = [ 'math', 'physics', 'chemistry' ]
+// is an array = true
+// number of subjects = 3
+// first key = math
 
-// ---- UTTOR (short answer) ----
-// Object.keys own enumerable key-r array dey; integer key age, baki insertion order-e.
+// ---- ANSWER ----
+// Object.keys gives an array of own enumerable keys; integer keys first, the rest in insertion order.

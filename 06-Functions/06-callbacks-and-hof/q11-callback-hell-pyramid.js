@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is callback hell (the pyramid of doom), and why does deep nesting of asynchronous callbacks become hard to maintain?
 
-// ---- BEKKHA (Bangla) ----
-// Jokhon ekta async kaj sesh hoyar por r ekta, tar por r ekta - protibar callback er
-// bhitore callback likhle code dan dike pyramid er moto helte thake.
-// Ei ke callback hell ba pyramid of doom bole.
-// Somossa: protita level e alada error check lagbe, indentation baare, test kora kothin,
-// ar ekta callback bhul kore duibar call korle bug dhora jay na.
-// Common bug: bhitorer level e error handle na kore chup chap gile phela.
+// ---- EXPLANATION ----
+// When one async task finishes and another begins, and then another - writing
+// a callback inside a callback each time makes the code drift to the right like a pyramid.
+// This is called callback hell or the pyramid of doom.
+// Problem: each level needs its own error check, indentation grows, testing
+// becomes difficult, and if a callback is accidentally called twice, the bug is hard to catch.
+// Common bug: silently swallowing errors at an inner level without handling them.
 
 // ---- CODE ----
 function loginUser(userName, resultCallback) {
@@ -65,8 +65,14 @@ loginUser("soumya", function (loginError, loggedInUser) {
 console.log("sync code finished, pyramid is still running");
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// starting the pyramid ...
+// sync code finished, pyramid is still running
+// step 1 - logged in as soumya
+// step 2 - orders found: 2
+// step 3 - items in first order: pen, notebook
+// step 4 - shipping cost: 60
+// notice how far right this code has drifted - that is the pyramid of doom
 
-// ---- UTTOR (short answer) ----
-// Nested callback er por callback = pyramid of doom, dan dike helte thake.
-// Porte, test korte ar error handle korte kothin hoy.
+// ---- ANSWER ----
+// Callback after nested callback = pyramid of doom, drifting to the right.
+// Reading, testing, and error handling all become difficult.

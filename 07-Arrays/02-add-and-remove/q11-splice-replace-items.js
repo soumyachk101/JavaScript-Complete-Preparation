@@ -6,12 +6,12 @@
 // Replace one item in a menu with two different items using splice(),
 // and print the removed item along with the final menu.
 
-// ---- BEKKHA (Bangla) ----
-// splice(start, deleteCount, ...newItems) - ek sathe delete ar insert dutoi kore.
-// Joto ta delete korchen ar joto ta insert korchen segulo SAMAN howa lagbe na.
-// 1 ta muche 2 ta dhokale array-er length ek bere jabe - eta puropuri thik.
-// Return value sudhu MUCHE JAWA item gulo, notun dhokano item gulo na.
-// Ekhane amra "burger" muchhe "pizza" ar "pasta" boshachhi.
+// ---- EXPLANATION ----
+// splice(start, deleteCount, ...newItems) - does both delete and insert at the same time.
+// The number of items you delete and the number you insert don't have to be equal.
+// Removing 1 and inserting 2 will increase the array's length by one - that's perfectly fine.
+// The return value is only the REMOVED items, not the newly inserted ones.
+// Here we're removing "burger" and putting "pizza" and "pasta" in its place.
 
 // ---- CODE ----
 const menuList = ["salad", "burger", "coffee"];
@@ -34,6 +34,6 @@ console.log("Replaced 2 items with 1 ->", sizeList);
 // Length changed from 3 to -> 4
 // Replaced 2 items with 1 -> [ 'extra-small', 'large' ]
 
-// ---- UTTOR (short answer) ----
-// splice(start, count, ...newItems) purano item muche notun item boshay ek sathe.
-// Delete ar insert er sonkha alada hote pare, tai length komte ba barte pare.
+// ---- ANSWER ----
+// splice(start, count, ...newItems) removes old items and inserts new ones at the same time.
+// The delete and insert counts can differ, so the length may shrink or grow.

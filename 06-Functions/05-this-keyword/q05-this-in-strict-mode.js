@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How does strict mode change `this` inside a standalone function call?
 
-// ---- BEKKHA (Bangla) ----
-// Strict mode-e standalone function call-e `this` globalThis hoy na, hoy undefined.
-// Eta bhalo, karon bhul kore global object-e property likhe fela bondho hoy.
-// Class-er bhitorer sob code automatically strict, ta-i class method detach korle
-// this undefined pawa jay. Ekhane duto version pashapashi dekhano holo.
+// ---- EXPLANATION ----
+// In strict mode, a standalone function call's `this` doesn't become
+// globalThis, it becomes undefined.
+// This is good, because it prevents accidentally writing properties onto the global object.
+// All code inside a class is automatically strict, which is why detaching a
+// class method gives this as undefined.
+// Both versions are shown side by side here.
 
 // ---- CODE ----
 function strictStandalone() {
@@ -28,5 +30,5 @@ looseStandalone();
 // strict mode-e this -> undefined
 // non-strict mode-e this === globalThis -> true
 
-// ---- UTTOR (short answer) ----
-// Strict mode-e standalone `this` undefined, non-strict-e globalThis.
+// ---- ANSWER ----
+// In strict mode, a standalone `this` is undefined; in non-strict mode it's globalThis.

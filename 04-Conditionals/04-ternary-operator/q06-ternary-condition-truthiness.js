@@ -6,11 +6,11 @@
 // Does the condition part of a ternary have to be a boolean, or does it follow
 // the same truthy / falsy rules as an if statement?
 
-// ---- BEKKHA (Bangla) ----
-// Ternary-r condition-o same truthy / falsy niyom mane.
-// Boolean na hole JS take boolean-e convert kore ney.
-// Falsy value gulo: false, 0, -0, 0n, "", null, undefined, NaN.
-// Trap: empty array [] ar empty object {} truthy, tai true branch cholé.
+// ---- EXPLANATION ----
+// A ternary's condition follows the same truthy/falsy rules.
+// If it isn't a boolean, JS converts it to one on its own.
+// The falsy values: false, 0, -0, 0n, "", null, undefined, NaN.
+// Trap: an empty array [] and an empty object {} are truthy, so the true branch runs.
 
 // ---- CODE ----
 const emptyName = "";
@@ -39,6 +39,6 @@ console.log('zeroString "0"    ->', zeroString ? "truthy" : "falsy");
 // missingValue null -> falsy
 // zeroString "0"    -> truthy
 
-// ---- UTTOR (short answer) ----
-// Na, boolean hote hobe na. Ternary-r condition if-er motoi truthy / falsy dekhe.
-// [] ar {} truthy, mone rekho.
+// ---- ANSWER ----
+// No, it doesn't have to be a boolean. A ternary's condition follows the same truthy/falsy rules as if.
+// Remember that [] and {} are truthy.

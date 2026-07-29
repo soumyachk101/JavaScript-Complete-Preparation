@@ -6,13 +6,13 @@
 // Assign a smaller number to an array's length property and show that the extra
 // elements are permanently deleted.
 
-// ---- BEKKHA (Bangla) ----
-// length shudhu read korar jinis noy - eta writable, mane tumi set korte paro.
-// Choto value set korle JavaScript baki element gulo mucche fele - eta truncate.
-// length = 0 dile puro array khali hoye jay, tobe eta same array object-i thake
-// (notun array toiri hoy na) - tai onno reference-o ei change dekhe.
-// Trap: truncate kora data ferot ashe na - length abar barale khali hole pabe,
-// purano value phire ashe na.
+// ---- EXPLANATION ----
+// length isn't just something you read - it's writable, meaning you can set it.
+// Setting a smaller value makes JavaScript delete the remaining elements - this is truncation.
+// Setting length = 0 empties the whole array, but it's still the same array object
+// (a new array isn't created) - so other references also see this change.
+// Trap: truncated data does not come back - if you increase the length again you get holes,
+// the old values do not return.
 
 // ---- CODE ----
 const monthNames = ["Jan", "Feb", "Mar", "Apr", "May"];
@@ -35,6 +35,6 @@ console.log("after length = 0 ->", monthNames, "| length ->", monthNames.length)
 // index 4 value -> undefined
 // after length = 0 -> [] | length -> 0
 
-// ---- UTTOR (short answer) ----
-// length choto set korle element permanently mucha jay.
-// Abar barale purano data phire ashe na, shudhu hole pao.
+// ---- ANSWER ----
+// Setting length smaller permanently deletes elements.
+// Increasing it again does not bring old data back, you just get holes.

@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Is there any real difference between a string written with single quotes and one written with double quotes?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript-e 'single' ar "double" quote-er kono behaviour difference nei,
-// duitai ekdom same string value banay, same type deye.
-// Choice ta shudhu code style-er byapar, engine-er kachhe eki jinis.
-// Trap holo: onek beginner bhabe double quote alada kono special type,
-// kintu === diye milale duitai exactly equal proman hoy.
+// ---- EXPLANATION ----
+// In JavaScript there is no behavior difference between 'single' and
+// "double" quotes; both create exactly the same string value and type.
+// The choice is purely a code style preference — the engine treats them
+// identically. The trap is that many beginners think double quotes are
+// some special separate type, but comparing with === proves both are
+// exactly equal.
 
 // ---- CODE ----
 const singleQuotedName = 'Soumya';
@@ -20,14 +21,14 @@ console.log("singleQuotedName ->", singleQuotedName);
 console.log("doubleQuotedName ->", doubleQuotedName);
 console.log("typeof singleQuotedName ->", typeof singleQuotedName);
 console.log("typeof doubleQuotedName ->", typeof doubleQuotedName);
-console.log("duitai equal? ->", singleQuotedName === doubleQuotedName);
+console.log("are both equal? ->", singleQuotedName === doubleQuotedName);
 
 // ---- OUTPUT ----
 // singleQuotedName -> Soumya
 // doubleQuotedName -> Soumya
 // typeof singleQuotedName -> string
 // typeof doubleQuotedName -> string
-// duitai equal? -> true
+// are both equal? -> true
 
-// ---- UTTOR (short answer) ----
-// Kono difference nei, duitai same string. Shudhu style-er pochondo.
+// ---- ANSWER ----
+// No difference at all, both are the same string. It's purely a style preference.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do `case` and `break` work together inside a switch statement?
 
-// ---- BEKKHA (Bangla) ----
-// case holo ekta possible value, ar break holo switch theke beronor darja.
-// JS match hoya case-e ese code chalu kore, ar break na pawa porjonto cholte thake.
-// break peleyi switch block puro chere beriye jay.
-// Tai proti case-er sesh-e break rakha normal habit.
+// ---- EXPLANATION ----
+// `case` is a possible value, and `break` is the exit door out of the switch.
+// JS jumps to the matching case and runs the code, continuing until it hits a break.
+// Once break is hit, it leaves the switch block entirely.
+// So it's normal practice to put a break at the end of every case.
 
 // ---- CODE ----
 const trafficLight = "yellow";
@@ -17,22 +17,25 @@ console.log("trafficLight =", trafficLight);
 
 switch (trafficLight) {
   case "red":
-    console.log("red case -> gari thamao");
+    console.log("red case -> stop the car");
     break;
   case "yellow":
-    console.log("yellow case -> dhire cholo");
-    console.log("ekhono break asheni, tai ei line-o cholé");
+    console.log("yellow case -> slow down");
+    console.log("no break yet, so this line runs too");
     break;
   case "green":
-    console.log("green case -> cholte paro");
+    console.log("green case -> you can go");
     break;
 }
 
-console.log("break switch theke ber kore dilo");
+console.log("break took us out of the switch");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// trafficLight = yellow
+// yellow case -> slow down
+// no break yet, so this line runs too
+// break took us out of the switch
 
-// ---- UTTOR (short answer) ----
-// case value match kore, break sei jaygay switch bondho kore dey.
-// Ek case-e ekadhik line thakte pare, break na asha porjonto sob cholé.
+// ---- ANSWER ----
+// case matches the value, break ends the switch right there.
+// A case can have multiple lines, all of them run until a break is reached.

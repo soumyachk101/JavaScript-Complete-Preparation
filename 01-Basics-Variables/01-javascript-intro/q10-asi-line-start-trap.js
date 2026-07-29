@@ -6,11 +6,12 @@
 // If you skip semicolons, why does a line that STARTS with [ or ( break your
 // code?
 
-// ---- BEKKHA (Bangla) ----
-// ASI tokhoni semicolon dey jokhon porer line diye statement ta continue kora
-// jay NA. Kintu ekta line jodi [ ba ( diye shuru hoy, ta age-r line-er sathe
-// jure jay -- index kora ba function call bhebe ney. Tokhon TypeError ase.
-// Somadhan: semicolon dao, othoba oi line-er shurute ekta semicolon bosao.
+// ---- EXPLANATION ----
+// ASI only inserts a semicolon when the statement CANNOT continue onto the
+// next line. But if a line starts with [ or (, it gets joined with the
+// previous line -- treated as indexing or a function call. That's when a
+// TypeError shows up. Fix: add a semicolon, or put one at the start of
+// that line.
 
 // ---- CODE ----
 const brokenSnippet = [
@@ -38,6 +39,6 @@ console.log("numberList is still:", numberList);
 // With semicolons runningTotal = 8
 // numberList is still: [ 1, 2 ]
 
-// ---- UTTOR (short answer) ----
-// [ ba ( diye shuru howa line age-r line-er sathe jure jay, tai semicolon
-// deoa-i nirapod.
+// ---- ANSWER ----
+// A line starting with [ or ( gets joined with the previous line, so
+// adding semicolons is the safe choice.

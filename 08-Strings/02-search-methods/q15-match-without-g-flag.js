@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // What does match() return when the regex has no g flag?
 
-// ---- BEKKHA (Bangla) ----
-// g flag chhara match() ekta detailed result array dey shudhu first match-er jonno.
-// Index 0-e full match, tarpor capture group gulo -- sathe .index ar .input property.
-// Trap: eta normal array-r moto lage kintu extra property gulo lukono thake.
-// Group data dorkar hole g flag deoya jabe na, karon g dile group hariye jay.
+// ---- EXPLANATION ----
+// Without the g flag, match() returns a detailed result array for only the first match.
+// Index 0 holds the full match, followed by the capture groups, plus
+// .index and .input properties.
+// The trap: it looks like a normal array, but it has these extra hidden
+// properties. If you need group data, you cannot add the g flag, because g
+// causes the group data to be lost.
 
 // ---- CODE ----
 const meetingNote = "Meeting on 2026-07-29 sharp";
@@ -32,5 +34,5 @@ console.log("array length ->", dateMatch.length);
 // match index -> 11
 // array length -> 4
 
-// ---- UTTOR (short answer) ----
-// g chhara match() first match-er array dey -- [0] full match, porer gulo group, sathe .index.
+// ---- ANSWER ----
+// Without g, match() gives an array for the first match — [0] is the full match, followed by groups, plus .index.

@@ -6,11 +6,11 @@
 // Write a function that checks whether a string is a palindrome, ignoring
 // letter case and all spaces.
 
-// ---- BEKKHA (Bangla) ----
-// Age string-ke normalize korte hobe: lowercase-e ano ar sob space sarao.
-// Tarpor cleaned string-ke ulto koro ar original cleaned-er sathe milao.
-// Trap: normalize na kore direct compare korle "Never odd or even" false
-// dekhabe, karon space ar capital letter match korbe na.
+// ---- EXPLANATION ----
+// First normalize the string: lowercase it and remove all spaces.
+// Then reverse the cleaned string and compare it to the original cleaned string.
+// Trap: comparing without normalizing first would make "Never odd or even"
+// show false, because the spaces and capital letters wouldn't match.
 
 // ---- CODE ----
 function isPalindrome(inputText) {
@@ -25,8 +25,11 @@ console.log("Test 3 (hello world):", isPalindrome("hello world"));
 console.log("Test 4 (Nurses run):", isPalindrome("Nurses run"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (madam): true
+// Test 2 (Never odd or even): true
+// Test 3 (hello world): false
+// Test 4 (Nurses run): true
 
-// ---- UTTOR (short answer) ----
-// Lowercase kore space sariye cleaned string banao, tarpor tar reverse-er
-// sathe compare koro. Same hole palindrome.
+// ---- ANSWER ----
+// Lowercase it, remove spaces to get a cleaned string, then compare it to its reverse.
+// If they match, it's a palindrome.

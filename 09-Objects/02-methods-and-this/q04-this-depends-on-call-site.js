@@ -5,15 +5,17 @@
 // ---- QUESTION ----
 // If the same function is attached to two different objects, what is `this` in each call?
 
-// ---- BEKKHA (Bangla) ----
-// this function-er sathe bandha thake na, call-er sathe bandha thake.
-// Ek-i function duita object-e boshale, jei object diye call korbe this sei object hobe.
-// Eta-i "call site decides this" rule. Ei rule bujhle baki shob this-er bug clear hoy.
-// Tai function-er code dekhe this bola jay na, call-ta dekhte hoy.
+// ---- EXPLANATION ----
+// this isn't tied to the function, it's tied to the call.
+// If the same function is attached to two objects, this becomes whichever
+// object was used to call it.
+// This is the "call site decides this" rule. Understanding this rule
+// clears up most other this-related bugs.
+// So you can't tell what this is just by looking at the function's code — you need to look at the call.
 
 // ---- CODE ----
 function describeDevice() {
-  return "Ami " + this.deviceName + ", price " + this.price;
+  return "I am " + this.deviceName + ", price " + this.price;
 }
 
 const phoneDevice = { deviceName: "Phone", price: 20000, describe: describeDevice };
@@ -24,7 +26,9 @@ console.log(tabletDevice.describe());
 console.log("same function? ->", phoneDevice.describe === tabletDevice.describe);
 
 // ---- OUTPUT ----
-//__AUTO__
+// I am Phone, price 20000
+// I am Tablet, price 30000
+// same function? -> true
 
-// ---- UTTOR (short answer) ----
-// this call site theke ashe, tai ek function duita object-e alada this pay.
+// ---- ANSWER ----
+// this comes from the call site, so the same function gets a different this on each object.

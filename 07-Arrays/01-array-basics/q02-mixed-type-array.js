@@ -6,12 +6,12 @@
 // Build a single array that holds a string, a number, a boolean, null, undefined
 // and an object, then print the typeof each element one by one.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript array ekdom strict noy - ek array-er bhitore je kono type rakhte paro.
-// Java ba C-er moto "shudhu int array" emon niyom ekhane nei, karon array asole
-// ekta object jar key gulo index number.
-// Trap: typeof null return kore "object", eta JavaScript-er purano bug, mone rakhte hobe.
-// Practical advice: real project-e ek array-e ek type rakha valo, na hole bug bare.
+// ---- EXPLANATION ----
+// JavaScript arrays are not strictly typed - you can store any type inside one array.
+// There's no rule like "int array only" as in Java or C, because an array is
+// actually an object whose keys are index numbers.
+// Trap: typeof null returns "object" - this is an old JavaScript bug worth remembering.
+// Practical advice: in real projects it's better to keep one type per array, otherwise bugs increase.
 
 // ---- CODE ----
 const mixedRecord = ["Rahim", 25, true, null, undefined, { city: "Dhaka" }];
@@ -32,6 +32,6 @@ for (let currentIndex = 0; currentIndex < mixedRecord.length; currentIndex++) {
 // index 4 value -> undefined | typeof -> undefined
 // index 5 value -> { city: 'Dhaka' } | typeof -> object
 
-// ---- UTTOR (short answer) ----
-// Ek array-e mixed type rakha jay karon array ekta object.
-// typeof null holo "object" - eta bhasha-r purano bug.
+// ---- ANSWER ----
+// You can store mixed types in one array because an array is an object.
+// typeof null is "object" - that's an old bug in the language.

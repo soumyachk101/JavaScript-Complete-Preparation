@@ -5,10 +5,9 @@
 // ---- QUESTION ----
 // How do you build a new array inside a for loop?
 
-// ---- BEKKHA (Bangla) ----
-// Khali array loop-er BAIRE banao, tarpor bhitore push koro.
-// Bhitore banale prottek iteration-e reset hoye jabe ar sudhu shesh element
-// thakbe.
+// ---- EXPLANATION ----
+// Create the empty array OUTSIDE the loop, then push into it inside.
+// Creating it inside would reset it every iteration, leaving only the last element.
 
 // ---- CODE ----
 const squareList = [];
@@ -18,11 +17,11 @@ for (let number = 1; number <= 5; number++) {
 }
 
 console.log("squareList:", squareList);
-console.log("koyta element:", squareList.length);
+console.log("number of elements:", squareList.length);
 
 // ---- OUTPUT ----
 // squareList: [ 1, 4, 9, 16, 25 ]
-// koyta element: 5
+// number of elements: 5
 
-// ---- UTTOR (short answer) ----
-// Array loop-er baire banao, bhitore push koro.
+// ---- ANSWER ----
+// Create the array outside the loop, push into it inside.

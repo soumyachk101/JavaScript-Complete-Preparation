@@ -6,11 +6,11 @@
 // How do you combine `&&` and `||` inside a single condition, and why do
 // parentheses change the meaning of that condition?
 
-// ---- BEKKHA (Bangla) ----
-// Ek condition-e && ar || dutoi thakte pare.
-// Bracket diye bujhiye dao kon ongsho age mishbe.
-// (A || B) && C mane: A othoba B, ar shonge obossoi C.
-// Bracket na dile JS nijer precedence niyome mishay, result bodle jete pare.
+// ---- EXPLANATION ----
+// A single condition can contain both && and ||.
+// Parentheses show which part groups together first.
+// `(A || B) && C` means: A or B, AND definitely C too.
+// Without parentheses, JS combines them by its own precedence rule, which can change the result.
 
 // ---- CODE ----
 const isWeekend = true;
@@ -26,14 +26,17 @@ const withoutBrackets = isWeekend || (isHoliday && !hasUrgentTask);
 console.log("isWeekend || (isHoliday && !hasUrgentTask) =", withoutBrackets);
 
 if (canRest) {
-  console.log("Aaj bishram nite paro");
+  console.log("You can rest today");
 } else {
-  console.log("Chhuti thakleo urgent task baki ache");
+  console.log("Even with a day off, there's an urgent task left");
 }
 
 // ---- OUTPUT ----
-// TO_FILL
+// isWeekend = true | isHoliday = false | hasUrgentTask = true
+// (isWeekend || isHoliday) && !hasUrgentTask = false
+// isWeekend || (isHoliday && !hasUrgentTask) = true
+// Even with a day off, there's an urgent task left
 
-// ---- UTTOR (short answer) ----
-// && ar || ek shathe use kora jay, kintu bracket na dile grouping bodle giye
-// result-o bodle jay. Bracket diye mane porishkar rakho.
+// ---- ANSWER ----
+// && and || can be used together, but without parentheses the grouping (and
+// thus the result) can change. Use parentheses to keep the meaning clear.

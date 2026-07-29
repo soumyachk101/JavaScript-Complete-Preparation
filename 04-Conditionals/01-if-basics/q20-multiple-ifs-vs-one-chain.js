@@ -6,18 +6,20 @@
 // What is the difference between writing several separate `if` statements
 // and writing one if / else if chain for the same set of conditions?
 
-// ---- BEKKHA (Bangla) ----
-// Alada alada if lekhle JS PROTTEK ta check kore, ekta true holeo pore-r gulo dekhe.
-// Tai ekadhik block cholé jete pare - marks 95 hole tinta grade i chhape.
-// else if chain-e prothom match pawar por-ei baki gulo skip hoy - matro ekta cholé.
-// Jokhon condition gulo poroshpor-bahir (mutually exclusive), tokhon chain use koro.
-// Jokhon protita check swadhin (jemon alada alada validation), tokhon alada if thik.
+// ---- EXPLANATION ----
+// Writing separate `if` statements means JS checks EACH one, and even after
+// one is true, it still looks at the following ones.
+// So multiple blocks can run - if marks is 95, all three grade lines print.
+// In an else-if chain, once the first match is found, the rest are skipped -
+// only one runs.
+// Use a chain when the conditions are mutually exclusive.
+// Use separate ifs when each check is independent (e.g. separate validations).
 
 // ---- CODE ----
 const studentMarks = 95;
 console.log("studentMarks =", studentMarks);
 
-console.log("--- Alada alada if: sob ta check hoy ---");
+console.log("--- Separate ifs: all of them get checked ---");
 if (studentMarks >= 40) {
   console.log("Grade: Pass");
 }
@@ -28,7 +30,7 @@ if (studentMarks >= 90) {
   console.log("Grade: Outstanding");
 }
 
-console.log("--- Ek chain: prothom match-er por thame ---");
+console.log("--- One chain: stops after the first match ---");
 if (studentMarks >= 90) {
   console.log("Grade: Outstanding");
 } else if (studentMarks >= 60) {
@@ -39,13 +41,13 @@ if (studentMarks >= 90) {
 
 // ---- OUTPUT ----
 // studentMarks = 95
-// --- Alada alada if: sob ta check hoy ---
+// --- Separate ifs: all of them get checked ---
 // Grade: Pass
 // Grade: First Division
 // Grade: Outstanding
-// --- Ek chain: prothom match-er por thame ---
+// --- One chain: stops after the first match ---
 // Grade: Outstanding
 
-// ---- UTTOR (short answer) ----
-// Alada if gulo sob cholé, else if chain-e sudhu prothom match ta cholé.
-// Ekta i uttor chaile chain lekho, na hole bhul kore multiple block chole jabe.
+// ---- ANSWER ----
+// Separate ifs all run, while an else-if chain only runs the first match.
+// If you want a single answer, use a chain, otherwise multiple blocks may run by mistake.

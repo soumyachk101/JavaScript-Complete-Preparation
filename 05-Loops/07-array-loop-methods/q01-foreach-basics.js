@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What does forEach do, and what does it return?
 
-// ---- BEKKHA (Bangla) ----
-// forEach protita element-er upor ekbar kore callback chalay. Callback
-// tinTe jinis pay: value, index, ar puro array. Sob theke boro kotha —
-// forEach kichu RETURN kore na, always undefined dey. Tai
-// "const result = list.forEach(...)" likhle result undefined hobe.
-// forEach shudhu SIDE EFFECT (print, DB save) er jonno.
+// ---- EXPLANATION ----
+// forEach runs a callback once for every element. The callback receives
+// three things: value, index, and the full array. Most importantly —
+// forEach doesn't RETURN anything, it always gives undefined. So writing
+// "const result = list.forEach(...)" makes result undefined.
+// forEach is only for SIDE EFFECTS (printing, saving to a DB).
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "cherry"];
@@ -20,14 +20,14 @@ fruitList.forEach(function (currentFruit, currentIndex) {
 });
 
 const returnedValue = fruitList.forEach((currentFruit) => currentFruit);
-console.log("forEach ki return korlo?", returnedValue);
+console.log("what did forEach return?", returnedValue);
 
 // ---- OUTPUT ----
 // Index 0 -> apple
 // Index 1 -> banana
 // Index 2 -> cherry
-// forEach ki return korlo? undefined
+// what did forEach return? undefined
 
-// ---- UTTOR (short answer) ----
-// forEach = protita element-e kaj koro, kintu return undefined.
-// Notun array chaile map use koro.
+// ---- ANSWER ----
+// forEach = do something for every element, but it returns undefined.
+// Use map if you need a new array.

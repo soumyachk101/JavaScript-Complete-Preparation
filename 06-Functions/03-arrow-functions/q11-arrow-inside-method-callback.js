@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Why does an arrow function work perfectly as a callback inside a normal object method (for example inside forEach or setTimeout)?
 
-// ---- BEKKHA (Bangla) ----
-// Method ta normal function, tai call korar shomoy `this` thik moto oi object hoy.
-// Oi method er bhitorer arrow callback nijer `this` banay na, method er `this` tai use kore.
-// Ei karone forEach ba setTimeout er bhitore object er property thik moto pawa jay.
-// Common bug: callback e `function` keyword use korle `this` harey jay (undefined ba global) --
-// ager dine loge `const self = this;` ba `.bind(this)` korte hoto, ekhon arrow ei kaj kore dey.
+// ---- EXPLANATION ----
+// The method itself is a normal function, so when called, `this` correctly becomes that object.
+// The arrow callback inside that method doesn't create its own `this`, it uses the method's `this`.
+// This is why, inside forEach or setTimeout, the object's property is accessed correctly.
+// Common bug: using the `function` keyword in the callback loses `this` (it
+// becomes undefined or global) -- in the old days, `const self = this;` or
+// `.bind(this)` was needed, now an arrow handles this for you.
 
 // ---- CODE ----
 const studyTeam = {
@@ -46,6 +47,6 @@ console.log("sync code finished");
 // sync code finished
 // setTimeout arrow sees teamName: Blue Tigers
 
-// ---- UTTOR (short answer) ----
-// Normal method er bhitore arrow callback outer `this` tai paye, tai object property thik ashe.
-// Ei jonno forEach/setTimeout callback e arrow function best choice.
+// ---- ANSWER ----
+// Inside a normal method, an arrow callback gets the outer `this`, so object properties come back correct.
+// That's why arrow functions are the best choice for forEach/setTimeout callbacks.

@@ -6,12 +6,12 @@
 // Write a function that takes a sentence and returns an object mapping each
 // word to how many times it appears.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta khali object nao, tarpor protita word er jonno `map[word] = (map[word] || 0) + 1`
-// koro -- `|| 0` na dile prothom bar `undefined + 1` hoye NaN ashe.
-// Split er bodole regex match use korle punctuation apnatei baad pore jay.
-// Common bug: `match()` kichu na pele null return kore, tai `|| []` fallback
-// na dile khali string e crash kore.
+// ---- EXPLANATION ----
+// Take an empty object, then for each word do `map[word] = (map[word] || 0) +
+// 1` -- without `|| 0`, the first time it would be `undefined + 1` giving NaN.
+// Using regex match instead of split automatically drops punctuation.
+// Common bug: `match()` returns null if nothing matches, so without an `||
+// []` fallback, an empty string would crash.
 
 // ---- CODE ----
 function countWordFrequency(sentenceText) {
@@ -36,6 +36,6 @@ console.log("empty sentence ->", countWordFrequency(""));
 // times 'the' appears -> 3
 // empty sentence -> {}
 
-// ---- UTTOR (short answer) ----
-// Object ke counter hisebe use koro ar `(map[key] || 0) + 1` pattern mone rakho.
-// match() null dite pare, tai `|| []` fallback lagbe.
+// ---- ANSWER ----
+// Use an object as a counter and remember the `(map[key] || 0) + 1` pattern.
+// match() can return null, so an `|| []` fallback is needed.

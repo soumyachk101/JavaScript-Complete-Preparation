@@ -5,31 +5,31 @@
 // ---- QUESTION ----
 // What is the scope of a loop counter declared with `let` vs `var`?
 
-// ---- BEKKHA (Bangla) ----
-// let diye declare korle counter sudhu loop-er bhitor beche thake — baire
-// gele ReferenceError.
-// var diye korle seta puro function-e (ba global-e) beche thake, loop sesh
-// hoar por-o pawa jay.
+// ---- EXPLANATION ----
+// When declared with let, the counter only survives inside the loop — going
+// outside it causes a ReferenceError.
+// When declared with var, it survives across the whole function (or global
+// scope), and is still accessible after the loop ends.
 
 // ---- CODE ----
 for (let innerCounter = 0; innerCounter < 3; innerCounter++) {
-  // innerCounter ekhane dekha jay
+  // innerCounter is visible here
 }
 
 try {
   console.log(innerCounter);
 } catch (error) {
-  console.log("let-er khetre:", error.constructor.name, "- baire pawa jay na");
+  console.log("With let:", error.constructor.name, "- not accessible outside");
 }
 
 for (var outerCounter = 0; outerCounter < 3; outerCounter++) {
   // ...
 }
-console.log("var-er khetre baire-o pawa jay:", outerCounter);
+console.log("With var, accessible outside too:", outerCounter);
 
 // ---- OUTPUT ----
-// let-er khetre: ReferenceError - baire pawa jay na
-// var-er khetre baire-o pawa jay: 3
+// With let: ReferenceError - not accessible outside
+// With var, accessible outside too: 3
 
-// ---- UTTOR (short answer) ----
-// let = block scope (loop-er bhitor). var = function scope (baire-o thake).
+// ---- ANSWER ----
+// let = block scope (inside the loop). var = function scope (survives outside too).

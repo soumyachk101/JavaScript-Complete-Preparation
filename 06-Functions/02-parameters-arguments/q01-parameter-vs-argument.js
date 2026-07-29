@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is the difference between a parameter and an argument in JavaScript?
 
-// ---- BEKKHA (Bangla) ----
-// Parameter holo function define korar somoy jei naam gulo likhi -- eta ekta
-// placeholder, function er nijer local variable.
-// Argument holo function call korar somoy jei real value pathai.
-// Common bug: log e interview te ba error message e "parameter" and "argument"
-// gulie fela. Mone rakho -- Parameter = Placeholder (define time),
-// Argument = Actual value (call time).
+// ---- EXPLANATION ----
+// A parameter is the name written when defining a function - it's a
+// placeholder, the function's own local variable.
+// An argument is the real value sent when calling the function.
+// Common mistake: mixing up "parameter" and "argument" in interviews or error
+// messages. Remember - Parameter = Placeholder (at define time),
+// Argument = Actual value (at call time).
 
 // ---- CODE ----
 function greetStudent(studentName, courseName) {
@@ -44,6 +44,6 @@ console.log("greetStudent.length (declared parameters):", greetStudent.length);
 // Returned: Rahul is learning Node.js
 // greetStudent.length (declared parameters): 2
 
-// ---- UTTOR (short answer) ----
-// Parameter = function define korar somoy er placeholder naam.
-// Argument = function call korar somoy pathano actual value.
+// ---- ANSWER ----
+// Parameter = the placeholder name used when defining a function.
+// Argument = the actual value sent when calling the function.

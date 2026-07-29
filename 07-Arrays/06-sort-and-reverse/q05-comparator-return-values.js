@@ -6,14 +6,14 @@
 // What do the negative, zero, and positive return values of a sort comparator
 // actually tell the sort algorithm to do?
 
-// ---- BEKKHA (Bangla) ----
-// Comparator ekta "question" er answer dey: firstItem ki secondItem-er age boshbe?
-// Negative return -> firstItem age boshbe.
-// Zero return -> dujon-i sman, order poriborton korar dorkar nei.
-// Positive return -> secondItem age boshbe.
-// Sob theke boro trap: comparator theke true/false return kora.
-// true -> 1 hoye jay, false -> 0 hoye jay, tai "chhoto" ar "sman" gulie jay
-// ebong sort silently bhul result dey - kono error-o hoy na.
+// ---- EXPLANATION ----
+// The comparator answers a "question": should firstItem come before secondItem?
+// Negative return -> firstItem goes first.
+// Zero return -> they're considered equal, no need to change their order.
+// Positive return -> secondItem goes first.
+// The biggest trap: returning true/false from the comparator.
+// true becomes 1, false becomes 0, so "smaller" and "equal" get mixed up
+// and the sort silently gives a wrong result - without any error.
 
 // ---- CODE ----
 function ascendingComparator(firstNumber, secondNumber) {
@@ -33,8 +33,12 @@ const brokenSorted = [...ratingList].sort(function (firstRating, secondRating) {
 console.log("Step 5 - boolean comparator (unreliable) ->", brokenSorted);
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - compare(3, 9) -> -6 (negative: 3 goes first)
+// Step 2 - compare(7, 7) -> 0 (zero: treated as equal)
+// Step 3 - compare(9, 3) -> 6 (positive: 9 goes later)
+// Step 4 - correct comparator -> [ 1, 2, 3, 4, 5 ]
+// Step 5 - boolean comparator (unreliable) -> [ 4, 1, 5, 2, 3 ]
 
-// ---- UTTOR (short answer) ----
-// Negative = firstItem age, 0 = sman, positive = secondItem age.
-// Boolean return korle negative kokhono ase na, tai sort bhul hote pare.
+// ---- ANSWER ----
+// Negative = firstItem goes first, 0 = equal, positive = secondItem goes first.
+// Returning a boolean never produces a negative value, so the sort can end up wrong.

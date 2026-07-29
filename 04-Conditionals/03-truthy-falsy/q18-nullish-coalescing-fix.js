@@ -6,42 +6,42 @@
 // How does the nullish coalescing operator `??` fix the `||` default trap, and
 // exactly which values make it fall back to the default?
 
-// ---- BEKKHA (Bangla) ----
-// ?? sudhu null ar undefined dekhe, baki kono falsy value dekhe na.
-// a ?? b mane: a null ba undefined hole b, na hole a.
-// Tai 0, "", false, NaN sob nijer value niye thake - default boshe na.
-// Rule of thumb: "value nei" bojhate ??, "falsy manei nei" bojhate ||.
-// Sabdhan: a || b ?? c ek sathe likhle SyntaxError, bracket dite hobe.
+// ---- EXPLANATION ----
+// `??` only checks for null and undefined, no other falsy value.
+// `a ?? b` means: if a is null or undefined, use b, otherwise use a.
+// So 0, "", false, NaN all keep their own value - the default doesn't override them.
+// Rule of thumb: use `??` to mean "value is missing", use `||` to mean "falsy means missing".
+// Careful: writing `a || b ?? c` together throws a SyntaxError, you need parentheses.
 
 // ---- CODE ----
 const userLimit = 0;
-console.log("userLimit || 10 =", userLimit || 10, "(bhul)");
-console.log("userLimit ?? 10 =", userLimit ?? 10, "(thik)");
+console.log("userLimit || 10 =", userLimit || 10, "(wrong)");
+console.log("userLimit ?? 10 =", userLimit ?? 10, "(correct)");
 
 const userNickname = "";
-console.log('userNickname || "Guest" =', userNickname || "Guest", "(bhul)");
-console.log('userNickname ?? "Guest" =', userNickname ?? "Guest", "(thik, khali string-i rakhlo)");
+console.log('userNickname || "Guest" =', userNickname || "Guest", "(wrong)");
+console.log('userNickname ?? "Guest" =', userNickname ?? "Guest", "(correct, kept the empty string)");
 
 const isSubscribed = false;
-console.log("isSubscribed ?? true =", isSubscribed ?? true, "(false thik-i roilo)");
+console.log("isSubscribed ?? true =", isSubscribed ?? true, "(false stayed correctly)");
 
 const missingSetting = undefined;
 const nulledSetting = null;
 console.log("missingSetting ?? 'default' =", missingSetting ?? "default");
 console.log("nulledSetting ?? 'default' =", nulledSetting ?? "default");
 
-console.log("NaN ?? 5 =", NaN ?? 5, "(NaN null noy, tai NaN-i roilo)");
+console.log("NaN ?? 5 =", NaN ?? 5, "(NaN is not null, so it stays NaN)");
 
 // ---- OUTPUT ----
-// userLimit || 10 = 10 (bhul)
-// userLimit ?? 10 = 0 (thik)
-// userNickname || "Guest" = Guest (bhul)
-// userNickname ?? "Guest" =  (thik, khali string-i rakhlo)
-// isSubscribed ?? true = false (false thik-i roilo)
+// userLimit || 10 = 10 (wrong)
+// userLimit ?? 10 = 0 (correct)
+// userNickname || "Guest" = Guest (wrong)
+// userNickname ?? "Guest" =  (correct, kept the empty string)
+// isSubscribed ?? true = false (false stayed correctly)
 // missingSetting ?? 'default' = default
 // nulledSetting ?? 'default' = default
-// NaN ?? 5 = NaN (NaN null noy, tai NaN-i roilo)
+// NaN ?? 5 = NaN (NaN is not null, so it stays NaN)
 
-// ---- UTTOR (short answer) ----
-// ?? sudhu null ar undefined-e default dey, onno falsy value chhue-o dekhe na.
-// Number ba string default dite sob somoy ?? use koro, || noy.
+// ---- ANSWER ----
+// ?? only falls back to the default for null and undefined, ignoring every other falsy value.
+// Always use ?? instead of || when defaulting numbers or strings.

@@ -5,12 +5,15 @@
 // ---- QUESTION ----
 // What exactly makes a function a higher-order function, and can you show both kinds in one file?
 
-// ---- BEKKHA (Bangla) ----
-// Higher-order function (HOF) mane: je function ba (1) onno function ke argument hisebe ney,
-// ba (2) notun function return kore - ba duitai kore.
-// Eta possible karon JS e function first-class citizen - variable e rakha jay, pathano jay, return kora jay.
-// Keno dorkar: repeat hoye jaoa logic ke ek jaygay rekhe, alada alada behaviour callback diye deoa jay.
-// Common bug: return korar somoy return makeCounter() likhe fela - tokhon function na, tar result pao.
+// ---- EXPLANATION ----
+// A higher-order function (HOF) means: a function that either (1) takes another
+// function as an argument, or (2) returns a new function - or does both.
+// This is possible because functions are first-class citizens in JS - they can
+// be stored in variables, passed around, and returned.
+// Why it's needed: repeated logic can be kept in one place, and different
+// behaviors can be given via callbacks.
+// Common bug: writing return makeCounter() when returning - then you get the
+// result, not the function.
 
 // ---- CODE ----
 // kind 1: takes a function as an argument
@@ -46,8 +49,12 @@ const loggedDouble = makeLoggedFunction(doubleNumber, "double");
 loggedDouble(21);
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// applyToNumber with square: 49
+// doubleNumber(10): 20
+// tripleNumber(10): 30
+// typeof makeMultiplier(5): function
+// double(21) = 42
 
-// ---- UTTOR (short answer) ----
-// HOF = function ke argument ney othoba function return kore (ba duitai).
-// map, filter, setTimeout sob HOF.
+// ---- ANSWER ----
+// HOF = a function that takes a function as an argument or returns a function (or both).
+// map, filter, setTimeout are all HOFs.

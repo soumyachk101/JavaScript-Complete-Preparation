@@ -6,12 +6,12 @@
 // Print an array's length, then push and pop one item and print the length again
 // to show that length updates automatically.
 
-// ---- BEKKHA (Bangla) ----
-// length holo array-er ekta live property - eta count kore na, eta store kore rakhe
-// "shob theke boro index + 1" ei value ta.
-// push() korle length nije bere jay, pop() korle nije kome jay, tumi hate set korte hoy na.
-// Trap: length mane "element sonkha" noy, mane "highest index + 1".
-// Tai hole (fanka jayga) thakleo length boro dekhabe - eta porer question-e dekhbo.
+// ---- EXPLANATION ----
+// length is a live property of the array - it doesn't count elements, it stores
+// the value "highest index + 1".
+// After push() the length increases automatically, after pop() it decreases automatically; you never set it by hand.
+// Trap: length doesn't mean "number of elements", it means "highest index + 1".
+// So even with holes (empty slots) in the array, length will still show a larger number - we'll see this in a later question.
 
 // ---- CODE ----
 const shoppingList = ["rice", "oil"];
@@ -34,6 +34,6 @@ console.log("highest index ->", highestIndex);
 // after pop -> [ 'rice', 'oil' ] | length -> 2
 // highest index -> 1
 
-// ---- UTTOR (short answer) ----
-// length nije nije update hoy push/pop-e.
-// length mane "boro index + 1", element count nishchit noy.
+// ---- ANSWER ----
+// length updates automatically on push/pop.
+// length means "highest index + 1", not a guaranteed element count.

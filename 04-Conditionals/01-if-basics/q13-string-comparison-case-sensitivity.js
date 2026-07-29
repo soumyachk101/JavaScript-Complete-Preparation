@@ -6,12 +6,15 @@
 // How does JavaScript compare two strings in an `if` condition, and why do
 // "Admin" and "admin" fail to match?
 
-// ---- BEKKHA (Bangla) ----
-// String comparison case-sensitive - boro hater A ar choto hater a alada character.
-// Tai "Admin" === "admin" false, jodio manush-er chokhe ek i sobdo.
-// Solution: dui pashe toLowerCase() (ba toUpperCase()) kore tarpor compare koro.
-// Aro ekta common bug: user input-er age-pichhe extra space thake.
-// trim() diye space kete tarpor compare korle match milé.
+// ---- EXPLANATION ----
+// String comparison is case-sensitive - uppercase A and lowercase a are
+// different characters.
+// So `"Admin" === "admin"` is false, even though a human reads them as the
+// same word.
+// Solution: convert both sides with toLowerCase() (or toUpperCase()) before
+// comparing.
+// Another common bug: user input has extra spaces before/after.
+// Using trim() to strip the spaces before comparing makes the match succeed.
 
 // ---- CODE ----
 const inputRole = "Admin";
@@ -20,28 +23,28 @@ const requiredRole = "admin";
 console.log("inputRole === requiredRole ->", inputRole === requiredRole);
 
 if (inputRole === requiredRole) {
-  console.log("Ei line chhapbe na, case alada");
+  console.log("This line won't print, the case differs");
 }
 
 if (inputRole.toLowerCase() === requiredRole) {
-  console.log("toLowerCase() kore compare -> case-insensitive match");
+  console.log("Comparing after toLowerCase() -> case-insensitive match");
 }
 
 const cityName = "  Kolkata  ";
 console.log("Raw compare ->", cityName === "Kolkata");
-console.log("trim() korar por ->", cityName.trim() === "Kolkata");
+console.log("After trim() ->", cityName.trim() === "Kolkata");
 
 if (cityName.trim() === "Kolkata") {
-  console.log("Extra space trim korar por match holo");
+  console.log("Match found after trimming the extra space");
 }
 
 // ---- OUTPUT ----
 // inputRole === requiredRole -> false
-// toLowerCase() kore compare -> case-insensitive match
+// Comparing after toLowerCase() -> case-insensitive match
 // Raw compare -> false
-// trim() korar por -> true
-// Extra space trim korar por match holo
+// After trim() -> true
+// Match found after trimming the extra space
 
-// ---- UTTOR (short answer) ----
-// String compare case-sensitive, tai "Admin" ar "admin" milé na.
-// User input compare korar age toLowerCase() ar trim() kore nao.
+// ---- ANSWER ----
+// String comparison is case-sensitive, so "Admin" and "admin" don't match.
+// Apply toLowerCase() and trim() to user input before comparing it.

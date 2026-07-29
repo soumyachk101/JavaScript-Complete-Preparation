@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How do you use reduce to calculate a total sum and to group an array of objects by a key?
 
-// ---- BEKKHA (Bangla) ----
-// reduce sudhu jog korar jonno noy - accumulator ekta object ba array o hote pare.
-// Group-by te accumulator ekta object, protita step e key check kore array te push kora hoy.
-// Keno dorkar: report banate, category wise total ber korte - ek loop e sob hoye jay.
-// Common bug: group-by er somoy accumulator return korte bhule jaoa - tokhon porer step e
-// undefined ase ar "Cannot set properties of undefined" crash hoy.
-// Object print korar somoy JSON.stringify use korle output ek line e thake.
+// ---- EXPLANATION ----
+// reduce isn't just for summing - the accumulator can also be an object or array.
+// For group-by, the accumulator is an object, and at each step, a key is checked and pushed into an array.
+// Why it's needed: for building reports, category-wise totals - all done in one loop.
+// Common bug: forgetting to return the accumulator during group-by - then the
+// next step gets undefined and crashes with "Cannot set properties of undefined".
+// Using JSON.stringify when printing an object keeps the output on one line.
 
 // ---- CODE ----
 const orderList = [
@@ -46,8 +46,12 @@ console.log("number of categories:", categoryCount);
 console.log("average order amount:", totalAmount / orderList.length);
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// totalAmount: 1350
+// ordersByCategory: {"book":[1,3],"pen":[2,5],"bag":[4]}
+// amountByCategory: {"book":550,"pen":100,"bag":700}
+// number of categories: 3
+// average order amount: 270
 
-// ---- UTTOR (short answer) ----
-// reduce diye sum o hoy, group-by o hoy - accumulator object banalei chole.
-// Protita step e accumulator return korte hobe.
+// ---- ANSWER ----
+// reduce can do sums and group-bys too - just make the accumulator an object.
+// The accumulator must be returned every step.

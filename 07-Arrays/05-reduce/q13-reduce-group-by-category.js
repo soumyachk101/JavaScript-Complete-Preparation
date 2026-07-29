@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you group an array of products into an object keyed by category?
 
-// ---- BEKKHA (Bangla) ----
-// Accumulator {} niye protita item-er category dekhe sei key-te push kori.
-// Key ta age na thakle prothome khali array [] banate hoy, na hole push crash korbe.
-// Ei "group by" pattern report, dashboard, filter UI - shob jaygay lage.
-// Sesh-e protita key-r niche ekta array thake.
+// ---- EXPLANATION ----
+// Using a {} accumulator, we check each item's category and push into that key.
+// If the key doesn't exist yet, you first need to create an empty array [], otherwise push crashes.
+// This "group by" pattern is used everywhere - reports, dashboards, filter UIs.
+// At the end, each key has an array underneath it.
 
 // ---- CODE ----
 const productList = [
@@ -30,7 +30,7 @@ const groupedByCategory = productList.reduce(function (groupedResult, currentPro
 }, {});
 
 console.log("groupedByCategory ->", groupedByCategory);
-console.log("grocery-te koyta ->", groupedByCategory.grocery.length);
+console.log("how many in grocery ->", groupedByCategory.grocery.length);
 
 // ---- OUTPUT ----
 // groupedByCategory -> {
@@ -38,7 +38,7 @@ console.log("grocery-te koyta ->", groupedByCategory.grocery.length);
 //   personal: [ 'Soap', 'Shampoo' ],
 //   home: [ 'Broom' ]
 // }
-// grocery-te koyta -> 2
+// how many in grocery -> 2
 
-// ---- UTTOR (short answer) ----
-// Group by korte key na thakle age [] banao, tarpor push koro, sesh-e return.
+// ---- ANSWER ----
+// For grouping, create [] first if the key doesn't exist, then push, and return at the end.

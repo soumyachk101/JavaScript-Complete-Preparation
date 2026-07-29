@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // Inside a class, how does an arrow function stored in a class field differ from a normal class method when `this` binding is concerned?
 
-// ---- BEKKHA (Bangla) ----
-// Normal class method prototype e thake ar tar `this` depend kore ke call korche.
-// Method ke object theke alada kore pathale (event handler, setTimeout) `this` undefined hoye jay --
-// class body strict mode e chole, tai TypeError ashe.
-// Class field arrow protita instance e toiri hoy ar construction er shomoy oi instance er `this` lock kore ney.
-// Common bug: `button.onClick = tracker.showStatus` -- detach hoye bhenge jay.
-// Trade-off: field arrow protita instance e alada copy, tai memory beshi lage ar prototype e thake na.
+// ---- EXPLANATION ----
+// A normal class method lives on the prototype and its `this` depends on who calls it.
+// If the method is detached from the object (event handler, setTimeout), `this`
+// becomes undefined -- class bodies run in strict mode, so a TypeError appears.
+// A class field arrow is created per instance and locks onto that instance's
+// `this` at construction time.
+// Common bug: `button.onClick = tracker.showStatus` -- it breaks once detached.
+// Trade-off: a field arrow is a separate copy per instance, so it uses more memory and isn't on the prototype.
 
 // ---- CODE ----
 class OrderTracker {
@@ -51,6 +52,6 @@ console.log("field lives on instance:", Object.prototype.hasOwnProperty.call(tra
 // method lives on prototype: true
 // field lives on instance: true
 
-// ---- UTTOR (short answer) ----
-// Class method prototype e thake ar detach korle `this` haray; class field arrow instance er
-// `this` permanently bendhe rakhe, kintu protita instance e alada copy toiri hoy.
+// ---- ANSWER ----
+// A class method lives on the prototype and loses `this` when detached; a
+// class field arrow permanently locks the instance's `this`, but creates a separate copy per instance.

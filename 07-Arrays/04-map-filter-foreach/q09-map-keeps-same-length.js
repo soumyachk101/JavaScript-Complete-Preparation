@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Can map() be used to remove unwanted items from an array?
 
-// ---- BEKKHA (Bangla) ----
-// Na. map() output-er length always input-er length-er soman thake.
-// Callback-e if likhe kichu return na korle sekhane undefined bosbe, item uthbe na.
-// Bad korte hole filter() lagbe - eta-i sothik tool.
-// Rule: length bodlate chao -> filter; value bodlate chao -> map.
+// ---- EXPLANATION ----
+// No. The output length of map() always equals the input length.
+// If you write an if in the callback and don't return anything in the else case,
+// undefined gets placed there, the item isn't removed.
+// To actually drop items, you need filter() - that's the right tool.
+// Rule: to change the length -> use filter; to change the values -> use map.
 
 // ---- CODE ----
 const markList = [35, 78, 92, 40];
@@ -23,12 +24,12 @@ const filterCorrect = markList.filter(function (currentMark) {
   return currentMark >= 50;
 });
 
-console.log("map diye chesta ->", mapAttempt, "| length ->", mapAttempt.length);
-console.log("filter diye sothik ->", filterCorrect, "| length ->", filterCorrect.length);
+console.log("attempt with map ->", mapAttempt, "| length ->", mapAttempt.length);
+console.log("correct with filter ->", filterCorrect, "| length ->", filterCorrect.length);
 
 // ---- OUTPUT ----
-// map diye chesta -> [ undefined, 78, 92, undefined ] | length -> 4
-// filter diye sothik -> [ 78, 92 ] | length -> 2
+// attempt with map -> [ undefined, 78, 92, undefined ] | length -> 4
+// correct with filter -> [ 78, 92 ] | length -> 2
 
-// ---- UTTOR (short answer) ----
-// map() length bodlay na; item bad dite hole filter() use korte hobe.
+// ---- ANSWER ----
+// map() doesn't change the length; to drop items you need to use filter().

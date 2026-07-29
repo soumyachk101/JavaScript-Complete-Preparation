@@ -6,12 +6,13 @@
 // Build one sparse array with a hole and one array with an explicit undefined
 // value, then prove they are different even though both read back as undefined.
 
-// ---- BEKKHA (Bangla) ----
-// Hole mane index tai nei; explicit undefined mane index ache kintu value undefined.
-// Dutai bracket read korle undefined dey, tai chokhe dhora pore na - ei jonno bipod.
-// Alada korar upay: `in` operator, hasOwnProperty, Object.keys, ba console print.
-// Trap: forEach ar map hole skip kore kintu explicit undefined-ke visit kore -
-// mane same length hoyeo dui array-e alada result pabe.
+// ---- EXPLANATION ----
+// A hole means the index doesn't exist at all; an explicit undefined means the index
+// exists but its value is undefined.
+// Reading both with brackets gives undefined, so they're not visually distinguishable - that's the danger.
+// Ways to tell them apart: the `in` operator, hasOwnProperty, Object.keys, or console printing.
+// Trap: forEach and map skip holes but do visit an explicit undefined -
+// meaning arrays of the same length can give different results.
 
 // ---- CODE ----
 const sparseRatings = [1, , 3];
@@ -48,6 +49,6 @@ console.log("forEach explicit visits ->", explicitVisits);
 // forEach sparse visits -> 2
 // forEach explicit visits -> 3
 
-// ---- UTTOR (short answer) ----
-// Hole mane index nei, explicit undefined mane index ache value undefined.
-// `in` ar forEach diye difference dhora jay.
+// ---- ANSWER ----
+// A hole means the index doesn't exist, an explicit undefined means the index exists with value undefined.
+// You can spot the difference using `in` and forEach.

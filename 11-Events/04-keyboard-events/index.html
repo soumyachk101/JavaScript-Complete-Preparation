@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 04-keyboard-events</title>
+<!-- Demo page for 11-Events / 04-keyboard-events.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  input { padding: 6px; width: 260px; }
+  #moverBox { width: 60px; padding: 10px; background: #dde; border: 1px solid #99a; }
+  #statusBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Keyboard Events</h1>
+
+<section>
+  <h2>Search field</h2>
+  <input id="searchInputField" type="text" placeholder="Type here">
+</section>
+
+<section>
+  <h2>Command field (press Enter)</h2>
+  <input id="commandInput" type="text" placeholder="Type a command">
+</section>
+
+<section>
+  <h2>Digits only field</h2>
+  <input id="digitsOnlyField" type="text" placeholder="Numbers only">
+</section>
+
+<section>
+  <h2>Note field</h2>
+  <input id="noteInput" type="text" placeholder="Write a note">
+</section>
+
+<section>
+  <h2>Arrow key mover</h2>
+  <div id="moverBox">box</div>
+  <p>Position: <span id="moverPosition">0</span></p>
+</section>
+
+<section>
+  <div id="statusBox">Status appears here.</div>
+</section>
+
+<script src="q01-keydown-basics.js"></script>
+</body>
+</html>

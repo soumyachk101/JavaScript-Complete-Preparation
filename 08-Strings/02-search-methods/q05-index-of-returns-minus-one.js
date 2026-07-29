@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What value does indexOf() return when the substring is not found, and why that value?
 
-// ---- BEKKHA (Bangla) ----
-// Na paile indexOf() -1 return kore, karon -1 kokhono valid index hote pare na.
-// Valid index 0 theke length-1 porjonto, tai -1 ekta safe "not found" signal.
-// Trap: -1 kintu truthy value, tai if(index) diye check korle bhul hobe.
-// Sob somoy explicit vabe === -1 ba !== -1 diye compare koro.
+// ---- EXPLANATION ----
+// When not found, indexOf() returns -1, because -1 can never be a valid index.
+// Valid indexes range from 0 to length-1, so -1 is a safe "not found" signal.
+// The trap: -1 is a truthy value, so checking with if(index) is wrong.
+// Always compare explicitly with === -1 or !== -1.
 
 // ---- CODE ----
 const bookTitle = "Clean Code";
@@ -26,5 +26,5 @@ console.log("-1 is truthy ->", Boolean(-1));
 // is missing -> true
 // -1 is truthy -> true
 
-// ---- UTTOR (short answer) ----
-// Na paile -1 ashe; ar -1 truthy, tai === -1 diye check korte hoy.
+// ---- ANSWER ----
+// -1 is returned when not found; and since -1 is truthy, you must check with === -1.

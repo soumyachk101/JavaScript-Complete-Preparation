@@ -6,12 +6,12 @@
 // Do not just detect that duplicates exist - return the actual duplicated values
 // from an array of email addresses, listing each duplicated value only once.
 
-// ---- BEKKHA (Bangla) ----
-// Duplicate ache kina janar cheye "kon gulo duplicate" janata beshi kaje lage.
-// Ekta Set-e ager dekha value rakhi, ar aro ekta Set-e duplicate gulo rakhi.
-// Duita Set use korar karon: ekoi value tin bar thakle-o result-e ekbar-i asbe.
-// Trap: indexOf(value) !== lastIndexOf(value) diyeo hoy kintu seta O(n^2), boro data-te dhire.
-// Trap: sort() kore pashapashi compare korle original order noshto hoye jay.
+// ---- EXPLANATION ----
+// Knowing which values are duplicated is more useful than just knowing that duplicates exist.
+// We keep previously seen values in one Set, and duplicated ones in another Set.
+// The reason for two Sets: even if a value appears three times, it will only appear once in the result.
+// Trap: indexOf(value) !== lastIndexOf(value) also works but is O(n^2), slow on large data.
+// Trap: sorting and comparing neighbors destroys the original order.
 
 // ---- CODE ----
 const submittedEmails = [
@@ -68,6 +68,6 @@ console.log("Step 8 - most repeated email:", mostRepeatedEmail);
 // Step 7 - occurrence counts: { 'a@mail.com': 3, 'b@mail.com': 2, 'c@mail.com': 1 }
 // Step 8 - most repeated email: a@mail.com
 
-// ---- UTTOR (short answer) ----
-// Duita Set (seen ar duplicate) diye ek pass-e duplicate value gulo ber kora jay.
-// Count lagle object/Map-e counter rakhle koybar ache seta o jana jay.
+// ---- ANSWER ----
+// Two Sets (seen and duplicate) let you find the duplicated values in a single pass.
+// If you need counts, use an object/Map with a counter to know how many times each appears.

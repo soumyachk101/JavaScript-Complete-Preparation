@@ -5,36 +5,36 @@
 // ---- QUESTION ----
 // How can the spread operator `[...]` convert a DOM collection to an array?
 
-// ---- BEKKHA (Bangla) ----
-// [...nodeList] Array.from-er cheye chhoto ar porhte shohoj.
-// Duitai kaj kore karon NodeList ar HTMLCollection duitai iterable.
-// Kokhon Array.from bhalo? Jokhon map function ek sathe dite chao,
-// ba jokhon jinis-ta iterable noy (sudhu length ache).
+// ---- EXPLANATION ----
+// [...nodeList] is shorter than Array.from and easier to read.
+// Both work because NodeList and HTMLCollection are both iterable.
+// When is Array.from better? When you want to pass a map function at the
+// same time, or when the thing isn't iterable (it only has length).
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const buttonNodeList = document.querySelectorAll("button");
   const buttonArray = [...buttonNodeList];
 
-  console.log("Array?", Array.isArray(buttonArray));
-  console.log("Koyta button:", buttonArray.length);
+  console.log("Is it an array?", Array.isArray(buttonArray));
+  console.log("Number of buttons:", buttonArray.length);
 
   const buttonLabelArray = buttonArray.map(function (buttonElement) {
     return buttonElement.textContent.trim();
   });
-  console.log("Label gulo:", buttonLabelArray);
+  console.log("The labels:", buttonLabelArray);
 
   const sortedLabelArray = [...buttonLabelArray].sort();
-  console.log("Sort kora:", sortedLabelArray);
+  console.log("Sorted:", sortedLabelArray);
 }
 
 // ---- OUTPUT ----
-// Console: Array? true
-//          Koyta button: 9
-//          Label gulo: [ 'Add task', 'Click me', 'Submit', '-', '+', ... ]
-//          Sort kora: [ '+', '-', 'Add task', ... ]
+// Console: Is it an array? true
+//          Number of buttons: 9
+//          The labels: [ 'Add task', 'Click me', 'Submit', '-', '+', ... ]
+//          Sorted: [ '+', '-', 'Add task', ... ]
 
-// ---- UTTOR (short answer) ----
-// [...collection] shobcheye chhoto way real array banano - iterable holei chole.
+// ---- ANSWER ----
+// [...collection] is the shortest way to build a real array - it just needs to be iterable.

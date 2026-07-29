@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you remove a property from an object, and what does `delete` return?
 
-// ---- BEKKHA (Bangla) ----
-// delete obj.key likhle property purapuri chole jay, sudhu undefined hoy na.
-// Difference-ta boro: undefined set korle key ta "in" check-e ekhono thakbe,
-// kintu delete korle key ta puro list theke uthe jay.
-// delete ekta boolean return kore - na thaka key delete korleo true dey.
+// ---- EXPLANATION ----
+// Writing delete obj.key removes the property entirely, it doesn't just become undefined.
+// The difference is significant: setting it to undefined would still show
+// the key in an "in" check, but delete removes the key from the list entirely.
+// delete returns a boolean — even deleting a non-existent key gives true.
 
 // ---- CODE ----
 const userAccount = {
@@ -19,13 +19,16 @@ const userAccount = {
 };
 
 const deleteResult = delete userAccount.password;
-console.log("delete return korlo =", deleteResult);
-console.log("delete-er por =", userAccount);
+console.log("delete returned =", deleteResult);
+console.log("after delete =", userAccount);
 console.log("'password' in userAccount ->", "password" in userAccount);
-console.log("na thaka key delete ->", delete userAccount.nothingHere);
+console.log("deleting a non-existent key ->", delete userAccount.nothingHere);
 
 // ---- OUTPUT ----
-//__AUTO__
+// delete returned = true
+// after delete = { username: 'soumya', email: 'soumya@example.com' }
+// 'password' in userAccount -> false
+// deleting a non-existent key -> true
 
-// ---- UTTOR (short answer) ----
-// delete obj.key property-take puro sorai dey ar prai shob somoy true return kore.
+// ---- ANSWER ----
+// delete obj.key removes the property entirely and almost always returns true.

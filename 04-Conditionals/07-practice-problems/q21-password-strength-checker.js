@@ -6,11 +6,11 @@
 // Write a password strength checker that scores a password on length, digits,
 // uppercase letters and symbols, then labels it weak, medium or strong.
 
-// ---- BEKKHA (Bangla) ----
-// Prottek rule-er jonno ekta boolean banao, tarpor score gonona koro.
-// Boolean gulo alada rakhle kon rule fail korlo seta bola jay.
-// Score theke label ber korte if / else if chain lage.
-// Regex diye check korchi: /[0-9]/ digit, /[A-Z]/ uppercase, symbol-er jonno set.
+// ---- EXPLANATION ----
+// Make a boolean for each rule, then count up the score.
+// Keeping the booleans separate lets you say which rule failed.
+// Turning the score into a label needs an if / else if chain.
+// Checking with regex: /[0-9]/ for a digit, /[A-Z]/ for uppercase, a set for symbols.
 
 // ---- CODE ----
 function checkPasswordStrength(passwordText) {
@@ -57,6 +57,6 @@ for (const passwordText of passwordsToTest) {
 // password = Abcdefg1 | length ok = true | digit = true | upper = true | symbol = false | score = 3 -> medium
 // password = Abcdef1@ | length ok = true | digit = true | upper = true | symbol = true | score = 4 -> strong
 
-// ---- UTTOR (short answer) ----
-// Prottek rule-ke alada boolean banao, jodo kore score koro, score theke label dao.
-// Ei bhabe kon rule fail korlo seta-o user-ke bola jay.
+// ---- ANSWER ----
+// Make each rule a separate boolean, sum them into a score, and turn the score into a label.
+// This way you can also tell the user which rule failed.

@@ -6,39 +6,45 @@
 // Take an array of three race winners and pull each name into its own named
 // variable, first using index access and then using array destructuring.
 
-// ---- BEKKHA (Bangla) ----
-// Array destructuring mane holo array-r element gulo position onujayi
-// alada variable-e khule newa. Bam dike [ ] likhle JS bujhe ney
-// "eta array pattern", tai eta array banachhe na, khulchhe.
-// Order-tai sob kichu: prothom variable index 0 pabe, ditiyo index 1.
-// Trap: name match kore na, only POSITION match kore.
+// ---- EXPLANATION ----
+// Array destructuring means unpacking an array's elements by position
+// into separate named variables. Writing [ ] on the left tells JS to understand
+// "this is an array pattern", so it isn't creating an array, it's unpacking one.
+// Order is everything: the first variable gets index 0, the second gets index 1.
+// Trap: names don't matter, only POSITION matters.
 
 // ---- CODE ----
 const raceWinners = ["Rahim", "Karim", "Jamal"];
 
 console.log("Step 1 - full array:", raceWinners);
 
-// Old way: index dhore ek ek kore
+// Old way: taking index by index one at a time
 const firstWinnerOldWay = raceWinners[0];
 const secondWinnerOldWay = raceWinners[1];
 const thirdWinnerOldWay = raceWinners[2];
 console.log("Step 2 - index way:", firstWinnerOldWay, secondWinnerOldWay, thirdWinnerOldWay);
 
-// New way: destructuring, ek line-e
+// New way: destructuring, in a single line
 const [firstWinner, secondWinner, thirdWinner] = raceWinners;
 console.log("Step 3 - destructured firstWinner :", firstWinner);
 console.log("Step 3 - destructured secondWinner:", secondWinner);
 console.log("Step 3 - destructured thirdWinner :", thirdWinner);
 
-// Position matters, naam noy
+// Position matters, not the name
 const [goldMedal, silverMedal, bronzeMedal] = raceWinners;
 console.log("Step 4 - same positions, new names:", goldMedal, silverMedal, bronzeMedal);
 
 console.log("Step 5 - original array unchanged:", raceWinners);
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - full array: [ 'Rahim', 'Karim', 'Jamal' ]
+// Step 2 - index way: Rahim Karim Jamal
+// Step 3 - destructured firstWinner : Rahim
+// Step 3 - destructured secondWinner: Karim
+// Step 3 - destructured thirdWinner : Jamal
+// Step 4 - same positions, new names: Rahim Karim Jamal
+// Step 5 - original array unchanged: [ 'Rahim', 'Karim', 'Jamal' ]
 
-// ---- UTTOR (short answer) ----
-// const [a, b, c] = array position onujayi value bosay, naam onujayi noy.
-// Original array kono poriborton hoy na, sudhu copy kore variable-e dey.
+// ---- ANSWER ----
+// const [a, b, c] = array assigns values by position, not by name.
+// The original array is not changed at all, values are just copied into variables.

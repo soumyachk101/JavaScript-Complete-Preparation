@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do let and const behave with block scope inside blocks, if statements, and for loops?
 
-// ---- BEKKHA (Bangla) ----
-// let ar const block scoped, mane { } er bhitor declare korle shudhu oi block er bhitorei bache.
-// if block, for loop, ba just ekta khali { } block - shob ktai alada scope toiri kore.
-// Block ses hole variable ta ses, baire access korle ReferenceError.
-// Common bug: for loop er let index loop er baire use korar chesta kora -> "index is not defined".
-// Loop er por value lagle loop er baire alada ekta variable e rakhte hoy.
+// ---- EXPLANATION ----
+// let and const are block scoped, meaning declaring inside { } only keeps them alive inside that block.
+// An if block, a for loop, or even a plain empty { } block - each creates a separate scope.
+// Once the block ends, the variable is gone, accessing it outside gives a ReferenceError.
+// Common bug: trying to use a for loop's let index outside the loop -> "index is not defined".
+// If the value is needed after the loop, store it in a separate variable declared outside.
 
 // ---- CODE ----
 {
@@ -62,6 +62,6 @@ console.log("value kept outside loop, lastSeenIndex ->", lastSeenIndex);
 // after for -> itemIndex is not defined
 // value kept outside loop, lastSeenIndex -> 2
 
-// ---- UTTOR (short answer) ----
-// let/const shudhu tader { } block er bhitor bache, baire gele ReferenceError.
-// Loop er por value lagle baire declare kora variable e save koro.
+// ---- ANSWER ----
+// let/const only live inside their { } block, going outside gives a ReferenceError.
+// If a value is needed after a loop, save it in a variable declared outside.

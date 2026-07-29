@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is the most reliable way to check whether a value is really a string?
 
-// ---- BEKKHA (Bangla) ----
-// typeof value === "string" holo standard check, ar eta ""-er jonno-o
-// thik kaj kore karon typeof falsy-truthy dekhe na.
-// Kintu new String() diye banano object-e typeof dey "object", tai
-// oi rare case dhorte hole instanceof ba typeof-er sathe OR lagbe.
-// Trap holo: if (value) diye check korle "" ke string-i mane hoy na,
-// ar number ba array-o accidentally pass kore jete pare.
+// ---- EXPLANATION ----
+// typeof value === "string" is the standard check, and it works correctly
+// for "" too, because typeof doesn't care about truthy/falsy.
+// But an object created with new String() has typeof "object", so to catch
+// that rare case you'd need instanceof or an OR combined with typeof.
+// The trap is that checking with if (value) doesn't treat "" as a valid
+// string, and a number or array could also accidentally slip through.
 
 // ---- CODE ----
 const testValues = ["", "hello", 5, true, null, undefined, [], new String("wrapped")];
@@ -25,7 +25,7 @@ for (const testValue of testValues) {
 }
 
 console.log('typeof "" === "string" ->', typeof "" === "string");
-console.log("wrapper dhorte instanceof ->", new String("wrapped") instanceof String);
+console.log("catching a wrapper with instanceof ->", new String("wrapped") instanceof String);
 
 // ---- OUTPUT ----
 // value -> "" | typeof -> string | is string? -> true
@@ -37,7 +37,7 @@ console.log("wrapper dhorte instanceof ->", new String("wrapped") instanceof Str
 // value -> [] | typeof -> object | is string? -> false
 // value -> "wrapped" | typeof -> object | is string? -> false
 // typeof "" === "string" -> true
-// wrapper dhorte instanceof -> true
+// catching a wrapper with instanceof -> true
 
-// ---- UTTOR (short answer) ----
-// typeof value === "string" use koro; new String() object dhorte instanceof lagbe.
+// ---- ANSWER ----
+// Use typeof value === "string"; catching a new String() object needs instanceof.

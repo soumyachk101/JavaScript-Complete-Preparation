@@ -5,10 +5,12 @@
 // ---- QUESTION ----
 // What is the `while (true)` pattern and when is it useful?
 
-// ---- BEKKHA (Bangla) ----
-// Jokhon thamar shorto loop-er MAJHKHANE bojha jay (shurute noy), tokhon
-// while (true) likhe bhitore break dewa porishkar hoy.
-// Bipod: break dite bhule gele infinite loop. Tai break-er line-ta age likho.
+// ---- EXPLANATION ----
+// When the stopping condition becomes clear somewhere in the MIDDLE of the
+// loop (not at the start), writing while (true) with a break inside makes
+// it clearer.
+// Danger: forgetting to break causes an infinite loop. So write the break
+// line early.
 
 // ---- CODE ----
 const passwordAttempts = ["1234", "abcd", "correct-password"];
@@ -16,25 +18,25 @@ let attemptIndex = 0;
 
 while (true) {
   const currentAttempt = passwordAttempts[attemptIndex];
-  console.log("cheshta:", currentAttempt);
+  console.log("trying:", currentAttempt);
 
   if (currentAttempt === "correct-password") {
-    console.log("login safol!");
+    console.log("login successful!");
     break;
   }
 
   attemptIndex++;
   if (attemptIndex >= passwordAttempts.length) {
-    console.log("sob cheshta sesh");
+    console.log("all attempts exhausted");
     break;
   }
 }
 
 // ---- OUTPUT ----
-// cheshta: 1234
-// cheshta: abcd
-// cheshta: correct-password
-// login safol!
+// trying: 1234
+// trying: abcd
+// trying: correct-password
+// login successful!
 
-// ---- UTTOR (short answer) ----
-// Thamar shorto majhkhane thakle while (true) + break use koro.
+// ---- ANSWER ----
+// Use while (true) + break when the stopping condition is determined midway through.

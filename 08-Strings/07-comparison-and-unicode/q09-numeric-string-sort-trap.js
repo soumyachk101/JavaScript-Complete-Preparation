@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why is the string "10" considered less than the string "9"?
 
-// ---- BEKKHA (Bangla) ----
-// String compare digit by digit hoy, number value hisebe noy.
-// "10"-er prothom char "1" (49) ar "9"-er prothom char "9" (57),
-// tai "10" age chole ashe - length matter kore na.
-// Version number ba file name sort korte gele ei trap ashe;
-// solution holo numeric: true option ba number-e convert kore compare.
+// ---- EXPLANATION ----
+// Strings are compared digit by digit, not as a number's value.
+// "10"'s first character is "1" (49) and "9"'s first character is "9"
+// (57), so "10" comes first — the length doesn't matter.
+// This trap shows up when sorting version numbers or file names; the fix
+// is to use numeric: true, or convert to numbers before comparing.
 
 // ---- CODE ----
 console.log("string compare -> '10' < '9' ->", "10" < "9");
@@ -30,6 +30,6 @@ console.log("numeric-aware sort ->", numericSorted.join(", "));
 // default sort -> item1, item10, item2, item20
 // numeric-aware sort -> item1, item2, item10, item20
 
-// ---- UTTOR (short answer) ----
-// String-e digit by digit compare hoy, tai "1" < "9" mane "10" < "9".
-// localeCompare-e numeric: true dile thik order pabe.
+// ---- ANSWER ----
+// Strings compare digit by digit, so "1" < "9" means "10" < "9".
+// Use numeric: true in localeCompare to get the correct order.

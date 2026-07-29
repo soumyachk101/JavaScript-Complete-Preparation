@@ -5,21 +5,21 @@
 // ---- QUESTION ----
 // Can you attach a method to an object after it has been created?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, object-e jekono somoy function assign kore method banano jay.
-// Normal function assign korle this thik kaj korbe (call site obj hobe).
-// Kintu arrow function assign korle this abar object hobe na - sei purono trap.
-// Ei bhabe runtime-e behaviour add kora jay, kintu code chhoraye jay - saabdhan.
+// ---- EXPLANATION ----
+// Yes, you can assign a function to an object at any time to make it a method.
+// Assigning a normal function makes this work correctly (the call site becomes the object).
+// But assigning an arrow function means this won't be the object again — that same old trap.
+// This lets you add behavior at runtime, but it spreads the code around — be careful.
 
 // ---- CODE ----
 const plainVehicle = { modelName: "Swift", speed: 0 };
 
 plainVehicle.accelerate = function (increment) {
   this.speed += increment;
-  return this.modelName + " speed ekhon " + this.speed;
+  return this.modelName + " speed is now " + this.speed;
 };
 
-plainVehicle.brokenAccelerate = (increment) => "arrow theke model = " + this.modelName;
+plainVehicle.brokenAccelerate = (increment) => "model from arrow = " + this.modelName;
 
 console.log(plainVehicle.accelerate(30));
 console.log(plainVehicle.accelerate(20));
@@ -27,7 +27,10 @@ console.log(plainVehicle.brokenAccelerate(10));
 console.log("keys =", Object.keys(plainVehicle));
 
 // ---- OUTPUT ----
-//__AUTO__
+// Swift speed is now 30
+// Swift speed is now 50
+// model from arrow = undefined
+// keys = [ 'modelName', 'speed', 'accelerate', 'brokenAccelerate' ]
 
-// ---- UTTOR (short answer) ----
-// Pore function assign korlei method hoy, kintu arrow dile this object pabe na.
+// ---- ANSWER ----
+// Assigning a function later makes it a method, but an arrow function won't get the object as this.

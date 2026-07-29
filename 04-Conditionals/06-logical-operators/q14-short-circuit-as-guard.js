@@ -6,37 +6,41 @@
 // How can the short circuit behaviour of `&&` be used as a guard that stops a
 // TypeError from being thrown?
 
-// ---- BEKKHA (Bangla) ----
-// null ba undefined-er property porte gele TypeError hoy.
-// obj && obj.prop likhle bam pash falsy hole dan pash chole-i na - tai crash nei.
-// Ei ke bole guard: age astitto check, tarpor byabohar.
-// Result null ba undefined ashte pare, tai display-er age default diye nao.
+// ---- EXPLANATION ----
+// Reading a property of null or undefined throws a TypeError.
+// Writing `obj && obj.prop` means: if the left side is falsy, the right side doesn't even run - so no crash.
+// This is called a guard: check existence first, then use it.
+// The result can still be null or undefined, so give it a default before displaying it.
 
 // ---- CODE ----
 const userProfile = null;
 
 try {
-  console.log("guard chhara:", userProfile.email);
+  console.log("without a guard:", userProfile.email);
 } catch (error) {
-  console.log("error name =", error.name, "-> crash hoye gelo");
+  console.log("error name =", error.name, "-> it crashed");
 }
 
-console.log("guard soho:", userProfile && userProfile.email);
+console.log("with a guard:", userProfile && userProfile.email);
 
 const loggedInProfile = { email: "soumya@example.com" };
-console.log("guard soho (real user):", loggedInProfile && loggedInProfile.email);
+console.log("with a guard (real user):", loggedInProfile && loggedInProfile.email);
 
 function sendMail(profile) {
   const address = (profile && profile.email) || "no-email";
-  console.log("mail pathanor address =", address);
+  console.log("address to send mail to =", address);
 }
 
 sendMail(null);
 sendMail(loggedInProfile);
 
 // ---- OUTPUT ----
-// TO_FILL
+// error name = TypeError -> it crashed
+// with a guard: null
+// with a guard (real user): soumya@example.com
+// address to send mail to = no-email
+// address to send mail to = soumya@example.com
 
-// ---- UTTOR (short answer) ----
-// obj && obj.prop -> obj falsy hole dan pash chole na, tai TypeError hoy na.
-// Ekei bole short circuit guard.
+// ---- ANSWER ----
+// obj && obj.prop -> if obj is falsy, the right side doesn't run, so there's no TypeError.
+// This is called a short circuit guard.

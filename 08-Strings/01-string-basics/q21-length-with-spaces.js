@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Do spaces and tabs count towards a string's .length, and how does trim() change it?
 
-// ---- BEKKHA (Bangla) ----
-// Space, tab, newline sob-i normal character, tai .length-e count hoy.
-// trim() shudhu duipashe-r whitespace kate, majher space thake.
-// Trap holo: user form-e " " (shudhu space) dile length 1, tai
-// if (input.length) check true hoye jay ar khali form pass kore jay.
-// Tai age trim() kore tarpor length check kora uchit.
+// ---- EXPLANATION ----
+// Spaces, tabs, and newlines are all normal characters, so they count towards .length.
+// trim() only removes whitespace from both ends, leaving spaces in the middle untouched.
+// The trap is that if a user enters " " (just a space) in a form, the length
+// is 1, so a check like if (input.length) becomes true, letting an
+// effectively empty form pass through. You should trim() first and then
+// check the length.
 
 // ---- CODE ----
 const paddedName = "  Soumya Chakraborty  ";
@@ -18,22 +19,22 @@ const onlySpaces = "   ";
 
 console.log("padded ->", JSON.stringify(paddedName));
 console.log("padded length ->", paddedName.length);
-console.log("trim korar por ->", JSON.stringify(paddedName.trim()));
+console.log("after trim ->", JSON.stringify(paddedName.trim()));
 console.log("trim length ->", paddedName.trim().length);
 console.log("only spaces length ->", onlySpaces.length);
 console.log("only spaces trim length ->", onlySpaces.trim().length);
-console.log("valid check trim chhara ->", Boolean(onlySpaces.length));
-console.log("valid check trim diye ->", Boolean(onlySpaces.trim().length));
+console.log("valid check without trim ->", Boolean(onlySpaces.length));
+console.log("valid check with trim ->", Boolean(onlySpaces.trim().length));
 
 // ---- OUTPUT ----
 // padded -> "  Soumya Chakraborty  "
 // padded length -> 22
-// trim korar por -> "Soumya Chakraborty"
+// after trim -> "Soumya Chakraborty"
 // trim length -> 18
 // only spaces length -> 3
 // only spaces trim length -> 0
-// valid check trim chhara -> true
-// valid check trim diye -> false
+// valid check without trim -> true
+// valid check with trim -> false
 
-// ---- UTTOR (short answer) ----
-// Space-o character, tai length-e count hoy; validation-e age trim() koro.
+// ---- ANSWER ----
+// Spaces are characters too, so they count towards length; trim() first before validating.

@@ -6,13 +6,13 @@
 // How do you combine destructured parameters with default values, both for the
 // inner properties and for the whole object?
 
-// ---- BEKKHA (Bangla) ----
-// Destructuring e dui joygay default lage:
-// 1. Bhitorer property er default -> { pageSize = 10 } -- property missing hole chole.
-// 2. Puro parameter er default -> = {} -- argument-i na dile chole.
-// Shudhu bhitorer default dile, argument na diye call korle TypeError ase --
-// "Cannot read properties of undefined" -- eta khub common bug.
-// Aro mone rakho: null pathale = {} default fire kore NA, tai null e o crash hoy.
+// ---- EXPLANATION ----
+// Destructuring needs defaults in two places:
+// 1. Default for an inner property -> { pageSize = 10 } -- handles a missing property.
+// 2. Default for the whole parameter -> = {} -- handles no argument at all.
+// With only the inner default, calling with no argument gives a TypeError --
+// "Cannot read properties of undefined" -- this is a very common bug.
+// Also remember: passing null does NOT trigger the = {} default, so null still crashes it.
 
 // ---- CODE ----
 // Only inner defaults -> breaks when called with nothing
@@ -58,6 +58,6 @@ showTheme({ colorMode: "dark" });
 // activeMode: light | activeScale: 1
 // activeMode: dark | activeScale: 1
 
-// ---- UTTOR (short answer) ----
-// Bhitorer property er default ar puro object er "= {}" default -- duitoi lagbe.
-// Nahole argument chara call korle destructuring TypeError ase.
+// ---- ANSWER ----
+// You need both the inner property defaults and the whole-object "= {}" default.
+// Otherwise, calling without an argument throws a destructuring TypeError.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How are arrow functions used as callbacks inside array methods like map, filter and reduce?
 
-// ---- BEKKHA (Bangla) ----
-// map/filter/reduce protita ekta callback ney, ar arrow function ekhane shobcheye poriskar.
-// Ek line implicit return thakay code chotto hoy ar intention clear thake.
-// filter e callback ke true/false return korte hobe, map e notun value return korte hobe.
-// Common bug: filter er callback e braces diye return bhule gele shob element baad pore jay
-// (undefined falsy), fole empty array ashe.
+// ---- EXPLANATION ----
+// map/filter/reduce each take a callback, and arrow functions are the cleanest here.
+// A single-line implicit return keeps the code short and the intention clear.
+// filter's callback must return true/false, map must return a new value.
+// Common bug: using braces in a filter callback and forgetting the return
+// causes every element to be dropped (undefined is falsy), giving an empty array.
 
 // ---- CODE ----
 const priceList = [120, 45, 300, 80, 210];
@@ -35,6 +35,6 @@ console.log("broken filter (missing return):", brokenFilter);
 // total: 755
 // broken filter (missing return): []
 
-// ---- UTTOR (short answer) ----
-// Array method er callback hishebe arrow function short ar poriskar.
-// Braces use korle return likhte bhulo na, na hole filter khali array dey.
+// ---- ANSWER ----
+// Arrow functions are short and clean as array method callbacks.
+// If braces are used, don't forget the return, otherwise filter gives an empty array.

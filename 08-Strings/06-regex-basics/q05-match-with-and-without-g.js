@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does String.prototype.match() behave differently with and without the g flag?
 
-// ---- BEKKHA (Bangla) ----
-// g chara match() prothom match-er detail object dey: [0] full match,
-// [1] first capture group, .index kothay peyeche.
-// g dile shudhu shob full-match string-er ekta flat array dey - capture
-// group ar index sob hariye jay.
-// Trap: kono match na pele dutai null dey, tai direct [0] korle TypeError.
+// ---- EXPLANATION ----
+// Without g, match() gives a detail object for the first match: [0] the
+// full match, [1] the first capture group, and .index for where it was found.
+// With g, you only get a flat array of all full-match strings — the
+// capture groups and index are all lost.
+// Trap: when there's no match, both give null, so a direct [0] access throws a TypeError.
 
 // ---- CODE ----
 const logText = "id=12, id=345, id=6";
@@ -28,7 +28,13 @@ console.log("with-g index?   ->", allMatches.index);
 console.log("no match at all ->", logText.match(/zebra/));
 
 // ---- OUTPUT ----
-// placeholder
+// no-g full match -> id=12
+// no-g group 1    -> 12
+// no-g index      -> 0
+// with-g array    -> ["id=12","id=345","id=6"]
+// with-g groups?  -> id=345
+// with-g index?   -> undefined
+// no match at all -> null
 
-// ---- UTTOR (short answer) ----
-// g chara detail object (group + index), g diye shudhu full-match string array.
+// ---- ANSWER ----
+// Without g you get a detail object (group + index); with g you only get an array of full matches.

@@ -6,14 +6,13 @@
 // A factory returns three closures that all read and write the same variable.
 // What does the sequence of calls print, and do two counters share state?
 
-// ---- BEKKHA (Bangla) ----
-// Ekbar `createSharedCounter()` call korle ekta scope toiri hoy ar oi scope er
-// `sharedCount` teenta function-e SHARE hoy -- increment, reset, read sobai ekei
-// variable dekhe.
-// Kintu duibar call korle DUITA alada scope hoy, tai firstCounter ar secondCounter
-// er kono somporko nei.
-// Common bug: mone kora ekta counter barale onno tao barbe, ba `sharedCount` ke
-// factory er baire rekhe sob instance er state mix kore fela.
+// ---- EXPLANATION ----
+// Calling `createSharedCounter()` once creates a scope, and that scope's
+// `sharedCount` is SHARED across the three functions -- increment, reset, read
+// all see the same variable.
+// But calling it twice creates TWO separate scopes, so firstCounter and secondCounter have no relation.
+// Common bug: assuming increasing one counter increases the other, or keeping
+// `sharedCount` outside the factory and mixing the state of all instances.
 
 // ---- CODE ----
 function createSharedCounter() {
@@ -52,6 +51,6 @@ console.log("first read after reset ->", firstCounter.read());
 // first reset -> 0
 // first read after reset -> 0
 
-// ---- UTTOR (short answer) ----
-// Ek factory call er sob closure ekei variable share kore.
-// Alada call = alada scope = alada state, kono mixing nei.
+// ---- ANSWER ----
+// All closures from one factory call share the same variable.
+// Separate calls = separate scopes = separate state, no mixing.

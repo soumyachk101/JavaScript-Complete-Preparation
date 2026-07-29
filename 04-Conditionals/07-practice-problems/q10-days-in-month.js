@@ -6,11 +6,11 @@
 // Write a function that returns how many days a month has, taking the year into
 // account so that February is correct in leap years.
 
-// ---- BEKKHA (Bangla) ----
-// Onek month-er din ek-i, tai grouped case (intentional fallthrough) use korchi.
-// case 1: case 3: case 5: ... ekshathe likhe ekta return diye dilei hoy.
-// February alada, karon leap year hole 29 din.
-// Trap: fallthrough ekhane icche kore kora, bhul kore noy -- comment likhe rakho.
+// ---- EXPLANATION ----
+// Many months have the same number of days, so we use grouped cases (intentional fallthrough).
+// Writing `case 1: case 3: case 5: ...` together with one return is enough.
+// February is separate, because it has 29 days in a leap year.
+// Trap: the fallthrough here is intentional, not a mistake -- keep a comment about it.
 
 // ---- CODE ----
 function isLeapYear(yearNumber) {
@@ -19,7 +19,7 @@ function isLeapYear(yearNumber) {
 
 function daysInMonth(monthNumber, yearNumber) {
   switch (monthNumber) {
-    // intentional fallthrough: ei sob month-e 31 din
+    // intentional fallthrough: all these months have 31 days
     case 1:
     case 3:
     case 5:
@@ -28,7 +28,7 @@ function daysInMonth(monthNumber, yearNumber) {
     case 10:
     case 12:
       return 31;
-    // intentional fallthrough: ei sob month-e 30 din
+    // intentional fallthrough: all these months have 30 days
     case 4:
     case 6:
     case 9:
@@ -55,6 +55,6 @@ for (const testCase of testCases) {
 // month = 12 year = 2023 -> days = 31
 // month = 13 year = 2023 -> days = invalid month
 
-// ---- UTTOR (short answer) ----
-// Grouped case diye same result-er month gulo ek jaygay rakho.
-// February-r jonno leap year check korte hobe.
+// ---- ANSWER ----
+// Group the months that give the same result together with a grouped case.
+// February needs a leap year check.

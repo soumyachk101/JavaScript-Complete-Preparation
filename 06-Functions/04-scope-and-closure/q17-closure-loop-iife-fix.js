@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How did developers fix the var loop closure bug using an IIFE before let existed?
 
-// ---- BEKKHA (Bangla) ----
-// IIFE (Immediately Invoked Function Expression) protita iteration e ekta notun function scope toiri kore.
-// Current index ta argument hisebe pathiye dile oi scope e ekta copy toiri hoy, ar closure sei copy dhore rakhe.
-// Tai shob callback nijer nijer value pay, var thakleo.
-// Common bug: IIFE e index parameter hisebe pass korte bhule jaowa - tokhon abar shared var i use hoy, fix kaj kore na.
-// Aajkal let use kora onek porishkar, IIFE trick ta purano code bujhte lagbe.
+// ---- EXPLANATION ----
+// An IIFE (Immediately Invoked Function Expression) creates a new function scope for each iteration.
+// Passing the current index as an argument creates a copy in that scope, and the closure holds onto that copy.
+// So every callback gets its own value, even with var.
+// Common bug: forgetting to pass the index as a parameter to the IIFE - then
+// the shared var is used again, and the fix doesn't work.
+// Nowadays using let is much cleaner, the IIFE trick is mostly needed to understand old code.
 
 // ---- CODE ----
 const iifeCallbackList = [];
@@ -61,6 +62,6 @@ console.log("iife greeter 2 ->", iifeGreeterList[2]());
 // iife greeter 0 -> Hello, Soumya
 // iife greeter 2 -> Hello, Priya
 
-// ---- UTTOR (short answer) ----
-// IIFE protita iteration e notun scope kore index er copy rakhe, tai var thakleo closure thik value dhore.
-// Argument pass korte bhulle fix kaj kore na.
+// ---- ANSWER ----
+// An IIFE creates a new scope per iteration, keeping a copy of the index, so a closure holds the correct value even with var.
+// Forgetting to pass the argument means the fix doesn't work.

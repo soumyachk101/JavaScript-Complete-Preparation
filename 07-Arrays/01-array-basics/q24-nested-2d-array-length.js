@@ -6,14 +6,14 @@
 // Build a 2D array (an array of arrays), print the outer length, each row's
 // length, and read a single cell with double bracket access.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript-e alada 2D array nei - amra array-er bhitor array rakhi, byas.
-// Baire-r length mane row sonkha, ar protita row-er nijer length mane column sonkha,
-// tai row gulo alada maper hote pare (jagged array), eta legal.
-// Cell porte hoy dui bracket: seatGrid[1][2] mane row 1, column 2.
-// Trap 1: seatGrid.length column sonkha noy, row sonkha.
-// Trap 2: new Array(3).fill([]) korle tinta row ek-i array share kore -
-// Array.from({length:3}, () => []) use korle protita row alada hoy.
+// ---- EXPLANATION ----
+// JavaScript has no separate 2D array type - we simply keep arrays inside an array.
+// The outer length means the number of rows, and each row's own length means the number of columns,
+// so rows can have different sizes (a jagged array), which is legal.
+// To read a cell you need double brackets: seatGrid[1][2] means row 1, column 2.
+// Trap 1: seatGrid.length is not the number of columns, it's the number of rows.
+// Trap 2: doing new Array(3).fill([]) makes all three rows share the same array -
+// use Array.from({length:3}, () => []) so each row is independent.
 
 // ---- CODE ----
 const seatGrid = [
@@ -49,6 +49,6 @@ console.log("independent rows ->", independentRows);
 // shared rows trap -> [ [ 'oops' ], [ 'oops' ], [ 'oops' ] ]
 // independent rows -> [ [ 'safe' ], [], [] ]
 
-// ---- UTTOR (short answer) ----
-// 2D array mane array-er bhitor array; baire length = row, bhitore length = column.
-// fill([]) diye row banale shob row ek-i reference share kore.
+// ---- ANSWER ----
+// A 2D array is just an array of arrays; the outer length = rows, the inner length = columns.
+// Creating rows with fill([]) makes all rows share the same reference.

@@ -6,13 +6,13 @@
 // Use fill() with start and end arguments to overwrite only part of an array, and
 // show how negative start/end values are counted from the end.
 
-// ---- BEKKHA (Bangla) ----
-// fill(value, start, end) mane start index theke shuru kore end-er ager index
-// porjonto bhorat kore - end index nijei include hoy na (half-open range).
-// Tai fill(0, 1, 3) index 1 ar 2 bodlay, index 3 chuye-o dekhe na.
-// Negative value dile length theke hisheb hoy, jemon -2 mane length - 2.
-// Trap: end-ke "shesh index" bhebe likhle ek ta element kom bhorbe -
-// ei off-by-one bhul shob theke common.
+// ---- EXPLANATION ----
+// fill(value, start, end) means it fills starting at the start index up to but not including
+// the end index - the end index itself is excluded (half-open range).
+// So fill(0, 1, 3) changes index 1 and 2, and doesn't even touch index 3.
+// A negative value is counted from the length, e.g. -2 means length - 2.
+// Trap: thinking of end as "the last index to fill" will fill one element too few -
+// this off-by-one mistake is the most common one.
 
 // ---- CODE ----
 const weekSlots = [1, 2, 3, 4, 5, 6];
@@ -42,6 +42,6 @@ console.log("fill(5, 10, 20) nothing changes ->", outOfRange);
 // fill(8, -4, -2) -> [ 1, 2, 8, 8, 5, 6 ]
 // fill(5, 10, 20) nothing changes -> [ 1, 2, 3 ]
 
-// ---- UTTOR (short answer) ----
-// fill(value, start, end) start theke end-er ager porjonto bhore, end bad jay.
-// Negative index length theke gona hoy.
+// ---- ANSWER ----
+// fill(value, start, end) fills from start up to but not including end.
+// Negative indexes are counted from the length.

@@ -6,13 +6,13 @@
 // How do ES6 default parameters work and why are they better than the old
 // "||" fallback trick?
 
-// ---- BEKKHA (Bangla) ----
-// Default parameter mane function signature e likhe deoa -- jodi argument na ase
-// (undefined ase), tokhon ei value use hobe.
-// Purono style chilo value = value || fallback, kintu eta buggy: 0, "" ar false
-// o falsy, tai valid value gulo o fallback diye replace hoye jay.
-// Common bug: quantity = 0 pathale purono trick 1 bana dey -- default parameter
-// eta korbe na karon seta shudhu undefined dekhe.
+// ---- EXPLANATION ----
+// A default parameter is defined in the function signature -- if no argument is
+// passed (it's undefined), this value is used.
+// The old style was value = value || fallback, but it's buggy: 0, "" and false
+// are also falsy, so valid values get replaced by the fallback too.
+// Common bug: passing quantity = 0 makes the old trick turn it into 1 -- a
+// default parameter won't do this because it only checks for undefined.
 
 // ---- CODE ----
 function makeOrder(productName, quantity = 1, discountRate = 0.1) {
@@ -51,6 +51,6 @@ console.log("makeOrder.length:", makeOrder.length);
 // newStyleQuantity(undefined) -> 1
 // makeOrder.length: 1
 
-// ---- UTTOR (short answer) ----
-// Default parameter shudhu undefined er jonno fire kore, tai 0 ba "" safe thake.
-// Purono "||" trick falsy value gulo ke bhul kore replace kore dey.
+// ---- ANSWER ----
+// A default parameter only fires for undefined, so 0 or "" stay safe.
+// The old "||" trick mistakenly replaces falsy values.

@@ -5,34 +5,34 @@
 // ---- QUESTION ----
 // Why is the NodeList from `querySelectorAll` called "static"?
 
-// ---- BEKKHA (Bangla) ----
-// querySelectorAll ekta snapshot dey - je muhurte call korecho, sei
-// muhurter matching element gulo dhore rakhe.
-// Por-e notun element add korle sei NodeList boro hoy na.
-// Trap: list re-render korar por purano NodeList dhore kaj korle
-// tumi purano (detached) element-er sathe kaj korcho.
+// ---- EXPLANATION ----
+// querySelectorAll gives a snapshot - it holds the matching elements from
+// the exact moment you called it.
+// Adding a new element afterward doesn't grow that NodeList.
+// Trap: if you hold onto an old NodeList after re-rendering a list, you're
+// working with old (detached) elements.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskItemSnapshot = document.querySelectorAll(".task");
-  console.log("Snapshot-e koyta:", taskItemSnapshot.length);
+  console.log("Count in the snapshot:", taskItemSnapshot.length);
 
   const newTaskItem = document.createElement("li");
   newTaskItem.className = "task";
-  newTaskItem.textContent = "Aro ekta task";
+  newTaskItem.textContent = "One more task";
   document.getElementById("taskList").appendChild(newTaskItem);
 
-  console.log("Add-er por purano snapshot:", taskItemSnapshot.length);
-  console.log("Notun kore select korle:", document.querySelectorAll(".task").length);
+  console.log("Old snapshot after adding:", taskItemSnapshot.length);
+  console.log("Selecting fresh:", document.querySelectorAll(".task").length);
 }
 
 // ---- OUTPUT ----
-// Browser: list-e "Aro ekta task" joma hobe.
-// Console: Snapshot-e koyta: 3
-//          Add-er por purano snapshot: 3
-//          Notun kore select korle: 4
+// Browser: "One more task" gets added to the list.
+// Console: Count in the snapshot: 3
+//          Old snapshot after adding: 3
+//          Selecting fresh: 4
 
-// ---- UTTOR (short answer) ----
-// querySelectorAll snapshot dey - por-er DOM change tate dhora pore na.
+// ---- ANSWER ----
+// querySelectorAll gives a snapshot - later DOM changes aren't reflected in it.

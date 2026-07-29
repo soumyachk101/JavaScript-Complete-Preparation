@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Does it matter whether you call filter() before map() or map() before filter()?
 
-// ---- BEKKHA (Bangla) ----
-// Haan, matter kore - dui dik theke result ar kaj duitoi alada hote pare.
-// filter() age korle map()-er kaj kome jay (kom element transform hoy).
-// Ar condition ta jodi transformed value-r upor hoy, tokhon map age lagbe.
-// Rule: age chheke chhoto koro, tarpor transform koro - jodi condition original value-r upor hoy.
+// ---- EXPLANATION ----
+// Yes, it matters - both the amount of work and the result can differ depending on the order.
+// Filtering first reduces map()'s workload (fewer elements get transformed).
+// But if the condition depends on the transformed value, then map needs to go first.
+// Rule: filter down first, then transform - if the condition is based on the original value.
 
 // ---- CODE ----
 const markList = [30, 55, 80, 45, 91];
@@ -31,5 +31,5 @@ console.log("map then filter ->", mapThenFilter, "| map calls ->", mapFirstWork)
 // filter then map -> [ 60, 85, 96 ] | map calls -> 3
 // map then filter -> [ 60, 85, 50, 96 ] | map calls -> 5
 
-// ---- UTTOR (short answer) ----
-// Order matter kore: age filter korle kom kaj hoy, ar result-o alada hote pare.
+// ---- ANSWER ----
+// Order matters: filtering first does less work, and the result can also differ.

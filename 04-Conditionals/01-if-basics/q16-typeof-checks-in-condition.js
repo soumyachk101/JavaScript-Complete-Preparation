@@ -6,12 +6,14 @@
 // How do you use `typeof` inside an `if` condition to check a value's type,
 // and what are its two famous surprises?
 
-// ---- BEKKHA (Bangla) ----
-// typeof value ekta STRING return kore, jemon "number", "string", "boolean".
-// Tai compare korte hoy string-er sathe: typeof userAge === "number".
-// Surprise 1: typeof null === "object" - eta JS-er purono bug, thik kora hoyni.
-// Surprise 2: typeof [] o "object", tai array chinte Array.isArray() lage.
-// Beginner trap: typeof userAge === number likhe fela - quote na dile ReferenceError.
+// ---- EXPLANATION ----
+// `typeof value` returns a STRING, such as "number", "string", "boolean".
+// So you must compare it with a string: `typeof userAge === "number"`.
+// Surprise 1: `typeof null === "object"` - this is an old JS bug that was
+// never fixed.
+// Surprise 2: `typeof []` is also "object", so `Array.isArray()` is needed
+// to detect an array.
+// Beginner trap: writing `typeof userAge === number` without quotes causes a ReferenceError.
 
 // ---- CODE ----
 const userAge = 25;
@@ -28,19 +30,19 @@ console.log("typeof null ->", typeof null);
 console.log("typeof scoreList ->", typeof scoreList);
 
 if (typeof userAge === "number") {
-  console.log("userAge ekta number, hisheb kora jabe");
+  console.log("userAge is a number, calculations can be done");
 }
 
 if (typeof userName === "string") {
-  console.log("userName ekta string, toLowerCase() kora jabe");
+  console.log("userName is a string, toLowerCase() can be used");
 }
 
 if (typeof missingValue === "undefined") {
-  console.log("missingValue ekhono set kora hoyni");
+  console.log("missingValue hasn't been set yet");
 }
 
 if (Array.isArray(scoreList)) {
-  console.log("Array chinte typeof noy, Array.isArray() lagbe");
+  console.log("To detect an array, use Array.isArray(), not typeof");
 }
 
 // ---- OUTPUT ----
@@ -50,11 +52,11 @@ if (Array.isArray(scoreList)) {
 // typeof missingValue -> undefined
 // typeof null -> object
 // typeof scoreList -> object
-// userAge ekta number, hisheb kora jabe
-// userName ekta string, toLowerCase() kora jabe
-// missingValue ekhono set kora hoyni
-// Array chinte typeof noy, Array.isArray() lagbe
+// userAge is a number, calculations can be done
+// userName is a string, toLowerCase() can be used
+// missingValue hasn't been set yet
+// To detect an array, use Array.isArray(), not typeof
 
-// ---- UTTOR (short answer) ----
-// typeof string return kore, tai quote diye compare koro: typeof x === "number".
-// typeof null ar typeof [] dutoi "object" dey - array-r jonno Array.isArray().
+// ---- ANSWER ----
+// typeof returns a string, so compare it with quotes: typeof x === "number".
+// typeof null and typeof [] both give "object" - use Array.isArray() for arrays.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Print the Collatz sequence for a number until it reaches 1.
 
-// ---- BEKKHA (Bangla) ----
-// Niyom: jor hole 2 diye bhag, bejor hole 3n + 1. Sob number-i shesh
-// porjonto 1-e ashe (proman nei, kintu ekhono keu counter-example paini).
-// Ei kaj-e while loop perfect, karon koto step lagbe ta AGE theke jana
-// jay na. Trap: safety counter na dile, kono bhul condition-e infinite
-// loop hoye jete pare.
+// ---- EXPLANATION ----
+// Rule: if even, divide by 2; if odd, do 3n + 1. Every number eventually
+// reaches 1 (unproven, but no counterexample has ever been found). This is
+// a perfect case for a while loop, since you can't know the number of
+// steps in advance. Trap: without a safety counter, a wrong condition
+// could cause an infinite loop.
 
 // ---- CODE ----
 let currentNumber = 6;
@@ -24,11 +24,11 @@ while (currentNumber !== 1 && stepCount < 1000) {
 }
 
 console.log("Sequence:", sequenceList.join(" -> "));
-console.log("Koto step laglo:", stepCount);
+console.log("Steps taken:", stepCount);
 
 // ---- OUTPUT ----
 // Sequence: 6 -> 3 -> 10 -> 5 -> 16 -> 8 -> 4 -> 2 -> 1
-// Koto step laglo: 8
+// Steps taken: 8
 
-// ---- UTTOR (short answer) ----
-// Jor -> n/2, bejor -> 3n+1; step ognito tai while loop, sathe safety counter.
+// ---- ANSWER ----
+// Even -> n/2, odd -> 3n+1; steps are unknown, so use while with a safety counter.

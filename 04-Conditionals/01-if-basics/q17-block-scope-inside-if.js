@@ -6,41 +6,44 @@
 // If you declare a variable with `let` inside an `if` block, can you read it
 // after the block ends? Demonstrate the error using try/catch.
 
-// ---- BEKKHA (Bangla) ----
-// let ar const block-scoped - jei curly brace-er bhitore declare, sudhu
-// sei brace-er bhitore-i tara bache.
-// if block ses hole variable ta ar nei, baire use korle ReferenceError.
-// ReferenceError ekta RUNTIME error, tai try/catch diye dhora jay.
-// Solution: variable-ta if-er baire declare koro, bhitore sudhu value boshao.
-// (var alada bebohar kore - se block scope mane na - kintu var ekhon eriye chola)
+// ---- EXPLANATION ----
+// `let` and `const` are block-scoped - whatever curly braces they're declared
+// inside, they only exist within those braces.
+// Once the `if` block ends, the variable no longer exists; using it outside
+// throws a ReferenceError.
+// ReferenceError is a RUNTIME error, so it can be caught with try/catch.
+// Solution: declare the variable outside the `if`, and only assign the value
+// inside the block.
+// (`var` behaves differently - it does not respect block scope - but `var` is
+// best avoided nowadays anyway.)
 
 // ---- CODE ----
 const isLoggedIn = true;
 
 if (isLoggedIn) {
   let sessionToken = "abc123";
-  console.log("Block-er bhitore sessionToken =", sessionToken);
+  console.log("Inside the block, sessionToken =", sessionToken);
 }
 
 try {
   console.log(sessionToken);
 } catch (error) {
-  console.log("Baire use korte gele error:", error.name);
+  console.log("Error when accessed outside:", error.name);
   console.log("Message:", error.message);
 }
 
 let welcomeMessage = "";
 if (isLoggedIn) {
-  welcomeMessage = "Swagatam";
+  welcomeMessage = "Welcome";
 }
-console.log("Baire declare korle baire-o pawa jay:", welcomeMessage);
+console.log("Declaring outside means it's available outside too:", welcomeMessage);
 
 // ---- OUTPUT ----
-// Block-er bhitore sessionToken = abc123
-// Baire use korte gele error: ReferenceError
+// Inside the block, sessionToken = abc123
+// Error when accessed outside: ReferenceError
 // Message: sessionToken is not defined
-// Baire declare korle baire-o pawa jay: Swagatam
+// Declaring outside means it's available outside too: Welcome
 
-// ---- UTTOR (short answer) ----
-// if block-er bhitore let diye declare kora variable baire dekha jay na.
-// Baire lagle baire declare koro, bhitore sudhu value assign koro.
+// ---- ANSWER ----
+// A variable declared with `let` inside an if block cannot be accessed outside it.
+// If you need it outside, declare it outside and only assign the value inside.

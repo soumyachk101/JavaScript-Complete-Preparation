@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Split an array into chunks of a given size.
 
-// ---- BEKKHA (Bangla) ----
-// Loop-er step-ke 1 er bodole chunkSize koro, ar protita bar slice()
-// diye ek tukro kato. slice(start, end) end-ke BAD dey ar array-er
-// baire cheye felle nije-i thik kore ney — tai sesh chunk choto holeo
-// somossa nei. Trap: chunkSize 0 dile step 0 hoye infinite loop hobe,
-// tai guard rakho.
+// ---- EXPLANATION ----
+// Make the loop's step chunkSize instead of 1, and use slice() each time
+// to cut off a piece. slice(start, end) EXCLUDES end and automatically
+// handles going past the array's length — so a smaller final chunk isn't a
+// problem. Trap: chunkSize of 0 makes the step 0, causing an infinite loop,
+// so add a guard.
 
 // ---- CODE ----
 function chunkArray(inputList, chunkSize) {
@@ -33,5 +33,5 @@ console.log("Size 0 (guard):", chunkArray(numberList, 0));
 // Size 2: [ [ 1, 2 ], [ 3, 4 ], [ 5, 6 ], [ 7 ] ]
 // Size 0 (guard): []
 
-// ---- UTTOR (short answer) ----
-// Loop-er step = chunkSize ar slice() diye kato; chunkSize 0 guard koro.
+// ---- ANSWER ----
+// Make the loop's step chunkSize and cut pieces with slice(); guard against chunkSize 0.

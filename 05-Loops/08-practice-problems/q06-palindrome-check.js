@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Check whether a word or sentence is a palindrome.
 
-// ---- BEKKHA (Bangla) ----
-// Palindrome mane samne theke ar pichon theke ek-i. Trap: real sentence-e
-// space, comma ar capital letter thake — tai age clean korte hobe
-// (lowercase + shudhu letter/digit rakho). Duidik theke pointer chalale
-// mile na gele sathe sathe false — puro string ghurar dorkar nei.
+// ---- EXPLANATION ----
+// A palindrome reads the same forward and backward. Trap: a real sentence
+// has spaces, commas, and capital letters — so it must be cleaned first
+// (lowercase + keep only letters/digits). Moving pointers from both ends,
+// if they ever mismatch, return false immediately — no need to scan the
+// whole string.
 
 // ---- CODE ----
 function isPalindrome(inputText) {
@@ -33,5 +34,5 @@ console.log("hello ->", isPalindrome("hello"));
 // A man, a plan, a canal: Panama -> true
 // hello -> false
 
-// ---- UTTOR (short answer) ----
-// Age clean koro (lowercase + shudhu letter), tarpor duidik theke pointer melao.
+// ---- ANSWER ----
+// Clean the text first (lowercase + letters only), then match pointers from both ends.

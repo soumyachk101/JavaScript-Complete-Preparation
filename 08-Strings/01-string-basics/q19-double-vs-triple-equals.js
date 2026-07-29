@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How do == and === behave differently when comparing strings with other values?
 
-// ---- BEKKHA (Bangla) ----
-// === age type miliye dekhe, type alada hole sathe sathe false.
-// == age type convert kore tarpor compare kore, tai "5" == 5 true ashe.
-// Duita string-er khetre duitai ek-i result dey, karon type already same.
-// Trap holo: "0" == false o true ashe, ja logic bug toiri kore.
-// Tai default-e always === use kora uchit.
+// ---- EXPLANATION ----
+// === checks the type first; if the types differ, it's immediately false.
+// == converts types first and then compares, so "5" == 5 gives true.
+// When comparing two strings, both give the same result, because the type
+// is already the same.
+// The trap is that "0" == false also gives true, which creates logic bugs.
+// So by default you should always use ===.
 
 // ---- CODE ----
 const textFive = "5";
@@ -35,5 +36,5 @@ console.log('"Abc" === "abc" ->', "Abc" === "abc");
 // " " == 0 -> true
 // "Abc" === "abc" -> false
 
-// ---- UTTOR (short answer) ----
-// == convert kore compare kore, === type-o meleye; always === use koro.
+// ---- ANSWER ----
+// == converts and compares, === checks type too; always prefer ===.

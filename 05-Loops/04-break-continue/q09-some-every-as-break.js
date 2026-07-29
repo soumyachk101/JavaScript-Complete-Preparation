@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // How do `some()` and `every()` short-circuit like break?
 
-// ---- BEKKHA (Bangla) ----
-// some()  -> prothom bar true pele-i theme jay (baki element dekhe na)
-// every() -> prothom bar false pele-i theme jay
-// Niche counter diye proman kora holo koyta element asole dekha holo.
+// ---- EXPLANATION ----
+// some()  -> stops as soon as it finds the first true (doesn't check the rest)
+// every() -> stops as soon as it finds the first false
+// A counter below proves how many elements were actually checked.
 
 // ---- CODE ----
 const numberList = [1, 2, 3, 4, 5];
@@ -25,12 +25,12 @@ const allPositive = numberList.every(function (currentNumber) {
   return currentNumber > 3;
 });
 
-console.log("some result:", hasBigNumber, "| koyta check korlo:", someCheckCount);
-console.log("every result:", allPositive, "| koyta check korlo:", everyCheckCount);
+console.log("some result:", hasBigNumber, "| elements checked:", someCheckCount);
+console.log("every result:", allPositive, "| elements checked:", everyCheckCount);
 
 // ---- OUTPUT ----
-// some result: true | koyta check korlo: 3
-// every result: false | koyta check korlo: 1
+// some result: true | elements checked: 3
+// every result: false | elements checked: 1
 
-// ---- UTTOR (short answer) ----
-// some prothom true-te thame, every prothom false-e thame — break-er moto.
+// ---- ANSWER ----
+// some stops at the first true, every stops at the first false — like break.

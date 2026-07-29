@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What do the escape sequences \n, \t, \\, \" and \' actually produce inside a string?
 
-// ---- BEKKHA (Bangla) ----
-// Backslash string-er bhitore ekta "signal" character, tar porer character
-// ke special meaning dey: \n newline, \t tab, \" quote etc.
-// Nijer ekta real backslash chaile double backslash \\ likhte hoy.
-// Trap holo: Windows path likhte giye single backslash dile \n ba \t
-// accidentally newline ba tab hoye jay, ar length-o kome jay.
+// ---- EXPLANATION ----
+// A backslash is a "signal" character inside a string; it gives the next
+// character special meaning: \n is newline, \t is tab, \" is a quote, etc.
+// If you want an actual literal backslash, you need to write a double
+// backslash \\. The trap is that when writing a Windows path, a single
+// backslash can accidentally turn into a newline or tab (\n or \t),
+// which also shrinks the string's length.
 
 // ---- CODE ----
 const newLineDemo = "first\nsecond";
@@ -36,5 +37,5 @@ console.log("quote demo ->", quoteDemo);
 // backslash demo length -> 15
 // quote demo -> she said "ok" and I said 'fine'
 
-// ---- UTTOR (short answer) ----
-// Backslash porer character-ke special banay; real backslash-er jonno \\ lagbe.
+// ---- ANSWER ----
+// A backslash makes the next character special; you need \\ for a real backslash.

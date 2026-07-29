@@ -6,11 +6,12 @@
 // If you declare a variable with let but do not give it a value, what does it
 // hold?
 
-// ---- BEKKHA (Bangla) ----
-// Value na dile JavaScript nijei `undefined` bosay -- eta null noy, khali-o noy.
-// Mane: "box ta ache, kintu bhitore kichu rakha hoy ni".
-// Common bhul: undefined ke 0 ba "" bhebe neoa. undefined-er sathe onko korle
-// NaN ase, ar string-e jorle "undefined" lekha uthe ase.
+// ---- EXPLANATION ----
+// If you don't give a value, JavaScript itself sets `undefined` -- that's
+// not null, and not empty either. It means: "the box exists, but nothing
+// has been put inside it".
+// Common mistake: assuming undefined is 0 or "". Doing math with undefined
+// gives NaN, and joining it with a string shows up as "undefined".
 
 // ---- CODE ----
 let selectedPaymentMode;
@@ -36,5 +37,5 @@ console.log("After assigning:", selectedPaymentMode);
 // Joining it to text: Note: undefined
 // After assigning: UPI
 
-// ---- UTTOR (short answer) ----
-// Value na dile variable-e undefined thake -- null ba 0 noy.
+// ---- ANSWER ----
+// Without a value, a variable holds undefined -- not null or 0.

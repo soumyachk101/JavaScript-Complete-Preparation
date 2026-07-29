@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does Object.seal() allow that Object.freeze() does not?
 
-// ---- BEKKHA (Bangla) ----
-// Seal korle key-r list lock hoye jay - notun add ba purono delete kora jabe na.
-// Kintu je key gulo ache tader VALUE bodlano jay.
-// Mane shape fixed, data changeable. Jokhon object-er structure thik rakhte chao
-// kintu value update dorkar, tokhon seal kaje lage.
+// ---- EXPLANATION ----
+// Sealing locks the list of keys — no new ones can be added, and existing
+// ones can't be deleted.
+// But you can still change the VALUE of the keys that already exist.
+// So shape is fixed, but data is changeable. Sealing is useful when you
+// want to keep the object's structure intact but still need to update values.
 
 // ---- CODE ----
 const sealedUser = Object.seal({
@@ -18,15 +19,17 @@ const sealedUser = Object.seal({
 });
 
 sealedUser.loginCount = 5;
-sealedUser.newField = "add hobe na";
+sealedUser.newField = "won't get added";
 delete sealedUser.userName;
 
-console.log("seal-er por =", sealedUser);
+console.log("after seal =", sealedUser);
 console.log("isSealed =", Object.isSealed(sealedUser));
 console.log("isFrozen =", Object.isFrozen(sealedUser));
 
 // ---- OUTPUT ----
-//__AUTO__
+// after seal = { userName: 'soumya', loginCount: 5 }
+// isSealed = true
+// isFrozen = false
 
-// ---- UTTOR (short answer) ----
-// seal add/delete atkay kintu existing value change korte dey.
+// ---- ANSWER ----
+// seal blocks adding/deleting but lets you change existing values.

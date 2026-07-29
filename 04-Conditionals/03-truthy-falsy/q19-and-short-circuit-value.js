@@ -6,13 +6,13 @@
 // What does the `&&` operator actually return in JavaScript, and why is the
 // result often not a boolean at all?
 
-// ---- BEKKHA (Bangla) ----
-// a && b boolean return kore na - eta ekta OPERAND return kore.
-// a falsy hole a-i return hoy (b evaluate-i hoy na) - eta short circuit.
-// a truthy hole b return hoy.
-// Same bhabe a || b: a truthy hole a, na hole b.
-// React-e {count && <List/>} likhle count 0 hole screen-e 0 chhape - ei karone.
-// Boolean chaile !!( ... ) ba comparison likho.
+// ---- EXPLANATION ----
+// `a && b` does not return a boolean - it returns an OPERAND.
+// If `a` is falsy, `a` itself is returned (`b` isn't even evaluated) - this is short circuit.
+// If `a` is truthy, `b` is returned.
+// Similarly for `a || b`: if `a` is truthy, `a` is returned, otherwise `b`.
+// This is why writing `{count && <List/>}` in React prints 0 on screen when count is 0.
+// Use `!!(...)` or a comparison if you need an actual boolean.
 
 // ---- CODE ----
 console.log('"hello" && "world" =', "hello" && "world");
@@ -25,21 +25,21 @@ console.log('"a" || "b" =', "a" || "b");
 console.log('"" || "b" =', "" || "b");
 
 function loadHeavyData() {
-  console.log("  loadHeavyData() call holo");
+  console.log("  loadHeavyData() was called");
   return "big data";
 }
 
 const isLoggedIn = false;
 const dataIfLoggedIn = isLoggedIn && loadHeavyData();
-console.log("isLoggedIn false -> function call-i holo na, result:", dataIfLoggedIn);
+console.log("isLoggedIn is false -> the function wasn't even called, result:", dataIfLoggedIn);
 
 const isAdmin = true;
 const dataIfAdmin = isAdmin && loadHeavyData();
-console.log("isAdmin true -> result:", dataIfAdmin);
+console.log("isAdmin is true -> result:", dataIfAdmin);
 
 const itemCount = 0;
-console.log("itemCount && 'ache' =", itemCount && "ache", "(0 chhaplo, string noy)");
-console.log("Boolean version:", Boolean(itemCount && "ache"));
+console.log("itemCount && 'has stock' =", itemCount && "has stock", "(0 printed, not the string)");
+console.log("Boolean version:", Boolean(itemCount && "has stock"));
 
 // ---- OUTPUT ----
 // "hello" && "world" = world
@@ -49,12 +49,12 @@ console.log("Boolean version:", Boolean(itemCount && "ache"));
 // null && anything = null
 // "a" || "b" = a
 // "" || "b" = b
-// isLoggedIn false -> function call-i holo na, result: false
-//   loadHeavyData() call holo
-// isAdmin true -> result: big data
-// itemCount && 'ache' = 0 (0 chhaplo, string noy)
+// isLoggedIn is false -> the function wasn't even called, result: false
+//   loadHeavyData() was called
+// isAdmin is true -> result: big data
+// itemCount && 'has stock' = 0 (0 printed, not the string)
 // Boolean version: false
 
-// ---- UTTOR (short answer) ----
-// && falsy hole bam-er value, truthy hole dan-er value return kore - boolean noy.
-// Short circuit-er karone dan pasher expression onek somoy chole-i na.
+// ---- ANSWER ----
+// && returns the left value when falsy, or the right value when truthy - not a boolean.
+// Because of short circuit, the expression on the right often doesn't even run.

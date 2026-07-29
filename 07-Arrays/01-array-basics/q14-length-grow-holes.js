@@ -6,12 +6,12 @@
 // Increase an array's length property and also assign to a far index, then show
 // that both actions only create empty holes, not real undefined values.
 
-// ---- BEKKHA (Bangla) ----
-// length boro set korle notun element toiri hoy na - shudhu khali jayga (hole) toiri hoy.
-// Same jinis hoy jokhon tumi door-er index-e value boshao, jemon index 6,
-// tokhon majh-er index gulo hole hoye jay ar length automatic bere jay.
-// Trap: console-e <n empty items> dekhle bujhbe oi index gulo asole nei.
-// map/forEach ei hole gulo skip kore, kintu for loop kore na - dui rokom result pabe.
+// ---- EXPLANATION ----
+// Increasing the length doesn't create new elements - it only creates empty holes.
+// The same thing happens when you assign a value to a far-off index, like index 6,
+// where the in-between indexes become holes and the length increases automatically.
+// Trap: seeing <n empty items> in the console means those indexes don't actually exist.
+// map/forEach skip these holes, but a regular for loop does not - you'll get two different results.
 
 // ---- CODE ----
 const scoreList = [10, 20];
@@ -36,6 +36,6 @@ console.log("forEach visited ->", forEachCount, "out of length", scoreList.lengt
 // real keys -> [ '0', '1', '6' ]
 // forEach visited -> 3 out of length 7
 
-// ---- UTTOR (short answer) ----
-// length barale ba door index-e likhle shudhu hole toiri hoy.
-// forEach hole skip kore, tai visited count length-er cheye kom.
+// ---- ANSWER ----
+// Increasing the length or writing to a far index only creates holes.
+// forEach skips holes, so the visited count is less than the length.

@@ -6,13 +6,13 @@
 // A method is copied into a plain variable and then called. What does it print
 // compared to calling it on the object, and how does bind fix it?
 
-// ---- BEKKHA (Bangla) ----
-// `this` object er sathe atkano thake na -- ta thik hoy call site theke.
-// `bankAccount.showOwner()` e dot er bam pashe je object, sei-i `this`.
-// Kintu `const extracted = bankAccount.showOwner` korle sudhu function reference
-// copy hoy, dot hariye jay -> non-strict e `this` globalThis hoye jay ar
-// `this.ownerName` undefined ashe (silent bug, kono error nay).
-// `bind()` diye permanent kore context lagiye dile thik kaj kore.
+// ---- EXPLANATION ----
+// `this` isn't tied to the object -- it's decided by the call site.
+// In `bankAccount.showOwner()`, whatever object is to the left of the dot is `this`.
+// But doing `const extracted = bankAccount.showOwner` only copies the function
+// reference, the dot is lost -> in non-strict mode, `this` becomes globalThis
+// and `this.ownerName` comes back undefined (a silent bug, no error at all).
+// Using `bind()` permanently attaches the context so it works correctly.
 
 // ---- CODE ----
 const bankAccount = {
@@ -39,6 +39,6 @@ console.log("passed as callback ->", callbackResult);
 // bound call -> owner is Soumya
 // passed as callback -> [ 'owner is undefined' ]
 
-// ---- UTTOR (short answer) ----
-// Method ke variable e copy korle `this` hariye jay, error hoy na -- undefined ashe.
-// Callback hisebe pathanor age `bind()` kore nao.
+// ---- ANSWER ----
+// Copying a method into a variable loses this, no error occurs -- undefined comes back.
+// Use bind() before passing it as a callback.

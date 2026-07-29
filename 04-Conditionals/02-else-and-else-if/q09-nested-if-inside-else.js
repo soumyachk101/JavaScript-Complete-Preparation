@@ -6,12 +6,12 @@
 // How does a nested `if` inside an `else` block work, and how is it related
 // to writing `else if`?
 
-// ---- BEKKHA (Bangla) ----
-// `else if` asole kono notun keyword noy. Eta holo else-er bhitore arekta if.
-// Manually likhle: else { if (...) {...} else {...} } -- ekdom same kaj.
-// Nested version-e brace ar indentation bere jay, porte kosto hoy.
-// Tai JS-e amra `else if` likhe flat rakhi, behaviour hubohu ek.
-// Niche duita version cholie dekhachhi, duitar output ek-i.
+// ---- EXPLANATION ----
+// `else if` isn't actually a new keyword. It's just an if nested inside an else.
+// Written manually: `else { if (...) {...} else {...} }` -- does exactly the same thing.
+// In the nested version, braces and indentation pile up, making it harder to read.
+// So in JS we write `else if` to keep it flat - the behavior is identical.
+// Below, both versions are run to show they produce the same output.
 
 // ---- CODE ----
 const accountBalance = 450;
@@ -37,7 +37,7 @@ if (accountBalance >= 1000) {
   console.log("Basic account");
 }
 
-console.log("Duita form-er behaviour hubohu ek");
+console.log("Both forms behave exactly the same");
 
 // ---- OUTPUT ----
 // accountBalance = 450
@@ -45,8 +45,8 @@ console.log("Duita form-er behaviour hubohu ek");
 // Basic account
 // --- Same logic with else if ---
 // Basic account
-// Duita form-er behaviour hubohu ek
+// Both forms behave exactly the same
 
-// ---- UTTOR (short answer) ----
-// `else if` holo else-er bhitore nested if-er shortcut, behaviour ek-i.
-// Flat `else if` likhle brace kome jay ar code onek beshi porar joggo hoy.
+// ---- ANSWER ----
+// `else if` is a shortcut for a nested if inside else, the behavior is identical.
+// Writing a flat `else if` reduces braces and makes the code much more readable.

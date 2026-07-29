@@ -6,12 +6,12 @@
 // A non-strict function reassigns its parameter and then reads `arguments[0]`.
 // What is printed there, and what changes inside a strict-mode function?
 
-// ---- BEKKHA (Bangla) ----
-// Non-strict function e simple parameter list thakle `arguments` object ar
-// parameter ekei sathe linked thake -- parameter change korle arguments[0] o change hoy.
-// "use strict" dile ei link chole jay, arguments original value dhore rakhe.
-// Arrow function e `arguments` nei-i, sekhane rest parameter (...allValues) lagbe.
-// Common bug: arguments ke array vebe `.map()` call kora -- ota array-like matro.
+// ---- EXPLANATION ----
+// In a non-strict function with a simple parameter list, the `arguments`
+// object and the parameter stay linked -- changing the parameter also changes arguments[0].
+// With "use strict", this link is broken, arguments keeps the original value.
+// An arrow function has no `arguments` at all, a rest parameter (...allValues) is needed there.
+// Common bug: treating arguments as an array and calling `.map()` on it -- it's only array-like.
 
 // ---- CODE ----
 function showArguments(firstValue) {
@@ -45,6 +45,6 @@ arrowVersion("one", "two");
 // rest values -> [ 'one', 'two' ]
 // rest is real array -> true
 
-// ---- UTTOR (short answer) ----
-// Non-strict e arguments ar parameter linked, strict e nay.
-// Aajkal arguments bhule giye rest parameter use koro -- oita asol array.
+// ---- ANSWER ----
+// In non-strict mode, arguments and the parameter are linked, in strict mode they aren't.
+// Nowadays, forget arguments and use a rest parameter -- that's a real array.

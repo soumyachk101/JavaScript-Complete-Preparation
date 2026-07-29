@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you build a numbered list like "1. Rice" using map() and the index?
 
-// ---- BEKKHA (Bangla) ----
-// Index 0 theke shuru hoy, kintu manush 1 theke ganay -> tai index + 1 kori.
-// Template literal use korle string joda-jori porishkar dekhay.
-// Ei pattern-ta menu, invoice, ranking - shob jaygay lage.
-// Trap: index + 1 bhule gele list "0." theke shuru hoye jabe.
+// ---- EXPLANATION ----
+// Indexes start at 0, but humans count from 1 -> so we do index + 1.
+// Using a template literal makes the string concatenation cleaner to read.
+// This pattern is used everywhere - menus, invoices, rankings.
+// Trap: forgetting index + 1 will make the list start from "0."
 
 // ---- CODE ----
 const groceryItems = ["Rice", "Dal", "Mustard Oil"];
@@ -27,5 +27,5 @@ numberedItems.forEach(function (line) {
 // 2. Dal
 // 3. Mustard Oil
 
-// ---- UTTOR (short answer) ----
-// map()-er second parameter index dey; manush-er jonno index + 1 dekhate hoy.
+// ---- ANSWER ----
+// map()'s second parameter gives the index; for humans you display index + 1.

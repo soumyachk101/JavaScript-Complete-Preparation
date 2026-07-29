@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you implement your own filter using a predicate callback, and why must the callback return a boolean?
 
-// ---- BEKKHA (Bangla) ----
-// filter er callback ke predicate bole - tar kaj sudhu true/false bola.
-// true hole element notun array te jay, false hole bad pore. Length choto ba same hoy.
-// Common bug: filter er callback e value return kore deoa (jemon price * 2) - tokhon
-// truthy/falsy hisebe check hoy ar 0 ba "" bad pore jay, jeta bujhtei parbe na.
-// Aro ekta bug: filter er result ke original array mone kora - filter notun array dey.
+// ---- EXPLANATION ----
+// filter's callback is called a predicate - its job is only to say true/false.
+// If true, the element goes into the new array, if false, it's dropped. Length is smaller or equal.
+// Common bug: returning a value from filter's callback (like price * 2) - then
+// it's checked as truthy/falsy and 0 or "" get dropped, which is hard to notice.
+// Another bug: thinking filter's result is the original array - filter gives a new array.
 
 // ---- CODE ----
 function customFilter(inputArray, predicateCallback) {
@@ -45,8 +45,13 @@ console.log("correct predicate returning a boolean:", customFilter(mixedNumberLi
 console.log("built-in filter matches ours:", JSON.stringify(scoreList.filter((s) => s >= 60)) === JSON.stringify(customFilter(scoreList, (s) => s >= 60)));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// passing scores (>= 60): [ 82, 67, 91 ]
+// original scoreList unchanged: [ 45, 82, 67, 91, 30 ]
+// activeStudentNames: [ 'Soumya', 'Karim' ]
+// wrong predicate returning the number itself: [ 1, 2, 3 ]
+// correct predicate returning a boolean: [ 0, 1, 2, 3 ]
+// built-in filter matches ours: true
 
-// ---- UTTOR (short answer) ----
-// filter er callback true/false bole, true holei element rakha hoy.
-// Boolean na diye value dile 0 ba "" chup chap bad pore jabe.
+// ---- ANSWER ----
+// filter's callback says true/false, the element is kept only when it's true.
+// If a value is returned instead of a boolean, 0 or "" silently get dropped.

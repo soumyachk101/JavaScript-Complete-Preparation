@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // In a loop with setTimeout, what does each callback print and why does all async output come after every synchronous line?
 
-// ---- BEKKHA (Bangla) ----
-// setTimeout er callback sathe sathe chole na - se task queue te jay, ar shob sync code ses hole tarpor chole.
-// Tai 0ms delay dileo output shob sync log er PORE ashe - eta event loop er niyom.
-// Loop e var thakle shob callback ekta i variable share kore, tai deri kore cholar somoy sobai final value (3) dekhe.
-// let dile protita iteration er alada binding thake, tai 0, 1, 2 thik moto ashe.
-// Common bug: "delay 0 mane sathe sathe" bhaba, ar var loop e index pathiye shob callback e same value pawa.
+// ---- EXPLANATION ----
+// A setTimeout callback doesn't run immediately - it goes to the task queue, and runs only after all sync code finishes.
+// So even with a 0ms delay, the output comes AFTER every sync log - that's the event loop's rule.
+// With var in a loop, all callbacks share the same variable, so by the time they run late, everyone sees the final value (3).
+// With let, each iteration has its own binding, so 0, 1, 2 come out correctly.
+// Common bug: thinking "0 delay means immediately", and passing an index in a
+// var loop, getting the same value in every callback.
 
 // ---- CODE ----
 console.log("script start");
@@ -49,5 +50,5 @@ console.log("script end");
 // let loop timer sees index -> 2
 // closure remembered userName -> Soumya
 
-// ---- UTTOR (short answer) ----
-// Sob sync line age chole, tarpor setTimeout callback gulo - ar var loop e sobai 3 dekhe, let loop e 0/1/2.
+// ---- ANSWER ----
+// All sync lines run first, then the setTimeout callbacks - with var everyone sees 3, with let they see 0/1/2.

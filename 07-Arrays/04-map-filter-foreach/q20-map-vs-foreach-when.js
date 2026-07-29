@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is the practical difference between map() and forEach()?
 
-// ---- BEKKHA (Bangla) ----
-// map() -> notun array chai (transform). forEach() -> shudhu side effect chai.
-// map()-er result na nile seta memory noshto - tokhon forEach()-i sothik.
-// forEach() diye push kore notun array banano jay kintu map()-i choto ar porishkar.
-// Rule: "notun data banachhi?" -> map. "shudhu kichu korchhi?" -> forEach.
+// ---- EXPLANATION ----
+// map() -> you want a new array (transform). forEach() -> you just want a side effect.
+// If you don't use map()'s result, that's wasted memory - in that case forEach() is the right choice.
+// You can build a new array using forEach() + push, but map() is shorter and cleaner.
+// Rule: "am I creating new data?" -> map. "am I just doing something?" -> forEach.
 
 // ---- CODE ----
 const rupeeAmounts = [100, 250, 400];
@@ -23,14 +23,14 @@ rupeeAmounts.forEach(function (currentAmount) {
   manualList.push(currentAmount * 1.18);
 });
 
-console.log("map diye ->", withGstList);
-console.log("forEach + push diye ->", manualList);
-console.log("result eki? ->", withGstList.join() === manualList.join());
+console.log("using map ->", withGstList);
+console.log("using forEach + push ->", manualList);
+console.log("is the result the same? ->", withGstList.join() === manualList.join());
 
 // ---- OUTPUT ----
-// map diye -> [ 118, 295, 472 ]
-// forEach + push diye -> [ 118, 295, 472 ]
-// result eki? -> true
+// using map -> [ 118, 295, 472 ]
+// using forEach + push -> [ 118, 295, 472 ]
+// is the result the same? -> true
 
-// ---- UTTOR (short answer) ----
-// Notun array chaile map(), shudhu kaj korate chaile forEach().
+// ---- ANSWER ----
+// Use map() if you need a new array, use forEach() if you just want to perform an action.

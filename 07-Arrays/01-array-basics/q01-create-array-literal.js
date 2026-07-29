@@ -6,12 +6,12 @@
 // Create an array of fruit names using the square bracket literal syntax, then
 // print the whole array and its length to the console.
 
-// ---- BEKKHA (Bangla) ----
-// Array banano-r shob theke shohoj upay holo array literal, mane square bracket [].
-// Bhitore comma diye elements likhi, JavaScript nije index 0, 1, 2 boshiye dey.
-// Ekta empty array [] o legal - tar length hoy 0, kono error hoy na.
-// Trap: array literal-e last comma dile (trailing comma) seta count hoy na,
-// tai [ "a", "b", ] er length 2, 3 noy.
+// ---- EXPLANATION ----
+// The simplest way to create an array is the array literal syntax, i.e. square brackets [].
+// You write elements inside separated by commas, and JavaScript automatically assigns index 0, 1, 2, etc.
+// An empty array [] is also legal - its length is 0, and no error occurs.
+// Trap: a trailing comma in an array literal (a comma after the last element) is not counted,
+// so [ "a", "b", ] has a length of 2, not 3.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "mango"];
@@ -32,6 +32,6 @@ console.log("trailingCommaList length ->", trailingCommaList.length);
 // emptyBasket length -> 0
 // trailingCommaList length -> 2
 
-// ---- UTTOR (short answer) ----
-// Array literal [] diye array banai, length automatic count hoy.
-// Trailing comma extra element toiri kore na.
+// ---- ANSWER ----
+// An array literal [] creates the array, and length is counted automatically.
+// A trailing comma does not create an extra element.

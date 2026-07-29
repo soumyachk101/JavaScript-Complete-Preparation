@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does charCodeAt(index) return, and what happens for an out-of-range index?
 
-// ---- BEKKHA (Bangla) ----
-// charCodeAt(index) oi position-er UTF-16 code unit number (0 - 65535) dey.
-// Index na dile default 0 dhore. Range-er baire index dile error noy,
-// NaN return kore - ei silent NaN-tai trap, karon comparison chup chap fail kore.
-// Tai loop-e length check kore tarpor use kora bhalo.
+// ---- EXPLANATION ----
+// charCodeAt(index) returns that position's UTF-16 code unit number (0 - 65535).
+// If no index is given, it defaults to 0. An out-of-range index isn't an
+// error — it returns NaN — and that silent NaN is the trap, since a
+// comparison then fails silently.
+// It's good practice to check the length before using it in a loop.
 
 // ---- CODE ----
 const sampleWord = "Code";
@@ -38,6 +39,6 @@ for (let position = 0; position < sampleWord.length; position++) {
 // char d -> code 100
 // char e -> code 101
 
-// ---- UTTOR (short answer) ----
-// charCodeAt oi index-er UTF-16 code unit number dey.
-// Range-er baire hole NaN dey, error dey na.
+// ---- ANSWER ----
+// charCodeAt gives the UTF-16 code unit number at that index.
+// Out of range, it gives NaN, not an error.

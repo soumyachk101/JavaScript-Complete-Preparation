@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is the difference between an arrow function with braces and one without?
 
-// ---- BEKKHA (Bangla) ----
-// Brace chhara arrow: n => n * 2 -> value ta automatic return hoy (implicit return).
-// Brace dile: n => { n * 2 } -> eta ekta body, tai explicit "return" lagbe.
-// Ek-ta { } bosano matroi implicit return chole jay - ei jaygay-i bug hoy.
-// Chhoto transform hole brace na deoa-i porishkar.
+// ---- EXPLANATION ----
+// Without braces: n => n * 2 -> the value is automatically returned (implicit return).
+// With braces: n => { n * 2 } -> this is now a body, so it needs an explicit "return".
+// As soon as you add { }, the implicit return goes away - this is exactly where bugs happen.
+// For a short transform, it's cleaner to not use braces at all.
 
 // ---- CODE ----
 const quantityList = [2, 4, 6];
@@ -19,13 +19,13 @@ const blockWithoutReturn = quantityList.map((currentQuantity) => { currentQuanti
 const blockWithReturn = quantityList.map((currentQuantity) => { return currentQuantity * 10; });
 
 console.log("implicit return ->", implicitReturn);
-console.log("brace kintu return nei ->", blockWithoutReturn);
-console.log("brace ar return duitoi ->", blockWithReturn);
+console.log("brace but no return ->", blockWithoutReturn);
+console.log("brace and return, both ->", blockWithReturn);
 
 // ---- OUTPUT ----
 // implicit return -> [ 20, 40, 60 ]
-// brace kintu return nei -> [ undefined, undefined, undefined ]
-// brace ar return duitoi -> [ 20, 40, 60 ]
+// brace but no return -> [ undefined, undefined, undefined ]
+// brace and return, both -> [ 20, 40, 60 ]
 
-// ---- UTTOR (short answer) ----
-// Brace dile explicit return lagbe; brace chhara arrow nijei value return kore.
+// ---- ANSWER ----
+// With braces you need an explicit return; without braces, the arrow returns the value itself.

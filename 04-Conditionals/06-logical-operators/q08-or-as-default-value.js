@@ -6,11 +6,11 @@
 // How is the `||` operator used to supply a default value when a variable is
 // missing or empty?
 
-// ---- BEKKHA (Bangla) ----
-// value || defaultValue -> value truthy hole value, na hole default.
-// Karon || bam pash falsy hole dan pash-er value return kore.
-// Undefined, null, khali string - shob khetre default-e chole jabe.
-// Ei pattern chhoto ar poripaṭi, kintu 0 ba "" niye trap ache (porer question).
+// ---- EXPLANATION ----
+// `value || defaultValue` -> if value is truthy, use value, otherwise use the default.
+// Because if ||'s left side is falsy, it returns the right side's value.
+// Undefined, null, an empty string - in every case it falls to the default.
+// This pattern is short and neat, but there's a trap with 0 or "" (next question).
 
 // ---- CODE ----
 function greetUser(userName) {
@@ -30,8 +30,13 @@ console.log("theme    =", theme);
 console.log("language =", language);
 
 // ---- OUTPUT ----
-// TO_FILL
+// Hello, Soumya
+// Hello, Guest
+// Hello, Guest
+// Hello, Guest
+// theme    = light
+// language = bn
 
-// ---- UTTOR (short answer) ----
-// value || default -> value falsy hole default value pao.
-// Missing setting ba khali input-e fallback dewar shohoj upay.
+// ---- ANSWER ----
+// value || default -> gives the default value when value is falsy.
+// A simple way to give a fallback for a missing setting or empty input.

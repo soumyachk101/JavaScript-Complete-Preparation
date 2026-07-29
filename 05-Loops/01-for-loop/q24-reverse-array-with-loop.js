@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Reverse an array using a for loop, without changing the original array.
 
-// ---- BEKKHA (Bangla) ----
-// Shesh index (length - 1) theke shuru kore 0 porjonto ulto dike loop koro,
-// ar prottek element notun array-te push koro.
-// arr.reverse() ORIGINAL array bodle dey — tai notun array chaile ei upay
-// ba [...arr].reverse() use koro.
+// ---- EXPLANATION ----
+// Start from the last index (length - 1) and loop backward down to 0,
+// pushing each element into a new array.
+// arr.reverse() mutates the ORIGINAL array — so if you want a new array,
+// use this approach or [...arr].reverse() instead.
 
 // ---- CODE ----
 const originalList = [1, 2, 3, 4];
@@ -26,5 +26,5 @@ console.log("reversed:", reversedList);
 // original: [ 1, 2, 3, 4 ]
 // reversed: [ 4, 3, 2, 1 ]
 
-// ---- UTTOR (short answer) ----
-// index = length - 1 theke index >= 0 porjonto, index-- kore push koro.
+// ---- ANSWER ----
+// From index = length - 1 down to index >= 0, push while doing index--.

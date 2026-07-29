@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How does memoization fix the slow naive Fibonacci, and how many calls does it save?
 
-// ---- BEKKHA (Bangla) ----
-// Memoization mane already calculate kora result ekta cache e rekhe dewa.
-// Notun call ase, prothome cache e dekhi - thakle sathe sathe return, na thakle calculate.
-// Ete prottek n ekbar matro calculate hoy, tai O(2^n) theke O(n) hoye jay.
-// WHY: recursion er structure ekdom same thake, sudhu ekta lookup add hocche.
-// Common bug: cache ta function er BHITORE banano -> proti call e notun khali cache, kono labh nei.
+// ---- EXPLANATION ----
+// Memoization means storing already-calculated results in a cache.
+// When a new call comes, we check the cache first - if it's there, return
+// immediately, if not, calculate it.
+// This way, each n is calculated only once, so O(2^n) becomes O(n).
+// WHY: the recursion structure stays exactly the same, just one lookup is added.
+// Common bug: creating the cache INSIDE the function -> every call gets a fresh empty cache, no benefit at all.
 
 // ---- CODE ----
 function fibonacciMemoized(positionIndex, memoCache) {
@@ -48,6 +49,6 @@ console.log("naive version needed " + naiveCallCount + " calls for the same answ
 // naive fib(30) = 832040
 // naive version needed 2692537 calls for the same answer
 
-// ---- UTTOR (short answer) ----
-// Cache e result rakhle prottek n ekbar solve hoy -> O(2^n) theke O(n).
-// Cache ta recursion er baire rakhte hobe, noile kono labh hoy na.
+// ---- ANSWER ----
+// Storing the result in a cache solves each n once -> O(2^n) becomes O(n).
+// The cache must live outside the recursion, otherwise there's no benefit.

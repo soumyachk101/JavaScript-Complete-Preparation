@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How can split and join together replace every delimiter in a string?
 
-// ---- BEKKHA (Bangla) ----
-// split diye purono delimiter-e ketee felo, join diye notun delimiter diye
-// jode dao - eta puro string-e sob occurrence badle dey.
-// replace() shudhu prothom match badlay (regex /g chhara), tai ei trick
-// safe ar sohoj. Slug banano ba path convert korte kaje lage.
+// ---- EXPLANATION ----
+// split cuts on the old delimiter, and join sticks it back together with a
+// new delimiter — this replaces every occurrence throughout the string.
+// replace() only replaces the first match (without the /g regex flag), so
+// this trick is safe and simple. It's useful for slug generation or
+// converting file paths.
 
 // ---- CODE ----
 const filePath = "users/soumya/notes/day1.txt";
@@ -17,13 +18,16 @@ const windowsStyle = filePath.split("/").join("\\");
 const dashStyle = filePath.split("/").join("-");
 const naiveReplace = filePath.replace("/", "|");
 
-console.log("mul path        :", filePath);
+console.log("original path        :", filePath);
 console.log("backslash version:", windowsStyle);
 console.log("dash version    :", dashStyle);
-console.log("replace ekbar   :", naiveReplace);
+console.log("replace once   :", naiveReplace);
 
 // ---- OUTPUT ----
-// placeholder
+// original path        : users/soumya/notes/day1.txt
+// backslash version: users\soumya\notes\day1.txt
+// dash version    : users-soumya-notes-day1.txt
+// replace once   : users|soumya/notes/day1.txt
 
-// ---- UTTOR (short answer) ----
-// split(purono).join(notun) sob delimiter ekbare badle dey, replace() shudhu prothom-ta.
+// ---- ANSWER ----
+// split(old).join(new) replaces every delimiter at once; replace() only replaces the first one.

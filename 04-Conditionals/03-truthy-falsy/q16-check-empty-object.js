@@ -6,12 +6,12 @@
 // How can an object be checked for emptiness using `Object.keys().length`, and
 // what should the check look like when the object might be null?
 
-// ---- BEKKHA (Bangla) ----
-// Object-er kono .length property nei, tai array-r moto check kora jay na.
-// Object.keys(obj) sob own enumerable key-r ekta array dey.
-// Sei array-r length 0 hole object khali.
-// obj null hole Object.keys(null) TypeError dey, tai age null check koro.
-// Chhoto helper likhe fella shob theke porishkar upay.
+// ---- EXPLANATION ----
+// Objects have no `.length` property, so they can't be checked like arrays.
+// `Object.keys(obj)` gives an array of all its own enumerable keys.
+// If that array's length is 0, the object is empty.
+// If obj is null, `Object.keys(null)` throws a TypeError, so check for null first.
+// Writing a small helper function is the clearest way to do this.
 
 // ---- CODE ----
 const emptySettings = {};
@@ -32,11 +32,11 @@ console.log("isEmptyObject(missingSettings) =", isEmptyObject(missingSettings));
 try {
   console.log(Object.keys(missingSettings).length);
 } catch (keysError) {
-  console.log("null-e Object.keys dile crash ->", keysError.name);
+  console.log("Calling Object.keys on null crashes ->", keysError.name);
 }
 
 if (Object.keys(userSettings).length > 0) {
-  console.log("Thik way -> userSettings te ache:", Object.keys(userSettings).join(", "));
+  console.log("Correct way -> userSettings has:", Object.keys(userSettings).join(", "));
 }
 
 // ---- OUTPUT ----
@@ -45,9 +45,9 @@ if (Object.keys(userSettings).length > 0) {
 // isEmptyObject(emptySettings) = true
 // isEmptyObject(userSettings) = false
 // isEmptyObject(missingSettings) = false
-// null-e Object.keys dile crash -> TypeError
-// Thik way -> userSettings te ache: theme, fontSize
+// Calling Object.keys on null crashes -> TypeError
+// Correct way -> userSettings has: theme, fontSize
 
-// ---- UTTOR (short answer) ----
-// Object khali ki na bujhte Object.keys(obj).length === 0 use koro.
-// Age object-ta null/undefined na eta check koro, na hole TypeError.
+// ---- ANSWER ----
+// To check if an object is empty, use Object.keys(obj).length === 0.
+// Check first that the object isn't null/undefined, otherwise you get a TypeError.

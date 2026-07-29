@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // What is a callback function in JavaScript, and how do you pass one function into another function?
 
-// ---- BEKKHA (Bangla) ----
-// Callback mane holo ekta function jeta onno function er argument hisebe pathano hoy,
-// ar oi outer function nijer subidha moto seta call kore.
-// JavaScript e function first-class value, tai number ba string er moto pathano jay.
-// Keno dorkar: kaj ta "kokhon" cholbe seta outer function thik korbe, amra sudhu "ki hobe" bolbo.
-// Common bug: callback pathanor somoy paren () lagiye dile function ta ekhoni run hoye jay
-// ar tar return value (prai undefined) pathano hoy - tokhon "callbackFunction is not a function" error ase.
+// ---- EXPLANATION ----
+// A callback is a function that is passed as an argument to another function,
+// and that outer function calls it whenever it's convenient.
+// In JavaScript, functions are first-class values, so they can be passed like a number or string.
+// Why it's needed: the outer function decides "when" the work runs, we just say "what should happen".
+// Common bug: adding parentheses () when passing the callback makes the
+// function run immediately, and its return value (usually undefined) gets
+// passed instead - then a "callbackFunction is not a function" error appears.
 
 // ---- CODE ----
 function greetUser(userName, formatterCallback) {
@@ -34,8 +35,12 @@ const politeGreeting = greetUser("rahim", (inputText) => "Dear " + inputText);
 console.log("result:", politeGreeting);
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// inside greetUser, raw message is: hello soumya
+// shoutFormatter got: hello soumya
+// result: HELLO SOUMYA!
+// inside greetUser, raw message is: hello rahim
+// result: Dear hello rahim
 
-// ---- UTTOR (short answer) ----
-// Callback holo argument hisebe pathano function, jeta outer function pore call kore.
-// Naam pathabe, paren () noy - naile function ekhoni cholbe.
+// ---- ANSWER ----
+// A callback is a function passed as an argument, which the outer function calls later.
+// Pass the name, not with parentheses () - otherwise the function runs immediately.

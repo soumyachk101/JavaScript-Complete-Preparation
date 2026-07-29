@@ -6,11 +6,11 @@
 // A student passes only if the average is at least 40 AND no single subject is
 // below 33. Write that check and report which rule failed.
 
-// ---- BEKKHA (Bangla) ----
-// Duita alada shorto ache, tai duitai check korte hobe.
-// Average boro hoyeo ek subject-e kom pele fail -- eta common real rule.
-// && diye jodo korle sudhu pass / fail pao, kintu karon jana jay na.
-// Tai alada alada check kore reason toiri korlam, eta beshi useful.
+// ---- EXPLANATION ----
+// There are two separate conditions here, so both need checking.
+// Even with a good average, failing one subject means failing overall -- this is a common real rule.
+// Combining with && only gives pass/fail, but not the reason.
+// So checking them separately lets us build a reason too, which is more useful.
 
 // ---- CODE ----
 function checkResult(subjectMarks) {
@@ -53,6 +53,6 @@ for (const subjectMarks of studentsMarks) {
 // marks = [ 35, 38, 40, 36 ] -> FAIL (average 37.3 is below 40)
 // marks = [ 33, 33, 33, 33 ] -> FAIL (average 33.0 is below 40)
 
-// ---- UTTOR (short answer) ----
-// Duita rule alada kore check koro, tahole fail-er karon-o bola jay.
-// Sudhu && likhle pass / fail pao kintu reason harao.
+// ---- ANSWER ----
+// Check the two rules separately, so the reason for failure can also be reported.
+// Just writing && gives pass/fail but loses the reason.

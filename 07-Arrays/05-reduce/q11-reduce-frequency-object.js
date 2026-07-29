@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you build a word frequency map using reduce() with an object accumulator?
 
-// ---- BEKKHA (Bangla) ----
-// Initial value {} dite hobe - ekhane count joma hobe.
-// Protita word-er jonno purono count nei || 0 kore 1 jog kori.
-// Accumulator-ke mutate kori (property set) tarpor return kori - eta fast.
-// Trap: return bhule gele porer step-e undefined-er upor property boshate giye crash.
+// ---- EXPLANATION ----
+// The initial value must be {} - this is where the counts accumulate.
+// For each word, we take the previous count (or 0) and add 1.
+// We mutate the accumulator (setting a property) and then return it - this is fast.
+// Trap: if you forget to return, the next step tries to set a property on undefined and crashes.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "apple", "mango", "banana", "apple"];
@@ -20,13 +20,13 @@ const fruitCounts = fruitList.reduce(function (countMap, currentFruit) {
 }, {});
 
 console.log("fruitCounts ->", fruitCounts);
-console.log("apple koto bar ->", fruitCounts.apple);
-console.log("kiwi koto bar ->", fruitCounts.kiwi);
+console.log("apple count ->", fruitCounts.apple);
+console.log("kiwi count ->", fruitCounts.kiwi);
 
 // ---- OUTPUT ----
 // fruitCounts -> { apple: 3, banana: 2, mango: 1 }
-// apple koto bar -> 3
-// kiwi koto bar -> undefined
+// apple count -> 3
+// kiwi count -> undefined
 
-// ---- UTTOR (short answer) ----
-// {} accumulator niye (map[key] || 0) + 1 korle frequency map toiri hoy.
+// ---- ANSWER ----
+// Using a {} accumulator with (map[key] || 0) + 1 builds a frequency map.

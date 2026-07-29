@@ -6,11 +6,11 @@
 // Write a function that returns the number of days in a month using grouped
 // fallthrough cases, and handle February in a leap year.
 
-// ---- BEKKHA (Bangla) ----
-// 31 din-er mash gulo ek group, 30 din-er mash arek group -> grouped cases.
-// February alada, karon leap year hole 29 din, na hole 28 din.
-// Leap year rule: 4 diye bhag jay, kintu 100 diye gele 400 diyeo jete hobe.
-// Grouped case ekhane onek duplicate code bachiye dey.
+// ---- EXPLANATION ----
+// Months with 31 days form one group, months with 30 days form another -> grouped cases.
+// February is separate, because it has 29 days in a leap year, 28 otherwise.
+// Leap year rule: divisible by 4, but if divisible by 100 it must also be divisible by 400.
+// Grouped cases save a lot of duplicate code here.
 
 // ---- CODE ----
 function isLeapYear(yearValue) {
@@ -49,8 +49,15 @@ console.log("month 2 in 2024 ->", getDaysInMonth(2, 2024));
 console.log("month 13 ->", getDaysInMonth(13, 2024));
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// 2024 leap year? true
+// 2023 leap year? false
+// 1900 leap year? false
+// month 1 (Jan) -> 31
+// month 4 (Apr) -> 30
+// month 2 in 2023 -> 28
+// month 2 in 2024 -> 29
+// month 13 -> invalid month
 
-// ---- UTTOR (short answer) ----
-// 31 din-er mash ek group, 30 din-er mash arek group -> grouped fallthrough cases.
-// February-r jonno leap year check kore 29 ba 28 dao.
+// ---- ANSWER ----
+// 31-day months form one group, 30-day months form another -> grouped fallthrough cases.
+// For February, check the leap year and return 29 or 28.

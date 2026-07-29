@@ -5,12 +5,14 @@
 // ---- QUESTION ----
 // How do you write a memoize helper that uses a closure to cache results so the same input is never computed twice?
 
-// ---- BEKKHA (Bangla) ----
-// memoize er bhitor ekta resultCache object closure e bache thake, protita call er por o muche jay na.
-// Input age dekha thakle cache theke direct answer, na hole compute kore cache e rekhe dey.
-// Cache ta private, tai baire theke keu bhul data dhukiye dite pare na.
-// Common bug: cache ta memoize er BAIRE rakha - tokhon shob memoized function ek cache share kore ar wrong result dey.
-// Aro ekta bug: key hisebe object use kora - object string e convert hoye "[object Object]" hoye shob mishe jay.
+// ---- EXPLANATION ----
+// Inside memoize, a resultCache object stays alive in the closure, not erased even after each call.
+// If the input was seen before, the answer comes directly from the cache, otherwise it's computed and stored.
+// The cache is private, so no one from outside can inject wrong data into it.
+// Common bug: keeping the cache OUTSIDE memoize - then all memoized functions
+// share one cache and give wrong results.
+// Another bug: using an object as the key - it converts to a string, becoming
+// "[object Object]" and everything gets mixed together.
 
 // ---- CODE ----
 let realComputationCount = 0;
@@ -68,5 +70,5 @@ try {
 // result -> 25
 // cache stays private -> resultCache is not defined
 
-// ---- UTTOR (short answer) ----
-// Closure er bhitor cache rekhe memoize kaj kore - ek input ekbar i compute hoy, ar cache baire theke touch kora jay na.
+// ---- ANSWER ----
+// Keeping the cache inside a closure makes memoize work - each input is computed once, and the cache can't be touched from outside.

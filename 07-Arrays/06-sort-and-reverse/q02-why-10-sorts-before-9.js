@@ -6,12 +6,12 @@
 // Explain, character by character, why the string "10" is considered smaller
 // than the string "9" during a default sort.
 
-// ---- BEKKHA (Bangla) ----
-// String comparison hoy character by character, bam theke dan dike.
-// Prothom character-ei decision hoye jay - baki character dekha-i hoy na.
-// "10"-er prothom character "1" (code 49), "9"-er prothom character "9" (code 57).
-// 49 < 57, tai "10" < "9" - length ekhane kono bhumika-i rakhe na.
-// Ei karone-i default sort()-e 10, 100, 1000 shob 9-er age chole ase.
+// ---- EXPLANATION ----
+// String comparison happens character by character, from left to right.
+// The decision is made at the very first character - the rest aren't even looked at.
+// "10"'s first character is "1" (code 49), "9"'s first character is "9" (code 57).
+// 49 < 57, so "10" < "9" - length plays no role here at all.
+// This is exactly why, in a default sort(), 10, 100, 1000 all come before 9.
 
 // ---- CODE ----
 const leftText = "10";
@@ -31,8 +31,12 @@ console.log("Step 4 - digit code table ->", digitCodeTable.join(", "));
 console.log("Step 5 - localeCompare('10','9') ->", "10".localeCompare("9"));
 
 // ---- OUTPUT ----
-// (auto)
+// Step 1 - leftText < rightText -> true
+// Step 2 - first char codes -> 49 57
+// Step 3 - strings sorted by default -> [ '10', '100', '25', '3', '9' ]
+// Step 4 - digit code table -> 0 = 48, 1 = 49, 2 = 50, 3 = 51, 9 = 57
+// Step 5 - localeCompare('10','9') -> -1
 
-// ---- UTTOR (short answer) ----
-// Prothom character-e "1" (49) chhoto "9" (57) theke, tai "10" ase "9"-er age.
-// String compare-e length noy, character code age dekha hoy.
+// ---- ANSWER ----
+// The first character "1" (49) is smaller than "9" (57), so "10" comes before "9".
+// In string comparison, length doesn't matter - character codes are checked first.

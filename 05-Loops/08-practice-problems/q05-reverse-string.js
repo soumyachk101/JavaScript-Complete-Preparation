@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Reverse a string using a loop, and also with a one-line trick.
 
-// ---- BEKKHA (Bangla) ----
-// String IMMUTABLE, mane text[0] = "x" kaj kore na. Tai notun string
-// banate hoy. Loop-e sesh theke suru porjonto ghure jog koro — index
-// length - 1 theke suru, karon length-1 hocche sesh index. Ek line-e
-// korte chaile split("") -> reverse() -> join("").
+// ---- EXPLANATION ----
+// Strings are IMMUTABLE, meaning text[0] = "x" doesn't work. So you need
+// to build a new string. Loop from the end to the start, adding characters
+// as you go — start at index length - 1, since that's the last valid
+// index. For a one-line approach: split("") -> reverse() -> join("").
 
 // ---- CODE ----
 const originalText = "javascript";
@@ -20,19 +20,19 @@ for (let currentIndex = originalText.length - 1; currentIndex >= 0; currentIndex
 }
 
 console.log("Original:", originalText);
-console.log("Loop diye ulta:", reversedText);
-console.log("One line-e ulta:", originalText.split("").reverse().join(""));
+console.log("Reversed with a loop:", reversedText);
+console.log("Reversed in one line:", originalText.split("").reverse().join(""));
 
-// String bodlano jay na
+// Strings cannot be mutated
 const testText = "abc";
 testText[0] = "z";
-console.log("Bodlanor cheshtar por:", testText);
+console.log("after trying to change it:", testText);
 
 // ---- OUTPUT ----
 // Original: javascript
-// Loop diye ulta: tpircsavaj
-// One line-e ulta: tpircsavaj
-// Bodlanor cheshtar por: abc
+// Reversed with a loop: tpircsavaj
+// Reversed in one line: tpircsavaj
+// after trying to change it: abc
 
-// ---- UTTOR (short answer) ----
-// String bodlano jay na, notun banate hoy; sesh index = length - 1.
+// ---- ANSWER ----
+// Strings can't be mutated, you must build a new one; the last index is length - 1.

@@ -6,11 +6,11 @@
 // Write a function that classifies a number as positive, negative or zero, and
 // test it with several values.
 
-// ---- BEKKHA (Bangla) ----
-// Tinta possibility, tai if / else if / else chain lage.
-// Prothome > 0 check koro, tarpor < 0, baki sob zero.
-// Trap: sudhu if (n > 0) ar if (n < 0) likhle zero-r jonno kichu print hobe na.
-// Sesh else-ta default hisebe kaj kore, tai kono case bad jay na.
+// ---- EXPLANATION ----
+// There are three possibilities, so an if / else if / else chain is needed.
+// First check > 0, then < 0, and everything else is zero.
+// Trap: writing only `if (n > 0)` and `if (n < 0)` prints nothing for zero.
+// The final else acts as the default, so no case is missed.
 
 // ---- CODE ----
 function classifyNumber(inputNumber) {
@@ -35,6 +35,6 @@ for (const inputNumber of numbersToTest) {
 // number = 0.5 -> positive
 // number = -0.5 -> negative
 
-// ---- UTTOR (short answer) ----
-// if (n > 0) positive, else if (n < 0) negative, else zero.
-// Sesh else na dile zero-r case miss hoye jay.
+// ---- ANSWER ----
+// if (n > 0) is positive, else if (n < 0) is negative, else zero.
+// Without the final else, the zero case would be missed.

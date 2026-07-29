@@ -6,13 +6,13 @@
 // Both `null` and `undefined` are falsy, so why are they not equal with `===`,
 // and when should each one be used?
 
-// ---- BEKKHA (Bangla) ----
-// null mane "icche kore khali rakha hoyeche" - developer set koreche.
-// undefined mane "kono value dewa-i hoyni" - JS nijer theke diyeche.
-// Dujon-i falsy, tai if (value) dujon-eir jonno-i else-e jabe.
-// Kintu null === undefined -> false, karon type alada (object vs undefined).
-// null == undefined -> true, karon loose equality type coercion kore.
-// Type check korte typeof ba === use koro, sudhu truthiness noy.
+// ---- EXPLANATION ----
+// null means "intentionally left empty" - the developer set it.
+// undefined means "no value was ever given" - JS set it on its own.
+// Both are falsy, so `if (value)` sends both of them to the else branch.
+// But `null === undefined` -> false, because their types differ (object vs undefined).
+// `null == undefined` -> true, because loose equality coerces types.
+// To check the type, use typeof or ===, not just truthiness.
 
 // ---- CODE ----
 const missingValue = null;
@@ -28,14 +28,14 @@ console.log("null === undefined ->", null === undefined);
 console.log("null == undefined ->", null == undefined);
 
 if (!missingValue && !notAssignedValue) {
-  console.log("Dujon-i falsy -> dujon-eir jonno same branch chollo");
+  console.log("Both are falsy -> the same branch ran for both");
 }
 
 if (missingValue === null) {
-  console.log("Thik way -> eta specifically null");
+  console.log("Correct way -> this is specifically null");
 }
 if (notAssignedValue === undefined) {
-  console.log("Thik way -> eta specifically undefined");
+  console.log("Correct way -> this is specifically undefined");
 }
 
 // ---- OUTPUT ----
@@ -45,10 +45,10 @@ if (notAssignedValue === undefined) {
 // typeof notAssignedValue = undefined
 // null === undefined -> false
 // null == undefined -> true
-// Dujon-i falsy -> dujon-eir jonno same branch chollo
-// Thik way -> eta specifically null
-// Thik way -> eta specifically undefined
+// Both are falsy -> the same branch ran for both
+// Correct way -> this is specifically null
+// Correct way -> this is specifically undefined
 
-// ---- UTTOR (short answer) ----
-// null ar undefined dujon-i falsy, kintu type alada tai === diye soman noy.
-// null == undefined true, null === undefined false.
+// ---- ANSWER ----
+// null and undefined are both falsy, but their types differ so === says they're not equal.
+// null == undefined is true, null === undefined is false.

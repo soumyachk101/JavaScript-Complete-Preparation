@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you chain filter, map and reduce together to answer a real question about a list of products?
 
-// ---- BEKKHA (Bangla) ----
-// Chain er niyom: age filter (kom data rakho), tarpor map (shape bodlao), sesh e reduce (ek value).
-// Protita method notun array dey, tai . diye lagiye deoa jay - original array change hoy na.
-// Keno ei order: age filter korle map ke kom element er upor kaj korte hoy - faster.
-// Common bug: filter er age map kora, ba reduce er por . diye map kora - reduce to array
-// return kore na, tai "reduceResult.map is not a function" error ase.
+// ---- EXPLANATION ----
+// Chaining rule: filter first (keep less data), then map (change the shape), finally reduce (into one value).
+// Each method gives a new array, so they can be chained with a dot - the original array doesn't change.
+// Why this order: filtering first means map works on fewer elements - faster.
+// Common bug: mapping before filtering, or chaining .map after reduce - reduce
+// doesn't return an array, so a "reduceResult.map is not a function" error appears.
 
 // ---- CODE ----
 const productList = [
@@ -48,8 +48,12 @@ try {
 }
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// total price of in-stock products: 63300
+// expensive product names: [ 'LAPTOP', 'MONITOR', 'KEYBOARD', 'PRINTER' ]
+// in-stock total after 10 percent discount: 56970
+// original productList length is still: 5
+// caught error: productList.reduce(...).map is not a function
 
-// ---- UTTOR (short answer) ----
-// filter -> map -> reduce order e chain koro: chhanto, bodlao, tarpor ek value banao.
-// reduce er por r chain kora jay na jodi na seta array return kore.
+// ---- ANSWER ----
+// Chain in the order filter -> map -> reduce: trim, transform, then combine into one value.
+// You can't chain further after reduce unless it returns an array.

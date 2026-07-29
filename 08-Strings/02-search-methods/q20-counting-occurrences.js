@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How do you count how many times a substring appears in a string?
 
-// ---- BEKKHA (Bangla) ----
-// Counting-er sohoj way: match(/pattern/g)-er length, ba indexOf loop-e counter bara.
-// Loop-e step koto dibe seta thik korte hoy -- word length na ki 1.
-// Trap: overlapping case, jemon "aaaa"-e "aa" -- step 2 dile 2, step 1 dile 3.
-// Business logic onujayi thik korte hobe overlap ganbe ki ganbe na.
+// ---- EXPLANATION ----
+// The easy way to count: use the length of match(/pattern/g), or increment
+// a counter in an indexOf loop.
+// You need to decide the step size in the loop — the word's length, or just 1.
+// The trap: overlapping cases, like "aa" inside "aaaa" — a step of 2 gives
+// 2, a step of 1 gives 3.
+// You need to decide based on your business logic whether overlaps should count.
 
 // ---- CODE ----
 const bannerText = "aaaa and one one one";
@@ -47,5 +49,5 @@ console.log("one via match g ->", bannerText.match(/one/g).length);
 // aa overlapping -> 3
 // one via match g -> 3
 
-// ---- UTTOR (short answer) ----
-// indexOf loop ba match(/x/g).length diye gono; step size overlap gonbe ki na thik kore.
+// ---- ANSWER ----
+// Count with an indexOf loop or match(/x/g).length; the step size decides whether overlaps count.

@@ -5,10 +5,11 @@
 // ---- QUESTION ----
 // If the same function is attached to two different objects, what is `this` in each call?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta-i function, kintu duto alada object-er property hishebe boshano. Call-site
-// alada bole `this`-o alada hoy. Ei jonno bola hoy `this` is decided at call time,
-// not at definition time. Function-er bhitorer code ek-i thake, output alada ashe.
+// ---- EXPLANATION ----
+// It's the same function, but attached as a property to two different objects.
+// Different call sites mean `this` is different too. This is why it's said
+// `this` is decided at call time, not at definition time. The function's own
+// code stays the same, but the output differs.
 
 // ---- CODE ----
 function showOwnerName() {
@@ -25,5 +26,5 @@ secondAccount.show();
 // owner name = Soumya
 // owner name = Rahul
 
-// ---- UTTOR (short answer) ----
-// Ek-i function-e `this` bodlay karon call-site bodlay.
+// ---- ANSWER ----
+// `this` changes for the same function because the call site changes.

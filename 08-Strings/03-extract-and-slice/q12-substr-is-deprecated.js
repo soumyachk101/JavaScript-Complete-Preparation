@@ -6,23 +6,25 @@
 // How does the deprecated substr(start, length) differ from slice, and why
 // should you avoid it?
 
-// ---- BEKKHA (Bangla) ----
-// substr-er ditiyo argument END NOY, LENGTH - ei jaygatei bhul hoy.
-// substr(2, 3) mane index 2 theke 3 TA character.
-// Eta deprecated (legacy web compatibility-r jonno beche ache), notun code-e
-// use kora uchit na. Slice diye ek-i kaj kora jay: slice(2, 2 + 3).
+// ---- EXPLANATION ----
+// substr's second argument is NOT the end index, it's the LENGTH — that's
+// exactly where the confusion happens.
+// substr(2, 3) means starting at index 2, take 3 characters.
+// It's deprecated (kept alive only for legacy web compatibility), and
+// shouldn't be used in new code. You can do the same thing with slice:
+// slice(2, 2 + 3).
 
 // ---- CODE ----
 const alphabetText = "abcdefgh";
 
-console.log("substr(2, 3) -> index 2 theke 3 ta ->", alphabetText.substr(2, 3));
-console.log("slice(2, 5)  -> index 2 theke 5 age ->", alphabetText.slice(2, 5));
-console.log("substr niyom -> slice(start, start + length) ->", alphabetText.slice(2, 2 + 3));
+console.log("substr(2, 3) -> from index 2, 3 characters ->", alphabetText.substr(2, 3));
+console.log("slice(2, 5)  -> from index 2, up to 5 ->", alphabetText.slice(2, 5));
+console.log("substr rule -> slice(start, start + length) ->", alphabetText.slice(2, 2 + 3));
 
 // ---- OUTPUT ----
-// substr(2, 3) -> index 2 theke 3 ta -> cde
-// slice(2, 5)  -> index 2 theke 5 age -> cde
-// substr niyom -> slice(start, start + length) -> cde
+// substr(2, 3) -> from index 2, 3 characters -> cde
+// slice(2, 5)  -> from index 2, up to 5 -> cde
+// substr rule -> slice(start, start + length) -> cde
 
-// ---- UTTOR (short answer) ----
-// substr-er 2nd argument length, ar eta deprecated - slice use koro.
+// ---- ANSWER ----
+// substr's 2nd argument is a length, and it's deprecated — use slice instead.

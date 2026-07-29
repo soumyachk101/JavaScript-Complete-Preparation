@@ -6,11 +6,11 @@
 // When you switch on an object, does it compare the contents of the object or
 // the reference?
 
-// ---- BEKKHA (Bangla) ----
-// Object === object mane reference comparison, bhitorer data mile ki na dekhe na.
-// Tai duita alada object-e ek-i property thakleo tara match kore na.
-// Ek-i reference (same variable) hole tobei case match korbe.
-// Practically object-er upor switch na kore tar kono property-r upor switch koro.
+// ---- EXPLANATION ----
+// `object === object` means a reference comparison, it doesn't check the content inside.
+// So two different objects with the exact same property never match.
+// Only the exact same reference (same variable) will match a case.
+// In practice, don't switch on an object itself, switch on one of its properties.
 
 // ---- CODE ----
 const activeUser = { userName: "rina" };
@@ -19,32 +19,35 @@ console.log("activeUser === clonedUser ->", activeUser === clonedUser);
 
 switch (clonedUser) {
   case activeUser:
-    console.log("clonedUser match korlo (hobe na)");
+    console.log("clonedUser matched (won't happen)");
     break;
   default:
-    console.log("clonedUser match koreni -> alada reference");
+    console.log("clonedUser didn't match -> different reference");
 }
 
 switch (activeUser) {
   case activeUser:
-    console.log("ek-i reference, tai activeUser match korlo");
+    console.log("same reference, so activeUser matched");
     break;
   default:
-    console.log("match koreni");
+    console.log("no match");
 }
 
-// Practical way: property-r upor switch koro
+// Practical way: switch on a property
 switch (clonedUser.userName) {
   case "rina":
-    console.log("property diye switch -> userName rina match korlo");
+    console.log("switching on the property -> userName rina matched");
     break;
   default:
-    console.log("userName match koreni");
+    console.log("userName didn't match");
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// activeUser === clonedUser -> false
+// clonedUser didn't match -> different reference
+// same reference, so activeUser matched
+// switching on the property -> userName rina matched
 
-// ---- UTTOR (short answer) ----
-// Object-e switch reference milay, content noy -> same data holeo match hoy na.
-// Object-er kono property (string / number) niye switch koro.
+// ---- ANSWER ----
+// Switching on an object compares references, not content -> same data still doesn't match.
+// Switch on one of the object's properties (string/number) instead.

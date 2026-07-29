@@ -6,12 +6,12 @@
 // From a list of weekdays, delete 2 items starting at index 1 using splice(),
 // and print the list before and after.
 
-// ---- BEKKHA (Bangla) ----
-// splice(startIndex, deleteCount) - prothom argument kothay theke suru, ditiyo koyta muchbe.
-// Eta array-er MAJHKHAN theke item muche dite pare, ja push/pop/shift pare na.
-// splice() original array ke MUTATE kore, mane asol array-i bodle jay.
-// Trap: ditiyo argument holo COUNT, end index NA. splice(1, 2) mane index 1 theke 2 ta.
-// deleteCount na dile start theke sesh porjonto sob muche jay - shabdhan.
+// ---- EXPLANATION ----
+// splice(startIndex, deleteCount) - the first argument is where to start, the second is how many to delete.
+// It can remove items from the MIDDLE of an array, which push/pop/shift cannot do.
+// splice() MUTATES the original array, meaning the actual array itself changes.
+// Trap: the second argument is a COUNT, NOT an end index. splice(1, 2) means starting at index 1, remove 2 items.
+// If deleteCount is omitted, everything from start to the end gets removed - be careful.
 
 // ---- CODE ----
 const weekDayList = ["Mon", "Tue", "Wed", "Thu", "Fri"];
@@ -32,6 +32,6 @@ console.log("splice(2) with no count removed the tail ->", holidayList);
 // New length -> 3
 // splice(2) with no count removed the tail -> [ 'Sat', 'Sun' ]
 
-// ---- UTTOR (short answer) ----
-// splice(start, deleteCount) majhkhan theke item muche dey ebong original array mutate kore.
-// Ditiyo argument count, end index noy.
+// ---- ANSWER ----
+// splice(start, deleteCount) removes items from the middle and mutates the original array.
+// The second argument is a count, not an end index.

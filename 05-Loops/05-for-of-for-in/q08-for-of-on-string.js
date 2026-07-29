@@ -3,39 +3,45 @@
    ============================================================= */
 
 // ---- QUESTION ----
-// Does `for...of` work on a string? How does it handle emoji?
+// Does `for...of` work on a string? How does it handle an emoji?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, string iterable — prottek character dey.
-// Boro subidha: emoji ba special character-ke thik bhabe EKTA unit hisebe dey.
-// Kintu str.length ba str[i] segulo-ke bhenge fele (2 ta "character" dekhay).
+// ---- EXPLANATION ----
+// Yes, strings are iterable — you get one character per step.
+// A big advantage: for...of correctly treats an emoji as ONE unit, because it
+// walks code points. But .length and str[index] work on UTF-16 code units, so
+// they split an emoji into two useless halves called surrogates.
+// The code below prints code points as hex so the comparison is exact.
 
 // ---- CODE ----
-const messageText = "hi😀";
+const grinningFace = String.fromCodePoint(0x1f600);
+const messageText = "hi" + grinningFace;
 
-console.log("length property bole:", messageText.length);
+console.log("length property says:", messageText.length);
 
-console.log("for...of diye:");
+console.log("using for...of:");
 for (const character of messageText) {
-  console.log("  character:", character);
+  console.log("  unit length:", character.length,
+              "| code point:", character.codePointAt(0).toString(16));
 }
 
-console.log("index diye (bhenge jay):");
+console.log("using index (breaks the emoji apart):");
 for (let index = 0; index < messageText.length; index++) {
-  console.log("  index", index, ":", messageText[index]);
+  console.log("  index", index,
+              "| code unit:", messageText.charCodeAt(index).toString(16));
 }
 
 // ---- OUTPUT ----
-// length property bole: 4
-// for...of diye:
-//   character: h
-//   character: i
-//   character: 😀
-// index diye (bhenge jay):
-//   index 0 : h
-//   index 1 : i
-//   index 2 : (bhanga adha emoji)
-//   index 3 : (bhanga adha emoji)
+// length property says: 4
+// using for...of:
+//   unit length: 1 | code point: 68
+//   unit length: 1 | code point: 69
+//   unit length: 2 | code point: 1f600
+// using index (breaks the emoji apart):
+//   index 0 | code unit: 68
+//   index 1 | code unit: 69
+//   index 2 | code unit: d83d
+//   index 3 | code unit: de00
 
-// ---- UTTOR (short answer) ----
-// Ha cholé, ar emoji-ke ekta unit hisebe dey — index-based loop dey na.
+// ---- ANSWER ----
+// Yes it works, and it treats an emoji as one unit — an index-based loop
+// splits it into two surrogate halves instead.

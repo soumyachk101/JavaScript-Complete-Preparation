@@ -5,29 +5,29 @@
 // ---- QUESTION ----
 // How do you make a loop that skips numbers — for example, only even numbers?
 
-// ---- BEKKHA (Bangla) ----
-// Duita upay:
-//   1) update-e += 2 dao (faster, direct)
-//   2) 1 kore barao kintu bhitore if diye filter koro
-// Duitoi eki output dey. Prothom ta kom iteration cholé.
+// ---- EXPLANATION ----
+// Two approaches:
+//   1) use += 2 in the update (faster, direct)
+//   2) increase by 1 but filter with an if inside the body
+// Both give the same output. The first one runs fewer iterations.
 
 // ---- CODE ----
-console.log("Upay 1: step 2");
+console.log("Approach 1: step 2");
 for (let evenNumber = 2; evenNumber <= 10; evenNumber += 2) {
   console.log("  even:", evenNumber);
 }
 
-console.log("Upay 2: if diye filter");
+console.log("Approach 2: filter with if");
 for (let number = 1; number <= 10; number++) {
   if (number % 2 !== 0) continue;
   console.log("  even:", number);
 }
 
 // ---- OUTPUT ----
-// Upay 1: step 2
+// Approach 1: step 2
 //   even: 2 ... even: 10
-// Upay 2: if diye filter
+// Approach 2: filter with if
 //   even: 2 ... even: 10
 
-// ---- UTTOR (short answer) ----
-// Update-e += 2 dao, othoba bhitore if/continue diye filter koro.
+// ---- ANSWER ----
+// Use += 2 in the update, or filter inside with if/continue.

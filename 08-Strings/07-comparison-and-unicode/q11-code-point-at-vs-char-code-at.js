@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // For an emoji, how does codePointAt(0) differ from charCodeAt(0)?
 
-// ---- BEKKHA (Bangla) ----
-// Emoji-r moto character BMP-r baire thake, tai UTF-16-e duita code unit
-// (surrogate pair) diye lekha hoy. charCodeAt sudhu prothom half dey -
-// seta alone kono valid character noy.
-// codePointAt duita half jog kore pura real code point dey.
-// Tai emoji nia kaj korle sob somoy codePointAt use korbe.
+// ---- EXPLANATION ----
+// A character like an emoji lies outside the BMP, so in UTF-16 it's
+// written with two code units (a surrogate pair). charCodeAt only gives
+// the first half — which alone isn't a valid character.
+// codePointAt combines both halves and gives the real, full code point.
+// So when working with emoji, always use codePointAt.
 
 // ---- CODE ----
 const grinningFace = "\u{1F600}";
@@ -33,6 +33,6 @@ console.log("for plain A -> charCodeAt", plainLetter.charCodeAt(0), "| codePoint
 // codePointAt as hex -> 1f600
 // for plain A -> charCodeAt 65 | codePointAt 65
 
-// ---- UTTOR (short answer) ----
-// charCodeAt surrogate pair-er sudhu prothom half dey.
-// codePointAt pura code point dey - emoji-r jonno oitai thik.
+// ---- ANSWER ----
+// charCodeAt gives only the first half of a surrogate pair.
+// codePointAt gives the full code point — that's the correct one for emoji.

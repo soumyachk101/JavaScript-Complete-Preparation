@@ -6,11 +6,11 @@
 // Validate a signup form and return a LIST of every error found, instead of
 // stopping at the first problem.
 
-// ---- BEKKHA (Bangla) ----
-// Prothom error-ei return kore dile user ekta ekta kore error dekhe biroktho hoy.
-// Tar cheye sob if alada rakho ar error message ekta array-te push koro.
-// Sesh-e array khali hole form valid, na hole sob error ekshathe dekhao.
-// Ekhane return noy, sudhu if use kora hocche -- setai key idea.
+// ---- EXPLANATION ----
+// Returning on the very first error makes the user frustrated, seeing one error at a time.
+// Instead, keep every if separate and push each error message into an array.
+// If the array is empty at the end, the form is valid, otherwise show all errors together.
+// Here, no return is used, only if -- that's the key idea.
 
 // ---- CODE ----
 function validateSignupForm(formData) {
@@ -77,6 +77,6 @@ for (const formData of formsToTest) {
 //    - password must be at least 8 characters
 //    - you must be at least 13 years old
 
-// ---- UTTOR (short answer) ----
-// Prothom error-e return na kore sob if cholte dao ar error array-te push koro.
-// Sesh-e array khali hole form valid.
+// ---- ANSWER ----
+// Instead of returning on the first error, let every if run and push into an error array.
+// If the array is empty at the end, the form is valid.

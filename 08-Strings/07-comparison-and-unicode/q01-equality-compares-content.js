@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Does === on two strings compare their content or their memory reference?
 
-// ---- BEKKHA (Bangla) ----
-// String primitive, tai === content compare kore - dui alada jaygay banano
-// same text-o equal hoy. Kintu new String() diye object banale seta object
-// hoye jay, ar === tokhon reference compare kore -> false.
-// Trap: object wrapper use korle equality bhenge jay, tai never use korbe.
+// ---- EXPLANATION ----
+// Strings are primitives, so === compares content — even text built in two
+// different places ends up equal. But creating an object with new String()
+// makes it an object, and then === compares by reference -> false.
+// Trap: using an object wrapper breaks equality, so never use it.
 
 // ---- CODE ----
 const firstName = "Soumya";
@@ -31,6 +31,6 @@ console.log("firstName === wrappedName.valueOf() ->", firstName === wrappedName.
 // firstName === wrappedName -> false
 // firstName === wrappedName.valueOf() -> true
 
-// ---- UTTOR (short answer) ----
-// String primitive-e === content compare kore.
-// new String() object banay, tai reference compare hoy -> false.
+// ---- ANSWER ----
+// With string primitives, === compares content.
+// new String() creates an object, so it compares by reference -> false.

@@ -6,12 +6,12 @@
 // Use the optional second argument of includes() to check whether a value appears
 // only in a later part of an array, including with a negative fromIndex.
 
-// ---- BEKKHA (Bangla) ----
-// includes(value, fromIndex) - fromIndex theke sesh porjonto khoje, tar age dekhe na.
-// Negative fromIndex hole seta length + fromIndex hisebe count hoy, mane sesh theke.
-// Negative value beshi boro hole (jemon -99) seta 0-te clamp hoy, error hoy na.
-// Trap: fromIndex length-er soman ba beshi dile sob somoy false, karon khoja-r kichu nai.
-// Eta useful jokhon "sesh 3-ta entry-te ei value ache ki na" ei rokom check lage.
+// ---- EXPLANATION ----
+// includes(value, fromIndex) searches from fromIndex to the end, ignoring anything before it.
+// A negative fromIndex is counted as length + fromIndex, meaning from the end.
+// If the negative value is too large (e.g. -99), it clamps to 0, no error occurs.
+// Trap: if fromIndex equals or exceeds the length, it always returns false, since there's nothing left to search.
+// This is useful when you need to check "does this value appear in the last 3 entries" type of condition.
 
 // ---- CODE ----
 const weeklyStatuses = ["absent", "present", "present", "absent", "present"];
@@ -42,6 +42,6 @@ console.log("Step 10 - same answer using slice:", lastThreeDays.includes("absent
 // Step 9 - last three days slice: [ 'present', 'absent', 'present' ]
 // Step 10 - same answer using slice: true
 
-// ---- UTTOR (short answer) ----
-// includes(value, fromIndex) sudhu fromIndex theke sesh porjonto khoje.
-// Negative fromIndex sesh theke gona hoy ar beshi negative hole 0-te clamp kore.
+// ---- ANSWER ----
+// includes(value, fromIndex) only searches from fromIndex to the end.
+// A negative fromIndex is counted from the end and clamps to 0 if too negative.

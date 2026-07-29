@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is the correct way to compute an average with reduce(), and why is dividing inside wrong?
 
-// ---- BEKKHA (Bangla) ----
-// Sothik niyom: age puro sum ber koro, tarpor length diye ek-bar bhag koro.
-// Bhitore bhag korle age-r accumulator bar bar bhag hoye jay - answer bhul ashe.
-// Chaile sesh step-e (index === array.length - 1) check kore bhag kora jay.
-// Khali array-e length 0 -> 0/0 -> NaN, tai age length check koro.
+// ---- EXPLANATION ----
+// Correct approach: first compute the total sum, then divide by the length just once at the end.
+// Dividing inside the loop repeatedly divides the accumulated value - giving a wrong answer.
+// If you want, you can divide only at the last step (checking index === array.length - 1).
+// On an empty array, length is 0 -> 0/0 -> NaN, so check the length first.
 
 // ---- CODE ----
 const markList = [80, 90, 70, 60];
@@ -27,13 +27,13 @@ const emptyMarks = [];
 const safeAverage = emptyMarks.length === 0 ? 0 : emptyMarks.reduce(function (t, m) { return t + m; }, 0) / emptyMarks.length;
 
 console.log("correctAverage ->", correctAverage);
-console.log("bhitore bhag korle ->", wrongAverage);
-console.log("khali array-e safeAverage ->", safeAverage);
+console.log("dividing inside the loop ->", wrongAverage);
+console.log("safeAverage on empty array ->", safeAverage);
 
 // ---- OUTPUT ----
 // correctAverage -> 75
-// bhitore bhag korle -> 63.75
-// khali array-e safeAverage -> 0
+// dividing inside the loop -> 63.75
+// safeAverage on empty array -> 0
 
-// ---- UTTOR (short answer) ----
-// Age sum koro tarpor length diye bhag koro; bhitore bhag korle answer bhul hoy.
+// ---- ANSWER ----
+// Compute the sum first, then divide by the length; dividing inside the loop gives a wrong answer.

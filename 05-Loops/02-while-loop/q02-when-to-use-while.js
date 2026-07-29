@@ -5,27 +5,27 @@
 // ---- QUESTION ----
 // When should you choose `while` over `for`?
 
-// ---- BEKKHA (Bangla) ----
-// Niyom sohoj:
-//   koto bar cholbe JANA  -> for   (array ghorano, 1 theke 10)
-//   kokhon thambe jana NEI -> while (user input, queue khali na hoya porjonto)
-// Niche ekta queue process kora holo — koyta item ache seta age theke jana nei.
+// ---- EXPLANATION ----
+// The simple rule:
+//   number of iterations is KNOWN     -> for   (looping an array, 1 to 10)
+//   don't know when it will stop      -> while (user input, until a queue is empty)
+// Below, a queue is processed — we don't know in advance how many items there are.
 
 // ---- CODE ----
-const taskQueue = ["email pathao", "report banao", "backup nao"];
+const taskQueue = ["send email", "generate report", "take backup"];
 
 while (taskQueue.length > 0) {
-  const currentTask = taskQueue.shift();   // prothom item ber kore ney
-  console.log("kaj cholche:", currentTask, "| baki:", taskQueue.length);
+  const currentTask = taskQueue.shift();   // takes out the first item
+  console.log("working on:", currentTask, "| remaining:", taskQueue.length);
 }
 
-console.log("sob kaj sesh");
+console.log("all tasks done");
 
 // ---- OUTPUT ----
-// kaj cholche: email pathao | baki: 2
-// kaj cholche: report banao | baki: 1
-// kaj cholche: backup nao | baki: 0
-// sob kaj sesh
+// working on: send email | remaining: 2
+// working on: generate report | remaining: 1
+// working on: take backup | remaining: 0
+// all tasks done
 
-// ---- UTTOR (short answer) ----
-// Count jana thakle for, sesh kobe jana na thakle while.
+// ---- ANSWER ----
+// Use for when the count is known, while when you don't know when it will end.

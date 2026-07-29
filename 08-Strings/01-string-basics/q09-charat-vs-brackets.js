@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is the difference between charAt(index) and [index] when the index is out of range?
 
-// ---- BEKKHA (Bangla) ----
-// Valid index-e duitai ekdom same character dey, kono parthokko nei.
-// Kintu range-er baire gele bracket dey undefined, ar charAt dey empty
-// string "" - duita ekdom alada jinis.
-// Trap holo: undefined-er upor .toUpperCase() call korle TypeError,
-// kintu ""-er upor korle chup chap "" ashe, tai bug lukiye thake.
+// ---- EXPLANATION ----
+// At a valid index, both give exactly the same character — no difference there.
+// But when the index is out of range, bracket access gives undefined, while
+// charAt gives an empty string "" — these are quite different things.
+// The trap is that calling .toUpperCase() on undefined throws a TypeError,
+// but calling it on "" silently returns "", so the bug stays hidden.
 
 // ---- CODE ----
 const shortWord = "cat";
@@ -24,7 +24,7 @@ console.log("charAt(10) length ->", shortWord.charAt(10).length);
 try {
   console.log(shortWord[10].toUpperCase());
 } catch (outOfRangeError) {
-  console.log("undefined-e method ->", outOfRangeError.message);
+  console.log("calling a method on undefined ->", outOfRangeError.message);
 }
 
 // ---- OUTPUT ----
@@ -33,7 +33,7 @@ try {
 // bracket [10] -> undefined
 // charAt(10) -> ""
 // charAt(10) length -> 0
-// undefined-e method -> Cannot read properties of undefined (reading 'toUpperCase')
+// calling a method on undefined -> Cannot read properties of undefined (reading 'toUpperCase')
 
-// ---- UTTOR (short answer) ----
-// Range-er baire bracket dey undefined, charAt dey empty string "".
+// ---- ANSWER ----
+// Out of range, bracket access gives undefined, while charAt gives an empty string "".

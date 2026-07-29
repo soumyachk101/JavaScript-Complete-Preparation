@@ -6,12 +6,13 @@
 // How do you safely check for null and undefined in an `if` condition, and
 // what does the special `value == null` check cover?
 
-// ---- BEKKHA (Bangla) ----
-// null mane "icche kore khali rakha", undefined mane "value-i set hoyni".
-// === null sudhu null dhorbe, === undefined sudhu undefined dhorbe.
-// == null ekta bikhyato exception: eta null ar undefined DUTOI dhore,
-// ar onnyo kono value (0, "", false) dhore na. Tai eta safe ar chhoto.
-// Rule: sudhu ei ek jaygay == cholé, baki sob jaygay === lekho.
+// ---- EXPLANATION ----
+// null means "intentionally left empty", undefined means "the value was
+// never set at all".
+// `=== null` only catches null, `=== undefined` only catches undefined.
+// `== null` is a famous exception: it catches BOTH null and undefined,
+// and no other value (0, "", false). So it's safe and concise.
+// Rule: `==` is fine only in this one case, everywhere else write `===`.
 
 // ---- CODE ----
 const userEmail = null;
@@ -26,19 +27,19 @@ console.log("userCity == null ->", userCity == null);
 console.log("0 == null ->", 0 == null);
 
 if (userEmail === null) {
-  console.log("userEmail nirdishto bhabe null");
+  console.log("userEmail is specifically null");
 }
 
 if (userPhone === undefined) {
-  console.log("userPhone nirdishto bhabe undefined");
+  console.log("userPhone is specifically undefined");
 }
 
 if (userEmail == null) {
-  console.log("== null diye null ar undefined dutoi ek sathe dhora pore");
+  console.log("== null catches both null and undefined at once");
 }
 
 if (userCity != null) {
-  console.log("userCity ache:", userCity);
+  console.log("userCity is set:", userCity);
 }
 
 // ---- OUTPUT ----
@@ -48,11 +49,11 @@ if (userCity != null) {
 // userPhone == null -> true
 // userCity == null -> false
 // 0 == null -> false
-// userEmail nirdishto bhabe null
-// userPhone nirdishto bhabe undefined
-// == null diye null ar undefined dutoi ek sathe dhora pore
-// userCity ache: Kolkata
+// userEmail is specifically null
+// userPhone is specifically undefined
+// == null catches both null and undefined at once
+// userCity is set: Kolkata
 
-// ---- UTTOR (short answer) ----
-// === null ar === undefined alada alada dhore, kintu == null dutoi dhore.
-// 0 ba "" == null-e dhora pore na, tai ei check ta safe.
+// ---- ANSWER ----
+// === null and === undefined catch each one separately, but == null catches both.
+// 0 or "" are not caught by == null, so this check is safe.

@@ -5,11 +5,10 @@
 // ---- QUESTION ----
 // How does using an arrow function as the callback fix the lost-`this` problem?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function-er nijer `this` nei. Se lexical scope theke, mane je jaygay
-// lekha hoyeche sekhan theke, `this` dhar kore ney. Method-er bhitore lekha
-// arrow-er this ta-i method-er this. Tai `self` variable ar lagey na - eta-i
-// modern fix.
+// ---- EXPLANATION ----
+// An arrow function has no own `this`. It borrows `this` from the lexical
+// scope, meaning from where it was written. An arrow written inside a method
+// gets that method's this. So the `self` variable is no longer needed - this is the modern fix.
 
 // ---- CODE ----
 const shoppingCart = {
@@ -28,5 +27,5 @@ shoppingCart.printItems();
 // Soumya cart -> pen
 // Soumya cart -> book
 
-// ---- UTTOR (short answer) ----
-// Arrow function outer scope theke `this` ney, tai method-er this thik thake.
+// ---- ANSWER ----
+// An arrow function takes `this` from the outer scope, so the method's this stays correct.

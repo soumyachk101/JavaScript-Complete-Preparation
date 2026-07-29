@@ -5,12 +5,11 @@
 // ---- QUESTION ----
 // Find the second largest number in an array without sorting.
 
-// ---- BEKKHA (Bangla) ----
-// Duita variable rakho: largest ar secondLargest, dutoi -Infinity theke
-// suru. Boro trap: DUPLICATE. [9, 9, 5]-e second largest 5 hoya uchit,
-// tai "current === largest" hole skip koro. Aro ekta trap: sort() diye
-// korle default sort STRING hisebe kore, tai [10, 9] sort korle 10 age
-// ashe.
+// ---- EXPLANATION ----
+// Keep two variables: largest and secondLargest, both starting at
+// -Infinity. Big trap: DUPLICATES. In [9, 9, 5], the second largest should
+// be 5, so skip when "current === largest". Another trap: sort() by
+// default sorts as STRINGS, so sorting [10, 9] puts 10 first.
 
 // ---- CODE ----
 function findSecondLargest(inputList) {
@@ -29,14 +28,14 @@ function findSecondLargest(inputList) {
 
 console.log("[4, 9, 2, 7] ->", findSecondLargest([4, 9, 2, 7]));
 console.log("[9, 9, 5] ->", findSecondLargest([9, 9, 5]));
-console.log("Default sort-er trap:", [10, 9, 80].sort());
-console.log("Sothik sort:", [10, 9, 80].sort((first, second) => first - second));
+console.log("the default sort() trap:", [10, 9, 80].sort());
+console.log("correct sort:", [10, 9, 80].sort((first, second) => first - second));
 
 // ---- OUTPUT ----
 // [4, 9, 2, 7] -> 7
 // [9, 9, 5] -> 5
-// Default sort-er trap: [ 10, 80, 9 ]
-// Sothik sort: [ 9, 10, 80 ]
+// the default sort() trap: [ 10, 80, 9 ]
+// correct sort: [ 9, 10, 80 ]
 
-// ---- UTTOR (short answer) ----
-// Duita variable rakho ar duplicate skip koro; sort() default-e string compare kore.
+// ---- ANSWER ----
+// Keep two variables and skip duplicates; sort() compares as strings by default.

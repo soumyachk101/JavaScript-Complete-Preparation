@@ -5,27 +5,27 @@
 // ---- QUESTION ----
 // What is the syntax of a `while` loop and how does it differ from `for`?
 
-// ---- BEKKHA (Bangla) ----
-// while (condition) { body } — sudhu condition ta header-e thake.
-// init loop-er BAIRE likhte hoy, ar update body-r BHITORE likhte hoy.
-// for-e tinte jinis ek jaygay thake, while-e tin jaygay chhoriye thake —
-// tai update bhule jawa-r bhoy beshi.
+// ---- EXPLANATION ----
+// while (condition) { body } — only the condition sits in the header.
+// The init must be written OUTSIDE the loop, and the update INSIDE the body.
+// In for, all three parts live in one place; in while, they're scattered in
+// three places — so it's easier to forget the update.
 
 // ---- CODE ----
-let attemptNumber = 1;              // init — baire
+let attemptNumber = 1;              // init — outside
 
-while (attemptNumber <= 3) {        // condition — header-e
+while (attemptNumber <= 3) {        // condition — in the header
   console.log("attempt:", attemptNumber);
-  attemptNumber++;                  // update — bhitore
+  attemptNumber++;                  // update — inside
 }
 
-console.log("loop sesh, attemptNumber ekhon:", attemptNumber);
+console.log("loop ended, attemptNumber is now:", attemptNumber);
 
 // ---- OUTPUT ----
 // attempt: 1
 // attempt: 2
 // attempt: 3
-// loop sesh, attemptNumber ekhon: 4
+// loop ended, attemptNumber is now: 4
 
-// ---- UTTOR (short answer) ----
-// while (condition) { body } — init baire, update bhitore.
+// ---- ANSWER ----
+// while (condition) { body } — init outside, update inside.

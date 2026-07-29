@@ -6,12 +6,12 @@
 // What happens when an `if / else if` chain has no final `else` and none of
 // the conditions are true?
 
-// ---- BEKKHA (Bangla) ----
-// else na thakle ar kono condition match na korle EKDOM kichui cholé na.
-// JS kono error dey na, chup kore chain-er por-er line-e chole jay.
-// Ei "silent nothing" beginner-der jonno sob theke birokti-kor bug.
-// Ekhane deliveryStatus ekta unknown value, tai kono message-i chhapbe na.
-// Proof hisebe ekta flag variable rakhlam, seta unchanged theke jay.
+// ---- EXPLANATION ----
+// Without an else, if no condition matches, ABSOLUTELY nothing runs.
+// JS doesn't throw an error, it just silently moves to the line after the chain.
+// This "silent nothing" is one of the most annoying bugs for beginners.
+// Here deliveryStatus is an unknown value, so no message prints at all.
+// As proof, a flag variable is kept, and it stays unchanged.
 
 // ---- CODE ----
 const deliveryStatus = "returned";
@@ -21,28 +21,28 @@ let messageShown = false;
 
 if (deliveryStatus === "pending") {
   messageShown = true;
-  console.log("Order pending ache");
+  console.log("Order is pending");
 } else if (deliveryStatus === "shipped") {
   messageShown = true;
-  console.log("Order pathano hoyeche");
+  console.log("Order has been shipped");
 } else if (deliveryStatus === "delivered") {
   messageShown = true;
-  console.log("Order pouche geche");
+  console.log("Order has been delivered");
 }
 
-console.log("Chain-er por-er line cholche");
+console.log("The line after the chain is running");
 console.log("messageShown =", messageShown);
 
 if (!messageShown) {
-  console.log("Kono branch cholé nai, tai else fallback dorkar chilo");
+  console.log("No branch ran, an else fallback was needed");
 }
 
 // ---- OUTPUT ----
 // deliveryStatus = returned
-// Chain-er por-er line cholche
+// The line after the chain is running
 // messageShown = false
-// Kono branch cholé nai, tai else fallback dorkar chilo
+// No branch ran, an else fallback was needed
 
-// ---- UTTOR (short answer) ----
-// Kono condition match na korle ar else na thakle kichui cholé na, error-o hoy na.
-// Tai unknown case dhorte shesh-e ekta else fallback rakha usually nirapod.
+// ---- ANSWER ----
+// If no condition matches and there's no else, nothing runs, and there's no error either.
+// So it's usually safe to keep a final else fallback to catch unknown cases.

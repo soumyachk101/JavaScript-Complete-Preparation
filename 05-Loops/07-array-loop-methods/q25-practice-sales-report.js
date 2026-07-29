@@ -6,11 +6,11 @@
 // Practice: from a product list, print total stock value, out-of-stock
 // names, whether every item has a price, and the first cheap item.
 
-// ---- BEKKHA (Bangla) ----
-// Ekhane sob method ek shathe practice hocche. Mone rakho kon method kon
-// SHAPE dey: reduce -> ekta number, filter+map -> array, every -> boolean,
-// find -> ekta object ba undefined. Sothik shape choose korte parle code
-// nijei porishkar hoye jay.
+// ---- EXPLANATION ----
+// This exercises all the methods together. Remember what SHAPE each method
+// gives: reduce -> a number, filter+map -> an array, every -> a boolean,
+// find -> an object or undefined. Choosing the right shape makes the code
+// clear on its own.
 
 // ---- CODE ----
 const productList = [
@@ -34,15 +34,15 @@ const firstCheapProduct = productList.find((currentProduct) => currentProduct.un
 
 console.log("Total stock value:", totalStockValue);
 console.log("Out of stock:", outOfStockNameList);
-console.log("Sob product-er price ache?", hasPriceEverywhere);
-console.log("Prothom sosta product:", firstCheapProduct.productName);
+console.log("Does every product have a price?", hasPriceEverywhere);
+console.log("First cheap product:", firstCheapProduct.productName);
 
 // ---- OUTPUT ----
 // Total stock value: 3400
 // Out of stock: [ 'Bag', 'Cap' ]
-// Sob product-er price ache? true
-// Prothom sosta product: Pen
+// Does every product have a price? true
+// First cheap product: Pen
 
-// ---- UTTOR (short answer) ----
-// Method beche nao result-er SHAPE dekhe: number -> reduce, array -> filter/map,
-// boolean -> some/every, ekta item -> find.
+// ---- ANSWER ----
+// Pick the method based on the SHAPE of the result: number -> reduce, array -> filter/map,
+// boolean -> some/every, single item -> find.

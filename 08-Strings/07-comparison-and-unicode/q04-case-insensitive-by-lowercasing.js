@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you compare two strings while ignoring their letter case?
 
-// ---- BEKKHA (Bangla) ----
-// Dui string-ke ek-i case-e enye tarpor compare korte hoy - sadharonoto
-// toLowerCase() diye. Sudhu ek pashe lowercase korle kaj hobe na.
-// Login email ba username match korar somoy ei step mandatory,
-// noile "Soumya" ar "soumya" alada user hoye jabe.
+// ---- EXPLANATION ----
+// You need to bring both strings to the same case before comparing —
+// usually with toLowerCase(). Lowercasing just one side won't work.
+// This step is mandatory when matching a login email or username,
+// otherwise "Soumya" and "soumya" would be treated as different users.
 
 // ---- CODE ----
 const typedEmail = "Soumya@Example.COM";
@@ -29,6 +29,6 @@ console.log("trim + lowercase compare ->", inputCity.trim().toLowerCase() === st
 // case-insensitive compare -> true
 // trim + lowercase compare -> true
 
-// ---- UTTOR (short answer) ----
-// Dui dike toLowerCase() kore tarpor === diye compare korte hobe.
-// Dorkar hole age trim() kore nao.
+// ---- ANSWER ----
+// Apply toLowerCase() to both sides, then compare with ===.
+// Apply trim() first too if needed.

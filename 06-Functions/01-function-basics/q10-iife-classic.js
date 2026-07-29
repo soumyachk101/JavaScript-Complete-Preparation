@@ -5,17 +5,17 @@
 // ---- QUESTION ----
 // What is an IIFE and why do we wrap the function in parentheses?
 
-// ---- BEKKHA (Bangla) ----
-// IIFE mane Immediately Invoked Function Expression - likhar sathe sathe chole.
-// Bracket-e mure dile JavaScript ota-ke declaration na bhebe expression bhabe,
-// tar por `()` diye sathe sathe call kora jay.
-// Iska labh: bhitorer variable global scope-e leak kore na.
-// Bug: bracket na dile `function` diye line shuru hoy -> SyntaxError.
+// ---- EXPLANATION ----
+// IIFE means Immediately Invoked Function Expression - it runs as soon as it's written.
+// Wrapping it in parentheses makes JavaScript treat it as an expression instead of a declaration,
+// and then it can be called immediately with `()`.
+// Benefit: variables inside don't leak into the global scope.
+// Bug: without the parentheses, the line starts with `function` -> SyntaxError.
 
 // ---- CODE ----
 (function () {
   const secretToken = "abc-123";
-  console.log("IIFE-r bhitor theke ->", secretToken);
+  console.log("inside the IIFE ->", secretToken);
 })();
 
 const configuredSettings = (function () {
@@ -23,18 +23,18 @@ const configuredSettings = (function () {
   return { environmentName: environmentName, isDebugOn: false };
 })();
 
-console.log("IIFE return korlo ->", configuredSettings);
+console.log("IIFE returned ->", configuredSettings);
 
 try {
   console.log(secretToken);
 } catch (caughtError) {
-  console.log("baire theke access ->", caughtError.message);
+  console.log("access from outside ->", caughtError.message);
 }
 
 // ---- OUTPUT ----
-// IIFE-r bhitor theke -> abc-123
-// IIFE return korlo -> { environmentName: 'production', isDebugOn: false }
-// baire theke access -> secretToken is not defined
+// inside the IIFE -> abc-123
+// IIFE returned -> { environmentName: 'production', isDebugOn: false }
+// access from outside -> secretToken is not defined
 
-// ---- UTTOR (short answer) ----
-// IIFE sathe sathe chole ar nijer private scope banay, variable leak hoy na.
+// ---- ANSWER ----
+// An IIFE runs immediately and creates its own private scope, so variables don't leak.

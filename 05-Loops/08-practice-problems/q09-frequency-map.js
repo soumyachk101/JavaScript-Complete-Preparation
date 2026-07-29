@@ -5,12 +5,11 @@
 // ---- QUESTION ----
 // Build a frequency count of characters in a string.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta object rakho jekhane key = character, value = koto bar elo.
-// Trap: prothom bar key-ta nei, tai count undefined thake ar
-// undefined + 1 = NaN. Fix: (countMap[key] || 0) + 1 likho. Ar object-er
-// bodole Map use korle "constructor" er moto built-in key-er sathe
-// conflict hobe na.
+// ---- EXPLANATION ----
+// Keep an object where key = character, value = how many times it appeared.
+// Trap: the first time a key doesn't exist yet, so count is undefined and
+// undefined + 1 = NaN. Fix: write (countMap[key] || 0) + 1. Also, using a
+// Map instead of an object avoids conflicts with built-in keys like "constructor".
 
 // ---- CODE ----
 const inputText = "banana";
@@ -21,17 +20,17 @@ for (const currentCharacter of inputText) {
 }
 
 console.log("Frequency:", characterCountMap);
-console.log("Koto ta 'a':", characterCountMap.a);
+console.log("how many 'a's:", characterCountMap.a);
 
-// || 0 na dile
+// What happens without the || 0 guard
 const brokenMap = {};
 brokenMap.x = brokenMap.x + 1;
-console.log("Guard chara:", brokenMap);
+console.log("without the guard:", brokenMap);
 
 // ---- OUTPUT ----
 // Frequency: { b: 1, a: 3, n: 2 }
-// Koto ta 'a': 3
-// Guard chara: { x: NaN }
+// how many 'a's: 3
+// without the guard: { x: NaN }
 
-// ---- UTTOR (short answer) ----
-// countMap[key] = (countMap[key] || 0) + 1 — guard na dile NaN hobe.
+// ---- ANSWER ----
+// countMap[key] = (countMap[key] || 0) + 1 — without the guard you'd get NaN.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Practice: find the LCM of two numbers, reusing the GCD function.
 
-// ---- BEKKHA (Bangla) ----
-// LCM = (a * b) / gcd(a, b). Notun loop lekhar dorkar nei — age lekha GCD
-// take-i kaje lagao, eta programming-er asol obhyash: purano jinis reuse
-// koro. Trap: a ba b zero hole gcd 0 hoye jay ar bhag korle NaN ashe,
-// tai age guard dao.
+// ---- EXPLANATION ----
+// LCM = (a * b) / gcd(a, b). No need to write a new loop — reuse the GCD
+// function already written. That's real programming practice: reuse
+// existing code. Trap: if a or b is zero, gcd becomes 0 and dividing gives
+// NaN, so guard against that first.
 
 // ---- CODE ----
 function findGreatestCommonDivisor(firstNumber, secondNumber) {
@@ -39,5 +39,5 @@ console.log("LCM(0, 5) guard =", findLeastCommonMultiple(0, 5));
 // LCM(4, 5) = 20
 // LCM(0, 5) guard = 0
 
-// ---- UTTOR (short answer) ----
-// LCM = (a * b) / GCD(a, b); zero-r jonno guard dao na hole NaN ashbe.
+// ---- ANSWER ----
+// LCM = (a * b) / GCD(a, b); guard against zero, otherwise you'd get NaN.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Rotate an array to the right by k positions.
 
-// ---- BEKKHA (Bangla) ----
-// Sob theke porishkar upay: slice diye sesh k-ta tukro ar samner tukro
-// alada koro, tarpor ulta kore jog koro. Trap: k array-er length theke
-// boro hote pare, tai age k % length koro. Loop diye korte chaile pop()
-// kore unshift() korte paro, kintu unshift protibar sob element sorai —
-// tai eta slow.
+// ---- EXPLANATION ----
+// The clearest approach: use slice to separate the last k elements from
+// the front part, then join them in swapped order. Trap: k could be
+// larger than the array's length, so do k % length first. If doing it
+// with a loop, you could pop() and unshift(), but unshift moves every
+// element each time — so it's slow.
 
 // ---- CODE ----
 function rotateRight(inputList, shiftCount) {
@@ -21,21 +21,21 @@ function rotateRight(inputList, shiftCount) {
 const numberList = [1, 2, 3, 4, 5];
 
 console.log("Original:", numberList);
-console.log("2 ghor dane:", rotateRight(numberList, 2));
-console.log("7 ghor dane (7 % 5 = 2):", rotateRight(numberList, 7));
+console.log("shift right by 2:", rotateRight(numberList, 2));
+console.log("shift right by 7 (7 % 5 = 2):", rotateRight(numberList, 7));
 
-// Loop diye
+// Using a loop
 const loopList = [...numberList];
 for (let stepCount = 0; stepCount < 2; stepCount++) {
   loopList.unshift(loopList.pop());
 }
-console.log("Loop diye:", loopList);
+console.log("using a loop:", loopList);
 
 // ---- OUTPUT ----
 // Original: [ 1, 2, 3, 4, 5 ]
-// 2 ghor dane: [ 4, 5, 1, 2, 3 ]
-// 7 ghor dane (7 % 5 = 2): [ 4, 5, 1, 2, 3 ]
-// Loop diye: [ 4, 5, 1, 2, 3 ]
+// shift right by 2: [ 4, 5, 1, 2, 3 ]
+// shift right by 7 (7 % 5 = 2): [ 4, 5, 1, 2, 3 ]
+// using a loop: [ 4, 5, 1, 2, 3 ]
 
-// ---- UTTOR (short answer) ----
-// Age k % length koro, tarpor slice diye duita tukro ulta kore jog koro.
+// ---- ANSWER ----
+// Do k % length first, then join the two slice() pieces in swapped order.

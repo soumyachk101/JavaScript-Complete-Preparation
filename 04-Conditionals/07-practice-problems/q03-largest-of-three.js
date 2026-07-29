@@ -6,11 +6,11 @@
 // Write a function that finds the largest of three numbers using only
 // conditionals, and confirm the result against Math.max.
 
-// ---- BEKKHA (Bangla) ----
-// Prothom number-ke "ekhon porjonto boro" dhore rakho.
-// Tarpor baki gulo-r sathe compare kore boro pele update koro.
-// Ei pattern-take "running maximum" bole, onek jaygay kaje lage.
-// Trap: sob soman hole prothom-tai return hoy, seta thik.
+// ---- EXPLANATION ----
+// Treat the first number as "the largest so far".
+// Then compare it with the others and update it whenever a bigger one is found.
+// This pattern is called "running maximum", and it's useful in many places.
+// Trap: if all are equal, the first one is returned, which is correct.
 
 // ---- CODE ----
 function findLargestOfThree(firstNumber, secondNumber, thirdNumber) {
@@ -44,6 +44,6 @@ for (const testCase of testCases) {
 // input = [ 5, 5, 5 ] | largest = 5 | Math.max says 5
 // input = [ -9, -2, -40 ] | largest = -2 | Math.max says -2
 
-// ---- UTTOR (short answer) ----
-// Prothom-take largest dhoro, tarpor boro pele update koro.
-// Ei running-maximum pattern kotota number holeo kaj kore.
+// ---- ANSWER ----
+// Treat the first as the largest, then update it whenever a bigger one is found.
+// This running-maximum pattern works for any number of values.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What error do you get when you try to assign a new value to a const variable?
 
-// ---- BEKKHA (Bangla) ----
-// const-e notun value dile TypeError ase -- "Assignment to constant variable".
-// Eta runtime error, tai try/catch diye dhora jay.
-// Mone rakho: const value-take lock kore na, NAAM ar value-r JORA-take lock
-// kore. Ei parthokya-ta porer question-e kaje lagbe.
+// ---- EXPLANATION ----
+// Assigning a new value to a const gives a TypeError -- "Assignment to
+// constant variable". This is a runtime error, so try/catch can catch it.
+// Remember: const doesn't lock the value, it locks the PAIRING of NAME and
+// value. This distinction will matter in the next question.
 
 // ---- CODE ----
 const apiBaseUrl = "https://api.example.com";
@@ -35,5 +35,5 @@ console.log("A let variable changed happily:", mutableBaseUrl);
 // Value is unchanged: https://api.example.com
 // A let variable changed happily: https://api.other.com
 
-// ---- UTTOR (short answer) ----
-// const-e reassign korle TypeError "Assignment to constant variable" ase.
+// ---- ANSWER ----
+// Reassigning a const gives a TypeError "Assignment to constant variable".

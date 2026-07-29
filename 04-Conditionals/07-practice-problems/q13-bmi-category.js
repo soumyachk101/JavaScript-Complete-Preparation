@@ -6,11 +6,11 @@
 // Write a BMI calculator that computes weight divided by height squared and then
 // reports the category: underweight, normal, overweight or obese.
 
-// ---- BEKKHA (Bangla) ----
-// BMI = weight (kg) / (height in metre)^2.
-// Result decimal ashe, tai toFixed(1) diye print korle output predictable thake.
-// Category-r jonno range chain lage, choto theke boro order-e.
-// Trap: height 0 dile Infinity ashe, tai age validation koro.
+// ---- EXPLANATION ----
+// BMI = weight (kg) / (height in metres)^2.
+// The result comes out as a decimal, so printing with toFixed(1) keeps the output predictable.
+// The category needs a range chain, ordered from smallest to largest.
+// Trap: a height of 0 gives Infinity, so validate it first.
 
 // ---- CODE ----
 function findBmiCategory(weightKg, heightMetre) {
@@ -52,6 +52,6 @@ for (const person of peopleToTest) {
 // weight = 95 kg | height = 1.7 m -> bmi = 32.9 | obese
 // weight = 70 kg | height = 0 m -> bmi = null | invalid input
 
-// ---- UTTOR (short answer) ----
-// BMI = weight / (height * height), tarpor range chain diye category thik koro.
-// Height 0 hole Infinity ashe, tai age validate koro.
+// ---- ANSWER ----
+// BMI = weight / (height * height), then a range chain decides the category.
+// A height of 0 gives Infinity, so validate it first.

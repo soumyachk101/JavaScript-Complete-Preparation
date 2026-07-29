@@ -5,15 +5,15 @@
 // ---- QUESTION ----
 // What is the arguments object inside a regular function and what can it do?
 
-// ---- BEKKHA (Bangla) ----
-// Regular (non-arrow) function er bhitore automatic ekta local variable thake --
-// arguments -- jekhane call er somoy pathano SHOB value thake, parameter declare
-// koro ba na koro.
-// Eta array-LIKE: index ar length ache, kintu map/filter/reduce nai.
-// Common bug: arguments.map(...) likhe TypeError khawa. Array banate hole
-// Array.from(arguments) ba [...arguments] korte hoy.
-// Modern code e rest parameter (...items) preferred, tobu purono codebase e ei
-// arguments obiratom dekhbe.
+// ---- EXPLANATION ----
+// Inside a regular (non-arrow) function, there's an automatic local variable --
+// arguments -- which holds ALL values passed at call time, whether or not
+// parameters were declared for them.
+// It's array-LIKE: it has index and length, but no map/filter/reduce.
+// Common bug: writing arguments.map(...) and getting a TypeError. To make an
+// actual array, use Array.from(arguments) or [...arguments].
+// Modern code prefers rest parameters (...items), but you'll still see
+// arguments constantly in older codebases.
 
 // ---- CODE ----
 function inspectArguments(firstScore) {
@@ -64,6 +64,6 @@ console.log("WRONG ->", averageScore(10, 20, 30));
 // sumEverything() with no args: 0
 // WRONG -> Caught error: arguments.reduce is not a function
 
-// ---- UTTOR (short answer) ----
-// arguments holo regular function er bhitore sob passed value er array-like object.
-// Array method use korte hole Array.from(arguments) ba [...arguments] koro.
+// ---- ANSWER ----
+// arguments is an array-like object inside a regular function holding all passed values.
+// To use array methods, convert it with Array.from(arguments) or [...arguments].

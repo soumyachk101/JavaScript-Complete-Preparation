@@ -5,26 +5,31 @@
 // ---- QUESTION ----
 // What is the real difference between dot notation and bracket notation?
 
-// ---- BEKKHA (Bangla) ----
-// Dot notation-e naam-ta LITERAL, bracket notation-e naam-ta EXPRESSION.
-// Tai obj.field mane "field" naam-er key, kintu obj[field] mane field variable-er
-// value-ta key hisebe use hocche. Eta shob cheye boro trap notun der jonno.
-// Ar invalid identifier (space, dash) wala key sudhu bracket diye-i pawa jay.
+// ---- EXPLANATION ----
+// With dot notation the name is LITERAL, with bracket notation the name is
+// an EXPRESSION.
+// So obj.field means the key named "field", but obj[field] means the
+// value of the variable field is being used as the key. This is the
+// biggest trap for beginners.
+// Also, a key that isn't a valid identifier (with spaces, dashes) can only
+// be accessed with brackets.
 
 // ---- CODE ----
 const settingsMap = {
   theme: "dark",
-  field: "eta literal field key",
+  field: "this is the literal field key",
 };
 
 const field = "theme";
 
 console.log("settingsMap.field  ->", settingsMap.field);
 console.log("settingsMap[field] ->", settingsMap[field]);
-console.log("duita ek jinis? ->", settingsMap.field === settingsMap[field]);
+console.log("are they the same? ->", settingsMap.field === settingsMap[field]);
 
 // ---- OUTPUT ----
-//__AUTO__
+// settingsMap.field  -> this is the literal field key
+// settingsMap[field] -> dark
+// are they the same? -> false
 
-// ---- UTTOR (short answer) ----
-// Dot key-take literal dhore, bracket expression evaluate kore key banay.
+// ---- ANSWER ----
+// Dot treats the name as literal, bracket evaluates an expression to form the key.

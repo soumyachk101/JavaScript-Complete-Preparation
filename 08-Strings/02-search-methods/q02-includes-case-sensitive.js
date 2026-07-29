@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does includes() return false when only the letter casing is different?
 
-// ---- BEKKHA (Bangla) ----
-// includes() character-by-character exact compare kore, tai case matter kore.
-// "Keyboard" ar "keyboard" JavaScript-er kachhe duita alada string.
-// Trap: user input sob somoy same case-e ashe na, tai raw compare fail kore.
-// Solution: duito side-e toLowerCase() lagiye tarpor compare korte hoy.
+// ---- EXPLANATION ----
+// includes() compares character by character exactly, so casing matters.
+// "Keyboard" and "keyboard" are two different strings as far as JavaScript is concerned.
+// The trap: user input doesn't always arrive in the same casing, so a raw
+// comparison fails. Solution: apply toLowerCase() to both sides before comparing.
 
 // ---- CODE ----
 const productName = "Wireless Keyboard";
@@ -25,5 +25,5 @@ console.log("lowercased both ->", productName.toLowerCase().includes("keyboard")
 // includes 'keyboard' -> false
 // lowercased both -> true
 
-// ---- UTTOR (short answer) ----
-// includes() case-sensitive; casing alada hole false, tai toLowerCase() diye normalize koro.
+// ---- ANSWER ----
+// includes() is case-sensitive; different casing gives false, so normalize with toLowerCase().

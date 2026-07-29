@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does the m flag change the meaning of the ^ and $ anchors?
 
-// ---- BEKKHA (Bangla) ----
-// m chara ^ mane PURA string-er shuru ar $ mane pura string-er shesh.
-// m flag dile prottek LINE-er shuru ar shesh-e o oi anchor kaj kore.
-// Tai multi-line text-e line-wise rule check korte /m lage.
-// Mone rakhbe: m shudhu ^ ar $ ke bodlay, dot (.) ke noy - dot ekhono
-// newline match kore na.
+// ---- EXPLANATION ----
+// Without m, ^ means the start of the WHOLE string and $ means the end of
+// the whole string.
+// With the m flag, those anchors also work at the start and end of every LINE.
+// So for checking line-by-line rules in multi-line text, you need /m.
+// Remember: m only changes ^ and $, not the dot (.) — the dot still doesn't match a newline.
 
 // ---- CODE ----
 const multiLineText = "apple\nbanana\ncherry";
@@ -22,7 +22,11 @@ console.log("dot still skips newline ->", /apple.banana/.test(multiLineText));
 console.log("m does not help dot     ->", /apple.banana/m.test(multiLineText));
 
 // ---- OUTPUT ----
-// placeholder
+// without m, /^\w+/g -> ["apple"]
+// with m,    /^\w+/gm -> ["apple","banana","cherry"]
+// lines ending with a -> ["banana"]
+// dot still skips newline -> false
+// m does not help dot     -> false
 
-// ---- UTTOR (short answer) ----
-// m dile ^ ar $ prottek line-e kaj kore; dot-er byabohar bodlay na.
+// ---- ANSWER ----
+// With m, ^ and $ work per line; it doesn't change how the dot behaves.

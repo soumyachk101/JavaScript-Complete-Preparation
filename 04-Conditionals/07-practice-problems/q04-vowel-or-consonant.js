@@ -6,11 +6,11 @@
 // Write a function that tells whether a single character is a vowel, a consonant
 // or not a letter at all.
 
-// ---- BEKKHA (Bangla) ----
-// Age character-take lowercase kore nao, na hole "A" ar "a" alada hoye jabe.
-// Tarpor dekho seta a, e, i, o, u er modhye ache kina.
-// Letter kina bujhte regular expression /^[a-z]$/ use korte paro.
-// Trap: digit ba symbol-o input hote pare, tai "not a letter" case rakho.
+// ---- EXPLANATION ----
+// First lowercase the character, otherwise "A" and "a" would be treated as different.
+// Then check whether it's one of a, e, i, o, u.
+// A regular expression like /^[a-z]$/ can be used to check if it's a letter at all.
+// Trap: a digit or symbol could also be the input, so keep a "not a letter" case.
 
 // ---- CODE ----
 function classifyCharacter(inputCharacter) {
@@ -39,6 +39,6 @@ for (const inputCharacter of charactersToTest) {
 // character = 7 -> not a letter
 // character = # -> not a letter
 
-// ---- UTTOR (short answer) ----
-// Lowercase kore "aeiou".includes(ch) check koro.
-// Letter kina age check na korle digit ar symbol consonant hoye jabe.
+// ---- ANSWER ----
+// Lowercase it and check with "aeiou".includes(ch).
+// Without checking if it's a letter first, digits and symbols would be treated as consonants.

@@ -6,13 +6,13 @@
 // What does `typeof` report for a function declared later versus a `const`
 // declared later, and can a named IIFE be called by its own name from outside?
 
-// ---- BEKKHA (Bangla) ----
-// Function declaration puro hoist hoy, tai age `typeof` dile "function" pao.
-// `const`/`let` hoist hoy kintu TDZ e thake -- `typeof` porleo ReferenceError
-// throw kore (var er khetre kintu "undefined" ashto).
-// Named IIFE er name sudhu tar NIJER bhitore visible thake, bairer scope e oi
-// name declare hoy na -> baire call korle "is not defined".
-// Common bug: `typeof` ke sob somoy safe vaba -- const/let er khetre safe noy.
+// ---- EXPLANATION ----
+// A function declaration is fully hoisted, so `typeof` early on gives "function".
+// `const`/`let` are hoisted but stay in the TDZ -- reading with `typeof` still
+// throws a ReferenceError (though for var, it would give "undefined").
+// A named IIFE's name is only visible INSIDE itself, that name isn't declared
+// in the outer scope -> calling it from outside gives "is not defined".
+// Common bug: always assuming `typeof` is safe -- it's not safe for const/let.
 
 // ---- CODE ----
 console.log("typeof laterDeclaredFunction ->", typeof laterDeclaredFunction);
@@ -55,6 +55,6 @@ console.log("bottom function works ->", laterDeclaredFunction());
 // caught for named IIFE: calculateTotal is not defined
 // bottom function works -> declared at the bottom
 
-// ---- UTTOR (short answer) ----
-// Function declaration age theke ready, const TDZ e -- typeof porleo throw kore.
-// Named IIFE er name bairer scope e thake na.
+// ---- ANSWER ----
+// A function declaration is ready ahead of time, const is in the TDZ -- even typeof throws.
+// A named IIFE's name doesn't exist in the outer scope.

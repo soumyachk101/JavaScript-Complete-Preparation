@@ -5,33 +5,34 @@
 // ---- QUESTION ----
 // How do you get the first, last and Nth element from a NodeList safely?
 
-// ---- BEKKHA (Bangla) ----
-// Index diye: list[0] prothom, list[list.length - 1] sesh.
-// NodeList-e .item(i) method-o ache, ar array-te convert korle .at(-1) chole.
-// Trap: khali list-e list[0] undefined dey (null noy), tarpor property
-// dhorle crash - tai length age check koro.
+// ---- EXPLANATION ----
+// By index: list[0] is first, list[list.length - 1] is last.
+// NodeList also has an .item(i) method, and converting to an array lets
+// you use .at(-1).
+// Trap: on an empty list, list[0] gives undefined (not null), and
+// accessing a property on it crashes - check the length first.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskNodeList = document.querySelectorAll(".task");
 
-  console.log("Prothom:", taskNodeList[0].textContent);
-  console.log("Sesh:", taskNodeList[taskNodeList.length - 1].textContent);
-  console.log("item(1) diye:", taskNodeList.item(1).textContent);
-  console.log("Array + at(-1):", [...taskNodeList].at(-1).textContent);
+  console.log("First:", taskNodeList[0].textContent);
+  console.log("Last:", taskNodeList[taskNodeList.length - 1].textContent);
+  console.log("with item(1):", taskNodeList.item(1).textContent);
+  console.log("array + at(-1):", [...taskNodeList].at(-1).textContent);
 
   const emptyNodeList = document.querySelectorAll(".no-such-class");
-  console.log("Khali list-er [0]:", emptyNodeList[0]);
+  console.log("[0] of an empty list:", emptyNodeList[0]);
 }
 
 // ---- OUTPUT ----
-// Console: Prothom: Learn selectors
-//          Sesh: Build a todo app
-//          item(1) diye: Learn events
-//          Array + at(-1): Build a todo app
-//          Khali list-er [0]: undefined
+// Console: First: Learn selectors
+//          Last: Build a todo app
+//          with item(1): Learn events
+//          array + at(-1): Build a todo app
+//          [0] of an empty list: undefined
 
-// ---- UTTOR (short answer) ----
-// list[0] / list[length-1] / .item(i); khali hole undefined pabe, age check koro.
+// ---- ANSWER ----
+// list[0] / list[length-1] / .item(i); on an empty list you'll get undefined, check first.

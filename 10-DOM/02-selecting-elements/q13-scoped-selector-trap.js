@@ -6,32 +6,32 @@
 // Why does `cardElement.querySelector("div p")` sometimes match unexpected elements,
 // and what does `:scope` fix?
 
-// ---- BEKKHA (Bangla) ----
-// element.querySelector-e selector-ta MATCH hoy puro document-er context-e,
-// sudhu result gulo oi element-er bhitorer hote hoy.
-// Tai "div p" likhle bahirer kono div-o selector-er part hote pare.
-// ":scope" likhle bola hoy "amar theke shuru koro" - jemon ":scope > p".
+// ---- EXPLANATION ----
+// On element.querySelector, the selector is MATCHED against the whole
+// document's context, only the results need to be inside that element.
+// So writing "div p" could pick up some outer div as part of the selector match.
+// Writing ":scope" says "start from me" - like ":scope > p".
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const productCardElement = document.getElementById("productCard");
 
   const anyParagraphInside = productCardElement.querySelectorAll("p");
-  console.log("Bhitorer sob p:", anyParagraphInside.length);
+  console.log("all p inside:", anyParagraphInside.length);
 
   const directChildParagraph = productCardElement.querySelectorAll(":scope > p");
-  console.log("Sudhu direct child p:", directChildParagraph.length);
+  console.log("only direct child p:", directChildParagraph.length);
 
   const scopedTitleElement = productCardElement.querySelector(":scope > .card-title");
-  console.log("Scoped title:", scopedTitleElement.textContent);
+  console.log("scoped title:", scopedTitleElement.textContent);
 }
 
 // ---- OUTPUT ----
-// Console: Bhitorer sob p: 1
-//          Sudhu direct child p: 1
-//          Scoped title: Product Card
+// Console: all p inside: 1
+//          only direct child p: 1
+//          scoped title: Product Card
 
-// ---- UTTOR (short answer) ----
-// Selector document-context-e match hoy; ":scope" diye nijer theke shuru korte bolo.
+// ---- ANSWER ----
+// The selector matches in the document's context; use ":scope" to start from the element itself.

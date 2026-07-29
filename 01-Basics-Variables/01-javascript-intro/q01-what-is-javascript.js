@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is JavaScript, and what kinds of jobs does it actually do inside a program?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript ekta programming language ja data rakhe, logic chalay ar
-// decision ney. Browser-e eta page-ke interactive kore, Node-e eta server
-// chalay. HTML structure dey, CSS look dey, JavaScript BEHAVIOUR dey.
-// Common bhul: onek student bhabe JS sudhu browser-er jinis -- ta noy,
-// ekhon eta server, mobile app, emonki robot-eo chole.
+// ---- EXPLANATION ----
+// JavaScript is a programming language that stores data, runs logic, and
+// makes decisions. In the browser, it makes pages interactive; in Node, it
+// runs the server. HTML gives structure, CSS gives look, JavaScript gives
+// BEHAVIOUR. Common mistake: many students think JS is only a browser thing
+// -- it's not, it now runs on servers, mobile apps, and even robots.
 
 // ---- CODE ----
 const languageName = "JavaScript";
@@ -38,6 +38,6 @@ for (const singleJob of jobsItCanDo) {
 // - talk to a server over the network
 // - run on a server with Node.js
 
-// ---- UTTOR (short answer) ----
-// JavaScript holo behaviour-er language: data rakhe, logic chalay, ar
-// browser + server dui jaygatei chole.
+// ---- ANSWER ----
+// JavaScript is the language of behaviour: it stores data, runs logic, and
+// runs in both the browser and the server.

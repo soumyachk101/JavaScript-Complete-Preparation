@@ -6,23 +6,23 @@
 // What job does the final `else` do in a chain, and why is it called the
 // default or fallback branch?
 
-// ---- BEKKHA (Bangla) ----
-// Shesher `else`-er kono condition nei, tai uporer sob condition false hole
-// eta obossoi cholé. Eta holo "ar kichu na milley ja hobe" branch.
-// Eta unknown / unexpected input dhorte shahajjo kore, jemon bhul role name.
-// Fallback na thakle bhul input-e kichui hoy na, bug chup kore luki thake.
-// Bhalo obhyash: fallback-e input-ta print kore dao, debug sohoj hoy.
+// ---- EXPLANATION ----
+// The final `else` has no condition, so it definitely runs if every condition
+// above it was false. It's the "if nothing else matched" branch.
+// It helps catch unknown/unexpected input, such as an invalid role name.
+// Without a fallback, nothing happens for bad input, and the bug hides silently.
+// Good practice: print the input in the fallback to make debugging easier.
 
 // ---- CODE ----
 const userRole = "designer";
 console.log("userRole =", userRole);
 
 if (userRole === "admin") {
-  console.log("Full access diya holo");
+  console.log("Given full access");
 } else if (userRole === "editor") {
-  console.log("Content edit korte parbe");
+  console.log("Can edit content");
 } else if (userRole === "viewer") {
-  console.log("Sudhu dekhte parbe");
+  console.log("Can only view");
 } else {
   console.log("Unknown role, default access:", userRole);
 }
@@ -31,9 +31,9 @@ const knownRole = "editor";
 console.log("knownRole =", knownRole);
 
 if (knownRole === "admin") {
-  console.log("Full access diya holo");
+  console.log("Given full access");
 } else if (knownRole === "editor") {
-  console.log("Content edit korte parbe");
+  console.log("Can edit content");
 } else {
   console.log("Unknown role, default access:", knownRole);
 }
@@ -42,8 +42,8 @@ if (knownRole === "admin") {
 // userRole = designer
 // Unknown role, default access: designer
 // knownRole = editor
-// Content edit korte parbe
+// Can edit content
 
-// ---- UTTOR (short answer) ----
-// Shesher else-er condition nei, tai baki sob false hole eta guaranteed cholé.
-// Eta default/fallback branch, unknown input dhorar jonno best jayga.
+// ---- ANSWER ----
+// The final else has no condition, so it's guaranteed to run when everything above is false.
+// It's the default/fallback branch, the best place to catch unknown input.

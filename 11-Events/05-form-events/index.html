@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 05-form-events</title>
+<!-- Demo page for 11-Events / 05-form-events.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  #fieldWrapper { padding: 10px; background: #eef; }
+  .message { color: #a00; min-height: 18px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Form Events</h1>
+
+<section>
+  <h2>Submit and preventDefault (Q01, Q02)</h2>
+  <form id="demoForm">
+    <input type="text" placeholder="Anything">
+    <button id="demoSubmitButton" type="submit">Send</button>
+  </form>
+</section>
+
+<section>
+  <h2>Reading values on submit (Q03)</h2>
+  <form id="profileForm">
+    <input id="profileNameInput" type="text" placeholder="Your name">
+    <input id="profileEmailInput" type="text" placeholder="Your email">
+    <button type="submit">Save profile</button>
+  </form>
+</section>
+
+<section>
+  <h2>input, change, and both (Q04, Q05, Q06)</h2>
+  <input id="searchInputField" type="text" placeholder="Search">
+  <input id="nicknameInputField" type="text" placeholder="Nickname">
+  <input id="compareInputField" type="text" placeholder="Type here">
+</section>
+
+<section>
+  <h2>focus and blur (Q07)</h2>
+  <input id="focusNameInput" type="text" placeholder="Focus me">
+</section>
+
+<section>
+  <h2>focusin and focusout (Q08)</h2>
+  <div id="fieldWrapper">
+    wrapper
+    <input id="wrappedInput" type="text" placeholder="Inside the wrapper">
+  </div>
+</section>
+
+<section>
+  <h2>Delegated focus (Q09)</h2>
+  <form id="contactForm">
+    <input id="contactNameInput" type="text" data-field-label="Full name" placeholder="Full name">
+    <input id="contactPhoneInput" type="text" data-field-label="Phone number" placeholder="Phone number">
+  </form>
+</section>
+
+<section>
+  <h2>Checkboxes (Q10, Q11)</h2>
+  <label><input id="agreeCheckbox" type="checkbox" value="yes"> I agree</label>
+  <div id="toppingGroup">
+    <label><input class="topping-checkbox" type="checkbox" name="topping" value="cheese"> Cheese</label>
+    <label><input class="topping-checkbox" type="checkbox" name="topping" value="olive"> Olive</label>
+    <label><input class="topping-checkbox" type="checkbox" name="topping" value="basil"> Basil</label>
+  </div>
+</section>
+
+<section>
+  <h2>Radio buttons (Q12)</h2>
+  <div id="planGroup">
+    <label><input type="radio" name="planChoice" value="free"> Free</label>
+    <label><input type="radio" name="planChoice" value="pro"> Pro</label>
+    <label><input type="radio" name="planChoice" value="team"> Team</label>
+  </div>
+</section>
+
+<section>
+  <h2>Selects (Q13, Q14)</h2>
+  <select id="colorSelect">
+    <option value="red">Fire Red</option>
+    <option value="green">Leaf Green</option>
+    <option value="blue">Sky Blue</option>
+  </select>
+  <select id="skillSelect" multiple size="3">
+    <option value="html">HTML</option>
+    <option value="css">CSS</option>
+    <option value="javascript">JavaScript</option>
+  </select>
+</section>
+
+<section>
+  <h2>Textarea counter (Q15)</h2>
+  <textarea id="bioTextarea" maxlength="80" rows="3" placeholder="Short bio"></textarea>
+  <div id="bioCounter">80 characters left</div>
+</section>
+
+<section>
+  <h2>FormData (Q16, Q17)</h2>
+  <form id="signupForm">
+    <input id="signupNameInput" name="userName" type="text" placeholder="User name">
+    <input id="signupEmailInput" name="email" type="text" placeholder="Email">
+    <button type="submit">Sign up</button>
+  </form>
+</section>
+
+<section>
+  <h2>Reset (Q18)</h2>
+  <form id="resetDemoForm">
+    <input id="resetNameInput" type="text" value="guest">
+    <button type="reset">Reset</button>
+  </form>
+</section>
+
+<section>
+  <h2>Validate on submit (Q19)</h2>
+  <form id="validateForm">
+    <input id="validateEmailInput" type="text" placeholder="Email">
+    <button type="submit">Check</button>
+  </form>
+  <p id="validateMessage" class="message"></p>
+</section>
+
+<section>
+  <h2>Live validation (Q20)</h2>
+  <form id="liveForm">
+    <input id="liveEmailInput" type="text" placeholder="Email">
+  </form>
+  <p id="liveMessage" class="message"></p>
+</section>
+
+<section>
+  <h2>Disabled until valid (Q21)</h2>
+  <form id="gateForm">
+    <input id="gateEmailInput" type="text" placeholder="Email">
+    <button id="gateSubmitButton" type="submit" disabled>Send</button>
+  </form>
+</section>
+
+<section>
+  <h2>Recap form (Q22)</h2>
+  <form id="recapForm">
+    <input id="recapNameInput" name="userName" type="text" placeholder="Name">
+    <input id="recapEmailInput" name="email" type="text" placeholder="Email">
+    <button id="recapSubmitButton" type="submit">Send</button>
+    <button type="reset">Reset</button>
+  </form>
+  <p id="recapMessage" class="message"></p>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-submit-and-preventdefault.js"></script>
+</body>
+</html>

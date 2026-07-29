@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // How does `bind` fix a method that has lost its `this`?
 
-// ---- BEKKHA (Bangla) ----
-// bind() function-ta call kore na, ekta NOTUN function ferot dey jar this
-// permanently fix kora. Tai sei bound function jekhane-i pass koro, this thik-i
-// thakbe. Mone rakhte hobe bind ekta notun function banay - purono ta bodlay na.
+// ---- EXPLANATION ----
+// bind() doesn't call the function, it returns a NEW function whose this is permanently fixed.
+// So wherever that bound function is passed, this will stay correct.
+// Remember, bind creates a new function - it doesn't change the original.
 
 // ---- CODE ----
 class UserProfile {
@@ -31,12 +31,12 @@ const callbackRunner = function (callbackFunction) {
 };
 callbackRunner(boundShowName);
 
-console.log("bind notun function dey ->", boundShowName !== soumyaProfile.showName);
+console.log("bind gives a new function ->", boundShowName !== soumyaProfile.showName);
 
 // ---- OUTPUT ----
 // this.userName = Soumya
 // this.userName = Soumya
-// bind notun function dey -> true
+// bind gives a new function -> true
 
-// ---- UTTOR (short answer) ----
-// bind() this fix kora ekta notun function ferot dey, tai callback-e-o kaaj kore.
+// ---- ANSWER ----
+// bind() returns a new function with this fixed, so it also works as a callback.

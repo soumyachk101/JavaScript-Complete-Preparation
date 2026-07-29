@@ -6,12 +6,13 @@
 // How does returning a value from inside an `if / else if` chain work in a
 // function, and what happens if the chain has no final `else`?
 
-// ---- BEKKHA (Bangla) ----
-// `return` chollei function tokhon-i sesh, niche-r kono line ar cholé na.
-// Tai return use korle `else` chhara-o kaj hoy -- return nijei chain break kore.
-// Kintu jodi kono branch match na kore ar shesh-e return na thake, function
-// automatically `undefined` return kore -- ei silent undefined boro bug.
-// Fix: shesh-e ekta default return rakho, tahole sob path-e value ase.
+// ---- EXPLANATION ----
+// Once `return` runs, the function ends right there, no line after it runs.
+// So using return means the chain doesn't even need an `else` -- return itself
+// breaks out of the chain.
+// But if no branch matches and there's no return at the end, the function
+// automatically returns `undefined` -- this silent undefined is a big bug source.
+// Fix: keep a default return at the end so every path returns a value.
 
 // ---- CODE ----
 function getGradeSafe(examScore) {
@@ -39,15 +40,15 @@ for (let index = 0; index < scoreList.length; index++) {
   console.log("score " + examScore + " -> safe:", getGradeSafe(examScore), "| broken:", getGradeBroken(examScore));
 }
 
-console.log("Broken version-e kono branch na milley result:", getGradeBroken(10));
+console.log("Broken version's result when no branch matches:", getGradeBroken(10));
 
 // ---- OUTPUT ----
 // score 95 -> safe: A | broken: A
 // score 85 -> safe: B | broken: B
 // score 60 -> safe: C | broken: undefined
 // score 20 -> safe: F | broken: undefined
-// Broken version-e kono branch na milley result: undefined
+// Broken version's result when no branch matches: undefined
 
-// ---- UTTOR (short answer) ----
-// return holei function sesh, tai chain-e return dile else lekha baddhotamulok noy.
-// Kintu shesh-e default return na thakle function chup kore undefined dey.
+// ---- ANSWER ----
+// A return ends the function, so using return in a chain doesn't require an else.
+// But without a default return at the end, the function silently gives undefined.

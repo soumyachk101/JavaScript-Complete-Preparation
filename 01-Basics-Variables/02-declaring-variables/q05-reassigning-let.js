@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Can a let variable change its value AND its type later in the program?
 
-// ---- BEKKHA (Bangla) ----
-// Ha -- let-e jotobar khushi notun value deoa jay, ar JavaScript dynamically
-// typed bole type-o palte jete pare (number theke string).
-// Kintu eta korte para mane eta kora UCHIT noy. Ek variable-e ek dhoroner
-// jinis rakho, noile pore typeof check kore kore code bhorti hoye jabe.
+// ---- EXPLANATION ----
+// Yes -- let can be given a new value as many times as you like, and since
+// JavaScript is dynamically typed, the type can change too (number to string).
+// But being able to do this doesn't mean you SHOULD. Keep one kind of value
+// in one variable, or your code fills up with typeof checks later.
 
 // ---- CODE ----
 let orderStatus = 1;
@@ -31,6 +31,6 @@ console.log("Better habit, always a string:", stableStatus, "| type:", typeof st
 // orderStatus = true | type: boolean
 // Better habit, always a string: delivered | type: string
 
-// ---- UTTOR (short answer) ----
-// let-e value ar type dutoi badlano jay, kintu ek variable-e ek type rakhai
-// bhalo obhyash.
+// ---- ANSWER ----
+// With let, both the value and type can change, but keeping one type per
+// variable is the better habit.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you chain filter(), map() and join() to build a single report line?
 
-// ---- BEKKHA (Bangla) ----
-// filter() ar map() duitoi array return kore, tai dot diye chain kora jay.
-// Sesh-e join() diye array-ke ekta string banano jay - report/CSV-r jonno perfect.
-// Chain porhte hoy upor theke niche - protita step-e array-ta bodlay.
-// join() array noy, STRING dey - tai er por array method chalano jabe na.
+// ---- EXPLANATION ----
+// filter() and map() both return arrays, so you can chain them with dots.
+// At the end, join() turns the array into a string - perfect for reports/CSV.
+// Read the chain from top to bottom - each step transforms the array.
+// join() doesn't return an array, it returns a STRING - so you can't call array methods after it.
 
 // ---- CODE ----
 const cartItems = [
@@ -30,5 +30,5 @@ console.log("type of report ->", typeof reportLine);
 // report -> Rice (Rs 250), Tea (Rs 180)
 // type of report -> string
 
-// ---- UTTOR (short answer) ----
-// filter -> map -> join chain kore array theke ekta porishkar report string bana jay.
+// ---- ANSWER ----
+// Chaining filter -> map -> join turns an array into a clean report string.

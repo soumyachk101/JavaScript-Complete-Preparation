@@ -5,17 +5,17 @@
 // ---- QUESTION ----
 // What breaks when you pull a method out of its object and call it on its own?
 
-// ---- BEKKHA (Bangla) ----
-// const fn = obj.method; likhle sudhu function-ta copy hoy, object-er sathe
-// sompork chhinno hoye jay. Tarpor fn() call korle dot-er baa dike kichu nei,
-// tai this object noy. Result: undefined ba TypeError.
-// Callback hisebe method pass korar somoy ei ta shob cheye beshi kamre.
+// ---- EXPLANATION ----
+// Writing const fn = obj.method; only copies the function, severing its
+// connection to the object. Calling fn() afterwards has nothing to the
+// left of a dot, so this is not the object. Result: undefined or a TypeError.
+// This bites the most when passing a method as a callback.
 
 // ---- CODE ----
 const temperatureSensor = {
   sensorId: "TS-01",
   readValue() {
-    return "sensor " + this.sensorId + " reading nilo";
+    return "took a reading from sensor " + this.sensorId;
   },
 };
 
@@ -27,10 +27,12 @@ console.log("detached call =", detachedReader());
 function runCallbackTwice(callbackFunction) {
   return callbackFunction();
 }
-console.log("callback hisebe =", runCallbackTwice(temperatureSensor.readValue));
+console.log("as a callback =", runCallbackTwice(temperatureSensor.readValue));
 
 // ---- OUTPUT ----
-//__AUTO__
+// normal call = took a reading from sensor TS-01
+// detached call = took a reading from sensor undefined
+// as a callback = took a reading from sensor undefined
 
-// ---- UTTOR (short answer) ----
-// Method alada kore call korle this hariye jay, karon dot-er baa dike object thake na.
+// ---- ANSWER ----
+// Calling a detached method loses this, because there's no object to the left of the dot.

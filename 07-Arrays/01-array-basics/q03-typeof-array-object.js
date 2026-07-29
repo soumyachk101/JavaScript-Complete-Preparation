@@ -6,12 +6,12 @@
 // Print typeof for an array, a plain object and a string, and show why typeof
 // alone cannot tell you that a value is an array.
 
-// ---- BEKKHA (Bangla) ----
-// typeof operator array-er jonno "object" return kore, "array" noy.
-// Karon JavaScript-e alada array primitive type nei - Array holo ekta special object
-// jar prototype Array.prototype ebong jar length property nije nije update hoy.
-// Trap: `if (typeof studentNames === "array")` kokhono true hobe na, eta silent bug.
-// Array identify korte hole Array.isArray() lagbe (porer question-e dekhbo).
+// ---- EXPLANATION ----
+// The typeof operator returns "object" for arrays, not "array".
+// This is because JavaScript has no separate primitive type for arrays - an Array is
+// a special object whose prototype is Array.prototype and whose length property updates automatically.
+// Trap: `if (typeof studentNames === "array")` will never be true - this is a silent bug.
+// To properly identify an array you need Array.isArray() (covered in the next question).
 
 // ---- CODE ----
 const studentNames = ["Karim", "Nusrat"];
@@ -34,6 +34,6 @@ console.log("array constructor name ->", studentNames.constructor.name);
 // array instanceof Array -> true
 // array constructor name -> Array
 
-// ---- UTTOR (short answer) ----
-// typeof array mane "object", karon array ekta special object.
-// Tai typeof diye array check kora jay na.
+// ---- ANSWER ----
+// typeof an array is "object", because an array is a special object.
+// So you cannot check for an array using typeof.

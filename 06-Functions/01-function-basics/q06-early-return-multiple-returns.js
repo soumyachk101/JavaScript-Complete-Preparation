@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens to the rest of the code after a return statement runs?
 
-// ---- BEKKHA (Bangla) ----
-// return chola matroi function tokhoni sesh - tar niche jaa ache kichui chole na.
-// Ek function-e onek return thakte pare, kintu jeta age chole sheita-i jitbe.
-// Early return use kore guard clause lekha jay, tate nested if kome jay.
-// Bug: log return-er niche rekhe keu bhabe "log kaj korche na" - asole unreachable.
+// ---- EXPLANATION ----
+// As soon as return executes, the function ends immediately - nothing below it runs.
+// A function can have multiple return statements, but whichever runs first wins.
+// Early return can be used to write guard clauses, which reduces nested ifs.
+// Bug: if someone puts a log below a return, they might think "the log isn't working" - it's actually unreachable.
 
 // ---- CODE ----
 function checkAgeGroup(userAge) {
@@ -31,9 +31,9 @@ console.log("age 30 ->", checkAgeGroup(30));
 console.log("age 70 ->", checkAgeGroup(70));
 
 function unreachableDemo() {
-  console.log("ei line chole");
-  return "sesh";
-  console.log("ei line kokhono chole na");
+  console.log("this line runs");
+  return "done";
+  console.log("this line never runs");
 }
 
 console.log("unreachableDemo ->", unreachableDemo());
@@ -43,8 +43,8 @@ console.log("unreachableDemo ->", unreachableDemo());
 // age 12 -> minor
 // age 30 -> adult
 // age 70 -> senior
-// ei line chole
-// unreachableDemo -> sesh
+// this line runs
+// unreachableDemo -> done
 
-// ---- UTTOR (short answer) ----
-// Prothom return-ei function sesh, tar porer code dead code hoye jay.
+// ---- ANSWER ----
+// The function ends at the first return, and anything after it becomes dead code.

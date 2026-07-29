@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How can a closure keep a bank account balance private so it can only be changed through deposit and withdraw functions?
 
-// ---- BEKKHA (Bangla) ----
-// accountBalance ke factory function er bhitor local rakhle baire theke keu direct set korte pare na.
-// Shudhu deposit/withdraw/getBalance ei controlled function gulo return kori - eta i data privacy via closure.
-// Ei bhabe validation (negative amount, insufficient funds) bypass kora impossible hoye jay.
-// Common bug: return object e balance property hisebe rekhe dewa -> tokhon account.balance = 99999 kore fela jay.
-// Mane: value ta property kore dio na, function er madhyome i dao.
+// ---- EXPLANATION ----
+// Keeping accountBalance local inside the factory function means no one from outside can set it directly.
+// Only controlled functions like deposit/withdraw/getBalance are returned - this is data privacy via closure.
+// This way, bypassing validation (negative amount, insufficient funds) becomes impossible.
+// Common bug: putting balance as a property on the returned object -> then
+// account.balance = 99999 becomes possible.
+// Meaning: don't make the value a property, only expose it through functions.
 
 // ---- CODE ----
 function createBankAccount(ownerName, openingBalance) {
@@ -65,5 +66,5 @@ console.log("second account is separate ->", rahulAccount.getBalance());
 // outside tampering ignored, real balance -> 1300
 // second account is separate -> 50
 
-// ---- UTTOR (short answer) ----
-// Balance ke closure er bhitor local rakhle baire theke change kora jay na, shudhu deposit/withdraw diye i change hoy.
+// ---- ANSWER ----
+// Keeping the balance local inside a closure means it can't be changed from outside, only via deposit/withdraw.

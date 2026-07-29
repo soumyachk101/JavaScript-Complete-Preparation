@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Why does a single emoji report a .length of 2 instead of 1?
 
-// ---- BEKKHA (Bangla) ----
-// .length visible character gone na, eta UTF-16 code unit gone.
-// Emoji surrogate pair diye lekha hoy, mane duita code unit - tai length 2.
-// Ei jonno character limit check ba slice() kora bhul result dey,
-// ar emoji-r majhkhane kete dile broken character ashe.
+// ---- EXPLANATION ----
+// .length doesn't count visible characters — it counts UTF-16 code units.
+// An emoji is written as a surrogate pair, meaning two code units — so its
+// length is 2.
+// This is why checking a character limit or using slice() can give the
+// wrong result, and cutting in the middle of an emoji produces a broken character.
 
 // ---- CODE ----
 const rocketEmoji = "\u{1F680}";
@@ -35,6 +36,6 @@ console.log("last piece is a lone half ->", halfCut.charCodeAt(3) >= 0xd800 && h
 // slice(0, 4) length -> 4
 // last piece is a lone half -> true
 
-// ---- UTTOR (short answer) ----
-// .length code unit gone, visible character noy.
-// Emoji duita code unit-er surrogate pair, tai length 2.
+// ---- ANSWER ----
+// .length counts code units, not visible characters.
+// An emoji is a surrogate pair of two code units, so its length is 2.

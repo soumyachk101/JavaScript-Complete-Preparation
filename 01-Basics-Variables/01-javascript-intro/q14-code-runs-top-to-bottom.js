@@ -6,11 +6,12 @@
 // In what order does the JavaScript engine execute the statements in a file, and
 // what happens if you use a value before the line that creates it?
 
-// ---- BEKKHA (Bangla) ----
-// Engine file-ta upor theke niche ek ek kore chalay. Tai jei value ekhono
-// toiri hoy ni, take use korte gele error ba purono value pabe.
-// Function declaration alada -- oita hoist hoy, tai age theke-i call kora jay.
-// Kintu const/let diye banano value age use korle ReferenceError ase.
+// ---- EXPLANATION ----
+// The engine runs the statements in a file from top to bottom, one by one.
+// So trying to use a value that isn't created yet gives an error or a
+// stale value. Function declarations are different -- they get hoisted,
+// so they can be called even before their line. But using a const/let
+// value before it's created causes a ReferenceError.
 
 // ---- CODE ----
 console.log("step 1: file started");
@@ -39,6 +40,6 @@ console.log("step 5: file finished");
 // step 4: now welcomeMessage is Welcome back!
 // step 5: file finished
 
-// ---- UTTOR (short answer) ----
-// Code upor theke niche chole; function declaration age theke pawa jay,
-// kintu const/let age use korle ReferenceError.
+// ---- ANSWER ----
+// Code runs from top to bottom; function declarations can be used earlier,
+// but using const/let before their line causes a ReferenceError.

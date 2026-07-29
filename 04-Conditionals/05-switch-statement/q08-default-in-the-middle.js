@@ -6,12 +6,12 @@
 // Does `default` have to be the last clause in a switch? What happens if you
 // write it in the middle?
 
-// ---- BEKKHA (Bangla) ----
-// default kothay likhecho ta motei jorurio noy, jekono jaygay bosha jay.
-// JS prothome sob case check kore, kono ta match na korle tobei default-e jay.
-// Mane default sob somoy "last resort", position ja-i hok.
-// Kintu default-er sesh-e break na dile porer case-e fallthrough hobe.
-// Porar subidhar jonno default sadharoncoto sesh-e rakhai bhalo.
+// ---- EXPLANATION ----
+// Where you write `default` doesn't matter at all, it can go anywhere.
+// JS checks all the cases first, and only falls to default if none matched.
+// So default is always a "last resort", regardless of position.
+// But without a break at the end of default, it falls through to the next case.
+// For readability, it's usually better to keep default at the end.
 
 // ---- CODE ----
 function showStock(itemName) {
@@ -20,7 +20,7 @@ function showStock(itemName) {
       console.log(itemName, "-> 50 pieces");
       break;
     default:
-      console.log(itemName, "-> unknown item (default majhkhane ache)");
+      console.log(itemName, "-> unknown item (default is in the middle)");
       break;
     case "book":
       console.log(itemName, "-> 12 pieces");
@@ -33,8 +33,10 @@ showStock("book");
 showStock("laptop");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// pen -> 50 pieces
+// book -> 12 pieces
+// laptop -> unknown item (default is in the middle)
 
-// ---- UTTOR (short answer) ----
-// default jekono position-e likhle-o sudhu tokhon-i cholé jokhon kono case match kore na.
-// Tobu porar subidhar jonno seta sesh-e rakha bhalo.
+// ---- ANSWER ----
+// Even placed anywhere, default only runs when no case matches.
+// Still, for readability it's better to keep it at the end.

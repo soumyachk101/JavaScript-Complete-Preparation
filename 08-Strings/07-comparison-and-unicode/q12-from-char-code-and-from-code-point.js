@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you build a string back from number codes, and when does fromCharCode fail?
 
-// ---- BEKKHA (Bangla) ----
-// String.fromCharCode() code unit theke character banay - 65535-er upor
-// value dile eta thik kaj kore na, wrong character ashe.
-// String.fromCodePoint() full code point support kore, tai emoji thik ashe.
-// Duita-i static method, string instance-e call kora jay na.
-// Invalid code point dile fromCodePoint RangeError throw kore.
+// ---- EXPLANATION ----
+// String.fromCharCode() builds a character from a code unit — for values
+// above 65535, it doesn't work correctly and gives the wrong character.
+// String.fromCodePoint() supports full code points, so emoji come out correctly.
+// Both are static methods — you cannot call them on a string instance.
+// Passing an invalid code point makes fromCodePoint throw a RangeError.
 
 // ---- CODE ----
 console.log("fromCharCode(72, 105) ->", String.fromCharCode(72, 105));
@@ -35,6 +35,6 @@ try {
 // fromCharCode gave code -> 62976
 // invalid code point -> RangeError
 
-// ---- UTTOR (short answer) ----
-// fromCharCode sudhu 0-65535 code unit-e kaj kore.
-// Emoji ba boro code point-er jonno String.fromCodePoint() lagbe.
+// ---- ANSWER ----
+// fromCharCode only works for code units in the 0-65535 range.
+// For emoji or larger code points, you need String.fromCodePoint().

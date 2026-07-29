@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What do you get when you read a property that does not exist?
 
-// ---- BEKKHA (Bangla) ----
-// Na thaka property porle JS error dey na, chup chap undefined dey.
-// Eta subidha o bipod dutoi - typo korle bujhtei parba na, sudhu undefined pabe.
-// Tai spelling bhul dhora porar jonno "in" ba Object.hasOwn check use koro.
-// Ek level porjonto safe, kintu tar por dot dile TypeError ashe.
+// ---- EXPLANATION ----
+// Reading a missing property doesn't throw an error, JS silently gives you undefined.
+// This is both convenient and risky — a typo goes unnoticed, you just get undefined.
+// So to catch spelling mistakes, use "in" or Object.hasOwn checks.
+// This is safe for one level, but a further dot access throws a TypeError.
 
 // ---- CODE ----
 const weatherReport = {
@@ -17,13 +17,16 @@ const weatherReport = {
   temperature: 34,
 };
 
-console.log("thaka key =", weatherReport.temperature);
-console.log("na thaka key =", weatherReport.humidity);
-console.log("typo kora key =", weatherReport.Temperature);
-console.log("undefined ki? ->", weatherReport.humidity === undefined);
+console.log("existing key =", weatherReport.temperature);
+console.log("missing key =", weatherReport.humidity);
+console.log("typo'd key =", weatherReport.Temperature);
+console.log("is it undefined? ->", weatherReport.humidity === undefined);
 
 // ---- OUTPUT ----
-//__AUTO__
+// existing key = 34
+// missing key = undefined
+// typo'd key = undefined
+// is it undefined? -> true
 
-// ---- UTTOR (short answer) ----
-// Na thaka property porle error noy, undefined pawa jay - tai typo lukiye thake.
+// ---- ANSWER ----
+// Reading a missing property doesn't error, it gives undefined — so a typo stays hidden.

@@ -5,35 +5,35 @@
 // ---- QUESTION ----
 // Do `break` and `continue` work inside a do-while loop?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, duitoi kaj kore.
-// SAVDHAN: continue korle sathe sathe condition check-e chole jay — tai
-// update line-ta continue-er AGE rakhte hobe, na hole infinite loop.
+// ---- EXPLANATION ----
+// Yes, both work.
+// WARNING: continue jumps straight to the condition check — so the update
+// line must be placed BEFORE continue, otherwise you get an infinite loop.
 
 // ---- CODE ----
 let numberToCheck = 0;
 
 do {
-  numberToCheck++;              // update — continue-er AGE
+  numberToCheck++;              // update — BEFORE continue
 
   if (numberToCheck % 2 === 0) {
-    continue;                   // even hole skip
+    continue;                   // skip if even
   }
 
   if (numberToCheck > 7) {
-    console.log("7-er beshi hoye gelo, break");
+    console.log("exceeded 7, breaking");
     break;
   }
 
-  console.log("bijor sonkhya:", numberToCheck);
+  console.log("odd number:", numberToCheck);
 } while (numberToCheck < 20);
 
 // ---- OUTPUT ----
-// bijor sonkhya: 1
-// bijor sonkhya: 3
-// bijor sonkhya: 5
-// bijor sonkhya: 7
-// 7-er beshi hoye gelo, break
+// odd number: 1
+// odd number: 3
+// odd number: 5
+// odd number: 7
+// exceeded 7, breaking
 
-// ---- UTTOR (short answer) ----
-// Duitoi cholé. Kintu continue-er age update likhte hobe.
+// ---- ANSWER ----
+// Both work. But the update must be written before continue.

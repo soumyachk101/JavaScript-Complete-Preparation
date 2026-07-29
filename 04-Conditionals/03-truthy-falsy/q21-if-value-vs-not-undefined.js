@@ -6,13 +6,13 @@
 // What is the difference in meaning between `if (value)` and
 // `if (value !== undefined)`, and when does choosing the wrong one create a bug?
 
-// ---- BEKKHA (Bangla) ----
-// if (value) prosno kore: "value truthy ki na?"
-// if (value !== undefined) prosno kore: "value set kora hoyeche ki na?"
-// 0, "", false - egulo SET kora ache kintu falsy.
-// Tai if (value) egulo miss kore, if (value !== undefined) egulo dhore.
-// Settings, counter, checkbox - ekhane "set kora hoyeche ki na" jana beshi dorkari.
-// null-o set kora dhora hoy !== undefined-e, tai dorkar hole `!= null` likho.
+// ---- EXPLANATION ----
+// `if (value)` asks: "is value truthy or not?"
+// `if (value !== undefined)` asks: "has value actually been set?"
+// 0, "", false - these ARE set, but they're falsy.
+// So `if (value)` misses them, `if (value !== undefined)` catches them.
+// For settings, counters, checkboxes - knowing "has it been set" matters more.
+// null is also caught by `!== undefined`, so use `!= null` if you need to exclude it too.
 
 // ---- CODE ----
 const settingsFromServer = { volume: 0, label: "", darkMode: false, missing: undefined };
@@ -27,16 +27,16 @@ for (let index = 0; index < keysToCheck.length; index++) {
   console.log(currentKey, "-> if (value):", truthyCheck, "| value !== undefined:", definedCheck);
 }
 
-console.log("Bhul way: volume 0 hoyeo 'set kora nei' bola hocche");
+console.log("Wrong way: volume is 0 but it's being treated as 'not set'");
 if (settingsFromServer.volume) {
-  console.log("  volume set ache");
+  console.log("  volume is set");
 } else {
-  console.log("  volume set nei (BUG, asole 0 set kora ache)");
+  console.log("  volume is not set (BUG, it's actually set to 0)");
 }
 
-console.log("Thik way:");
+console.log("Right way:");
 if (settingsFromServer.volume !== undefined) {
-  console.log("  volume set ache, value =", settingsFromServer.volume);
+  console.log("  volume is set, value =", settingsFromServer.volume);
 }
 
 // ---- OUTPUT ----
@@ -45,11 +45,11 @@ if (settingsFromServer.volume !== undefined) {
 // darkMode -> if (value): false | value !== undefined: true
 // missing -> if (value): false | value !== undefined: false
 // notThere -> if (value): false | value !== undefined: false
-// Bhul way: volume 0 hoyeo 'set kora nei' bola hocche
-//   volume set nei (BUG, asole 0 set kora ache)
-// Thik way:
-//   volume set ache, value = 0
+// Wrong way: volume is 0 but it's being treated as 'not set'
+//   volume is not set (BUG, it's actually set to 0)
+// Right way:
+//   volume is set, value = 0
 
-// ---- UTTOR (short answer) ----
-// if (value) truthiness dekhe, if (value !== undefined) existence dekhe.
-// 0, "", false set kora thakleo if (value) egulo "nei" bole - tokhon !== undefined use koro.
+// ---- ANSWER ----
+// if (value) checks truthiness, if (value !== undefined) checks existence.
+// Even when 0, "", false are set, if (value) treats them as "missing" - use !== undefined instead.

@@ -6,11 +6,11 @@
 // How do you place a ternary operator inside a template literal to build a
 // dynamic message?
 
-// ---- BEKKHA (Bangla) ----
-// Template literal-er ${ } er bhitore sudhu expression bosano jay.
-// if statement okhane bosbe na, kintu ternary expression tai porfectly bose.
-// Ei karone message banate ternary khub kaje lage.
-// Trap: ${ } er bhitore ternary lomba hole porte kosto hoy, choto rakho.
+// ---- EXPLANATION ----
+// Only an expression can go inside a template literal's `${ }`.
+// An if statement can't go there, but a ternary is an expression, so it fits perfectly.
+// This is exactly why ternaries are so useful for building messages.
+// Trap: if the ternary inside `${ }` gets long, it becomes hard to read - keep it short.
 
 // ---- CODE ----
 const unreadMessageCount = 1;
@@ -31,6 +31,6 @@ console.log(`Status: ${isLoggedIn ? "online" : "offline"}`);
 // You have 5 unread messages
 // Status: offline
 
-// ---- UTTOR (short answer) ----
-// ${condition ? a : b} likhle template literal-er bhitore decision newa jay.
-// if okhane cholbe na, karon ${ } sudhu expression ney.
+// ---- ANSWER ----
+// Writing ${condition ? a : b} lets you make a decision inside a template literal.
+// An if won't work there, because ${ } only accepts an expression.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens if you use `for...of` directly on a plain object?
 
-// ---- BEKKHA (Bangla) ----
-// TypeError — "object is not iterable".
-// Karon plain object-e Symbol.iterator nei. Array, String, Map, Set-e ache,
-// tai segulo-te for...of cholé.
-// Object ghorate Object.keys / values / entries lagbe.
+// ---- EXPLANATION ----
+// You get a TypeError — "object is not iterable".
+// This happens because a plain object doesn't have Symbol.iterator. Array,
+// String, Map, and Set do have it, which is why for...of works on those.
+// To iterate over an object you need Object.keys / values / entries.
 
 // ---- CODE ----
 const userProfile = { name: "Soumya", age: 25 };
@@ -19,20 +19,20 @@ try {
     console.log(value);
   }
 } catch (error) {
-  console.log("Error dhoralam:", error.constructor.name);
+  console.log("caught error:", error.constructor.name);
   console.log("Message:", error.message);
 }
 
-// Sothik upay:
+// The correct approach:
 for (const value of Object.values(userProfile)) {
   console.log("value:", value);
 }
 
 // ---- OUTPUT ----
-// Error dhoralam: TypeError
+// caught error: TypeError
 // Message: userProfile is not iterable
 // value: Soumya
 // value: 25
 
-// ---- UTTOR (short answer) ----
-// Plain object iterable noy — TypeError. Object.values()/entries() use koro.
+// ---- ANSWER ----
+// A plain object isn't iterable — TypeError. Use Object.values()/entries() instead.

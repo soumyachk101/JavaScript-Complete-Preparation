@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How does a setter work, and how many arguments can it take?
 
-// ---- BEKKHA (Bangla) ----
-// set keyword diye lekha function tokhon chole jokhon tumi property-te ASSIGN koro.
-// obj.fullName = "A B" likhle setter-er bhitor sei string argument hisebe jay.
-// Setter-e thik EKTA parameter thakte hobe, beshi dile SyntaxError.
-// Setter mostly bhange-chure data-take real property-te bhorar kaje lage.
+// ---- EXPLANATION ----
+// A function written with the set keyword runs when you ASSIGN to a property.
+// Writing obj.fullName = "A B" passes that string into the setter as an argument.
+// A setter must take EXACTLY ONE parameter — more than that gives a SyntaxError.
+// Setters are mostly used to break apart incoming data and store it into the real properties.
 
 // ---- CODE ----
 const contactCard = {
@@ -28,10 +28,12 @@ const contactCard = {
 contactCard.fullName = "Arjun Mehta";
 console.log("firstName =", contactCard.firstName);
 console.log("lastName =", contactCard.lastName);
-console.log("getter diye ferot =", contactCard.fullName);
+console.log("returned via getter =", contactCard.fullName);
 
 // ---- OUTPUT ----
-//__AUTO__
+// firstName = Arjun
+// lastName = Mehta
+// returned via getter = Arjun Mehta
 
-// ---- UTTOR (short answer) ----
-// Setter assign korar somoy chole ar thik ekta parameter ney.
+// ---- ANSWER ----
+// A setter runs on assignment and takes exactly one parameter.

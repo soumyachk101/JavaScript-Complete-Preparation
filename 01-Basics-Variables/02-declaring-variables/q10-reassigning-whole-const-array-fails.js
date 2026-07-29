@@ -6,13 +6,13 @@
 // What is the difference between emptying a const array with length = 0 and
 // trying to replace it with a brand new [] ?
 
-// ---- BEKKHA (Bangla) ----
-// cart.length = 0 -- eta PURONO array-take-i khali kore, reference same thake,
-// tai const-e cholbe. cart = [] -- eta NOTUN ekta array-er reference dite chay,
-// tai TypeError.
-// Practical dik: onno kono jaygay jodi oi array-er reference dhora thake,
-// length = 0 tader kachheo khali dekhabe, kintu = [] dile tara purono
-// array-tai dekhte thakbe.
+// ---- EXPLANATION ----
+// cart.length = 0 -- this empties the SAME OLD array, the reference stays
+// the same, so it works with const. cart = [] -- this tries to give a NEW
+// array's reference, so it's a TypeError.
+// Practical implication: if another place holds a reference to that array,
+// length = 0 will also show it as empty there, but with = [] they would
+// still be looking at the old array.
 
 // ---- CODE ----
 const pendingTasks = ["write code", "test code", "ship code"];
@@ -36,6 +36,6 @@ try {
 // The other reference also sees it empty: []
 // Assigning a new array threw: TypeError
 
-// ---- UTTOR (short answer) ----
-// length = 0 purono array khali kore (chole), = [] notun reference chay
-// (TypeError).
+// ---- ANSWER ----
+// length = 0 empties the same old array (works), = [] wants a new
+// reference (TypeError).

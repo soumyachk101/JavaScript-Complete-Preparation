@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you use the index parameter of filter() to keep only even positions?
 
-// ---- BEKKHA (Bangla) ----
-// map()-er moto filter()-o (element, index, array) pay.
-// Index diye position-based select kora jay, jemon jugmo index rakha.
-// Alternate row, prothom 3 ta bad deoa - ei sob kaje kaje lage.
-// Mone rakho index 0 theke shuru, tai "first item" index 0.
+// ---- EXPLANATION ----
+// Just like map(), filter() also receives (element, index, array).
+// You can use the index to select based on position, like keeping even indexes.
+// This is useful for alternating rows, dropping the first 3 items, and similar tasks.
+// Remember indexes start at 0, so the "first item" is index 0.
 
 // ---- CODE ----
 const seatLabels = ["A1", "A2", "A3", "A4", "A5", "A6"];
@@ -22,11 +22,11 @@ const afterFirstTwo = seatLabels.filter(function (currentSeat, currentIndex) {
 });
 
 console.log("even index seats ->", evenPositionSeats);
-console.log("prothom duita bad ->", afterFirstTwo);
+console.log("dropping the first two ->", afterFirstTwo);
 
 // ---- OUTPUT ----
 // even index seats -> [ 'A1', 'A3', 'A5' ]
-// prothom duita bad -> [ 'A3', 'A4', 'A5', 'A6' ]
+// dropping the first two -> [ 'A3', 'A4', 'A5', 'A6' ]
 
-// ---- UTTOR (short answer) ----
-// filter()-eo index parameter ache, tai position dekhe select kora jay.
+// ---- ANSWER ----
+// filter() also has an index parameter, so you can select based on position.

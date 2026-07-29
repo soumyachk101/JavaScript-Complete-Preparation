@@ -5,30 +5,29 @@
 // ---- QUESTION ----
 // What is the difference between `console.log(element)` and `console.dir(element)`?
 
-// ---- BEKKHA (Bangla) ----
-// console.log ekta element-ke HTML-er moto dekhay (tag, attribute).
-// console.dir sei element-take JavaScript object-er moto dekhay - sob
-// property list kore.
-// Debug korar somoy property khunjte console.dir onek beshi kaje lage.
+// ---- EXPLANATION ----
+// console.log shows an element like HTML (tag, attributes).
+// console.dir shows that same element like a JavaScript object - listing all properties.
+// When debugging and looking for a property, console.dir is far more useful.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const demoLinkElement = document.getElementById("demoLink");
 
-  console.log("log diye:", demoLinkElement);
+  console.log("with log:", demoLinkElement);
   console.dir(demoLinkElement);
 
   console.log("href property:", demoLinkElement.href);
-  console.log("Kon constructor:", demoLinkElement.constructor.name);
+  console.log("which constructor:", demoLinkElement.constructor.name);
 }
 
 // ---- OUTPUT ----
-// Console: log diye: <a id="demoLink" href="https://example.com">Example link</a>
-//          (tarpor ekta expandable object tree - HTMLAnchorElement)
+// Console: with log: <a id="demoLink" href="https://example.com">Example link</a>
+//          (then an expandable object tree - HTMLAnchorElement)
 //          href property: https://example.com/
-//          Kon constructor: HTMLAnchorElement
+//          which constructor: HTMLAnchorElement
 
-// ---- UTTOR (short answer) ----
-// log = HTML view, dir = JavaScript object view (property khonjar jonno).
+// ---- ANSWER ----
+// log = HTML view, dir = JavaScript object view (for finding properties).

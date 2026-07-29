@@ -6,12 +6,12 @@
 // Write a `once` higher-order function that wraps any function so the wrapped
 // version runs only on the first call and returns the cached result afterwards.
 
-// ---- BEKKHA (Bangla) ----
-// Closure e duita jinis rakhi: `hasRun` flag ar `savedResult`.
-// Prothom call e asol function chole, result save hoy; tarpor sob call e sei
-// saved result-i firiye deya hoy -- arguments jai hok na keno.
-// `apply(this, callArguments)` use korle object method hisebe use korleo `this` thik thake.
-// Common bug: flag ke wrapper er bhitore declare kora -> proti call e reset hoye jay.
+// ---- EXPLANATION ----
+// Keep two things in a closure: a `hasRun` flag and `savedResult`.
+// On the first call, the real function runs and the result is saved; on every
+// call after that, the same saved result is returned -- no matter the arguments.
+// Using `apply(this, callArguments)` keeps `this` correct even if used as an object method.
+// Common bug: declaring the flag inside the wrapper -> it resets on every call.
 
 // ---- CODE ----
 function once(targetFunction) {
@@ -44,6 +44,6 @@ console.log("real calls ->", realCallCount);
 // initialized dashboard
 // real calls -> 1
 
-// ---- UTTOR (short answer) ----
-// Closure e flag ar result rekhe prothom call er por sudhu cached value return koro.
-// Flag ta returned function er BAIRE declare korte hobe.
+// ---- ANSWER ----
+// Keep a flag and result in a closure, returning only the cached value after the first call.
+// The flag must be declared OUTSIDE the returned function.

@@ -6,12 +6,13 @@
 // Write a login check that verifies the username and password, refuses locked
 // accounts, and then decides which dashboard the user should see by role.
 
-// ---- BEKKHA (Bangla) ----
-// Onek shorto ache, tai guard clause style-e likho: kharap case age reject koro.
-// Locked account check password check-er AGE hote hobe, na hole locked user-o
-// "wrong password" message pabe, ja confusing.
-// Sob check pass korar por-i role dekhe dashboard thik hoy.
-// Guard clause use korle nesting kome jay ar code flat thake.
+// ---- EXPLANATION ----
+// There are several conditions, so write it in guard clause style: reject bad
+// cases early.
+// The locked account check must come BEFORE the password check, otherwise a
+// locked user would get a confusing "wrong password" message.
+// Only after every check passes does the role decide the dashboard.
+// Using guard clauses reduces nesting and keeps the code flat.
 
 // ---- CODE ----
 const registeredUsers = {
@@ -54,6 +55,6 @@ for (const attempt of attempts) {
 // user = priya | password = secret9 -> account is locked, contact support
 // user = unknown | password = anything -> no such user
 
-// ---- UTTOR (short answer) ----
-// Guard clause diye kharap case age reject koro, tarpor role dekhe dashboard dao.
-// Locked check password check-er age rakhte hobe.
+// ---- ANSWER ----
+// Use guard clauses to reject bad cases early, then decide the dashboard by role.
+// The locked check must come before the password check.

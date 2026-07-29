@@ -6,12 +6,12 @@
 // A normal switch cannot test ranges like "marks >= 80". How does the
 // `switch (true)` trick let you handle range conditions?
 
-// ---- BEKKHA (Bangla) ----
-// switch (true) likhle protiti case-er condition-er result-er sathe true compare hoy.
-// Mane case marksObtained >= 80: -> condition true hole sei case match kore.
-// Ei bhabe switch ke if / else if chain-er moto range check-e use kora jay.
-// Upor theke niche check hoy, tai boro range age likhte hobe.
-// Sabdhan: case-e === true lagbe, tai truthy value noy, purely boolean chai.
+// ---- EXPLANATION ----
+// Writing `switch (true)` compares each case's condition result against true.
+// So `case marksObtained >= 80:` -> if that condition is true, that case matches.
+// This lets a switch be used for range checks like an if/else if chain.
+// It checks from top to bottom, so the larger range must be written first.
+// Careful: the case needs to be exactly true, so it needs a real boolean, not just a truthy value.
 
 // ---- CODE ----
 function findGrade(marksObtained) {
@@ -35,8 +35,12 @@ for (const marksObtained of marksList) {
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// marks = 96 -> grade = A
+// marks = 83 -> grade = B
+// marks = 74 -> grade = C
+// marks = 65 -> grade = D
+// marks = 30 -> grade = F
 
-// ---- UTTOR (short answer) ----
-// switch (true) korle prottek case-er boolean condition true-r sathe match hoy.
-// Ei trick diye switch-e range check kora jay.
+// ---- ANSWER ----
+// switch (true) matches each case's boolean condition against true.
+// This trick lets a switch perform range checks.

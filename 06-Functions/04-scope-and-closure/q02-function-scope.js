@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is function scope, and what happens when you try to read a function's local variable from outside that function?
 
-// ---- BEKKHA (Bangla) ----
-// Function scope mane function er bhitore declare kora variable shudhu oi function er bhitorei bache.
-// Function ses hole oi variable memory theke chole jay, tai baire theke access korle ReferenceError ashe.
-// var, let, const - tinta i function er bhitor declare korle baire invisible thake.
-// Common bug: function er bhitor kaj kore result ta bhitorer variable e rekhe baire print korar chesta kora.
-// Thik upay holo value ta return kora, tarpor baire ekta variable e dhora.
+// ---- EXPLANATION ----
+// Function scope means a variable declared inside a function only lives inside that function.
+// Once the function ends, that variable leaves memory, so accessing it from outside gives a ReferenceError.
+// var, let, const - all three stay invisible from outside when declared inside a function.
+// Common bug: doing work inside a function, storing the result in a local
+// variable, and then trying to print it outside.
+// The right way is to return the value, then capture it in a variable outside.
 
 // ---- CODE ----
 function calculateTotal() {
@@ -45,6 +46,6 @@ try {
 // reading local from outside -> totalPrice is not defined
 // even var is hidden -> itemCount is not defined
 
-// ---- UTTOR (short answer) ----
-// Function er bhitorer variable baire theke pawa jay na, ReferenceError ashe.
-// Baire lagle value ta return kore nite hobe.
+// ---- ANSWER ----
+// A function's local variable can't be reached from outside, it gives a ReferenceError.
+// If it's needed outside, return the value and capture it there.

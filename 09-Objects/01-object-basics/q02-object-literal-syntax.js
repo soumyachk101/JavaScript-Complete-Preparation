@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // What are the syntax rules of an object literal, and when must a key be quoted?
 
-// ---- BEKKHA (Bangla) ----
-// Object literal likhi {} er bhitore "key: value" ar prottek pair-er por comma.
-// Key jodi valid identifier hoy (space nei, dash nei, digit diye shuru noy) tahole
-// quote lagbe na. Kintu "publisher name" er moto key-te space ache, tai quote lagbei.
-// Sesh pair-er por trailing comma dile error hoy na, eta legal.
+// ---- EXPLANATION ----
+// An object literal is written as "key: value" inside {}, with a comma
+// after each pair.
+// If the key is a valid identifier (no spaces, no dashes, doesn't start
+// with a digit) then no quotes are needed. But a key like "publisher name"
+// has a space, so it must be quoted.
+// A trailing comma after the last pair doesn't cause an error — it's legal.
 
 // ---- CODE ----
 const bookDetails = {
@@ -21,10 +23,17 @@ const bookDetails = {
 
 console.log("normal key =", bookDetails.title);
 console.log("quoted key =", bookDetails["publisher name"]);
-console.log("puro book =", bookDetails);
+console.log("whole book =", bookDetails);
 
 // ---- OUTPUT ----
-//__AUTO__
+// normal key = You Don't Know JS
+// quoted key = O'Reilly
+// whole book = {
+//   title: "You Don't Know JS",
+//   totalPages: 278,
+//   'publisher name': "O'Reilly",
+//   isAvailable: true
+// }
 
-// ---- UTTOR (short answer) ----
-// {key: value} pair, comma diye alada; space ba special char thakle key quote korte hobe.
+// ---- ANSWER ----
+// {key: value} pairs, separated by commas; a key with spaces or special characters must be quoted.

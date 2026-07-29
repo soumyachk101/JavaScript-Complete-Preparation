@@ -6,12 +6,12 @@
 // Use findIndex() to locate the position of the first failing test score, and show
 // the difference between find() returning undefined and findIndex() returning -1.
 
-// ---- BEKKHA (Bangla) ----
-// findIndex() predicate ney kintu ELEMENT-er bodole tar INDEX dey.
-// Kichu match na korle -1 dey, thik indexOf()-er moto, undefined noy.
-// Index lagbe tokhon jokhon oi position-e update ba splice korte hobe.
-// Trap: value 0 valid index, tai if (foundIndex) likhle prothom element miss hoy.
-// Sob somoy foundIndex !== -1 diye check korte hobe, khali truthiness noy.
+// ---- EXPLANATION ----
+// findIndex() takes a predicate but returns its INDEX instead of the ELEMENT.
+// If nothing matches, it returns -1, just like indexOf(), not undefined.
+// You need the index when you have to update or splice at that position.
+// Trap: the value 0 is a valid index, so writing if (foundIndex) would miss the first element.
+// Always check with foundIndex !== -1, not plain truthiness.
 
 // ---- CODE ----
 const testScores = [88, 72, 35, 91, 20];
@@ -51,6 +51,6 @@ console.log("Step 10 - scores after fixing the first fail:", updatedScores);
 // Step 9 - right check topScoreIndex !== -1: true
 // Step 10 - scores after fixing the first fail: [ 88, 72, 40, 91, 20 ]
 
-// ---- UTTOR (short answer) ----
-// findIndex() index dey ar na pele -1 dey, find() element dey ar na pele undefined dey.
-// Index 0 valid, tai truthiness noy, `!== -1` diye check kora badhyotamulok.
+// ---- ANSWER ----
+// findIndex() gives the index and -1 if not found; find() gives the element and undefined if not found.
+// Index 0 is valid, so don't use truthiness - always check with `!== -1`.

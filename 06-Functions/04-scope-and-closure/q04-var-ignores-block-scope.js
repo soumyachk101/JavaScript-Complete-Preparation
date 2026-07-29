@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // Why does a variable declared with var leak out of an if block or a for loop, while let does not?
 
-// ---- BEKKHA (Bangla) ----
-// var block scope mane na, se shudhu function scope (ba module/global scope) mane.
-// Tai if block ba for loop er bhitor var declare korleo se pura function e chole ashe.
-// let block scoped, tai same jaygay let dile baire ReferenceError pao.
-// Common bug: for (var index...) loop er por index er value 3 (loop limit) hoye thake, ar oi var accidentally
-// bairer purano variable overwrite kore dey - silent data corruption.
-// Solution: shob jaygay let/const use koro, var bhule jao.
+// ---- EXPLANATION ----
+// var doesn't follow block scope, it only follows function scope (or module/global scope).
+// So declaring var inside an if block or a for loop still makes it available across the whole function.
+// let is block scoped, so declaring let in the same place gives a ReferenceError outside.
+// Common bug: after a for (var index...) loop, index keeps its final value (the
+// loop limit), and that var accidentally overwrites an outer variable with the
+// same name - silent data corruption.
+// Solution: use let/const everywhere, forget var.
 
 // ---- CODE ----
 if (true) {
@@ -56,6 +57,6 @@ console.log("outer let is safe, selectedFood ->", selectedFood);
 // inner let block value -> Fish Curry
 // outer let is safe, selectedFood -> Biryani
 
-// ---- UTTOR (short answer) ----
-// var block scope mane na, tai block theke leak kore ar bairer variable overwrite kore.
-// let/const block e atke thake, tai onnoder safe rakhe.
+// ---- ANSWER ----
+// var doesn't follow block scope, so it leaks out of the block and overwrites the outer variable.
+// let/const stay trapped in the block, so they keep others safe.

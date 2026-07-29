@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does the return statement actually give back to the caller?
 
-// ---- BEKKHA (Bangla) ----
-// return function-er kaaj sesh kore ekta value caller-ke ferot dey.
-// Sei value-take variable-e rakha jay, abar onno function-e pathano jay.
-// Onek beginner console.log-ke return bhabe - kintu log shudhu screen-e dekhay,
-// value ferot dey na. Tai log kora function-er result undefined hoy.
+// ---- EXPLANATION ----
+// return ends the function's work and gives a value back to the caller.
+// That value can be stored in a variable, or passed to another function.
+// Many beginners think console.log is the same as return - but log only displays
+// on screen, it does not return a value. So a function that only logs returns undefined.
 
 // ---- CODE ----
 function calculateDiscount(originalPrice, discountPercent) {
@@ -17,19 +17,19 @@ function calculateDiscount(originalPrice, discountPercent) {
 }
 
 function printDiscount(originalPrice, discountPercent) {
-  console.log("shudhu print kora hocche:", originalPrice - (originalPrice * discountPercent) / 100);
+  console.log("just printing:", originalPrice - (originalPrice * discountPercent) / 100);
 }
 
 const finalPrice = calculateDiscount(1000, 20);
-console.log("return theke pawa value ->", finalPrice);
+console.log("value received from return ->", finalPrice);
 
 const printedResult = printDiscount(1000, 20);
-console.log("print korar function-er result ->", printedResult);
+console.log("result of the printing function ->", printedResult);
 
 // ---- OUTPUT ----
-// return theke pawa value -> 800
-// shudhu print kora hocche: 800
-// print korar function-er result -> undefined
+// value received from return -> 800
+// just printing: 800
+// result of the printing function -> undefined
 
-// ---- UTTOR (short answer) ----
-// return value ferot dey, console.log shudhu dekhay. Duto ek jinis noy.
+// ---- ANSWER ----
+// return gives back a value, console.log only displays it. The two are not the same thing.

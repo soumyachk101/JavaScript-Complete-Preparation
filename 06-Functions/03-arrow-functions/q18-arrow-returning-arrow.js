@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does an arrow function that returns another arrow function create a reusable function factory with closure?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta arrow function jokhon arek arrow function return kore, seta ekta function factory.
-// Bhitorer arrow closure er karone baire wala parameter mone rakhe, call sesh hoyeo hariye jay na.
-// Ei pattern diye ek e logic er onek config-kora version banano jay.
-// Common bug: factory ke call na kore shorasori use kora -- `makeMultiplier(2)` er result ekta
-// function, seta ke abar call korte hobe `(...)` diye, na hole "not a function" TypeError ashe.
+// ---- EXPLANATION ----
+// When one arrow function returns another arrow function, it's a function factory.
+// The inner arrow remembers the outer parameter via closure, and it doesn't get lost even after the call ends.
+// This pattern lets you create many differently configured versions of the same logic.
+// Common bug: using the factory without calling it -- the result of
+// `makeMultiplier(2)` is a function, it must be called again with `(...)`, otherwise a "not a function" TypeError appears.
 
 // ---- CODE ----
 const makeMultiplier = (multiplyBy) => (inputNumber) => inputNumber * multiplyBy;
@@ -43,6 +43,6 @@ try {
 // used inside map: [ 50, 100, 150 ]
 // calling one step too far: makeMultiplier(...)(...) is not a function
 
-// ---- UTTOR (short answer) ----
-// Arrow theke arrow return korle closure diye configure-kora function factory pawa jay.
-// Protita step alada bracket e call korte hobe, ek step beshi korle TypeError.
+// ---- ANSWER ----
+// Returning an arrow from an arrow, with closure, gives a configurable function factory.
+// Each step must be called with separate parentheses, one extra call causes a TypeError.

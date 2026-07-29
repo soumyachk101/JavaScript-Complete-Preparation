@@ -6,12 +6,14 @@
 // Does the condition inside an `if` have to be a real boolean value?
 // What happens when you pass a string or a number instead?
 
-// ---- BEKKHA (Bangla) ----
-// Na, condition boolean hoyai lagbe na. JS nijei value-take boolean-e
-// convert kore ney - eke bole coercion.
-// Je value convert hoye true hoy take bole truthy, false hole falsy.
-// Falsy list choto: false, 0, -0, "", null, undefined, NaN, 0n. Baki sob truthy.
-// Boolean(value) diye nijer chokhe dekhe nite paro kon ta ki.
+// ---- EXPLANATION ----
+// No, the condition doesn't have to be a boolean. JS converts the value to a
+// boolean itself - this is called coercion.
+// A value that converts to true is called truthy, one that converts to false
+// is called falsy.
+// The falsy list is short: false, 0, -0, "", null, undefined, NaN, 0n. Everything
+// else is truthy.
+// Use `Boolean(value)` to see with your own eyes which is which.
 
 // ---- CODE ----
 const userName = "Soumya";
@@ -25,19 +27,19 @@ console.log("Boolean(itemCount) =", Boolean(itemCount));
 console.log("Boolean(stockCount) =", Boolean(stockCount));
 
 if (userName) {
-  console.log("userName truthy -> block chollo");
+  console.log("userName is truthy -> block ran");
 }
 
 if (emptyName) {
-  console.log("Ei line chhapbe na, empty string falsy");
+  console.log("This line won't print, an empty string is falsy");
 }
 
 if (itemCount) {
-  console.log("Ei line-o chhapbe na, 0 falsy");
+  console.log("This line won't print either, 0 is falsy");
 }
 
 if (stockCount) {
-  console.log("stockCount truthy -> stock ache");
+  console.log("stockCount is truthy -> stock is available");
 }
 
 // ---- OUTPUT ----
@@ -45,9 +47,9 @@ if (stockCount) {
 // Boolean(emptyName) = false
 // Boolean(itemCount) = false
 // Boolean(stockCount) = true
-// userName truthy -> block chollo
-// stockCount truthy -> stock ache
+// userName is truthy -> block ran
+// stockCount is truthy -> stock is available
 
-// ---- UTTOR (short answer) ----
-// Condition boolean na hoyeo cholé, JS coercion kore truthy/falsy dekhe.
-// "" ar 0 falsy, tai oder if block cholé na.
+// ---- ANSWER ----
+// A condition doesn't need to be a boolean, JS coerces it and checks truthy/falsy.
+// "" and 0 are falsy, so their if blocks don't run.

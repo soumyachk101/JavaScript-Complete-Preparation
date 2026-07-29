@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write a recursive factorial function and print the factorial of 0 through 6.
 
-// ---- BEKKHA (Bangla) ----
-// Factorial er definition nijei recursive: n! = n * (n-1)!, ar 0! = 1.
-// Tai base case `currentNumber <= 1` hole 1 return kori, noile multiply kori.
-// 0 ar 1 dutoi 1 return kore, tai `<= 1` likhle dutoi ek sathe handle hoy.
-// WHY: math definition sorasori code e translate hoy, eta recursion er sobcheye boro subidha.
-// Common bug: base case shudhu `=== 1` likhle factorial(0) infinite recursion e chole jay.
+// ---- EXPLANATION ----
+// Factorial's definition is itself recursive: n! = n * (n-1)!, and 0! = 1.
+// So if the base case `currentNumber <= 1`, we return 1, otherwise we multiply.
+// Both 0 and 1 return 1, so writing `<= 1` handles both together.
+// WHY: the math definition translates directly into code, this is one of recursion's biggest advantages.
+// Common bug: writing the base case as only `=== 1` sends factorial(0) into infinite recursion.
 
 // ---- CODE ----
 function factorialOf(currentNumber) {
@@ -33,6 +33,6 @@ for (let inputNumber = 0; inputNumber <= 6; inputNumber++) {
 // factorialOf(5) = 120
 // factorialOf(6) = 720
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // factorialOf(n) = n * factorialOf(n-1), base case n <= 1 -> 1.
-// `<= 1` na likhe `=== 1` likhle 0 er jonno bhenge jay.
+// Writing `=== 1` instead of `<= 1` breaks for 0.

@@ -5,20 +5,21 @@
 // ---- QUESTION ----
 // Why does `this` become undefined inside a normal callback function written inside a method?
 
-// ---- BEKKHA (Bangla) ----
-// Method-er bhitore thakleo, normal function nijer `this` niye ashe. forEach-er
-// callback ta method hishebe call hoy na, tai tar `this` outer object noy -
-// non-strict mode-e seta globalThis. Tai this.cartName undefined dekhay.
-// Eta JavaScript-er sob theke common `this` bug.
+// ---- EXPLANATION ----
+// Even though it's inside a method, a normal function brings its own `this`.
+// forEach's callback isn't called as a method, so its `this` isn't the outer
+// object - in non-strict mode that's globalThis.
+// So this.cartName shows undefined.
+// This is one of the most common `this` bugs in JavaScript.
 
 // ---- CODE ----
 const shoppingCart = {
   cartName: "Soumya cart",
   itemList: ["pen", "book"],
   printItems: function () {
-    console.log("method-er bhitore this.cartName =", this.cartName);
+    console.log("inside the method, this.cartName =", this.cartName);
     this.itemList.forEach(function (itemName) {
-      console.log("nested function-e", itemName, "-> this.cartName =", this.cartName);
+      console.log("inside nested function,", itemName, "-> this.cartName =", this.cartName);
     });
   },
 };
@@ -26,9 +27,9 @@ const shoppingCart = {
 shoppingCart.printItems();
 
 // ---- OUTPUT ----
-// method-er bhitore this.cartName = Soumya cart
-// nested function-e pen -> this.cartName = undefined
-// nested function-e book -> this.cartName = undefined
+// inside the method, this.cartName = Soumya cart
+// inside nested function, pen -> this.cartName = undefined
+// inside nested function, book -> this.cartName = undefined
 
-// ---- UTTOR (short answer) ----
-// Normal nested function nijer `this` toiri kore, outer method-er this hariye jay.
+// ---- ANSWER ----
+// A normal nested function creates its own `this`, so the outer method's this gets lost.

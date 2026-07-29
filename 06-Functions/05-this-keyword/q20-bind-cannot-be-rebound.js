@@ -5,10 +5,11 @@
 // ---- QUESTION ----
 // Can a function that is already bound have its `this` changed again with call or bind?
 
-// ---- BEKKHA (Bangla) ----
-// Na. Ekbar bind kora hole sei this permanent hoye jay - pore call, apply ba
-// abar bind kore-o bodlano jay na. Chup chap ignore hoy, kono error dey na.
-// Tai debugging-e confusion hoy: mone hocche this bodlacche, asole na.
+// ---- EXPLANATION ----
+// No. Once bound, that this becomes permanent - it can't be changed later with
+// call, apply, or even bind again.
+// It's silently ignored, no error is thrown.
+// This causes confusion in debugging: it seems like this is changing, but it actually isn't.
 
 // ---- CODE ----
 function showOwnerName() {
@@ -30,5 +31,5 @@ reBoundAttempt();
 // ownerName = Soumya
 // ownerName = Soumya
 
-// ---- UTTOR (short answer) ----
-// Ekbar bind kora this ar bodlano jay na, call/bind chup chap ignore hoy.
+// ---- ANSWER ----
+// Once bound, this can't be changed again, call/bind is silently ignored.

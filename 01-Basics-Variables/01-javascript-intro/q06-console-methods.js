@@ -6,11 +6,12 @@
 // Besides console.log, which other console methods exist and when would you use
 // console.info, console.warn, console.error and console.count?
 
-// ---- BEKKHA (Bangla) ----
-// console.log holo saadharon message. info prai log-er motoi. warn holo
-// holud sabdhanbani, error holo laal bhul-barta. Mone rakhte hobe: warn ar
-// error stdout-e jay na, stderr-e jay -- tai file-e redirect korle alada hoy.
-// console.count nijei ginte thake koto bar sei label-ta hit holo, debug-e daroon.
+// ---- EXPLANATION ----
+// console.log is for a plain message. info is almost the same as log. warn
+// is a yellow warning, error is a red error message. Keep in mind: warn and
+// error don't go to stdout, they go to stderr -- so redirecting to a file
+// treats them differently. console.count keeps its own count of how many
+// times that label was hit, which is great for debugging.
 
 // ---- CODE ----
 const loginAttemptCount = 3;
@@ -30,12 +31,12 @@ handleButtonClick();
 // ---- OUTPUT ----
 // plain log: user opened the app
 // info: build number is 42
-// warn: password will expire soon
-// error: login failed 3 times
+// warn: password will expire soon        <- goes to stderr, not stdout
+// error: login failed 3 times            <- goes to stderr, not stdout
 // buttonClicked: 1
 // buttonClicked: 2
 // buttonClicked: 3
 
-// ---- UTTOR (short answer) ----
-// log/info stdout-e jay, warn/error stderr-e jay, ar count nijei hit-er
-// sonkha rakhe.
+// ---- ANSWER ----
+// log/info go to stdout, warn/error go to stderr, and count keeps its own
+// tally of hits.

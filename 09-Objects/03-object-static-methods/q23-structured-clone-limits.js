@@ -5,18 +5,19 @@
 // ---- QUESTION ----
 // What can structuredClone() NOT copy?
 
-// ---- BEKKHA (Bangla) ----
-// structuredClone function copy korte pare na - function pele DataCloneError chhore.
-// Getter/setter-o hariye jay, sudhu tader current value copy hoy.
-// Prototype-o thake na, clone plain object hoye ashe (class instance hole class hariye jay).
-// Tai data-r jonno perfect, behaviour-wala object-er jonno noy.
+// ---- EXPLANATION ----
+// structuredClone can't copy functions — passing one throws a DataCloneError.
+// Getters/setters are also lost, only their current value gets copied.
+// The prototype is lost too — the clone comes back as a plain object (a
+// class instance loses its class).
+// So it's perfect for data, but not for objects that carry behavior.
 
 // ---- CODE ----
-const withFunction = { data: 1, doWork() { return "kaj"; } };
+const withFunction = { data: 1, doWork() { return "work"; } };
 try {
   structuredClone(withFunction);
 } catch (cloneError) {
-  console.log("function-e error =", cloneError.name);
+  console.log("error with a function =", cloneError.name);
 }
 
 const withGetter = {
@@ -26,16 +27,19 @@ const withGetter = {
   },
 };
 const clonedGetter = structuredClone(withGetter);
-console.log("getter-er value copy holo =", clonedGetter.shoutName);
+console.log("getter's value got copied =", clonedGetter.shoutName);
 withGetter.firstName = "Riya";
-console.log("original bodlale clone bodlay na =", clonedGetter.shoutName);
+console.log("changing the original doesn't change the clone =", clonedGetter.shoutName);
 
 class SimpleTag { constructor(label) { this.label = label; } }
 const clonedTag = structuredClone(new SimpleTag("x"));
-console.log("class ekhono ache? ->", clonedTag instanceof SimpleTag);
+console.log("is the class preserved? ->", clonedTag instanceof SimpleTag);
 
 // ---- OUTPUT ----
-//__AUTO__
+// error with a function = DataCloneError
+// getter's value got copied = SOUMYA
+// changing the original doesn't change the clone = SOUMYA
+// is the class preserved? -> false
 
-// ---- UTTOR (short answer) ----
-// Function-e error dey, getter ar prototype hariye jay - sudhu plain data copy hoy.
+// ---- ANSWER ----
+// It errors on functions, and loses getters and the prototype — only plain data is copied.

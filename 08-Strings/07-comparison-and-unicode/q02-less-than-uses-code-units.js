@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // When you use < or > on strings, what values does JavaScript actually compare?
 
-// ---- BEKKHA (Bangla) ----
-// < ar > dictionary/alphabet jane na - eta character-er UTF-16 code unit
-// number compare kore, ek ek character kore left theke right.
-// Prothom je position-e difference pay, sekhanei decision hoye jay,
-// baki character ar dekhe na. Tai result onek somoy unexpected lage.
+// ---- EXPLANATION ----
+// < and > don't know dictionary/alphabet order — they compare each
+// character's UTF-16 code unit number, one at a time from left to right.
+// The decision is made at the first position where a difference is found,
+// and the rest of the characters aren't looked at. So the result can
+// often feel unexpected.
 
 // ---- CODE ----
 const wordApple = "apple";
@@ -28,6 +29,6 @@ console.log("3rd char compare -> t =", "t".charCodeAt(0), ", r =", "r".charCodeA
 // cat < carpenter -> false
 // 3rd char compare -> t = 116 , r = 114
 
-// ---- UTTOR (short answer) ----
-// < ar > UTF-16 code unit number compare kore, character by character.
-// Prothom difference-eu result fix hoye jay.
+// ---- ANSWER ----
+// < and > compare UTF-16 code unit numbers, character by character.
+// The result is decided at the first difference found.

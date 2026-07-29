@@ -5,25 +5,29 @@
 // ---- QUESTION ----
 // When you assign one object variable to another, are you copying the object?
 
-// ---- BEKKHA (Bangla) ----
-// Na. Object variable-e object-ta thake na, thake ekta REFERENCE (thikana).
-// Assign korle sudhu thikana copy hoy, tai duto naam ekta-i object-ke dekhay.
-// Ekta diye change korle onno tao change dekhabe - ei ta shob cheye boro trap.
-// Ar duita alada object-e same data thakleo === false, karon thikana alada.
+// ---- EXPLANATION ----
+// No. An object variable doesn't hold the object itself, it holds a
+// REFERENCE (an address).
+// Assigning only copies the address, so both names end up pointing at the same object.
+// Changing it through one name shows up through the other name too — this
+// is the biggest trap.
+// And two separate objects with identical data are still === false, since their addresses differ.
 
 // ---- CODE ----
 const originalSettings = { theme: "light", fontSize: 14 };
 const aliasSettings = originalSettings;
 
 aliasSettings.theme = "dark";
-console.log("original bhi paltalo =", originalSettings.theme);
+console.log("original also changed =", originalSettings.theme);
 console.log("same reference? ->", originalSettings === aliasSettings);
 
 const lookAlikeSettings = { theme: "dark", fontSize: 14 };
-console.log("same data kintu ->", originalSettings === lookAlikeSettings);
+console.log("same data but ->", originalSettings === lookAlikeSettings);
 
 // ---- OUTPUT ----
-//__AUTO__
+// original also changed = dark
+// same reference? -> true
+// same data but -> false
 
-// ---- UTTOR (short answer) ----
-// Object assign korle reference copy hoy, data noy; tai duto naam ek object dekhay.
+// ---- ANSWER ----
+// Assigning an object copies the reference, not the data — so both names point to the same object.

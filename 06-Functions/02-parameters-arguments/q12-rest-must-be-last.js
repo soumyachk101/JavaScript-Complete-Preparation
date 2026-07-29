@@ -6,14 +6,15 @@
 // Why must a rest parameter be the last parameter, and what error do you get
 // if it is not?
 
-// ---- BEKKHA (Bangla) ----
-// Rest parameter "baki jotogulo argument ache sob" mane, tai tar pore ar kono
-// parameter thakte pare na -- engine bujhte parbe na kothay theme rest ses hobe.
-// Bhul likhle eta SyntaxError, mane file ta parse-i hoy na, tai normal try/catch
-// diye dhora jay na. Ekhane new Function(...) diye runtime e dekhano hoyeche.
-// Aro rule: rest parameter e default value deoa jay na, ar rest er por trailing
-// comma o allowed noy.
-// Common bug: signature e (...items, taxRate) likhe pura file crash kore fela.
+// ---- EXPLANATION ----
+// A rest parameter means "all the remaining arguments", so nothing can come
+// after it -- the engine wouldn't know where the rest should end.
+// Writing it wrong causes a SyntaxError, meaning the file doesn't even parse,
+// so a normal try/catch can't catch it. Here it's demonstrated at runtime
+// using new Function(...).
+// More rules: a rest parameter cannot have a default value, and a trailing
+// comma after it is also not allowed.
+// Common bug: writing (...items, taxRate) in a signature and crashing the whole file.
 
 // ---- CODE ----
 // RIGHT -> rest is last
@@ -53,6 +54,6 @@ try {
 // Caught 2: SyntaxError - Rest parameter may not have a default initializer
 // Caught 3: SyntaxError - Rest parameter must be last formal parameter
 
-// ---- UTTOR (short answer) ----
-// Rest parameter always sob seshe likhte hobe, tar pore ar kichu rakha jay na.
-// Rest e default value ba trailing comma dile SyntaxError ase.
+// ---- ANSWER ----
+// A rest parameter must always be written last, nothing can follow it.
+// Giving it a default value or a trailing comma causes a SyntaxError.

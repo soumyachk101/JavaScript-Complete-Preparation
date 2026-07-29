@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you avoid deeply nested loops that are hard to read?
 
-// ---- BEKKHA (Bangla) ----
-// Duita upay:
-//   1) bhitorer loop-ke ekta function-e sorao — naam-i bujhiye dey ki hochhe
-//   2) array method (flat, flatMap, filter) diye ek level komiye dao
-// Niche duitoi dekhano holo — output eki, kintu porte onek sohoj.
+// ---- EXPLANATION ----
+// Two approaches:
+//   1) move the inner loop into a function — its name explains what's happening
+//   2) use array methods (flat, flatMap, filter) to remove one level of nesting
+// Both are shown below — the output is the same, but much easier to read.
 
 // ---- CODE ----
 const orderList = [
@@ -18,7 +18,7 @@ const orderList = [
 ];
 
 // Nested version
-console.log("nested loop diye:");
+console.log("using a nested loop:");
 for (const currentOrder of orderList) {
   for (const currentItem of currentOrder.items) {
     console.log("  ", currentOrder.customer, "->", currentItem);
@@ -26,21 +26,21 @@ for (const currentOrder of orderList) {
 }
 
 // flatMap version
-console.log("flatMap diye:");
+console.log("using flatMap:");
 const flatList = orderList.flatMap((currentOrder) =>
   currentOrder.items.map((currentItem) => currentOrder.customer + " -> " + currentItem)
 );
 flatList.forEach((line) => console.log("  ", line));
 
 // ---- OUTPUT ----
-// nested loop diye:
+// using a nested loop:
 //    Soumya -> pen
 //    Soumya -> book
 //    Rahul -> bag
-// flatMap diye:
+// using flatMap:
 //    Soumya -> pen
 //    Soumya -> book
 //    Rahul -> bag
 
-// ---- UTTOR (short answer) ----
-// Bhitorer loop function-e sorao, ba flatMap/flat diye level komao.
+// ---- ANSWER ----
+// Move the inner loop into a function, or use flatMap/flat to reduce nesting.

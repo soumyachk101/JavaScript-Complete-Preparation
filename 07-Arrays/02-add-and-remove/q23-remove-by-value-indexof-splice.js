@@ -6,12 +6,12 @@
 // Remove an item by its VALUE (not its index) using indexOf() plus splice(), and
 // handle the case where the value does not exist in the array.
 
-// ---- BEKKHA (Bangla) ----
-// splice() index chay, kintu amader kachhe prai value thake, tai indexOf() diye index ber kori.
-// indexOf() na pele -1 return kore, ar seta seja splice() e dile SESH item muche jay - boro bug.
-// Tai age check korte hoy: if (foundIndex !== -1) tarpor splice kora.
-// indexOf() sudhu PROTHOM match tai dey, tai duplicate thakle ekta-i muchbe.
-// Object khujte indexOf kaj kore na (reference compare), tokhon findIndex() lagbe.
+// ---- EXPLANATION ----
+// splice() needs an index, but we usually have the value, so we use indexOf() to find the index first.
+// If indexOf() doesn't find it, it returns -1, and passing that straight to splice() deletes the LAST item - a serious bug.
+// So you must check first: if (foundIndex !== -1) and only then call splice.
+// indexOf() only gives the FIRST match, so if there are duplicates, only one gets removed.
+// indexOf() doesn't work for finding objects (it compares by reference) - in that case you need findIndex().
 
 // ---- CODE ----
 function removeOneByValue(targetList, valueToRemove) {
@@ -52,6 +52,6 @@ console.log("BUG demo: splice(-1) deleted the last item ->", wrongList);
 // Only first duplicate went -> [ 'Dhaka', 'Kolkata' ]
 // BUG demo: splice(-1) deleted the last item -> [ 'one', 'two' ]
 
-// ---- UTTOR (short answer) ----
-// indexOf() diye index ber kore splice(index, 1) korle value diye item mocha jay.
-// indexOf() -1 dile splice na kore return korte hobe, na hole bhul item muche jabe.
+// ---- ANSWER ----
+// Getting the index with indexOf() and then calling splice(index, 1) removes an item by value.
+// If indexOf() returns -1, you must return without calling splice, otherwise the wrong item gets removed.

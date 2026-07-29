@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // When should you use lastIndexOf() instead of indexOf()?
 
-// ---- BEKKHA (Bangla) ----
-// lastIndexOf() sesh theke shuru kore khoje, tai last occurrence-er index dey.
-// File extension ba domain ber korar somoy eta indexOf() theke onek beshi kaje lage.
-// Trap: return value tao 0-based absolute index, ar na paile -1-i ashe.
-// Nam sune ulta mone hoy, kintu index ganona ekhaneo bam theke-i hoy.
+// ---- EXPLANATION ----
+// lastIndexOf() searches starting from the end, so it gives the index of
+// the last occurrence.
+// It's much more useful than indexOf() when extracting a file extension or
+// domain name. The trap: the return value is still a 0-based absolute
+// index, and it's still -1 when not found. The name suggests searching
+// backwards, but the indexing itself is still counted from the left.
 
 // ---- CODE ----
 const filePath = "/home/user/docs/report.final.pdf";
@@ -29,5 +31,5 @@ console.log("missing char ->", filePath.lastIndexOf("?"));
 // file name -> report.final.pdf
 // missing char -> -1
 
-// ---- UTTOR (short answer) ----
-// lastIndexOf() sesh match-er index dey; extension ba last separator ber korte best.
+// ---- ANSWER ----
+// lastIndexOf() gives the index of the last match; best for extracting an extension or the part after the last separator.

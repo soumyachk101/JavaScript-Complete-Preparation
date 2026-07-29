@@ -6,12 +6,12 @@
 // When a long `else if` chain only maps one key to one value, how can a
 // lookup object replace it, and what are the trade-offs of each approach?
 
-// ---- BEKKHA (Bangla) ----
-// Chain jodi sudhu `key === "x"` cheak kore ekta value dey, seta ekta MAP.
-// Map-er kaj object diye onek sundor hoy: roleAccess[userRole].
-// Missing key hole object `undefined` dey, tai `??` diye default bosate hobe.
-// Lookup object bhalo: exact key matching, choto code, notun entry add kora sohoj.
-// else if chain bhalo: range (>=, <=) ba jotil combined condition-er jonno.
+// ---- EXPLANATION ----
+// If a chain only checks `key === "x"` and gives a value, that's a MAP.
+// A map's job is done much more cleanly with an object: `roleAccess[userRole]`.
+// A missing key gives `undefined` from an object, so use `??` to set a default.
+// Lookup object is good for: exact key matching, less code, easy to add new entries.
+// else-if chain is good for: ranges (>=, <=) or complex combined conditions.
 
 // ---- CODE ----
 function accessFromChain(userRole) {
@@ -42,20 +42,20 @@ for (let index = 0; index < roleList.length; index++) {
   console.log(userRole + " -> chain: " + accessFromChain(userRole) + " | lookup: " + accessFromLookup(userRole) + " | match: " + (accessFromChain(userRole) === accessFromLookup(userRole)));
 }
 
-console.log("Missing key-te object direct ki dey:", roleAccess["designer"]);
+console.log("What the object directly gives for a missing key:", roleAccess["designer"]);
 
 const examScore = 74;
 const gradeFromRange = examScore >= 90 ? "A" : examScore >= 80 ? "B" : examScore >= 70 ? "C" : "F";
-console.log("Range logic lookup object diye hoy na, chain/ternary lage. grade =", gradeFromRange);
+console.log("Range logic can't be done with a lookup object, it needs a chain/ternary. grade =", gradeFromRange);
 
 // ---- OUTPUT ----
 // admin -> chain: full | lookup: full | match: true
 // editor -> chain: edit | lookup: edit | match: true
 // viewer -> chain: read | lookup: read | match: true
 // designer -> chain: none | lookup: none | match: true
-// Missing key-te object direct ki dey: undefined
-// Range logic lookup object diye hoy na, chain/ternary lage. grade = C
+// What the object directly gives for a missing key: undefined
+// Range logic can't be done with a lookup object, it needs a chain/ternary. grade = C
 
-// ---- UTTOR (short answer) ----
-// Exact key -> value mapping hole lookup object chain-er cheye choto ar poriskar.
-// Kintu range ba jotil condition-er jonno else if chain-i thik choice.
+// ---- ANSWER ----
+// For an exact key -> value mapping, a lookup object is shorter and cleaner than a chain.
+// But for ranges or complex conditions, an else-if chain is the right choice.

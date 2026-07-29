@@ -6,11 +6,12 @@
 // Is JavaScript case sensitive? What happens if you write userName in one place
 // and username in another?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, JavaScript purota case sensitive. userName ar username duita SOMPURNO
-// alada naam. Keyword-o same -- `if` cholbe kintu `If` cholbe na.
-// Ei karone typo dhora pore na, ReferenceError ase ba undefined pao.
-// Bhachate hole ekta convention (camelCase) fix kore stick koro.
+// ---- EXPLANATION ----
+// Yes, JavaScript is fully case sensitive. userName and username are
+// COMPLETELY different names. Keywords too -- `if` works but `If` doesn't.
+// Because of this, typos aren't caught early, and you get a ReferenceError
+// or undefined instead. To avoid this, pick one convention (camelCase) and
+// stick to it.
 
 // ---- CODE ----
 const userName = "Soumya";
@@ -39,6 +40,6 @@ try {
 // Typing 'username' threw: ReferenceError
 // Capital 'If' threw: SyntaxError
 
-// ---- UTTOR (short answer) ----
-// JavaScript case sensitive -- userName ar username alada, ar keyword-o
-// choto haate likhte hoy.
+// ---- ANSWER ----
+// JavaScript is case sensitive -- userName and username are different, and
+// keywords must be written in lowercase too.

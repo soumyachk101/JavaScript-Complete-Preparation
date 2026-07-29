@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Why must you write indexOf(...) !== -1 instead of relying on truthiness?
 
-// ---- BEKKHA (Bangla) ----
-// Jodi substring string-er shuru-tei thake, indexOf() 0 dey -- ar 0 falsy.
-// Tai if (text.indexOf(word)) likhle match thaka sotteo block skip hoye jay.
-// Ei bhul-tai classic "0 trap" -- silent bug, kono error dey na.
-// Thik way: !== -1 use koro, othoba includes() diye boolean-i nao.
+// ---- EXPLANATION ----
+// If the substring is right at the start of the string, indexOf() returns
+// 0 — and 0 is falsy.
+// So writing if (text.indexOf(word)) skips the block even though there's a
+// match. This mistake is the classic "0 trap" — a silent bug that throws no error.
+// The correct way: use !== -1, or just take a boolean from includes() instead.
 
 // ---- CODE ----
 const greetingLine = "hello world";
@@ -37,5 +38,5 @@ console.log("includes version ->", greetingLine.includes("hello"));
 // correct check -> found
 // includes version -> true
 
-// ---- UTTOR (short answer) ----
-// Index 0 falsy, tai truthy check fail kore; sob somoy !== -1 likhbe.
+// ---- ANSWER ----
+// Index 0 is falsy, so a truthy check fails; always write !== -1.

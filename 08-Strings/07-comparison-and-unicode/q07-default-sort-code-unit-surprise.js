@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does sorting a mixed-case name list with plain sort() give a strange order?
 
-// ---- BEKKHA (Bangla) ----
-// Comparator chhara sort() UTF-16 code unit order use kore.
-// Tai sob capital-letter name age chole ashe, lowercase name pore -
-// alphabet order-e noy. Ei jonno "amit" "Zara"-r pore chole jay.
-// Ei surprise-ta production-e user list-e bhishon common bug.
+// ---- EXPLANATION ----
+// Without a comparator, sort() uses UTF-16 code unit order.
+// So all capitalized names come first, lowercase names after — not real
+// alphabetical order. That's why "amit" ends up after "Zara".
+// This surprise is a very common bug in production when sorting user lists.
 
 // ---- CODE ----
 const studentNames = ["amit", "Zara", "Bikash", "chandan", "Ankit"];
@@ -25,6 +25,6 @@ console.log("first char codes ->", defaultSorted.map((name) => name.charCodeAt(0
 // default sort  -> Ankit, Bikash, Zara, amit, chandan
 // first char codes -> 65, 66, 90, 97, 99
 
-// ---- UTTOR (short answer) ----
-// Default sort() code unit order use kore, tai sob uppercase name age ashe.
-// Alphabet order chaile comparator dite hobe.
+// ---- ANSWER ----
+// The default sort() uses code unit order, so all uppercase names come first.
+// For real alphabetical order, you need to provide a comparator.

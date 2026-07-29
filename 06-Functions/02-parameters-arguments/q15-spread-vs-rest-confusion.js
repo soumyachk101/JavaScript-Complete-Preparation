@@ -6,15 +6,15 @@
 // The "..." token is used for both spread and rest -- how do you tell which is
 // which?
 
-// ---- BEKKHA (Bangla) ----
-// Ek-i token, kintu jaygar upor depend kore mane ulta:
-// - Function DEFINITION er parameter list e "..." mane REST -> onek argument ke
-//   ekta array te GUTIYE nay (collect).
-// - Function CALL e ba array/object literal e "..." mane SPREAD -> ekta array/object
-//   ke alada alada tukro te CHORIYE dey (expand).
-// Common bug: call er somoy spread korte bhule giye puro array pathiye deoa,
-// ba definition e spread bhebe rest parameter ke array bhabar bodole single
-// value bhaba. Mone rakho: left side (define) = collect, right side (call) = expand.
+// ---- EXPLANATION ----
+// It's the same token, but its meaning depends on where it's used:
+// - In a function DEFINITION's parameter list, "..." means REST -> it COLLECTS
+//   many arguments into one array.
+// - At a function CALL, or in an array/object literal, "..." means SPREAD -> it
+//   EXPANDS one array/object into separate pieces.
+// Common bug: forgetting to spread at a call and sending the whole array
+// instead, or in a definition, thinking of it as spread instead of treating
+// the rest parameter as an array. Remember: left side (define) = collect, right side (call) = expand.
 
 // ---- CODE ----
 // REST -> in the definition, collects many arguments into one array
@@ -58,6 +58,6 @@ console.log("Destructuring rest -> firstTag:", firstTag, "| remainingTags:", rem
 // Object spread: { retryCount: 3, timeoutMs: 5000 }
 // Destructuring rest -> firstTag: js | remainingTags: [ 'functions', 'params' ]
 
-// ---- UTTOR (short answer) ----
-// Definition e "..." mane rest (collect), call ba literal e "..." mane spread (expand).
-// Ek token, kintu jaygar upor depend kore ulta kaj kore.
+// ---- ANSWER ----
+// In a definition, "..." means rest (collect); at a call or in a literal, "..." means spread (expand).
+// Same token, but it does the opposite job depending on where it's used.

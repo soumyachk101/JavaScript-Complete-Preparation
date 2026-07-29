@@ -6,11 +6,11 @@
 // Take one long messy condition full of `&&`, `||` and `!` and refactor it into
 // named boolean variables. Does the behaviour stay the same?
 
-// ---- BEKKHA (Bangla) ----
-// Ek line-e 6-7 ta condition thakle keu porte pare na, debug-o kora jay na.
-// Prottek chhoto tukro-ke ekta bhalo naam dao: isAdult, hasValidCard ityadi.
-// Tarpor final condition sei naam-gulo diye lekho - bakko-r moto pora jabe.
-// Result ek-i thake, sudhu porar khoroch kome ar bug taratari dhora pore.
+// ---- EXPLANATION ----
+// When a line has 6-7 conditions, nobody can read it, and it can't be debugged either.
+// Give each small piece a good name: isAdult, hasValidCard, etc.
+// Then write the final condition using those names - it reads like a sentence.
+// The result stays the same, only reading effort drops and bugs get caught faster.
 
 // ---- CODE ----
 const customerAge = 22;
@@ -36,17 +36,23 @@ console.log("isAdult =", isAdult, "| isAllowedCustomer =", isAllowedCustomer);
 console.log("hasEnoughBalance =", hasEnoughBalance, "| hasValidCard =", hasValidCard, "| canPay =", canPay);
 console.log("isRealOrder =", isRealOrder);
 console.log("cleanCheck =", cleanCheck);
-console.log("dutoi ek-i result ->", messyCheck === cleanCheck);
+console.log("are both results the same ->", messyCheck === cleanCheck);
 
 if (cleanCheck) {
-  console.log("Order confirm kora holo");
+  console.log("Order confirmed");
 } else {
-  console.log("Order confirm kora gelo na");
+  console.log("Order could not be confirmed");
 }
 
 // ---- OUTPUT ----
-// TO_FILL
+// messyCheck = true
+// isAdult = true | isAllowedCustomer = true
+// hasEnoughBalance = true | hasValidCard = true | canPay = true
+// isRealOrder = true
+// cleanCheck = true
+// are both results the same -> true
+// Order confirmed
 
-// ---- UTTOR (short answer) ----
-// Boro condition-ke naam deowa chhoto boolean-e bhenge felo. Behaviour ek-i thake,
-// kintu kon tukro fail korchhe ta sathe sathe bojha jay.
+// ---- ANSWER ----
+// Break a large condition into small named booleans. The behavior stays the
+// same, but you can immediately see which piece is failing.

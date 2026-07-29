@@ -5,15 +5,16 @@
 // ---- QUESTION ----
 // Do arrow functions have their own arguments object?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function er nijer arguments object NAI. Arrow er bhitore arguments likhle
-// seta enclosing (baire er) regular function er arguments dhore ney -- thik jemon
-// this er khetre hoy.
-// Common bug: purono regular function ke arrow e convert kore fela, ar arguments
-// hoy outer function er value dey noy to ReferenceError dey -- silently bhul answer.
-// Node CommonJS file er top level e arguments module wrapper er, tai sekhaneo
-// confusing behaviour pabe.
-// Fix: arrow function e always rest parameter (...items) use koro.
+// ---- EXPLANATION ----
+// An arrow function does NOT have its own arguments object. Writing arguments
+// inside an arrow captures the enclosing (outer) regular function's arguments --
+// exactly like what happens with `this`.
+// Common bug: converting an old regular function to an arrow, and arguments
+// then gives the outer function's value instead, or a ReferenceError -- a
+// silently wrong answer.
+// At the top level of a Node CommonJS file, arguments belongs to the module
+// wrapper, so you'll see confusing behavior there too.
+// Fix: always use a rest parameter (...items) in arrow functions.
 
 // ---- CODE ----
 function outerLogger(firstTag, secondTag) {
@@ -54,6 +55,6 @@ console.log("Arrow returned outer arguments length:", checkArrowBinding("a", "b"
 // joinTags: js | functions | params
 // Arrow returned outer arguments length: 3
 
-// ---- UTTOR (short answer) ----
-// Arrow function er nijer arguments object nai, seta outer function er ta dhore ney.
-// Arrow e sob argument dhorte hole rest parameter (...items) use koro.
+// ---- ANSWER ----
+// An arrow function has no own arguments object, it captures the outer function's.
+// To collect all arguments in an arrow, use a rest parameter (...items).

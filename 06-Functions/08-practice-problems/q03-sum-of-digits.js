@@ -6,12 +6,12 @@
 // Write a function that returns the sum of all digits of a whole number,
 // and make it work for negative numbers as well.
 
-// ---- BEKKHA (Bangla) ----
-// `% 10` diye sesh digit pao, `Math.floor(n / 10)` diye oi digit fele dao.
-// Negative number er jonno `Math.abs()` na dile loop kokhono cholbei na,
-// karon `-907 > 0` false.
-// Common bug: `n / 10` likhe `Math.floor` bhule jawa -> decimal jomte thake
-// ar loop infinite hoye jay ba bhul sum dey.
+// ---- EXPLANATION ----
+// `% 10` gives the last digit, `Math.floor(n / 10)` drops that digit.
+// For negative numbers, without `Math.abs()` the loop would never run at all,
+// because `-907 > 0` is false.
+// Common bug: writing `n / 10` and forgetting `Math.floor` -> decimals pile up
+// and the loop either goes infinite or gives a wrong sum.
 
 // ---- CODE ----
 function sumOfDigits(wholeNumber) {
@@ -37,6 +37,6 @@ console.log("99999 ->", sumOfDigits(99999));
 // 0 -> 0
 // 99999 -> 45
 
-// ---- UTTOR (short answer) ----
-// Modulo 10 diye digit khulo, floor divide kore choto koro, jog korte thako.
-// Math.abs na dile negative input e answer 0 ashbe.
+// ---- ANSWER ----
+// Extract digits with modulo 10, shrink with floor division, and keep summing.
+// Without Math.abs, a negative input would give an answer of 0.

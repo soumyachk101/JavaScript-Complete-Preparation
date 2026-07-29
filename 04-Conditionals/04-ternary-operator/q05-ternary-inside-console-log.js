@@ -6,11 +6,11 @@
 // Can a ternary be written directly inside console.log without storing it in a
 // variable first?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, karon console.log argument hisebe expression ney.
-// Ternary evaluate hoye ekta value hoy, tarpor sheta print hoy.
-// Extra variable banano lage na, code choto thake.
-// Kintu ekbar-er beshi lagle variable-e rakho, na hole repeat hobe.
+// ---- EXPLANATION ----
+// Yes, because console.log takes an expression as an argument.
+// The ternary is evaluated to a value first, then that value gets printed.
+// No extra variable needs to be created, keeping the code short.
+// But if it's needed more than once, store it in a variable instead of repeating it.
 
 // ---- CODE ----
 const temperatureCelsius = 38;
@@ -28,6 +28,6 @@ console.log("Battery:", batteryPercent < 20 ? "low, please charge" : "ok");
 // Advice: stay indoors
 // Battery: low, please charge
 
-// ---- UTTOR (short answer) ----
-// Ha, ternary console.log-er bhitore direct lekha jay, karon eta expression.
-// Ekadhikbar lagle variable-e rakhai bhalo.
+// ---- ANSWER ----
+// Yes, a ternary can be written directly inside console.log, because it's an expression.
+// If it's needed more than once, it's better to store it in a variable.

@@ -5,32 +5,32 @@
 // ---- QUESTION ----
 // What does it mean that `getElementsByClassName` returns a "live" collection?
 
-// ---- BEKKHA (Bangla) ----
-// Live mane: collection-ta DOM-er sathe connected thake. Notun matching
-// element add korle collection nijei boro hoye jay - abar select korte hoy na.
-// getElementsByClassName / getElementsByTagName / element.children -> live.
-// Trap: live collection-er upor loop kore element add/remove korle
-// infinite loop ba miss hoye jaoa item hoy.
+// ---- EXPLANATION ----
+// Live means: the collection stays connected to the DOM. Adding a new
+// matching element makes the collection grow by itself - no need to select again.
+// getElementsByClassName / getElementsByTagName / element.children -> all live.
+// Trap: looping over a live collection while adding/removing elements
+// causes an infinite loop or skipped items.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskItemCollection = document.getElementsByClassName("task");
-  console.log("Age koyta task:", taskItemCollection.length);
+  console.log("Tasks before:", taskItemCollection.length);
 
   const newTaskItem = document.createElement("li");
   newTaskItem.className = "task";
-  newTaskItem.textContent = "Notun task";
+  newTaskItem.textContent = "New task";
   document.getElementById("taskList").appendChild(newTaskItem);
 
-  console.log("Notun add-er por (abar select kori ni):", taskItemCollection.length);
+  console.log("After adding (without re-selecting):", taskItemCollection.length);
 }
 
 // ---- OUTPUT ----
-// Browser: list-e "Notun task" naame ekta item joma hobe.
-// Console: Age koyta task: 3
-//          Notun add-er por (abar select kori ni): 4
+// Browser: an item called "New task" is added to the list.
+// Console: Tasks before: 3
+//          After adding (without re-selecting): 4
 
-// ---- UTTOR (short answer) ----
-// Live collection DOM bodlalei nijei update hoy - re-select lage na.
+// ---- ANSWER ----
+// A live collection updates itself automatically when the DOM changes - no need to re-select.

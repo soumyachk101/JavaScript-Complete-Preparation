@@ -5,11 +5,10 @@
 // ---- QUESTION ----
 // In a nested loop, which loop does `break` stop?
 
-// ---- BEKKHA (Bangla) ----
-// Sudhu je loop-er BHITORE break lekha ache, seta-i thame. Baire-r loop
-// chalte thake.
-// Niche dekho — bhitorer loop prottek bar taratari thamche, kintu baire-r
-// loop puro 3 bar cholche.
+// ---- EXPLANATION ----
+// Only the loop that break is written INSIDE stops. The outer loop keeps running.
+// See below — the inner loop stops early every time, but the outer loop
+// still runs all 3 times.
 
 // ---- CODE ----
 for (let outerIndex = 0; outerIndex < 3; outerIndex++) {
@@ -38,5 +37,5 @@ for (let outerIndex = 0; outerIndex < 3; outerIndex++) {
 //   inner: 1
 //   inner break at 2
 
-// ---- UTTOR (short answer) ----
-// break sudhu tar nijer (sobcheye kachher) loop thamay.
+// ---- ANSWER ----
+// break only stops its own (nearest) loop.

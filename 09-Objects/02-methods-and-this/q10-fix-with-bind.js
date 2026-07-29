@@ -5,32 +5,36 @@
 // ---- QUESTION ----
 // How does bind() permanently fix `this` for a detached method?
 
-// ---- BEKKHA (Bangla) ----
-// fn.bind(obj) purono function-take change kore na, ekta NOTUN function ferot dey
-// jar this chirokal-er jonno obj-te atke gache.
-// Tai callback bhabe pathaleo this thik thake. Original function ekdom age-r motoi thake.
-// Ar bind kora function-ke abar bind korle-o prothom bind-i jite jay.
+// ---- EXPLANATION ----
+// fn.bind(obj) doesn't change the original function, it returns a NEW
+// function whose this is permanently locked to obj.
+// So even when passed as a callback, this stays correct. The original
+// function remains exactly as it was.
+// Also, binding an already-bound function again — the first bind still wins.
 
 // ---- CODE ----
 const notificationService = {
   channelName: "email",
   send() {
-    return "pathano holo via " + this.channelName;
+    return "sent via " + this.channelName;
   },
 };
 
 const brokenSender = notificationService.send;
-console.log("bind chara =", brokenSender());
+console.log("without bind =", brokenSender());
 
 const boundSender = notificationService.send.bind(notificationService);
-console.log("bind korar por =", boundSender());
-console.log("original bodlay ni ->", notificationService.send === boundSender);
+console.log("after bind =", boundSender());
+console.log("original wasn't changed ->", notificationService.send === boundSender);
 
 const reBound = boundSender.bind({ channelName: "sms" });
-console.log("abar bind korle =", reBound());
+console.log("binding again =", reBound());
 
 // ---- OUTPUT ----
-//__AUTO__
+// without bind = sent via undefined
+// after bind = sent via email
+// original wasn't changed -> false
+// binding again = sent via email
 
-// ---- UTTOR (short answer) ----
-// bind notun function dey jar this fixed; original function bodlay na.
+// ---- ANSWER ----
+// bind gives a new function with a fixed this; the original function isn't changed.

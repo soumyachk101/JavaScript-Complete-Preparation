@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is a `switch` statement in JavaScript and what is its basic syntax?
 
-// ---- BEKKHA (Bangla) ----
-// Switch holo ekta conditional statement je ekta value-ke onek case-er
-// sathe milay. Syntax: switch (value) { case option: ... break; }
-// JS upor theke niche prottek case-er sathe value compare kore.
-// Je case match kore sekhan theke code chalu hoy, break pele thame.
-// Onek gulo fixed option thakle if / else if-er cheye switch porte sohoj.
+// ---- EXPLANATION ----
+// A switch is a conditional statement that matches a value against several cases.
+// Syntax: `switch (value) { case option: ... break; }`
+// JS compares the value with each case from top to bottom.
+// Whichever case matches, code runs from there, and stops when it hits a break.
+// When there are many fixed options, a switch reads easier than if/else if.
 
 // ---- CODE ----
 const dayNumber = 3;
@@ -18,21 +18,23 @@ console.log("dayNumber =", dayNumber);
 
 switch (dayNumber) {
   case 1:
-    console.log("case 1 match korlo -> Monday");
+    console.log("case 1 matched -> Monday");
     break;
   case 2:
-    console.log("case 2 match korlo -> Tuesday");
+    console.log("case 2 matched -> Tuesday");
     break;
   case 3:
-    console.log("case 3 match korlo -> Wednesday");
+    console.log("case 3 matched -> Wednesday");
     break;
 }
 
-console.log("switch block shesh, tar por-er line cholé");
+console.log("the switch block ended, the line after it runs");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// dayNumber = 3
+// case 3 matched -> Wednesday
+// the switch block ended, the line after it runs
 
-// ---- UTTOR (short answer) ----
-// switch (value) { case option: code; break; } -> value-ke case-er sathe milay.
-// Match hole sei case theke code chalu hoy.
+// ---- ANSWER ----
+// switch (value) { case option: code; break; } -> matches value against the cases.
+// On a match, code runs starting from that case.

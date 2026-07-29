@@ -6,13 +6,12 @@
 // Write a function that converts any sentence to Title Case, where every word
 // starts with a capital letter and the rest of the word is lowercase.
 
-// ---- BEKKHA (Bangla) ----
-// Prothome puro sentence lowercase koro, tarpor space diye split kore protita
-// word er first letter uppercase koro ar baki ongsho slice(1) diye jog koro.
-// String immutable, tai `word[0] = "A"` kokhono kaj korbe na -- notun string
-// banate hobe.
-// Common bug: shudhu `charAt(0).toUpperCase()` kore baki ongsho add na kora,
-// ba prothome lowercase na kore "JAVASCRIPT" ke "JAVASCRIPT" i rekhe dewa.
+// ---- EXPLANATION ----
+// First lowercase the whole sentence, then split by space and uppercase the
+// first letter of each word, joining the rest with slice(1).
+// Strings are immutable, so `word[0] = "A"` will never work -- a new string must be built.
+// Common bug: only doing `charAt(0).toUpperCase()` without adding the rest of
+// the word, or not lowercasing first, leaving "JAVASCRIPT" as "JAVASCRIPT".
 
 // ---- CODE ----
 function toTitleCase(sentenceText) {
@@ -37,6 +36,6 @@ console.log(toTitleCase("soumya loves closures"));
 // Javascript Function Practice
 // Soumya Loves Closures
 
-// ---- UTTOR (short answer) ----
-// lowercase -> split -> first letter uppercase + slice(1) -> join.
-// String change kora jay na, notun string banate hoy.
+// ---- ANSWER ----
+// lowercase -> split -> uppercase first letter + slice(1) -> join.
+// Strings can't be changed in place, a new string must be built.

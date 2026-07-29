@@ -5,16 +5,16 @@
 // ---- QUESTION ----
 // What error does JavaScript throw when a recursive function has no base case, and how do you catch it?
 
-// ---- BEKKHA (Bangla) ----
-// Prottek function call call stack e ekta frame nay; stack er size limited.
-// Base case na thakle frame jomte thake ar stack bhore giye RangeError throw hoy.
-// Eta "Maximum call stack size exceeded" naame porichito, mane stack overflow.
-// WHY: bujhte hobe je infinite recursion crash kore, silently hang kore na.
-// Common bug: error message text Node version bhede bodlay, tai `.name` check kora safe.
+// ---- EXPLANATION ----
+// Every function call takes a frame on the call stack; the stack's size is limited.
+// Without a base case, frames keep piling up until the stack fills and throws a RangeError.
+// This is known as "Maximum call stack size exceeded", meaning stack overflow.
+// WHY: it's important to understand that infinite recursion crashes, it doesn't hang silently.
+// Common bug: the error message text varies by Node version, so checking `.name` is safer.
 
 // ---- CODE ----
 function infiniteRecursion(depthCounter) {
-  return infiniteRecursion(depthCounter + 1); // base case nei, iccha kore
+  return infiniteRecursion(depthCounter + 1); // no base case, on purpose
 }
 
 try {
@@ -31,6 +31,6 @@ console.log("Program is still alive because we caught the error");
 // Is it a RangeError? true
 // Program is still alive because we caught the error
 
-// ---- UTTOR (short answer) ----
-// Base case chhara recursion call stack bhore fele ar RangeError throw kore.
-// try/catch e `caughtError.name` dekhle version-independent thake.
+// ---- ANSWER ----
+// Without a base case, recursion fills the call stack and throws a RangeError.
+// Checking `caughtError.name` in try/catch keeps it version-independent.

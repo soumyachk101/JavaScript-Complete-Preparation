@@ -6,13 +6,13 @@
 // Use the at() method with positive and negative indexes to read the first, last
 // and second-to-last elements of an array.
 
-// ---- BEKKHA (Bangla) ----
-// at() holo modern (ES2022) method ja negative index support kore.
-// at(-1) mane shesh element, at(-2) mane tar age-r ta - ekdom Python-er moto.
-// Bhitore eta length + negativeIndex hisheb kore, tai code onek porishkar hoy
-// length - 1 lekhar cheye.
-// Trap: at() range-er baire gele undefined dey, error noy - tai check kora lage.
-// Node v22-e eta ache, kintu khub purano browser-e nei.
+// ---- EXPLANATION ----
+// at() is a modern (ES2022) method that supports negative indexes.
+// at(-1) means the last element, at(-2) means the one before it - just like Python.
+// Internally it computes length + negativeIndex, so the code is much cleaner
+// than writing length - 1.
+// Trap: at() returns undefined when out of range, not an error - so you still need to check.
+// It's available in Node v22, but not in very old browsers.
 
 // ---- CODE ----
 const orderQueue = ["order-1", "order-2", "order-3", "order-4"];
@@ -34,6 +34,6 @@ console.log("empty at(-1) ->", emptyQueue.at(-1));
 // at(-99) out of range -> undefined
 // empty at(-1) -> undefined
 
-// ---- UTTOR (short answer) ----
-// at(-1) diye shesh element pawa jay, bracket [-1] diye jay na.
-// Range-er baire gele undefined.
+// ---- ANSWER ----
+// at(-1) gives you the last element, whereas bracket [-1] does not.
+// Out of range returns undefined.

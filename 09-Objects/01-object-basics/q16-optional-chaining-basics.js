@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does optional chaining (?.) protect deep property access?
 
-// ---- BEKKHA (Bangla) ----
-// a?.b mane: a jodi null ba undefined hoy, puro expression sathe sathe undefined
-// hoye jay ar baki chain evaluate-i hoy na (short-circuit).
-// Tai crash-er bodole undefined pao. Kintu mone rakho - jodi a ekta object hoy
-// kintu b na thake, tao undefined-i pabe, kono error noy.
-// ?. sudhu null/undefined theke bachay, bhul key theke noy.
+// ---- EXPLANATION ----
+// a?.b means: if a is null or undefined, the whole expression immediately
+// becomes undefined and the rest of the chain isn't evaluated at all (short-circuit).
+// So instead of crashing, you get undefined. But remember — if a is an
+// object and b just doesn't exist on it, you'd still get undefined with no error either way.
+// ?. only protects against null/undefined, not against a wrong key.
 
 // ---- CODE ----
 const orderData = {
@@ -18,13 +18,16 @@ const orderData = {
   customer: { name: "Nilima" },
 };
 
-console.log("thaka chain =", orderData.customer?.name);
-console.log("na thaka chain =", orderData.payment?.method);
-console.log("aro gobhire =", orderData.payment?.card?.lastFour);
-console.log("crash holo na, undefined pelam");
+console.log("existing chain =", orderData.customer?.name);
+console.log("missing chain =", orderData.payment?.method);
+console.log("even deeper =", orderData.payment?.card?.lastFour);
+console.log("no crash, got undefined instead");
 
 // ---- OUTPUT ----
-//__AUTO__
+// existing chain = Nilima
+// missing chain = undefined
+// even deeper = undefined
+// no crash, got undefined instead
 
-// ---- UTTOR (short answer) ----
-// ?. null/undefined pele chain thamie undefined dey, TypeError hoy na.
+// ---- ANSWER ----
+// ?. stops the chain and gives undefined when it hits null/undefined, instead of a TypeError.

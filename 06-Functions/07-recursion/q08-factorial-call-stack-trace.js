@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Trace the call stack of a recursive factorial by logging every entry and exit with indentation.
 
-// ---- BEKKHA (Bangla) ----
-// Prottek call er suru te ENTER ar sesh e EXIT print korle stack ta chokhe dekha jay.
-// depthLevel diye indent banai, tai jotoi vitore jai totoi dane sore jay.
-// Lokkho koro: sob ENTER age hoy, tarpor sob EXIT ulto order e hoy (LIFO).
-// WHY: multiply ta ferar pothe hoy, tai chhoto call er result age lage.
-// Common bug: depthLevel barate bhule jaowa -> indentation flat, trace bojha jay na.
+// ---- EXPLANATION ----
+// Printing ENTER at the start and EXIT at the end of every call makes the stack visible.
+// depthLevel builds the indentation, so the deeper it goes the more it shifts right.
+// Notice: all ENTERs happen first, then all EXITs happen in reverse order (LIFO).
+// WHY: the multiplication happens on the way back, so the smaller call's result is needed first.
+// Common bug: forgetting to increase depthLevel -> flat indentation, the trace becomes unreadable.
 
 // ---- CODE ----
 function factorialTraced(currentNumber, depthLevel) {
@@ -41,6 +41,6 @@ console.log("answer = " + factorialTraced(4, 0));
 // EXIT  factorialTraced(4) returns 24
 // answer = 24
 
-// ---- UTTOR (short answer) ----
-// ENTER gulo niche namte thake, EXIT gulo ulto order e upore othe (LIFO stack).
-// Multiply ferar pothe hoy, tai sob theke vitorer call age return kore.
+// ---- ANSWER ----
+// ENTERs go down one by one, EXITs come back up in reverse order (LIFO stack).
+// Multiplication happens on the way back, so the innermost call returns first.

@@ -5,9 +5,10 @@
 // ---- QUESTION ----
 // What does `for...in` give you on each iteration?
 
-// ---- BEKKHA (Bangla) ----
-// KEY dey (property-r naam), value noy. Value chaile object[key] likhte hobe.
-// Eta object-er jonno banano — array-r jonno noy (porer question dekho).
+// ---- EXPLANATION ----
+// It gives you the KEY (the property name), not the value. To get the
+// value, you need to write object[key].
+// This was designed for objects — not for arrays (see the next question).
 
 // ---- CODE ----
 const studentInfo = { name: "Soumya", age: 25, city: "Kolkata" };
@@ -21,5 +22,5 @@ for (const propertyName in studentInfo) {
 // age -> 25
 // city -> Kolkata
 
-// ---- UTTOR (short answer) ----
-// for...in key dey; value pete obj[key] likhte hoy.
+// ---- ANSWER ----
+// for...in gives keys; you need obj[key] to get the value.

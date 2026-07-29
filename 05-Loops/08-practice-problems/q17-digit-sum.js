@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Find the sum of the digits of a number.
 
-// ---- BEKKHA (Bangla) ----
-// Dui upay. Math upay: % 10 diye sesh digit nao, tarpor Math.floor(n / 10)
-// diye seta feled dao, 0 na hoya porjonto. Trap: Math.floor bhule gele
-// n dashomik hoye infinite loop hobe. String upay: String(n).split("")
-// kore map(Number) — porte sohoj, kintu negative ba "." thakle bhenge jabe.
+// ---- EXPLANATION ----
+// Two approaches. Math approach: use % 10 to get the last digit, then
+// discard it with Math.floor(n / 10), until it becomes 0. Trap: forgetting
+// Math.floor leaves n with decimals, causing an infinite loop. String
+// approach: String(n).split("") then map(Number) — easier to read, but
+// breaks with negatives or a "." in the number.
 
 // ---- CODE ----
 let remainingNumber = 4926;
@@ -18,23 +19,23 @@ while (remainingNumber > 0) {
   const lastDigit = remainingNumber % 10;
   digitSum += lastDigit;
   remainingNumber = Math.floor(remainingNumber / 10);
-  console.log("Digit:", lastDigit, "| baki:", remainingNumber);
+  console.log("Digit:", lastDigit, "| remaining:", remainingNumber);
 }
 
-console.log("Math diye digit sum:", digitSum);
+console.log("digit sum using math:", digitSum);
 
 const stringSum = String(4926)
   .split("")
   .reduce((runningTotal, currentDigit) => runningTotal + Number(currentDigit), 0);
-console.log("String diye digit sum:", stringSum);
+console.log("digit sum using strings:", stringSum);
 
 // ---- OUTPUT ----
-// Digit: 6 | baki: 492
-// Digit: 2 | baki: 49
-// Digit: 9 | baki: 4
-// Digit: 4 | baki: 0
-// Math diye digit sum: 21
-// String diye digit sum: 21
+// Digit: 6 | remaining: 492
+// Digit: 2 | remaining: 49
+// Digit: 9 | remaining: 4
+// Digit: 4 | remaining: 0
+// digit sum using math: 21
+// digit sum using strings: 21
 
-// ---- UTTOR (short answer) ----
-// n % 10 diye digit nao, Math.floor(n / 10) diye choto koro — floor bhulo na.
+// ---- ANSWER ----
+// Use n % 10 to get a digit, Math.floor(n / 10) to shrink it — don't forget the floor.

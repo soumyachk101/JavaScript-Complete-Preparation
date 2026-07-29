@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Can you stop a forEach() loop early using break or return?
 
-// ---- BEKKHA (Bangla) ----
-// break lekha jay na - syntax error dey, karon callback-ta alada function.
-// return likhle shudhu OI iteration-ta sesh hoy, loop-ta cholte-i thake.
-// Age thamate chao -> for-of loop use koro (break kaj kore), ba some()/every().
-// Niche dekho return dile-o baki element-gulo visit hoy.
+// ---- EXPLANATION ----
+// You can't write break - it throws a syntax error, because the callback is a separate function.
+// Writing return only ends THAT ONE iteration, the loop keeps going.
+// If you want to stop early -> use a for-of loop (break works there), or some()/every().
+// Below you can see that even with return, the remaining elements still get visited.
 
 // ---- CODE ----
 const numberList = [1, 2, 3, 4, 5];
@@ -18,16 +18,16 @@ let visitCount = 0;
 numberList.forEach(function (currentNumber) {
   visitCount = visitCount + 1;
   if (currentNumber === 3) {
-    console.log("3 pelam, return korlam");
+    console.log("found 3, returning early from this iteration");
     return;
   }
   console.log("processing ->", currentNumber);
 });
-console.log("koto bar callback cholechhe ->", visitCount);
+console.log("how many times the callback ran ->", visitCount);
 
 for (const currentNumber of numberList) {
   if (currentNumber === 3) {
-    console.log("for-of theke break korlam at ->", currentNumber);
+    console.log("broke out of for-of at ->", currentNumber);
     break;
   }
 }
@@ -35,11 +35,11 @@ for (const currentNumber of numberList) {
 // ---- OUTPUT ----
 // processing -> 1
 // processing -> 2
-// 3 pelam, return korlam
+// found 3, returning early from this iteration
 // processing -> 4
 // processing -> 5
-// koto bar callback cholechhe -> 5
-// for-of theke break korlam at -> 3
+// how many times the callback ran -> 5
+// broke out of for-of at -> 3
 
-// ---- UTTOR (short answer) ----
-// forEach() thamano jay na; return shudhu ek iteration skip kore, break-er jonno for-of lagbe.
+// ---- ANSWER ----
+// forEach() cannot be stopped; return only skips one iteration, use for-of for break.

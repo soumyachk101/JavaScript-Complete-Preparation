@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // When can you omit the parentheses around an arrow function's parameter?
 
-// ---- BEKKHA (Bangla) ----
-// Jodi exactly ekta simple parameter thake, tahole parentheses optional.
-// `userName => ...` ar `(userName) => ...` duitai ek jinis.
-// Kintu default value, rest param, ba destructuring thakle parentheses MUST.
-// Common bug: duita param er khetre parens bad dile SyntaxError hoy.
-// Team style guide onujayi onekei always parens rakhe -- eta safe habit.
+// ---- EXPLANATION ----
+// If there's exactly one simple parameter, the parentheses are optional.
+// `userName => ...` and `(userName) => ...` are the same thing.
+// But with a default value, rest param, or destructuring, parentheses are MUST.
+// Common bug: dropping the parens with two parameters causes a SyntaxError.
+// Many teams' style guides always keep the parens -- it's a safe habit.
 
 // ---- CODE ----
 const doubleAmount = amountValue => amountValue * 2;
@@ -29,6 +29,6 @@ console.log("destructuring needs parens:", firstItemOf(["pen", "book"]));
 // default needs parens: tax rate is 5
 // destructuring needs parens: pen
 
-// ---- UTTOR (short answer) ----
-// Ekta plain param hole parens baad deoa jay.
-// Default, rest, ba destructuring hole parens obosshoi lagbe.
+// ---- ANSWER ----
+// With one plain parameter, parentheses can be dropped.
+// With a default, rest, or destructuring, parentheses are required.

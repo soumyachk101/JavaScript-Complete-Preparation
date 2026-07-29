@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you find the largest number in an array using reduce()?
 
-// ---- BEKKHA (Bangla) ----
-// Accumulator-e "ekhon porjonto sob-cheye boro" ta rakhi ar protibar compare kori.
-// Initial value hisebe prothom element diye dile negative number-eo thik kaj kore.
-// Bhul: initial value 0 dile shob negative array-te answer 0 ashbe - trap!
-// Math.max(...list) chhoto, kintu khub boro array-te spread fail korte pare.
+// ---- EXPLANATION ----
+// We keep the "highest so far" in the accumulator and compare on each step.
+// Passing the first element as the initial value makes it work correctly even with negative numbers.
+// Mistake: using 0 as the initial value will give 0 as the result for an all-negative array - a trap!
+// Math.max(...list) is shorter, but on very large arrays, spread can fail.
 
 // ---- CODE ----
 const temperatureList = [-5, -12, -3, -20];
@@ -22,14 +22,14 @@ const buggyHighest = temperatureList.reduce(function (highestSoFar, currentTempe
   return currentTemperature > highestSoFar ? currentTemperature : highestSoFar;
 }, 0);
 
-console.log("sothik highest ->", highestTemperature);
-console.log("initial 0 dile bhul ->", buggyHighest);
-console.log("Math.max diye ->", Math.max(...temperatureList));
+console.log("correct highest ->", highestTemperature);
+console.log("wrong with initial 0 ->", buggyHighest);
+console.log("using Math.max ->", Math.max(...temperatureList));
 
 // ---- OUTPUT ----
-// sothik highest -> -3
-// initial 0 dile bhul -> 0
-// Math.max diye -> -3
+// correct highest -> -3
+// wrong with initial 0 -> 0
+// using Math.max -> -3
 
-// ---- UTTOR (short answer) ----
-// Max ber korte accumulator-e boro-ta rakho; initial value prothom element dao, 0 noy.
+// ---- ANSWER ----
+// To find the max, keep the larger value in the accumulator; use the first element as the initial value, not 0.

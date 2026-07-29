@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Can you summarise all the `this` binding rules in one runnable example?
 
-// ---- BEKKHA (Bangla) ----
-// Priority order mone rakho: (1) bind/call/apply set kora this jite,
-// (2) na hole dot-er baa dike-r object, (3) na hole plain call - non-strict-e
-// globalThis, (4) arrow function ei shob niyom-er baire, se lexical this ney.
-// Ei char ta rule diye 99% this-er bug bojha jay.
+// ---- EXPLANATION ----
+// Remember the priority order: (1) this set by bind/call/apply wins,
+// (2) otherwise the object to the left of the dot, (3) otherwise a plain
+// call — globalThis in non-strict mode, (4) an arrow function is outside
+// all these rules, it takes a lexical this.
+// These four rules explain 99% of this-related bugs.
 
 // ---- CODE ----
 const ruleDemo = {
@@ -21,7 +22,7 @@ const ruleDemo = {
 
 const otherHolder = { labelText: "CALL-TARGET" };
 const detachedCopy = ruleDemo.normalMethod;
-const arrowMethod = () => (typeof this === "object" && this !== null ? "module-this" : "kichu na");
+const arrowMethod = () => (typeof this === "object" && this !== null ? "module-this" : "nothing");
 
 console.log("1. dot rule       =", ruleDemo.normalMethod());
 console.log("2. call rule      =", ruleDemo.normalMethod.call(otherHolder));
@@ -30,7 +31,11 @@ console.log("4. plain call     =", detachedCopy());
 console.log("5. arrow lexical  =", arrowMethod());
 
 // ---- OUTPUT ----
-//__AUTO__
+// 1. dot rule       = OBJECT
+// 2. call rule      = CALL-TARGET
+// 3. bind rule      = CALL-TARGET
+// 4. plain call     = undefined
+// 5. arrow lexical  = module-this
 
-// ---- UTTOR (short answer) ----
-// bind/call > dot-er object > plain call (globalThis); arrow shob niyom-er baire.
+// ---- ANSWER ----
+// bind/call > the dot's object > a plain call (globalThis); an arrow function is outside all these rules.

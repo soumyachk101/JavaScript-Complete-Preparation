@@ -6,12 +6,12 @@
 // Write a function that counts how many consonants appear in a string,
 // ignoring spaces, digits and punctuation.
 
-// ---- BEKKHA (Bangla) ----
-// Consonant mane holo letter kintu vowel noy. Tai duita condition lagbe:
-// prothome dekho character-ta a-z range-er letter kina, tarpor dekho ota
-// vowel noy.
-// Trap: shudhu "vowel noy" check korle space, comma ar digit-o consonant
-// hisebe count hoye jabe - eta khub common bhul.
+// ---- EXPLANATION ----
+// A consonant is a letter that isn't a vowel. So you need two conditions:
+// first check if the character is a letter in the a-z range, then check
+// that it isn't a vowel.
+// Trap: checking only "not a vowel" would count spaces, commas and digits
+// as consonants too — this is a very common mistake.
 
 // ---- CODE ----
 function countConsonants(inputText) {
@@ -33,8 +33,10 @@ console.log("Test 3 (js 2024, fast!):", countConsonants("js 2024, fast!"));
 console.log("Test 4 (aeiou):", countConsonants("aeiou"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (education): 4
+// Test 2 (Hello World): 7
+// Test 3 (js 2024, fast!): 5
+// Test 4 (aeiou): 0
 
-// ---- UTTOR (short answer) ----
-// Age letter kina check koro, tarpor vowel noy kina - duitai true hole
-// consonant count barao.
+// ---- ANSWER ----
+// First check if it's a letter, then check that it's not a vowel — if both are true, count it as a consonant.

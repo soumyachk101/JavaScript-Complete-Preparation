@@ -6,12 +6,14 @@
 // What is a variable in JavaScript and why do we need one instead of writing the
 // value directly everywhere?
 
-// ---- BEKKHA (Bangla) ----
-// Variable holo ekta NAAM deoa box jekhane value rakha thake. Value ekbar
-// name-e rekhe dile porer bar sudhu naam likhlei cholbe.
-// Sob theke boro labh: value poriborton korte hole EK jaygay change korlei
-// sob jaygay update hoye jay -- copy-paste kora value hole protita jaygay
-// khuje khuje badlate hoto, ar ekta bhule gelei bug.
+// ---- EXPLANATION ----
+// A variable is a NAMED box where a value is stored. Once a value is
+// stored under a name, you can just write the name afterward instead of
+// the value itself.
+// The biggest benefit: if you need to change the value, changing it in
+// ONE place updates it everywhere -- if the value were copy-pasted
+// everywhere, you'd have to hunt down and change every occurrence, and
+// missing even one causes a bug.
 
 // ---- CODE ----
 const shopName = "Soumya Electronics";
@@ -31,5 +33,6 @@ console.log("Thank you for shopping at " + shopName);
 // Total payable: 3600
 // Thank you for shopping at Soumya Electronics
 
-// ---- UTTOR (short answer) ----
-// Variable holo value-r naam; ek jaygay badlalei sob jaygay change hoye jay.
+// ---- ANSWER ----
+// A variable is a name for a value; changing it in one place updates it
+// everywhere.

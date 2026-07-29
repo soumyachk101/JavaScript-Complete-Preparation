@@ -6,12 +6,12 @@
 // Make a real copy of an array using slice() and another using the spread
 // operator, then show that both copies are independent but only shallow.
 
-// ---- BEKKHA (Bangla) ----
-// slice() argument chara call korle puro array-er notun copy dey, ar [...list]
-// spread o thik ek-i kaj kore - dutai notun array object banay.
-// Tai copy-te push korle original change hoy na, ar === false ashe.
-// Trap: eta shallow copy - bhitorer nested object ba array kintu shared-i thake.
-// Deep copy lagle Node v22-e structuredClone() ache, seta bhitor porjonto copy kore.
+// ---- EXPLANATION ----
+// Calling slice() with no arguments gives a new copy of the whole array, and [...list]
+// spread does exactly the same thing - both create a new array object.
+// So pushing onto the copy doesn't change the original, and === returns false.
+// Trap: this is a shallow copy - nested objects or arrays inside are still shared.
+// If you need a deep copy, Node v22 has structuredClone(), which copies all the way down.
 
 // ---- CODE ----
 const originalPrices = [100, 200, 300];
@@ -47,6 +47,6 @@ console.log("deepCopy value ->", deepCopy[0].totalPrice);
 // after deep copy original -> 999
 // deepCopy value -> 1
 
-// ---- UTTOR (short answer) ----
-// slice() ar [...list] dutai notun array banay, kintu shallow.
-// Nested data alada korte structuredClone() lagbe.
+// ---- ANSWER ----
+// slice() and [...list] both create a new array, but shallow.
+// To separate nested data you need structuredClone().

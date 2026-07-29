@@ -6,12 +6,12 @@
 // Take a stack of plates stored in an array and remove the last plate using pop().
 // Print the removed plate and the remaining array.
 
-// ---- BEKKHA (Bangla) ----
-// pop() array-er sesh item ta soriye dey ebong SEI item ta return kore.
-// push() return kore number (length), kintu pop() return kore actual value.
-// Ei difference ta mone rakha khub jaruri, exam-e barbar ashe.
-// pop() original array-ke mutate kore, mane length ek kome jay.
-// Stack (LIFO) banate push + pop jora-tai use hoy - sesh-e dhukiye sesh theke ber kora.
+// ---- EXPLANATION ----
+// pop() removes the last element of the array and returns that removed item.
+// push() returns a number (the length), but pop() returns the actual value.
+// This difference is very important to remember, it comes up often in interviews.
+// pop() mutates the original array, meaning the length decreases by one.
+// push + pop together are used to build a stack (LIFO) - add at the end, remove from the end.
 
 // ---- CODE ----
 const plateStack = ["steel-plate", "glass-plate", "ceramic-plate"];
@@ -29,6 +29,6 @@ console.log("plateStack.length ->", plateStack.length);
 // After pop plateStack -> [ 'steel-plate', 'glass-plate' ]
 // plateStack.length -> 2
 
-// ---- UTTOR (short answer) ----
-// pop() sesh item remove kore ebong sei removed item ta return kore.
-// push() dey length, pop() dey value - eta-i main difference.
+// ---- ANSWER ----
+// pop() removes the last item and returns that removed item.
+// push() gives length, pop() gives the value - that's the main difference.

@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you correctly check whether an object is empty?
 
-// ---- BEKKHA (Bangla) ----
-// {} === {} kokhono true noy - duita alada reference. Tai equality diye check kora jabe na.
-// Thik rasta: Object.keys(obj).length === 0.
-// if (obj) check-o kaj kore na, karon khali object-o truthy.
-// JSON.stringify(obj) === "{}" kaj kore kintu slow ar undefined value-te miththa bole.
+// ---- EXPLANATION ----
+// {} === {} is never true — they're two different references. So equality
+// can't be used to check this.
+// The correct way: Object.keys(obj).length === 0.
+// A check like if (obj) doesn't work either, since even an empty object is truthy.
+// JSON.stringify(obj) === "{}" works but is slow and gives a wrong answer for undefined values.
 
 // ---- CODE ----
 const emptyBasket = {};
@@ -17,15 +18,20 @@ const filledBasket = { apple: 2 };
 
 console.log("if(obj) truthy? ->", Boolean(emptyBasket));
 console.log("{} === {} ->", emptyBasket === {});
-console.log("keys length khali =", Object.keys(emptyBasket).length === 0);
-console.log("keys length bhora =", Object.keys(filledBasket).length === 0);
+console.log("keys length for empty =", Object.keys(emptyBasket).length === 0);
+console.log("keys length for filled =", Object.keys(filledBasket).length === 0);
 
 const trickyObject = { maybe: undefined };
-console.log("undefined value wala khali noy ->", Object.keys(trickyObject).length === 0);
-console.log("kintu JSON bole =", JSON.stringify(trickyObject));
+console.log("one with an undefined value isn't empty ->", Object.keys(trickyObject).length === 0);
+console.log("but JSON says =", JSON.stringify(trickyObject));
 
 // ---- OUTPUT ----
-//__AUTO__
+// if(obj) truthy? -> true
+// {} === {} -> false
+// keys length for empty = true
+// keys length for filled = false
+// one with an undefined value isn't empty -> false
+// but JSON says = {}
 
-// ---- UTTOR (short answer) ----
-// Khali kina bujhte Object.keys(obj).length === 0 use koro, === {} kokhono noy.
+// ---- ANSWER ----
+// To check if it's empty, use Object.keys(obj).length === 0, never === {}.

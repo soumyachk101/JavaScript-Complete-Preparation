@@ -6,12 +6,12 @@
 // Write one function that finds the longest word in a sentence and another that
 // computes the average of a list of numbers using reduce.
 
-// ---- BEKKHA (Bangla) ----
-// `reduce` er kaj holo ekta list theke ekta value banano -- accumulator e
-// ekhon porjonto sob theke boro word rakhi ar compare kore update kori.
-// Average er khetre initial value 0 na dile khali array te reduce throw kore,
-// ar length 0 hole divide kore NaN ashe -- tai guard rakha dorkar.
-// Common bug: reduce e callback theke return na kora -> porer step e undefined ashe.
+// ---- EXPLANATION ----
+// `reduce`'s job is to build one value from a list -- the accumulator holds
+// the biggest word found so far, and we compare and update.
+// For average, if the initial value isn't given as 0, reduce throws on an
+// empty array, and if length is 0, dividing gives NaN -- so a guard is needed.
+// Common bug: not returning from reduce's callback -> the next step gets undefined.
 
 // ---- CODE ----
 function findLongestWord(sentenceText) {
@@ -41,6 +41,6 @@ console.log("empty average ->", averageOf([]));
 // average -> 26.25
 // empty average -> 0
 
-// ---- UTTOR (short answer) ----
-// reduce e accumulator return korte bhulo na, ar initial value sob somoy dao.
-// Khali list er jonno alada guard rakho, noyto NaN ashbe.
+// ---- ANSWER ----
+// Don't forget to return the accumulator in reduce, and always give an initial value.
+// Keep a separate guard for an empty list, otherwise you'll get NaN.

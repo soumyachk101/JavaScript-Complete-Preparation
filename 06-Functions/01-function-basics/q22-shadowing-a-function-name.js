@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What happens when an inner scope declares a function with the same name as an outer one?
 
-// ---- BEKKHA (Bangla) ----
-// Bhitorer scope-e eki naam use korle ota outer-take shadow kore dey.
-// Bhitor theke jotokkhon ache totokkhon shudhu local version-i pawa jay.
-// Scope sesh hoye gele outer version abar age-r motoi kaj kore.
-// Bug: parameter-er naam-o outer function-ke shadow korte pare -
-// tokhon "not a function" error ashe, karon parameter-e string ache.
+// ---- EXPLANATION ----
+// Using the same name in an inner scope shadows the outer one.
+// While inside that scope, only the local version is accessible.
+// Once the scope ends, the outer version works as before.
+// Bug: a parameter name can also shadow an outer function -
+// then a "not a function" error appears because the parameter holds a string.
 
 // ---- CODE ----
 function formatLabel(inputText) {
@@ -35,14 +35,14 @@ function shadowByParameter(formatLabel) {
   }
 }
 
-console.log(shadowByParameter("ami ekta string"));
-console.log("scope sesh, outer thik ache ->", formatLabel("abar"));
+console.log(shadowByParameter("I am a string"));
+console.log("scope ended, outer is fine ->", formatLabel("again"));
 
 // ---- OUTPUT ----
 // INNER: hello
 // OUTER: hello
 // caught -> formatLabel is not a function
-// scope sesh, outer thik ache -> OUTER: abar
+// scope ended, outer is fine -> OUTER: again
 
-// ---- UTTOR (short answer) ----
-// Local naam outer-take dheke dey; parameter-eo shadow hoy, tai onno naam bhalo.
+// ---- ANSWER ----
+// A local name hides the outer one; a parameter can shadow it too, so using a different name is better.

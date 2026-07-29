@@ -6,13 +6,13 @@
 // Assign one array to a second variable, push into the second variable, and show
 // that both variables see the change because they share the same array.
 
-// ---- BEKKHA (Bangla) ----
-// Array ekta object, ar object variable-e value noy - memory reference thake.
-// Tai originalList-ke backupList-e assign korle notun array toiri hoy na,
-// duijon-i ek-i array-ke point kore.
-// Ek jaygay push korle onno jaygay-o dekha jay, ar === comparison true dey.
-// Trap: naam "backup" dile-o eta backup noy - real backup korte slice()/spread lagbe.
-// Ei bug function argument-e array pass korar shomoy shob theke beshi hoy.
+// ---- EXPLANATION ----
+// An array is an object, and object variables don't hold the value - they hold a memory reference.
+// So assigning originalList to backupList doesn't create a new array,
+// both variables point to the same array.
+// Pushing on one is visible on the other, and the === comparison returns true.
+// Trap: naming it "backup" doesn't actually make it a backup - a real copy needs slice()/spread.
+// This bug happens most often when passing an array as a function argument.
 
 // ---- CODE ----
 const originalList = ["milk", "egg"];
@@ -40,6 +40,6 @@ console.log("after function call backupList ->", backupList);
 // after function call originalList -> [ 'milk', 'egg', 'bread', 'free-gift' ]
 // after function call backupList -> [ 'milk', 'egg', 'bread', 'free-gift' ]
 
-// ---- UTTOR (short answer) ----
-// Array assign korle reference copy hoy, data noy.
-// Tai ek jaygay change korle shob jaygay dekha jay.
+// ---- ANSWER ----
+// Assigning an array copies the reference, not the data.
+// So changing it in one place shows up everywhere.

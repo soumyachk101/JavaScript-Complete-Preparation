@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Why does a multi-line arrow function need an explicit return statement?
 
-// ---- BEKKHA (Bangla) ----
-// Multi-line kaj korte hole braces lagbe, ar braces mane block body.
-// Block body te JavaScript nijer theke kono value return kore na.
-// Tai calculation er por `return finalValue;` likhtei hobe.
-// Common bug: majhe kono variable e result rakha holo kintu return line ta miss --
-// caller undefined pay ar pore "cannot read property of undefined" error ashe.
+// ---- EXPLANATION ----
+// To span multiple lines, braces are needed, and braces mean a block body.
+// In a block body, JavaScript doesn't return any value on its own.
+// So after doing the calculation, `return finalValue;` must be written.
+// Common bug: storing the result in a variable somewhere but missing the
+// return line -- the caller gets undefined and later a "cannot read property
+// of undefined" error appears.
 
 // ---- CODE ----
 const brokenInvoice = (basePrice, taxRate) => {
@@ -33,6 +34,6 @@ console.log("fixed result:", fixedInvoice(200, 10));
 // broken result: undefined
 // fixed result: 220
 
-// ---- UTTOR (short answer) ----
-// Braces mane block body, tai multi-line arrow e `return` likhtei hobe.
-// Return miss korle caller shudhu undefined pay.
+// ---- ANSWER ----
+// Braces mean a block body, so a multi-line arrow must have an explicit `return`.
+// Missing the return just gives the caller undefined.

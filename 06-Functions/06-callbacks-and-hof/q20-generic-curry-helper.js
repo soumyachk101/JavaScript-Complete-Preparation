@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // How do you write a generic curry helper that can curry any function automatically using fn.length?
 
-// ---- BEKKHA (Bangla) ----
-// Generic curry helper original function er fn.length (kotogulo declared parameter) dekhe
-// bujhe ney kotogulo argument dorkar. Joto khon poryonto joma argument kom, totokhon
-// notun function return kore; joma hoye gele asol function call kore.
-// Keno dorkar: hate hate curry likhte hoy na, ek helper e sob function curry hoye jay.
-// Common bug: rest parameter ba default parameter thakle fn.length thik ase na -
-// (...args) => {} er length 0, tai curry sathe sathe call kore fele.
+// ---- EXPLANATION ----
+// A generic curry helper checks the original function's fn.length (number of
+// declared parameters) to know how many arguments are needed.
+// As long as the collected arguments are fewer, it returns a new function;
+// once enough are collected, it calls the actual function.
+// Why it's needed: you don't need to write currying by hand each time, one helper curries any function.
+// Common bug: fn.length isn't accurate with a rest parameter or default
+// parameter - (...args) => {} has length 0, so currying calls it immediately.
 
 // ---- CODE ----
 function curryFunction(originalFunction) {
@@ -50,8 +51,15 @@ console.log("restStyleAdd.length is:", restStyleAdd.length);
 console.log("currying a rest function calls it immediately:", curryFunction(restStyleAdd)(1, 2, 3));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// all at once: 6
+// one by one: 6
+// two then one: 6
+// one then two: 6
+// users endpoint: https://api.example.com/users
+// orders endpoint: https://api.example.com/orders
+// restStyleAdd.length is: 0
+// currying a rest function calls it immediately: 6
 
-// ---- UTTOR (short answer) ----
-// curry helper fn.length dekhe argument gone, joma na hole notun function dey.
-// Rest/default parameter e fn.length bhul dey, tai sabdhan.
+// ---- ANSWER ----
+// A curry helper counts arguments using fn.length, returning a new function until enough are collected.
+// A rest/default parameter throws off fn.length, so be careful.

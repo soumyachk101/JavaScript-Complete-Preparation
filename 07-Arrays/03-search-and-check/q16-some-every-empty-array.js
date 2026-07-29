@@ -6,13 +6,13 @@
 // Run some() and every() on an empty array with the same predicate and explain why
 // some() returns false while every() returns true.
 
-// ---- BEKKHA (Bangla) ----
-// Khali array-te some() sob somoy false, karon "kom pokkhe ekta pass korche" emon kichu nei.
-// Kintu every() sob somoy true - eke bole vacuous truth (khali sotto).
-// Logic-e "sob element X" mane "kono element ache ja X noy" - eta mithe holei true.
-// Khali array-te counter-example khoje paowa jay na, tai every() true bolte badhyo.
-// Trap: khali cart-e every(item => item.paid) true dey, mane order "valid" mone hoy!
-// Solution: age list.length > 0 check kore tarpor every() use korte hobe.
+// ---- EXPLANATION ----
+// some() on an empty array is always false, since there's nothing that "passes at least once".
+// But every() is always true - this is called vacuous truth.
+// In logic, "all elements are X" means "there's no element that is not X" - if that's vacuously true, it's true.
+// On an empty array, no counter-example can be found, so every() is forced to say true.
+// Trap: every(item => item.paid) on an empty cart returns true, making the order look "valid"!
+// Solution: check list.length > 0 first, then use every().
 
 // ---- CODE ----
 const emptyOrderList = [];
@@ -51,6 +51,6 @@ console.log("Step 9 - guarded check on filled list:", isOrderBatchFullyPaid(fill
 // Step 8 - guarded check on empty list: false
 // Step 9 - guarded check on filled list: true
 
-// ---- UTTOR (short answer) ----
-// Khali array-e some() -> false, every() -> true (vacuous truth), predicate ekbaro chole na.
-// Tai every() diye validate korar age array khali kina seta alada kore check korte hobe.
+// ---- ANSWER ----
+// On an empty array, some() -> false, every() -> true (vacuous truth), and the predicate never runs.
+// So before validating with every(), separately check whether the array is empty.

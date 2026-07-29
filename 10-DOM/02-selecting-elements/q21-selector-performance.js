@@ -5,16 +5,16 @@
 // ---- QUESTION ----
 // Why should you store a selected element in a variable instead of selecting it again and again?
 
-// ---- BEKKHA (Bangla) ----
-// Protibar querySelector call korle browser abar DOM khoje - loop-er
-// bhitore eta sotti-i slow.
-// Ekbar select kore variable-e rekhe dao (eta "caching the element").
-// Trap: element-ta jodi por-e replace kore dao (innerHTML re-render),
-// tokhon purano variable detached element dhore rakhe - abar select korte hobe.
+// ---- EXPLANATION ----
+// Calling querySelector every time makes the browser search the DOM again
+// - inside a loop, this is genuinely slow.
+// Select it once and store it in a variable (this is called "caching the element").
+// Trap: if the element gets replaced later (an innerHTML re-render), the
+// old variable holds a detached element - you'd need to select it again.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const outputBoxElement = document.getElementById("outputBox");
 
@@ -30,14 +30,14 @@ if (typeof document === "undefined") {
   }
   const cachedTime = performance.now() - cachedStartTime;
 
-  console.log("Bar bar select:", repeatedSelectTime.toFixed(2), "ms");
-  console.log("Cache kora element:", cachedTime.toFixed(2), "ms");
+  console.log("selecting repeatedly:", repeatedSelectTime.toFixed(2), "ms");
+  console.log("using a cached element:", cachedTime.toFixed(2), "ms");
 }
 
 // ---- OUTPUT ----
-// Console: Bar bar select: 3.40 ms
-//          Cache kora element: 1.10 ms
-// (Exact number machine-e alada, kintu cache kora ta prai sob somoy komm.)
+// Console: selecting repeatedly: 3.40 ms
+//          using a cached element: 1.10 ms
+// (The exact numbers vary by machine, but caching is almost always faster.)
 
-// ---- UTTOR (short answer) ----
-// Ekbar select kore variable-e rakho - loop-er bhitore bar bar select kora slow.
+// ---- ANSWER ----
+// Select once and store it in a variable - repeatedly selecting inside a loop is slow.

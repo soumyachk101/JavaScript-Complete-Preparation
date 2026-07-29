@@ -5,9 +5,10 @@
 // ---- QUESTION ----
 // Write a for loop that counts down from 10 to 1.
 
-// ---- BEKKHA (Bangla) ----
-// Ulto dike jete hole: init boro value, condition >= choto value, update --.
-// Tinte jinis-i ulto korte hobe — sudhu ekta bodlale infinite loop hobe.
+// ---- EXPLANATION ----
+// To go in reverse: init with a larger value, condition uses >= with the
+// smaller value, and the update uses --. All three parts must be reversed —
+// changing only one would cause an infinite loop.
 
 // ---- CODE ----
 for (let countdown = 10; countdown >= 1; countdown--) {
@@ -19,9 +20,9 @@ console.log("Liftoff!");
 // ---- OUTPUT ----
 // countdown: 10
 // countdown: 9
-// ... (eibhabe)
+// ... (and so on)
 // countdown: 1
 // Liftoff!
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // init = 10, condition = countdown >= 1, update = countdown--.

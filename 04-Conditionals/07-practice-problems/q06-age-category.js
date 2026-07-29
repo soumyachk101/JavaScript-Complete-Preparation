@@ -6,11 +6,11 @@
 // Write a function that puts a person into an age category: child, teen, adult
 // or senior. Handle a negative age as invalid.
 
-// ---- BEKKHA (Bangla) ----
-// Boundary value gulo shobcheye important: 12, 13, 19, 20, 60.
-// >= naki > ta thik korte hobe, na hole ek bochor-er gap toiri hoy.
-// Test-e always boundary value dao, majher value noy.
-// Negative age realistic noy, tai guard clause diye reject koro.
+// ---- EXPLANATION ----
+// The boundary values are the most important: 12, 13, 19, 20, 60.
+// Getting >= vs > right matters, otherwise a one-year gap gets created.
+// Always test with boundary values, not middle values.
+// A negative age isn't realistic, so reject it with a guard clause.
 
 // ---- CODE ----
 function findAgeCategory(userAge) {
@@ -44,5 +44,5 @@ for (const userAge of agesToTest) {
 // age = 60 -> senior
 // age = 85 -> senior
 
-// ---- UTTOR (short answer) ----
-// Boundary value (12, 13, 19, 20, 60) diye test korlei >= naki > lagbe bujha jay.
+// ---- ANSWER ----
+// Testing with boundary values (12, 13, 19, 20, 60) shows exactly whether >= or > is needed.

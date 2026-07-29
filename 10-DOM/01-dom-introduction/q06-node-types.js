@@ -5,16 +5,16 @@
 // ---- QUESTION ----
 // What do the nodeType numbers 1, 3 and 8 mean?
 
-// ---- BEKKHA (Bangla) ----
-// nodeType ekta number diye bole node-ta ki dhoroner.
-// 1 = element, 3 = text, 8 = comment, 9 = document nije.
-// nodeName-o dekhte paro - text node-er nodeName hoy "#text".
-// Trap: number mone rakhar cheye `node.nodeType === Node.ELEMENT_NODE`
-// likhle code beshi porhte shohoj.
+// ---- EXPLANATION ----
+// nodeType is a number that tells you what kind of node it is.
+// 1 = element, 3 = text, 8 = comment, 9 = document itself.
+// You can also check nodeName - a text node's nodeName is "#text".
+// Trap: instead of memorizing numbers, writing `node.nodeType ===
+// Node.ELEMENT_NODE` makes the code much more readable.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskListElement = document.getElementById("taskList");
 
@@ -22,9 +22,9 @@ if (typeof document === "undefined") {
     console.log(childNode.nodeType, childNode.nodeName);
   });
 
-  console.log("ELEMENT_NODE ki?", Node.ELEMENT_NODE);
-  console.log("TEXT_NODE ki?", Node.TEXT_NODE);
-  console.log("document nije-r nodeType:", document.nodeType);
+  console.log("what is ELEMENT_NODE?", Node.ELEMENT_NODE);
+  console.log("what is TEXT_NODE?", Node.TEXT_NODE);
+  console.log("document's own nodeType:", document.nodeType);
 }
 
 // ---- OUTPUT ----
@@ -35,9 +35,9 @@ if (typeof document === "undefined") {
 //          3 #text
 //          1 LI
 //          3 #text
-//          ELEMENT_NODE ki? 1
-//          TEXT_NODE ki? 3
-//          document nije-r nodeType: 9
+//          what is ELEMENT_NODE? 1
+//          what is TEXT_NODE? 3
+//          document's own nodeType: 9
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // 1 = element, 3 = text, 8 = comment, 9 = document.

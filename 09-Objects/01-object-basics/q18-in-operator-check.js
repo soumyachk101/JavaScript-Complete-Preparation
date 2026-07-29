@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does the `in` operator check, and does it look at inherited properties?
 
-// ---- BEKKHA (Bangla) ----
-// "key" in obj dekhe key-ta object-e ache kina - value undefined holeo true dey.
-// Kintu trap holo: in prototype chain-o dekhe. Tai "toString" in obj true dey,
-// jodio tumi kokhono toString lekho ni.
-// Sudhu nijer property check korte hole Object.hasOwn use koro.
+// ---- EXPLANATION ----
+// "key" in obj checks whether the key exists in the object — it gives true
+// even if the value is undefined.
+// But the trap is: in also looks at the prototype chain. So "toString" in
+// obj gives true, even though you never wrote toString yourself.
+// To check only the object's own properties, use Object.hasOwn.
 
 // ---- CODE ----
 const configOptions = {
@@ -24,7 +25,11 @@ console.log("'toString' in (inherited!) ->", "toString" in configOptions);
 console.log("hasOwn toString ->", Object.hasOwn(configOptions, "toString"));
 
 // ---- OUTPUT ----
-//__AUTO__
+// 'darkMode' in -> true
+// 'fontSize' in (value undefined) -> true
+// 'missingKey' in -> false
+// 'toString' in (inherited!) -> true
+// hasOwn toString -> false
 
-// ---- UTTOR (short answer) ----
-// in key-r astitto dekhe (undefined holeo true), kintu inherited key-o dhore ney.
+// ---- ANSWER ----
+// in checks whether a key exists (true even if undefined), but it also picks up inherited keys.

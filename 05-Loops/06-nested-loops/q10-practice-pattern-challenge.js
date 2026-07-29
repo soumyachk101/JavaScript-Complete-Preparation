@@ -6,11 +6,11 @@
 // Print a hollow square of size 4 (stars on the border, spaces inside),
 // then print a number triangle where each row shows 1..rowNumber.
 
-// ---- BEKKHA (Bangla) ----
-// Hollow square-e border-er shorto:
-//   prothom row (rowIndex === 0), sesh row (rowIndex === size - 1),
-//   prothom column (columnIndex === 0), sesh column (columnIndex === size - 1)
-// Ei chartar EKTA-o sotti hole star, na hole space.
+// ---- EXPLANATION ----
+// For the hollow square, the border condition is:
+//   first row (rowIndex === 0), last row (rowIndex === size - 1),
+//   first column (columnIndex === 0), last column (columnIndex === size - 1)
+// If ANY of these is true, print a star, otherwise a space.
 
 // ---- CODE ----
 const squareSize = 4;
@@ -53,5 +53,5 @@ for (let rowNumber = 1; rowNumber <= 4; rowNumber++) {
 // 123
 // 1234
 
-// ---- UTTOR (short answer) ----
-// Border check: row 0, row size-1, column 0, column size-1 — ekta-o hole star.
+// ---- ANSWER ----
+// Border check: row 0, row size-1, column 0, column size-1 — any one true means a star.

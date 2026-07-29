@@ -6,34 +6,34 @@
 // What is the exact syntax of an `if / else if / else` chain, and how many
 // conditions can it check?
 
-// ---- BEKKHA (Bangla) ----
-// Chain-er structure: if (c1) {} else if (c2) {} else if (c3) {} else {}.
-// `else if` mane holo else-er bhitore arekta if, JS eta short kore likhte dey.
-// Joto khushi `else if` dite paro, kintu `else` sob shese ekbar-i ase.
-// JS uporer theke niche ek ek kore condition check kore.
-// Jei prothom condition true, oi block cholé ar chain sesh.
+// ---- EXPLANATION ----
+// Chain structure: `if (c1) {} else if (c2) {} else if (c3) {} else {}`.
+// `else if` means an if nested inside else, JS lets you write it shorthand.
+// You can add as many `else if`s as you like, but `else` comes only once, at the end.
+// JS checks the conditions one by one from top to bottom.
+// Whichever condition is true first, that block runs and the chain ends.
 
 // ---- CODE ----
 const temperature = 32;
 console.log("temperature =", temperature);
 
 if (temperature >= 40) {
-  console.log("Khub gorom: heat warning");
+  console.log("Very hot: heat warning");
 } else if (temperature >= 30) {
-  console.log("Gorom: fan chalao");
+  console.log("Hot: turn on the fan");
 } else if (temperature >= 20) {
-  console.log("Aramdayok weather");
+  console.log("Comfortable weather");
 } else {
-  console.log("Thanda: sweater poro");
+  console.log("Cold: wear a sweater");
 }
 
-console.log("Chain-e koyta condition check hoy: uporer theke ek ek kore");
+console.log("How many conditions get checked in the chain: one by one from the top");
 
 // ---- OUTPUT ----
 // temperature = 32
-// Gorom: fan chalao
-// Chain-e koyta condition check hoy: uporer theke ek ek kore
+// Hot: turn on the fan
+// How many conditions get checked in the chain: one by one from the top
 
-// ---- UTTOR (short answer) ----
-// if (c1) ... else if (c2) ... else { } -> joto khushi else if, else ekta shese.
-// JS upor theke niche check kore, prothom true block cholé.
+// ---- ANSWER ----
+// if (c1) ... else if (c2) ... else { } -> as many else ifs as you like, one else at the end.
+// JS checks from top to bottom, and the first true block runs.

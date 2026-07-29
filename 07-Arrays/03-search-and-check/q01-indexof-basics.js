@@ -6,12 +6,12 @@
 // Use indexOf() to find the position of a fruit inside an array of fruit names.
 // Also show what indexOf() returns when the fruit is not present in the array.
 
-// ---- BEKKHA (Bangla) ----
-// indexOf() array-er bhitore khoje ar prothom match-er index return kore.
-// Jodi kono match na pay, tahole -1 return kore, undefined noy.
-// Trap: -1 keo index bhebe bhul kora jay na, karon -1 mane "pai ni".
-// Aro boro trap: if (indexOf(...)) likhle 0 index falsy hoye jay, tai
-// sob somoy explicit vabe !== -1 diye compare korte hobe.
+// ---- EXPLANATION ----
+// indexOf() searches inside the array and returns the index of the first match.
+// If it doesn't find a match, it returns -1, not undefined.
+// Trap: don't mistake -1 for an index, because -1 means "not found".
+// An even bigger trap: writing if (indexOf(...)) makes index 0 falsy, so you
+// always need to explicitly compare using !== -1.
 
 // ---- CODE ----
 const fruitNames = ["apple", "banana", "cherry", "mango"];
@@ -37,6 +37,6 @@ console.log("Step 7 - right check applePosition !== -1:", applePosition !== -1);
 // Step 6 - wrong check if(applePosition): false
 // Step 7 - right check applePosition !== -1: true
 
-// ---- UTTOR (short answer) ----
-// indexOf() prothom match-er index dey, na pele -1 dey.
-// Presence check korte holo sob somoy `!== -1` likhte hobe, khali if() noy.
+// ---- ANSWER ----
+// indexOf() gives the index of the first match, or -1 if not found.
+// For a presence check, always write `!== -1`, not just a plain if().

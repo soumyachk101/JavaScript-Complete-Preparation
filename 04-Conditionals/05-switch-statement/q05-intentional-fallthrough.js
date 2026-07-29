@@ -6,28 +6,28 @@
 // How can you use fallthrough on purpose to make several case values share the
 // same block of code?
 
-// ---- BEKKHA (Bangla) ----
-// Fallthrough sob somoy bug noy, ichchhe kore-o kaje lagano jay.
-// Konokichhu na likhe case-gulo pashapashi stack korle sob ek code share kore.
-// Egulo ke "grouped cases" bola hoy, onek duplicate code bachay.
-// Sudhu sesh case-tar por break dile group-ta thik moto shesh hoy.
+// ---- EXPLANATION ----
+// Fallthrough isn't always a bug, it can be used intentionally too.
+// Stacking case labels one after another with nothing between them makes them share the same code.
+// These are called "grouped cases", and they save a lot of duplicate code.
+// A break after only the last case in the group ends the group properly.
 
 // ---- CODE ----
 function checkDayType(dayName) {
   switch (dayName) {
     case "saturday":
     case "sunday":
-      console.log(dayName, "-> weekend, chhuti");
+      console.log(dayName, "-> weekend, day off");
       break;
     case "monday":
     case "tuesday":
     case "wednesday":
     case "thursday":
     case "friday":
-      console.log(dayName, "-> weekday, kaj ache");
+      console.log(dayName, "-> weekday, work day");
       break;
     default:
-      console.log(dayName, "-> emon kono din nei");
+      console.log(dayName, "-> not a valid day");
   }
 }
 
@@ -36,8 +36,10 @@ checkDayType("wednesday");
 checkDayType("funday");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// sunday -> weekend, day off
+// wednesday -> weekday, work day
+// funday -> not a valid day
 
-// ---- UTTOR (short answer) ----
-// Khali case label-gulo pashapashi likhle tara ek-i block share kore.
-// Eta intentional fallthrough, duplicate code komay.
+// ---- ANSWER ----
+// Writing empty case labels one after another makes them share the same block.
+// This is intentional fallthrough, and it reduces duplicate code.

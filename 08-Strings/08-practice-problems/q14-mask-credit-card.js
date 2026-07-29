@@ -6,12 +6,12 @@
 // Write a function that masks a credit card number so that only the last 4
 // digits stay visible and every earlier digit becomes a "*".
 
-// ---- BEKKHA (Bangla) ----
-// slice(-4) diye sesh char digit ber koro, ar baki ongsho-r jonno
-// "*".repeat(length - 4) banao.
-// Card number 4 ba tar cheye choto hole kichu mask korar dorkar nei,
-// jemon ache temon return koro.
-// Trap: slice(4) ar slice(-4) alada - slice(-4) sesh theke gone.
+// ---- EXPLANATION ----
+// Use slice(-4) to get the last 4 digits, and build "*".repeat(length - 4)
+// for the rest.
+// If the card number is 4 characters or shorter, there's nothing to mask,
+// so return it as-is.
+// Trap: slice(4) and slice(-4) are different — slice(-4) counts from the end.
 
 // ---- CODE ----
 function maskCreditCard(cardNumber) {
@@ -29,7 +29,10 @@ console.log("Test 3 (short):", maskCreditCard("4467"));
 console.log("Test 4 (very short):", maskCreditCard("99"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1: ************6467
+// Test 2: *****6789
+// Test 3 (short): 4467
+// Test 4 (very short): 99
 
-// ---- UTTOR (short answer) ----
-// slice(-4) rakho, baki jayga "*".repeat(len - 4) diye bhoro.
+// ---- ANSWER ----
+// Keep slice(-4), and fill the rest with "*".repeat(len - 4).

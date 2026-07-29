@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you pass one function into another function as a callback?
 
-// ---- BEKKHA (Bangla) ----
-// Callback mane emon function ja onno function-e argument hisebe jay,
-// ar sei function nijer ichhemoto tar-ke call kore.
-// Ei bhabe ek-i logic diye alada alada behaviour banano jay.
-// Bug: callback pathanor somoy `()` diye dile function-er result jay,
-// ar caller sei value-ke call korte giye TypeError khay.
+// ---- EXPLANATION ----
+// A callback is a function passed as an argument to another function,
+// which then calls it whenever it wants to.
+// This way, the same logic can produce different behaviors.
+// Bug: if `()` is added when passing the callback, the function's result gets passed instead,
+// and the caller trying to call that value gets a TypeError.
 
 // ---- CODE ----
 function applyToEachPrice(priceList, transformFunction) {
@@ -31,14 +31,14 @@ function applyFlatDiscount(basePrice) {
 
 const priceList = [100, 200, 300];
 
-console.log("gst soho ->", applyToEachPrice(priceList, addGst));
-console.log("discount soho ->", applyToEachPrice(priceList, applyFlatDiscount));
+console.log("with gst ->", applyToEachPrice(priceList, addGst));
+console.log("with discount ->", applyToEachPrice(priceList, applyFlatDiscount));
 console.log("inline arrow ->", applyToEachPrice(priceList, (basePrice) => basePrice * 2));
 
 // ---- OUTPUT ----
-// gst soho -> [ 118, 236, 354 ]
-// discount soho -> [ 50, 150, 250 ]
+// with gst -> [ 118, 236, 354 ]
+// with discount -> [ 50, 150, 250 ]
 // inline arrow -> [ 200, 400, 600 ]
 
-// ---- UTTOR (short answer) ----
-// Callback bracket chhara pathate hoy, jate receiver nijei take call korte pare.
+// ---- ANSWER ----
+// A callback must be passed without parentheses, so the receiver can call it itself.

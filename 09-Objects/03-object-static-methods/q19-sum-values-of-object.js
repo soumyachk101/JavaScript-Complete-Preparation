@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How do you total up all numeric values stored in an object?
 
-// ---- BEKKHA (Bangla) ----
-// Object.values() diye value-r array nao, tarpor reduce diye jog koro.
-// reduce-er initial value 0 dewa jorulo - na dile khali object-e TypeError hoy.
-// Value gulo number kina check na korle "10" + 5 hoye string concat hoye jete pare.
-// Tai filter kore sudhu number rakhai nirapod.
+// ---- EXPLANATION ----
+// Get an array of values with Object.values(), then add them up with reduce.
+// Passing an initial value of 0 to reduce is essential — without it, an
+// empty object throws a TypeError.
+// Not checking if the values are numbers can lead to "10" + 5 becoming
+// string concatenation.
+// So it's safer to filter to only numbers first.
 
 // ---- CODE ----
 const cartPrices = { pen: 20, notebook: 150, bag: 899 };
@@ -20,11 +22,13 @@ const messyData = { valid: 100, alsoValid: 50, label: "invoice", missing: null }
 const safeTotal = Object.values(messyData)
   .filter((value) => typeof value === "number")
   .reduce((runningTotal, value) => runningTotal + value, 0);
-console.log("messy data-r safe total =", safeTotal);
-console.log("khali object-e =", Object.values({}).reduce((a, b) => a + b, 0));
+console.log("safe total for messy data =", safeTotal);
+console.log("for an empty object =", Object.values({}).reduce((a, b) => a + b, 0));
 
 // ---- OUTPUT ----
-//__AUTO__
+// total = 1069
+// safe total for messy data = 150
+// for an empty object = 0
 
-// ---- UTTOR (short answer) ----
-// Object.values + reduce(fn, 0); number filter korle string-mix theke bacha jay.
+// ---- ANSWER ----
+// Object.values + reduce(fn, 0); filtering to numbers avoids issues with mixed string data.

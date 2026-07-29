@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does a negative start index mean in slice?
 
-// ---- BEKKHA (Bangla) ----
-// Negative start mane shesh theke ginti kora. -1 mane last character,
-// -3 mane shesh theke tin number character.
-// Internally JS eta string.length + start kore niye ney.
-// Eta shudhu slice-e kaj kore, substring-e KAJ KORE NA - sei trap ta mone rekho.
+// ---- EXPLANATION ----
+// A negative start means counting from the end. -1 means the last
+// character, -3 means the 3rd character from the end.
+// Internally, JS computes this as string.length + start.
+// This only works with slice, NOT with substring — remember that trap.
 
 // ---- CODE ----
 const orderCode = "ORD-2024-991";
@@ -25,5 +25,5 @@ console.log("same as slice(length - 3) ->", orderCode.slice(orderCode.length - 3
 // slice(-8) -> 2024-991
 // same as slice(length - 3) -> 991
 
-// ---- UTTOR (short answer) ----
-// Negative start = shesh theke ginti; -3 mane shesh 3 ta character.
+// ---- ANSWER ----
+// A negative start counts from the end; -3 means the last 3 characters.

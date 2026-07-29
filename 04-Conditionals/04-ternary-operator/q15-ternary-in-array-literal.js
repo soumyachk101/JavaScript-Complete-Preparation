@@ -6,11 +6,11 @@
 // How do you use a ternary inside an array literal, and how do you conditionally
 // leave an item out of an array?
 
-// ---- BEKKHA (Bangla) ----
-// Array literal-er bhitore-o expression bose, tai ternary kaj kore.
-// Item-er value badlate direct ternary lekho.
-// Item purota bad dite hole spread korte hoy: ...(cond ? [item] : []).
-// Trap: ternary sudhu value badlay, item ta remove kore na.
+// ---- EXPLANATION ----
+// An expression also fits inside an array literal, so a ternary works fine.
+// To change an item's value, write the ternary directly.
+// To leave the item out entirely, you need to spread: `...(cond ? [item] : [])`.
+// Trap: a plain ternary only changes the value, it doesn't remove the item.
 
 // ---- CODE ----
 const isAdminUser = true;
@@ -18,7 +18,7 @@ const isAdminUser = true;
 const menuItems = ["Home", "Profile", isAdminUser ? "Admin Panel" : "Help"];
 console.log("menuItems =", menuItems);
 
-// Item purota bad dite hole spread lagbe
+// To leave the item out entirely, spread is needed
 const isPremiumUser = false;
 const featureList = ["basic", ...(isPremiumUser ? ["premium reports"] : []), "logout"];
 console.log("featureList =", featureList);
@@ -31,5 +31,5 @@ console.log("premiumList =", premiumList);
 // featureList = [ 'basic', 'logout' ]
 // premiumList = [ 'basic', 'premium reports', 'logout' ]
 
-// ---- UTTOR (short answer) ----
-// Array-r bhitore ternary value badlay; item bad dite ...(cond ? [x] : []) lagbe.
+// ---- ANSWER ----
+// A ternary inside an array only changes the value; to remove the item, use ...(cond ? [x] : []).

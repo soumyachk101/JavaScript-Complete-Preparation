@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you build a query string from user values without breaking the URL?
 
-// ---- BEKKHA (Bangla) ----
-// Prottek key ar prottek value alada kore encodeURIComponent kore tarpor
-// "=" diye jorte hoy, ar pair-gulo "&" diye jorte hoy.
-// Raw value boshale value-r bhitorer & ba = extra parameter toiri kore dey -
-// seta data corruption ba injection-er moto bug.
-// Modern code-e ei kaj URLSearchParams nije-i kore dey, tai seta prefer koro.
+// ---- EXPLANATION ----
+// Encode each key and each value separately with encodeURIComponent, then
+// join them with "=", and join the pairs with "&".
+// Placing raw values lets a stray & or = inside a value create an extra
+// parameter — a data corruption or injection-like bug.
+// In modern code, URLSearchParams handles this for you, so prefer that.
 
 // ---- CODE ----
 const searchFilters = {
@@ -42,6 +42,6 @@ console.log("parsed query back ->", parsedBack.get("query"));
 // parsed note back -> price=low
 // parsed query back -> tea & coffee
 
-// ---- UTTOR (short answer) ----
-// Prottek key ar value alada kore encodeURIComponent kore tarpor jodo.
-// Sohoj upay: URLSearchParams nije-i thik moto encode kore dey.
+// ---- ANSWER ----
+// Encode each key and value separately with encodeURIComponent, then join them.
+// The easy way: URLSearchParams handles the encoding correctly for you.

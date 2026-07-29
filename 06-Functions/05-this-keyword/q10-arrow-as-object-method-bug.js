@@ -5,20 +5,20 @@
 // ---- QUESTION ----
 // Why should you not use an arrow function as an object method that needs `this`?
 
-// ---- BEKKHA (Bangla) ----
-// Object literal kono notun this-scope toiri kore na. Tai object-er bhitore lekha
-// arrow method-er this hoy module-level this, object ta noy. Fole this.userName
-// undefined ashe. Method-er jonno sobsomoy normal function ba shorthand syntax
-// byabohar koro.
+// ---- EXPLANATION ----
+// An object literal doesn't create a new this-scope.
+// So an arrow method written inside an object gets the module-level this, not the object itself.
+// As a result, this.userName comes back as undefined.
+// Always use a normal function or shorthand syntax for methods.
 
 // ---- CODE ----
 const userProfile = {
   userName: "Soumya",
   showWithArrow: () => {
-    console.log("arrow method-e this.userName =", this.userName);
+    console.log("inside arrow method, this.userName =", this.userName);
   },
   showWithNormal: function () {
-    console.log("normal method-e this.userName =", this.userName);
+    console.log("inside normal method, this.userName =", this.userName);
   },
 };
 
@@ -26,8 +26,8 @@ userProfile.showWithArrow();
 userProfile.showWithNormal();
 
 // ---- OUTPUT ----
-// arrow method-e this.userName = undefined
-// normal method-e this.userName = Soumya
+// inside arrow method, this.userName = undefined
+// inside normal method, this.userName = Soumya
 
-// ---- UTTOR (short answer) ----
-// Arrow method object-ke this hishebe pay na, tai method-e normal function-i thik.
+// ---- ANSWER ----
+// An arrow method doesn't get the object as this, so a normal function is right for methods.

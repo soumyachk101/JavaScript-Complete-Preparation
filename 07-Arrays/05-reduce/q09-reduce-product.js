@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you multiply all the numbers in an array together with reduce()?
 
-// ---- BEKKHA (Bangla) ----
-// Product-er khetre initial value 1 dite hobe, 0 noy.
-// 0 dile shob-kichu 0 diye guno hoye final answer 0 hoye jabe - classic trap.
-// 1 holo multiplication-er identity, tai kono khoti kore na.
-// Sum-e 0, product-e 1 - ei duita mone rakha jothesto.
+// ---- EXPLANATION ----
+// For a product, the initial value must be 1, not 0.
+// Using 0 multiplies everything by 0, making the final answer 0 - a classic trap.
+// 1 is the identity for multiplication, so it doesn't affect anything.
+// Sum uses 0, product uses 1 - remembering these two is enough.
 
 // ---- CODE ----
 const factorList = [2, 3, 4];
@@ -22,12 +22,12 @@ const buggyProduct = factorList.reduce(function (runningProduct, currentFactor) 
   return runningProduct * currentFactor;
 }, 0);
 
-console.log("initial 1 dile ->", correctProduct);
-console.log("initial 0 dile ->", buggyProduct);
+console.log("with initial 1 ->", correctProduct);
+console.log("with initial 0 ->", buggyProduct);
 
 // ---- OUTPUT ----
-// initial 1 dile -> 24
-// initial 0 dile -> 0
+// with initial 1 -> 24
+// with initial 0 -> 0
 
-// ---- UTTOR (short answer) ----
-// Product-er initial value 1 hote hobe, 0 dile result always 0 ashbe.
+// ---- ANSWER ----
+// For a product, the initial value must be 1 - using 0 will always give a result of 0.

@@ -5,28 +5,30 @@
 // ---- QUESTION ----
 // Why does reading two levels deep on a missing property throw a TypeError?
 
-// ---- BEKKHA (Bangla) ----
-// obj.a undefined hole obj.a.b mane undefined.b - ar undefined-er kono property nei.
-// Tai JS TypeError chhore: "Cannot read properties of undefined".
-// Ek level safe, dui level theke bipod - ei ta shob cheye common runtime crash.
-// Solution: optional chaining (?.) ba age theke check kora.
+// ---- EXPLANATION ----
+// If obj.a is undefined, then obj.a.b means undefined.b — and undefined has no properties.
+// So JS throws a TypeError: "Cannot read properties of undefined".
+// One level is safe, two levels is risky — this is one of the most common runtime crashes.
+// Solution: optional chaining (?.) or checking beforehand.
 
 // ---- CODE ----
 const apiResponse = {
   status: "ok",
 };
 
-console.log("ek level =", apiResponse.data);
+console.log("one level =", apiResponse.data);
 
 try {
   console.log(apiResponse.data.userName);
 } catch (accessError) {
-  console.log("error dhorlam =", accessError.constructor.name);
+  console.log("caught error =", accessError.constructor.name);
   console.log("message =", accessError.message);
 }
 
 // ---- OUTPUT ----
-//__AUTO__
+// one level = undefined
+// caught error = TypeError
+// message = Cannot read properties of undefined (reading 'userName')
 
-// ---- UTTOR (short answer) ----
-// undefined-er upor dot dile TypeError hoy, tai deep access-e guard lage.
+// ---- ANSWER ----
+// Using dot access on undefined throws a TypeError, so deep access needs a guard.

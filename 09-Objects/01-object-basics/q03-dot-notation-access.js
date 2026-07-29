@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you read and write object properties using dot notation?
 
-// ---- BEKKHA (Bangla) ----
-// Dot notation shob cheye common: objectName.keyName.
-// Read korte parbo, abar sei same syntax diye value change o korte parbo.
-// Mone rakho dot-er pore ja likhcho ta literal key naam, kono variable noy.
-// Tai key-ta code lekhar somoy-i jana thakte hobe.
+// ---- EXPLANATION ----
+// Dot notation is the most common: objectName.keyName.
+// You can read with it, and change the value using the same syntax too.
+// Remember that whatever you write after the dot is the literal key name, not a variable.
+// So the key must be known at the time you're writing the code.
 
 // ---- CODE ----
 const laptopSpec = {
@@ -18,13 +18,15 @@ const laptopSpec = {
   price: 55000,
 };
 
-console.log("brand pori =", laptopSpec.brand);
+console.log("reading brand =", laptopSpec.brand);
 laptopSpec.ramInGb = 16;
-console.log("ram update korlam =", laptopSpec.ramInGb);
-console.log("update-er por object =", laptopSpec);
+console.log("updated ram =", laptopSpec.ramInGb);
+console.log("object after update =", laptopSpec);
 
 // ---- OUTPUT ----
-//__AUTO__
+// reading brand = Dell
+// updated ram = 16
+// object after update = { brand: 'Dell', ramInGb: 16, price: 55000 }
 
-// ---- UTTOR (short answer) ----
-// obj.key diye read o write dutoi hoy, kintu key-ta hardcoded thakte hobe.
+// ---- ANSWER ----
+// obj.key does both read and write, but the key must be hardcoded.

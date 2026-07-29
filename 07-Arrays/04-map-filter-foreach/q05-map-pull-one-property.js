@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you extract just the names from an array of student objects?
 
-// ---- BEKKHA (Bangla) ----
-// Object array theke ekta property tene ber korar sob-cheye common kaj.
-// map() diye protita object theke .name return korlei string-er array pabo.
-// API response handle korte gele ei pattern-ta bar bar lagbe.
-// Trap: property name bhul likhle error hoy na, shudhu undefined ashe.
+// ---- EXPLANATION ----
+// Extracting a single property from an array of objects is one of the most common tasks.
+// Using map(), returning .name from each object gives you an array of strings.
+// This pattern comes up constantly when handling API responses.
+// Trap: a misspelled property name doesn't throw an error, it just gives undefined.
 
 // ---- CODE ----
 const studentList = [
@@ -30,12 +30,12 @@ const wrongKeyResult = studentList.map(function (currentStudent) {
 
 console.log("studentNames ->", studentNames);
 console.log("studentMarks ->", studentMarks);
-console.log("bhul key dile ->", wrongKeyResult);
+console.log("with a wrong key ->", wrongKeyResult);
 
 // ---- OUTPUT ----
 // studentNames -> [ 'Riya', 'Arnab', 'Sneha' ]
 // studentMarks -> [ 88, 72, 95 ]
-// bhul key dile -> [ undefined, undefined, undefined ]
+// with a wrong key -> [ undefined, undefined, undefined ]
 
-// ---- UTTOR (short answer) ----
-// map() diye object array theke ek-ta property tule string/number array banano jay.
+// ---- ANSWER ----
+// map() can pull out one property from an array of objects to build a string/number array.

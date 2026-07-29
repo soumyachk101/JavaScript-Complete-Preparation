@@ -6,11 +6,11 @@
 // How do you extract the file extension from a filename that may contain
 // more than one dot?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf(".") use korle prothom dot pabe - "my.photo.jpeg" er khetre
-// bhul result ashbe. Tai lastIndexOf(".") lage.
-// Tarpor slice(dotPosition + 1) korle shudhu extension pao.
-// Dot na thakle lastIndexOf -1 dey, sei case ta alada kore dhorte hobe.
+// ---- EXPLANATION ----
+// Using indexOf(".") gives the first dot — which would give the wrong
+// result for "my.photo.jpeg". So you need lastIndexOf(".") instead.
+// Then slice(dotPosition + 1) gives just the extension.
+// If there's no dot, lastIndexOf returns -1, and that case needs to be handled separately.
 
 // ---- CODE ----
 function getFileExtension(fileName) {
@@ -23,12 +23,12 @@ function getFileExtension(fileName) {
 
 console.log("report.pdf ->", getFileExtension("report.pdf"));
 console.log("my.photo.jpeg ->", getFileExtension("my.photo.jpeg"));
-console.log("README (dot nei) ->", JSON.stringify(getFileExtension("README")));
+console.log("README (no dot) ->", JSON.stringify(getFileExtension("README")));
 
 // ---- OUTPUT ----
 // report.pdf -> pdf
 // my.photo.jpeg -> jpeg
-// README (dot nei) -> ""
+// README (no dot) -> ""
 
-// ---- UTTOR (short answer) ----
-// lastIndexOf(".") diye shesh dot khujo, tarpor slice(dot + 1).
+// ---- ANSWER ----
+// Find the last dot with lastIndexOf("."), then slice(dot + 1).

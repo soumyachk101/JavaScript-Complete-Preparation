@@ -6,12 +6,12 @@
 // Detect whether an array of student roll numbers contains any duplicate by comparing
 // the size of a Set built from it against the array length.
 
-// ---- BEKKHA (Bangla) ----
-// Set ekta collection ja duplicate value rakhe na - protita value ekbar-i thake.
-// Tai new Set(list).size !== list.length hole bujha jay duplicate ache.
-// Ei trick O(n) time-e kaj kore, nested loop-er O(n^2) cheye onek druto.
-// Set o SameValueZero use kore, tai duita NaN-o duplicate hisebe dhora pore.
-// Trap: object element-er khetre eta kaj kore na, karon Set reference milay, value noy.
+// ---- EXPLANATION ----
+// A Set is a collection that doesn't allow duplicate values - each value appears only once.
+// So if new Set(list).size !== list.length, you know duplicates exist.
+// This trick runs in O(n) time, much faster than a nested loop's O(n^2).
+// A Set also uses SameValueZero, so two NaN values are also considered duplicates.
+// Trap: this doesn't work for object elements, because a Set matches by reference, not by value.
 
 // ---- CODE ----
 const uniqueRollNumbers = [101, 102, 103, 104];
@@ -54,6 +54,6 @@ console.log("Step 11 - compare their ids instead:", hasDuplicateValues(objectIds
 // Step 10 - look-alike objects treated as duplicates? false
 // Step 11 - compare their ids instead: true
 
-// ---- UTTOR (short answer) ----
-// new Set(list).size !== list.length hole array-te duplicate ache - eta O(n) trick.
-// Object array-e eta cholbe na, age kono ekta primitive key (jemon id) map kore nite hobe.
+// ---- ANSWER ----
+// new Set(list).size !== list.length tells you the array has duplicates - an O(n) trick.
+// This doesn't work for object arrays; you first need to map to some primitive key (like id).

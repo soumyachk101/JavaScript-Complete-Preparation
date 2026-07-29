@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How does the /i regex flag give case-insensitive searching without changing the text?
 
-// ---- BEKKHA (Bangla) ----
-// /i flag regex engine-ke bole case ignore korte, tai text badlate hoy na.
-// Ei way-te original casing thake, tai match kora text hubohu ferot pao.
-// Trap: /i shudhu regex-e chole -- includes() ba indexOf()-e kono flag nei.
-// test() boolean dey, search() index dey, match() actual matched text dey.
+// ---- EXPLANATION ----
+// The /i flag tells the regex engine to ignore case, so you don't need to change the text.
+// This way, the original casing is preserved, and you get the exact
+// matched text back unchanged.
+// The trap: /i only works with regex — includes() and indexOf() have no flags at all.
+// test() returns a boolean, search() returns an index, and match() returns
+// the actual matched text.
 
 // ---- CODE ----
 const headline = "Breaking NEWS from Dhaka";
@@ -29,5 +31,5 @@ console.log("all with gi ->", headline.match(/a/gi));
 // matched text -> NEWS
 // all with gi -> [ 'a', 'a', 'a' ]
 
-// ---- UTTOR (short answer) ----
-// /i flag case ignore kore ar original text achute rakhe; includes()-e eta kaj kore na.
+// ---- ANSWER ----
+// The /i flag ignores case while leaving the original text untouched; includes() has no equivalent.

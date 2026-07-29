@@ -6,13 +6,13 @@
 // An object literal has one regular method and one arrow-function method, both
 // reading `this.label`. What does each one print in a Node.js CommonJS file, and why?
 
-// ---- BEKKHA (Bangla) ----
-// Regular function e `this` call korar somoy thik hoy -> `counterObject.regularMethod()`
-// mane `this === counterObject`, tai label pawa jay.
-// Arrow function er nijer `this` nei, se jekhane lekha hoyeche sei outer scope
-// theke `this` dhar kore. Object literal kono scope banay na, tai module er
-// top-level `this` (CommonJS e `module.exports`, mane `{}`) chole ashe.
-// Common bug: object method arrow diye lekha -> `this.label` sob somoy undefined.
+// ---- EXPLANATION ----
+// A regular function's `this` is decided when called -> `counterObject.regularMethod()`
+// means `this === counterObject`, so label can be accessed.
+// An arrow function has no own `this`, it borrows `this` from the outer scope
+// where it was written. An object literal doesn't create a scope, so the
+// module's top-level `this` (in CommonJS, `module.exports`, meaning `{}`) is what comes through.
+// Common bug: writing an object method with an arrow -> `this.label` is always undefined.
 
 // ---- CODE ----
 const counterObject = {
@@ -36,6 +36,6 @@ console.log("this === module.exports ->", this === module.exports);
 // module top-level this -> {}
 // this === module.exports -> true
 
-// ---- UTTOR (short answer) ----
-// Object method arrow diye likhle `this` object ke point kore na, outer scope ke kore.
-// Method lagle regular function ba shorthand syntax use koro.
+// ---- ANSWER ----
+// Writing an object method with an arrow means `this` doesn't point to the object, it points to the outer scope.
+// Use a regular function or shorthand syntax for methods.

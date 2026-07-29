@@ -6,12 +6,12 @@
 // Why do two different cases that both declare `let` with the same name cause a
 // SyntaxError, and how do braces { } around a case body fix it?
 
-// ---- BEKKHA (Bangla) ----
-// Puro switch block ek-i block scope share kore, proti case alada scope noy.
-// Tai duita case-e ek-i name-e let likhle "already been declared" error hoy.
-// Eta parse-time SyntaxError, normal try / catch dhorte pare na.
-// Niche kharap code eval() diye string hisebe cholano hoyeche.
-// Fix: case-er body-ke { } diye mure dao, tokhon protiti case-er nijer scope hoy.
+// ---- EXPLANATION ----
+// The entire switch block shares one single block scope, each case isn't its own scope.
+// So declaring `let` with the same name in two different cases causes an "already been declared" error.
+// This is a parse-time SyntaxError, a normal try/catch can't catch it.
+// Below, the bad code is run as a string with eval() so the rest of the file still runs cleanly.
+// Fix: wrap the case's body in { }, then each case gets its own scope.
 
 // ---- CODE ----
 const badSwitchCode = [
@@ -28,29 +28,32 @@ const badSwitchCode = [
 try {
   eval(badSwitchCode);
 } catch (caughtError) {
-  console.log("bad code cholé ni");
+  console.log("the bad code didn't run");
   console.log("error name:", caughtError.name);
 }
 
-// Right way: proti case-er body { } diye alada scope banao
+// Right way: give each case's body its own scope with { }
 const selectedCase = "b";
 switch (selectedCase) {
   case "a": {
-    let messageText = "first block-er messageText";
+    let messageText = "messageText from the first block";
     console.log("case a ->", messageText);
     break;
   }
   case "b": {
-    let messageText = "second block-er messageText";
+    let messageText = "messageText from the second block";
     console.log("case b ->", messageText);
     break;
   }
 }
-console.log("braces dile duita let-er scope alada hoye jay");
+console.log("with braces, the two lets get separate scopes");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// the bad code didn't run
+// error name: SyntaxError
+// case b -> messageText from the second block
+// with braces, the two lets get separate scopes
 
-// ---- UTTOR (short answer) ----
-// Puro switch ek block scope, tai same name-e duiti let -> SyntaxError.
-// Case body-r chardike { } dile protiti case nijer scope pay.
+// ---- ANSWER ----
+// The whole switch is one block scope, so two lets with the same name -> SyntaxError.
+// Wrapping each case's body in { } gives each case its own scope.

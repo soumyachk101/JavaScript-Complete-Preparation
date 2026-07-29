@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Print a centered pyramid pattern of stars.
 
-// ---- BEKKHA (Bangla) ----
-// Pyramid-e duita jinis lage: space ar star. Row n-e space = totalRow - n
-// ar star = 2 * n - 1 (tai star always bejor: 1, 3, 5...). Trap: space
-// bhule gele triangle bake dike hele jabe. Ei formula mukhosto na kore
-// khata-e 3 row eke dekho, tahole nijei ber korte parbe.
+// ---- EXPLANATION ----
+// A pyramid needs two things: spaces and stars. On row n, spaces =
+// totalRow - n and stars = 2 * n - 1 (so the star count is always odd:
+// 1, 3, 5...). Trap: forgetting the spaces makes the triangle lean to one
+// side. Instead of memorizing this formula, sketch 3 rows on paper and
+// you'll be able to derive it yourself.
 
 // ---- CODE ----
 const totalRow = 4;
@@ -26,5 +27,5 @@ for (let rowNumber = 1; rowNumber <= totalRow; rowNumber++) {
 //  *****
 // *******
 
-// ---- UTTOR (short answer) ----
-// Row n-e space = totalRow - n, star = 2n - 1.
+// ---- ANSWER ----
+// On row n, spaces = totalRow - n, stars = 2n - 1.

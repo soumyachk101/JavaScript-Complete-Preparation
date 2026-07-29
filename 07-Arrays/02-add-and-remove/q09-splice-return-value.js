@@ -6,12 +6,12 @@
 // Capture and print the value that splice() returns when deleting items,
 // and also when it deletes nothing.
 
-// ---- BEKKHA (Bangla) ----
-// splice() return kore ekta NOTUN ARRAY, jate sudhu remove kora item gulo thake.
-// Onek beginner bhabe splice() updated array return kore - eta bhul, boro trap.
-// Ekta-o item na muchle splice() ekta khali array [] return kore, undefined na.
-// Tai chaile ek line-e remove-o kora jay abar remove hoya item-o dhora jay.
-// Mone rakhun: original array mutate hoy, ar return value = removed items list.
+// ---- EXPLANATION ----
+// splice() returns a NEW ARRAY that contains only the removed items.
+// Many beginners think splice() returns the updated array - that's wrong, a major trap.
+// If nothing is removed, splice() returns an empty array [], not undefined.
+// So you can both remove and capture what was removed in a single line.
+// Remember: the original array is mutated, and the return value = the list of removed items.
 
 // ---- CODE ----
 const studentList = ["Ayan", "Bipul", "Chumki", "Dipa", "Emon"];
@@ -35,6 +35,6 @@ console.log("Length of that result ->", nothingRemoved.length);
 // splice(1, 0) returned -> []
 // Length of that result -> 0
 
-// ---- UTTOR (short answer) ----
-// splice() remove kora item gulo diye ekta notun array return kore, updated array na.
-// Kichu remove na hole khali array [] pawa jay.
+// ---- ANSWER ----
+// splice() returns a new array containing the removed items, not the updated array.
+// If nothing is removed, you get an empty array [].

@@ -6,12 +6,12 @@
 // Remove EVERY occurrence of a value from an array. Show the classic forward-loop bug
 // with splice(), then two correct fixes: a backward loop (mutating) and filter (copy).
 
-// ---- BEKKHA (Bangla) ----
-// Forward loop-e splice() korle array chhoto hoye jay kintu index bere jay -> item skip hoy.
-// Pashapashi duplicate thakle ekta bade jay - classic "skipped element" bug.
-// Fix 1: PICHON theke loop koren (i = length - 1 theke 0), tokhon shift hoya index gulo age-i dekha hoye geche.
-// Fix 2: filter() diye notun array banan - shob cheye porishkar, original-o safe thake.
-// while + indexOf-o kaj kore, kintu boro array-e barbar scan kore, tai slow.
+// ---- EXPLANATION ----
+// Splicing inside a forward loop shrinks the array while the index keeps increasing -> items get skipped.
+// If there are adjacent duplicates, one of them gets skipped - the classic "skipped element" bug.
+// Fix 1: loop BACKWARD (i = length - 1 down to 0), so already-shifted indexes have already been visited.
+// Fix 2: build a new array with filter() - the cleanest option, and it keeps the original safe too.
+// while + indexOf also works, but it re-scans repeatedly on a large array, so it's slower.
 
 // ---- CODE ----
 const buggyList = ["keep", "junk", "junk", "keep", "junk"];
@@ -50,6 +50,6 @@ console.log("while + indexOf ->", whileList);
 // sourceList untouched -> [ 'keep', 'junk', 'junk', 'keep', 'junk' ]
 // while + indexOf -> [ 'keep', 'keep' ]
 
-// ---- UTTOR (short answer) ----
-// Forward loop-e splice korle pashapashi duplicate skip hoy - classic bug.
-// Pichon theke loop korun (mutate lagle) na hole filter() diye notun array banan.
+// ---- ANSWER ----
+// Splicing while looping forward skips adjacent duplicates - the classic bug.
+// Loop backward (if you need to mutate), or otherwise build a new array with filter().

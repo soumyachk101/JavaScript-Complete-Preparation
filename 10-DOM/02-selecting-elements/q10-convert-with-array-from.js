@@ -5,37 +5,37 @@
 // ---- QUESTION ----
 // How do you convert a NodeList or HTMLCollection into a real array with `Array.from`?
 
-// ---- BEKKHA (Bangla) ----
-// Array.from(collection) ekta notun real array dey - tokhon map, filter,
-// sort, reduce sob paoa jay.
-// Bonus: Array.from-er second argument ekta map function - ek step-e
-// text ba value ber kore ana jay.
-// Trap: convert korar por eta ar live noy, sudhu snapshot.
+// ---- EXPLANATION ----
+// Array.from(collection) gives a new real array - then map, filter, sort,
+// reduce all become available.
+// Bonus: Array.from's second argument is a map function - you can extract
+// text or values in one step.
+// Trap: after converting, it's no longer live, just a snapshot.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskItemCollection = document.getElementsByClassName("task");
 
   const taskElementArray = Array.from(taskItemCollection);
-  console.log("Ekhon array?", Array.isArray(taskElementArray));
+  console.log("Is it an array now?", Array.isArray(taskElementArray));
 
   const taskTextArray = Array.from(taskItemCollection, function (taskItemElement) {
     return taskItemElement.textContent;
   });
-  console.log("Text gulo:", taskTextArray);
+  console.log("The texts:", taskTextArray);
 
   const longTaskArray = taskTextArray.filter(function (taskText) {
     return taskText.length > 12;
   });
-  console.log("12 char-er beshi:", longTaskArray);
+  console.log("Longer than 12 chars:", longTaskArray);
 }
 
 // ---- OUTPUT ----
-// Console: Ekhon array? true
-//          Text gulo: [ 'Learn selectors', 'Learn events', 'Build a todo app' ]
-//          12 char-er beshi: [ 'Learn selectors', 'Build a todo app' ]
+// Console: Is it an array now? true
+//          The texts: [ 'Learn selectors', 'Learn events', 'Build a todo app' ]
+//          Longer than 12 chars: [ 'Learn selectors', 'Build a todo app' ]
 
-// ---- UTTOR (short answer) ----
-// Array.from(collection) real array dey; second argument diye ek sathe map-o hoy.
+// ---- ANSWER ----
+// Array.from(collection) gives a real array; the second argument lets you map at the same time.

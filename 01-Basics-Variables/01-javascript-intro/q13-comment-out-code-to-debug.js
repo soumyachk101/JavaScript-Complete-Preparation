@@ -6,11 +6,11 @@
 // How can commenting out one line help you find which line is causing a wrong
 // result?
 
-// ---- BEKKHA (Bangla) ----
-// Debug korar sob theke purono trick: sondeho-r line-take comment kore dao,
-// tarpor output palto ki na dekho. Palte gele oi line-i doshi.
-// Ekhane duita calculation ache -- ekta thik, ekta bhul (tax duibar lagano).
-// Ei bhabe ek ek kore line off kore asol bhul-ta ber kora jay.
+// ---- EXPLANATION ----
+// The oldest debugging trick: comment out the suspicious line, then check
+// if the output changes. If it changes, that line is the culprit.
+// Here there are two calculations -- one correct, one wrong (tax applied
+// twice). This way, turning lines off one by one helps find the real bug.
 
 // ---- CODE ----
 const itemPrice = 200;
@@ -31,6 +31,6 @@ console.log("Difference caused by that one line:", wrongTotal - correctTotal);
 // Correct total (tax applied once): 236
 // Difference caused by that one line: 36
 
-// ---- UTTOR (short answer) ----
-// Sondeho-r line comment kore output-er porbirton dekho -- palte gele oi
-// line-i bug.
+// ---- ANSWER ----
+// Comment out the suspicious line and see if the output changes -- if it
+// changes, that line has the bug.

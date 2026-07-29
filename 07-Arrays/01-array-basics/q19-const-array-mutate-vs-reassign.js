@@ -6,13 +6,13 @@
 // Show that a const array can still be modified with push and index assignment,
 // but reassigning the variable itself throws a TypeError (catch it and print it).
 
-// ---- BEKKHA (Bangla) ----
-// const mane "variable-er binding change kora jabe na", "data change kora jabe na" noy.
-// Array-er khetre variable-e reference thake - oi reference lock, kintu je array-ke
-// point korche tar bhitor purapuri change kora jay.
-// Tai push, index set, length set shob-i cholbe const diyeo.
-// Trap: notun array assign korte gele "Assignment to constant variable." TypeError ashe.
-// Data-o lock korte chaile Object.freeze() lagbe, shudhu const jothesto noy.
+// ---- EXPLANATION ----
+// const means "the variable's binding cannot change", not "the data cannot change".
+// For an array, the variable holds a reference - that reference is locked, but whatever
+// the array points to can be fully changed internally.
+// So push, index assignment, and setting length all still work even with const.
+// Trap: trying to assign a completely new array throws "Assignment to constant variable." TypeError.
+// If you also want to lock the data, you need Object.freeze() - const alone isn't enough.
 
 // ---- CODE ----
 const studentNames = ["Karim", "Nusrat"];
@@ -42,6 +42,6 @@ console.log("frozen is frozen ->", Object.isFrozen(frozenNames));
 // array still -> [ 'Karim Uddin', 'Nusrat', 'Rafi' ]
 // frozen is frozen -> true
 
-// ---- UTTOR (short answer) ----
-// const array mutate kora jay, kintu reassign korle TypeError.
-// Data lock korte Object.freeze() lagbe.
+// ---- ANSWER ----
+// A const array can be mutated, but reassigning it throws a TypeError.
+// To lock the data itself, use Object.freeze().

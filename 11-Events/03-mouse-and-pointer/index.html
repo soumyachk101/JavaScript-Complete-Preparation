@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 03-mouse-and-pointer</title>
+<!-- Demo page for 11-Events / 03-mouse-and-pointer.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  #doubleClickBox, #pressPad, #coordinateBox, #offsetBox, #screenBox,
+  #rightClickArea, #buttonReport, #trackBox { padding: 14px; border: 1px solid #999; }
+  #hoverParent { padding: 20px; background: #eef; }
+  #hoverChild { padding: 20px; background: #dde; }
+  #moveSurface { height: 90px; background: #efe; border: 1px solid #999; }
+  #customMenu { position: fixed; display: none; background: #fff; border: 1px solid #333; padding: 6px; }
+  #customMenu ul { list-style: none; margin: 0; padding: 0; }
+  #dragHandle { width: 90px; padding: 10px; background: #ffe; border: 1px solid #999; cursor: grab; }
+  #trackBox { height: 80px; background: #fef; }
+  #tallSpacer { height: 900px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Mouse and Pointer Events</h1>
+
+<section>
+  <h2>Clicking</h2>
+  <button id="clickTarget">Click me</button>
+  <div id="doubleClickBox">Double click box</div>
+  <div id="pressPad">Press pad (mousedown / mouseup / pointerdown)</div>
+</section>
+
+<section>
+  <h2>Hover in and out</h2>
+  <div id="hoverParent">
+    hover parent
+    <div id="hoverChild">hover child</div>
+  </div>
+</section>
+
+<section>
+  <h2>Movement</h2>
+  <div id="moveSurface">move surface</div>
+</section>
+
+<section>
+  <h2>Coordinates</h2>
+  <div id="coordinateBox">coordinate box (client / page)</div>
+  <div id="offsetBox">offset box</div>
+  <div id="screenBox">screen box</div>
+</section>
+
+<section>
+  <h2>Buttons and right click</h2>
+  <div id="rightClickArea">Right click area</div>
+  <div id="buttonReport">Button report (press any button, hold a modifier)</div>
+</section>
+
+<section>
+  <h2>Pointer capture</h2>
+  <div id="dragHandle">Drag handle</div>
+</section>
+
+<section>
+  <h2>Hover and track recap</h2>
+  <div id="trackBox">track box</div>
+  <p>Readout: <span id="trackReadout">idle</span></p>
+</section>
+
+<div id="customMenu">
+  <ul>
+    <li>Custom item one</li>
+    <li>Custom item two</li>
+  </ul>
+</div>
+
+<!-- Tall filler so the page can actually scroll for the pageX / pageY demo. -->
+<section id="tallSpacer"></section>
+
+<script src="q01-click-event.js"></script>
+</body>
+</html>

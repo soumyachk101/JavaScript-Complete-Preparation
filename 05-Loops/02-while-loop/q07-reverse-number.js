@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // Reverse a number using a while loop (12345 -> 54321).
 
-// ---- BEKKHA (Bangla) ----
+// ---- EXPLANATION ----
 // reversedNumber = reversedNumber * 10 + lastDigit
-// Prottek bar age-r result-ke 10 diye gun kori (ekta ghor sore jay), tarpor
-// notun digit boshai.
+// Each time, multiply the previous result by 10 (shifting it one place),
+// then place the new digit.
 
 // ---- CODE ----
 function reverseNumber(inputNumber) {
@@ -19,20 +19,20 @@ function reverseNumber(inputNumber) {
     const lastDigit = remainingNumber % 10;
     reversedNumber = reversedNumber * 10 + lastDigit;
     remainingNumber = Math.floor(remainingNumber / 10);
-    console.log("  reversedNumber ekhon:", reversedNumber);
+    console.log("  reversedNumber is now:", reversedNumber);
   }
 
   return reversedNumber;
 }
 
-console.log("uttor:", reverseNumber(1234));
+console.log("answer:", reverseNumber(1234));
 
 // ---- OUTPUT ----
-//   reversedNumber ekhon: 4
-//   reversedNumber ekhon: 43
-//   reversedNumber ekhon: 432
-//   reversedNumber ekhon: 4321
-// uttor: 4321
+//   reversedNumber is now: 4
+//   reversedNumber is now: 43
+//   reversedNumber is now: 432
+//   reversedNumber is now: 4321
+// answer: 4321
 
-// ---- UTTOR (short answer) ----
-// reversed = reversed * 10 + (n % 10), tarpor n = Math.floor(n / 10).
+// ---- ANSWER ----
+// reversed = reversed * 10 + (n % 10), then n = Math.floor(n / 10).

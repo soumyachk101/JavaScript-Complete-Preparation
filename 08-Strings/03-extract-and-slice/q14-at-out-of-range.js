@@ -6,11 +6,11 @@
 // What do at(), charAt() and bracket access return for an index that does
 // not exist?
 
-// ---- BEKKHA (Bangla) ----
-// Tinta method tin rokom uttor dey - eta jana khub dorkari.
-// at(99) ar text[99] dey undefined, kintu charAt(99) dey FAKA STRING.
-// Tai charAt-er result ke sorasori compare korle bhul hote pare, karon
-// faka string undefined noy. Undefined check korle at() beshi predictable.
+// ---- EXPLANATION ----
+// The three methods give three different answers — this is important to know.
+// at(99) and text[99] give undefined, but charAt(99) gives an EMPTY STRING.
+// So directly comparing charAt's result can go wrong, because an empty
+// string is not undefined. Checking for undefined makes at() more predictable.
 
 // ---- CODE ----
 const shortWord = "hi";
@@ -26,5 +26,5 @@ console.log("charAt undefined? ->", shortWord.charAt(99) === undefined);
 // charAt(99) -> ""
 // charAt undefined? -> false
 
-// ---- UTTOR (short answer) ----
-// at ar bracket dey undefined, charAt dey faka string.
+// ---- ANSWER ----
+// at and bracket access give undefined, charAt gives an empty string.

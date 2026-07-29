@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How do you build a once wrapper with a closure so an expensive or dangerous function runs only the first time it is called?
 
-// ---- BEKKHA (Bangla) ----
-// once er bhitor hasAlreadyRun flag ar savedResult closure e thake, tai porer call gulo mone rakhe.
-// Prothom call e asol function chole, tarpor shudhu saved result return hoy - function ar chole na.
-// Payment charge, init, event setup - eksathe duibar hole bipod, ekhane once perfect.
-// Common bug: flag ta once er baire (global) rakha -> tokhon shob wrapped function ek flag share kore, ekta cholar por baki gulo block hoye jay.
-// Aro ekta bug: result save na kora -> second call e undefined return kore.
+// ---- EXPLANATION ----
+// Inside once, the hasAlreadyRun flag and savedResult live in a closure, so subsequent calls remember them.
+// On the first call, the actual function runs, then afterward only the saved result is returned - the function doesn't run again.
+// Payment charges, init, event setup - running these twice is dangerous, once is perfect here.
+// Common bug: keeping the flag outside once (global) -> then all wrapped
+// functions share one flag, and after one runs, the rest get blocked.
+// Another bug: not saving the result -> returns undefined on the second call.
 
 // ---- CODE ----
 function once(targetFunction) {
@@ -63,5 +64,5 @@ console.log("charge wrapper is unaffected ->", chargeOnce(1));
 // skipped, already ran once
 // charge wrapper is unaffected -> receipt-500
 
-// ---- UTTOR (short answer) ----
-// once closure e ekta flag ar saved result rakhe, tai asol function ekbar i chole ar porer call gulo purano result pay.
+// ---- ANSWER ----
+// once keeps a flag and the saved result in a closure, so the real function runs only once, and later calls get the old result.

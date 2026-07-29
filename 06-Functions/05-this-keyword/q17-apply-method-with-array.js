@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How is `apply` different from `call` when passing arguments?
 
-// ---- BEKKHA (Bangla) ----
-// apply() ar call() ek-i kaaj kore - dujon-i function-ke sathe sathe chalay.
-// Parthokko sudhu argument dewar dhoron: call-e comma separated, apply-te ekta
-// ARRAY. Mone rakhar trick: A for apply, A for array. Ajkal spread operator
-// diye call-ei kaaj hoy, tai apply kom lage.
+// ---- EXPLANATION ----
+// apply() and call() do the same job - both run a function immediately.
+// The only difference is how arguments are given: comma separated for call, an ARRAY for apply.
+// Trick to remember: A for apply, A for array. Nowadays call is used with the
+// spread operator, so apply is used less.
 
 // ---- CODE ----
 function describeAccount(currencyLabel, extraNote) {
@@ -17,14 +17,14 @@ function describeAccount(currencyLabel, extraNote) {
 }
 
 const soumyaAccount = { ownerName: "Soumya", balance: 500 };
-const argumentList = ["INR", "(apply diye)"];
+const argumentList = ["INR", "(via apply)"];
 
 describeAccount.apply(soumyaAccount, argumentList);
 describeAccount.call(soumyaAccount, ...argumentList);
 
 // ---- OUTPUT ----
-// Soumya -> balance INR 500 (apply diye)
-// Soumya -> balance INR 500 (apply diye)
+// Soumya -> balance INR 500 (via apply)
+// Soumya -> balance INR 500 (via apply)
 
-// ---- UTTOR (short answer) ----
-// apply array niye, call comma separated niye - baki sob ek.
+// ---- ANSWER ----
+// apply takes an array, call takes comma-separated arguments - everything else is the same.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you count how many students passed using reduce() instead of filter().length?
 
-// ---- BEKKHA (Bangla) ----
-// Accumulator-e ekta counter rakhi ar condition satisfy korle 1 jog kori.
-// Condition false hole accumulator ojotha na bodle-i return kore di.
-// filter().length beshi porishkar, kintu reduce() ek-bar-i array ghore.
-// Boolean-ke number-e convert kore (condition ? 1 : 0) - eta common trick.
+// ---- EXPLANATION ----
+// We keep a counter in the accumulator and add 1 when the condition is satisfied.
+// When the condition is false, we just return the accumulator unchanged.
+// filter().length is more readable, but reduce() traverses the array only once.
+// Converting a boolean to a number (condition ? 1 : 0) is a common trick.
 
 // ---- CODE ----
 const markList = [35, 78, 92, 40, 66];
@@ -22,12 +22,12 @@ const passCountWithFilter = markList.filter(function (currentMark) {
   return currentMark >= 50;
 }).length;
 
-console.log("reduce diye passCount ->", passCount);
-console.log("filter diye passCount ->", passCountWithFilter);
+console.log("passCount with reduce ->", passCount);
+console.log("passCount with filter ->", passCountWithFilter);
 
 // ---- OUTPUT ----
-// reduce diye passCount -> 3
-// filter diye passCount -> 3
+// passCount with reduce -> 3
+// passCount with filter -> 3
 
-// ---- UTTOR (short answer) ----
-// reduce()-e counter accumulator rekhe condition mile 1 jog korle count pawa jay.
+// ---- ANSWER ----
+// In reduce(), keeping a counter accumulator and adding 1 when the condition matches gives you the count.

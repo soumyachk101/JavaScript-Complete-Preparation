@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why can two identical-looking accented strings fail ===, and how does normalize() fix it?
 
-// ---- BEKKHA (Bangla) ----
-// Ek-i accented letter dui bhabe store hote pare: NFC-te ek single code point,
-// ar NFD-te base letter + alada combining accent mark.
-// Dekhte ek rokom, kintu code unit alada - tai === false dey.
-// Solution: dutokei ek form-e normalize("NFC") kore tarpor compare kora.
-// Mac keyboard ba copy-paste text-e ei mismatch khub common.
+// ---- EXPLANATION ----
+// The same accented letter can be stored two ways: in NFC as a single code
+// point, or in NFD as a base letter plus a separate combining accent mark.
+// They look identical, but the code units differ — so === gives false.
+// Solution: normalize both to the same form with normalize("NFC") before comparing.
+// This mismatch is very common with Mac keyboards or copy-pasted text.
 
 // ---- CODE ----
 // NFC -> accented e is ONE code point
@@ -37,6 +37,6 @@ console.log("NFC length of decomposed ->", decomposedCafe.normalize("NFC").lengt
 // NFD length of composed -> 5
 // NFC length of decomposed -> 4
 
-// ---- UTTOR (short answer) ----
-// Same dekhte hoileo NFC ar NFD-r code unit alada, tai === false.
-// Compare-er age dutokei .normalize("NFC") kore nao.
+// ---- ANSWER ----
+// Even if they look the same, NFC and NFD have different code units, so === is false.
+// Apply .normalize("NFC") to both before comparing.

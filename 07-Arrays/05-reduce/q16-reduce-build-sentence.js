@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you build a comma separated sentence from an array using reduce()?
 
-// ---- BEKKHA (Bangla) ----
-// Initial value "" (khali string) diye shuru kori ar protibar jure di.
-// Trap: soja jog korle shurute ekta extra comma boshe jay.
-// Fix: index 0 hole shudhu value dao, na hole separator soho dao.
-// Ei kaje join() ek line-e hoy - reduce() shudhu bujhbar jonno.
+// ---- EXPLANATION ----
+// We start with an initial value of "" (empty string) and join each item to it.
+// Trap: adding it plainly puts an extra comma at the very beginning.
+// Fix: at index 0 just use the value, otherwise include the separator too.
+// join() does this in a single line - reduce() here is just for understanding it.
 
 // ---- CODE ----
 const cityNames = ["Kolkata", "Delhi", "Mumbai"];
@@ -24,12 +24,12 @@ const cleanSentence = cityNames.reduce(function (builtText, currentCity, current
 
 console.log("buggySentence ->", buggySentence);
 console.log("cleanSentence ->", cleanSentence);
-console.log("join() diye ->", cityNames.join(", "));
+console.log("using join() ->", cityNames.join(", "));
 
 // ---- OUTPUT ----
 // buggySentence -> , Kolkata, Delhi, Mumbai
 // cleanSentence -> Kolkata, Delhi, Mumbai
-// join() diye -> Kolkata, Delhi, Mumbai
+// using join() -> Kolkata, Delhi, Mumbai
 
-// ---- UTTOR (short answer) ----
-// String jorate index 0 alada handle korte hoy, na hole shurute extra separator ashe.
+// ---- ANSWER ----
+// Handling index 0 separately is needed when joining strings, otherwise you get an extra separator at the start.

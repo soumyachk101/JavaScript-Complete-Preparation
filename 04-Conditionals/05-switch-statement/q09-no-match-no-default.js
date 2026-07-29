@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens if no case matches and there is no `default` clause?
 
-// ---- BEKKHA (Bangla) ----
-// Kichhui hoy na. Switch chup kore skip kore porer line-e chole jay.
-// Kono error hoy na, kono warning-o pabe na -> silent bug er risk.
-// Variable assign korar jonno switch use korle seta undefined theke jay.
-// Tai default rakha ba porey ekta check kora nirapod.
+// ---- EXPLANATION ----
+// Nothing happens. The switch silently skips to the line after it.
+// No error occurs, and there's no warning either -> this risks a silent bug.
+// If a switch is used to assign a variable, it stays undefined.
+// So it's safer to keep a default or do a check afterward.
 
 // ---- CODE ----
 const paymentMethod = "crypto";
@@ -26,17 +26,21 @@ switch (paymentMethod) {
 
 console.log("paymentMethod =", paymentMethod);
 console.log("paymentFee =", paymentFee);
-console.log("kono case match koreni, default-o nei -> kichhui cholé ni");
+console.log("no case matched, and there's no default -> nothing ran");
 
 if (paymentFee === undefined) {
-  console.log("undefined dhora porlo -> fallback fee set korchi");
+  console.log("caught it as undefined -> setting a fallback fee");
   paymentFee = 50;
 }
 console.log("final paymentFee =", paymentFee);
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// paymentMethod = crypto
+// paymentFee = undefined
+// no case matched, and there's no default -> nothing ran
+// caught it as undefined -> setting a fallback fee
+// final paymentFee = 50
 
-// ---- UTTOR (short answer) ----
-// Match na hole ar default na thakle switch chupchap kichhu na kore ber hoy.
-// Error hoy na, tai variable undefined theke jete pare.
+// ---- ANSWER ----
+// If nothing matches and there's no default, the switch exits quietly, doing nothing.
+// No error occurs, so a variable can be left as undefined.

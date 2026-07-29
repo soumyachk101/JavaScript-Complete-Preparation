@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Check whether a word is a palindrome using recursion by comparing the outer characters.
 
-// ---- BEKKHA (Bangla) ----
-// Idea: prothom ar sesh character match korle vitorer choto ongsho check koro.
-// Base case: length 0 ba 1 hole seta always palindrome, tai true return.
-// Ekbar mismatch pele sathe sathe false return, ar vitore jaowar dorkar nei.
-// WHY: proti call e dui pash theke ek character kome, tai n/2 step e sesh hoy.
-// Common bug: case ar space normalize na kore compare kora -> "Race car" false dekhay.
+// ---- EXPLANATION ----
+// Idea: if the first and last characters match, check the smaller inner part.
+// Base case: length 0 or 1 is always a palindrome, so return true.
+// As soon as a mismatch is found, return false immediately, no need to go further inside.
+// WHY: each call shrinks by one character from both sides, so it finishes in n/2 steps.
+// Common bug: comparing without normalizing case and spaces -> "Race car" shows false.
 
 // ---- CODE ----
 function isPalindrome(inputText) {
@@ -40,6 +40,6 @@ for (const phraseValue of phraseList) {
 // isPalindrome("level") = true
 // isPalindrome("Never odd or even") = true
 
-// ---- UTTOR (short answer) ----
-// Bahirer dui character match korle vitorer ongsho recursively check koro.
-// Age lowercase kore space/punctuation soriye nile phrase o thik kaj kore.
+// ---- ANSWER ----
+// If the outer two characters match, recursively check the inner part.
+// Lowercasing and removing spaces/punctuation first makes phrases work correctly too.

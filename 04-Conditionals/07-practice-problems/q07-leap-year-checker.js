@@ -6,11 +6,11 @@
 // Write a leap year checker that follows the full rule: divisible by 4, but not
 // by 100, unless it is also divisible by 400.
 
-// ---- BEKKHA (Bangla) ----
-// Sudhu % 4 === 0 check korle 1900 bhul kore leap year hoye jay.
-// Asol niyom: 400 diye bhag gele leap, na hole 100 diye gele leap noy,
-// na hole 4 diye gele leap.
-// Ek line-e: (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0.
+// ---- EXPLANATION ----
+// Checking only `% 4 === 0` incorrectly makes 1900 a leap year.
+// The actual rule: if divisible by 400, it's a leap year; otherwise if divisible
+// by 100, it's not a leap year; otherwise if divisible by 4, it is.
+// In one line: `(year % 4 === 0 && year % 100 !== 0) || year % 400 === 0`.
 
 // ---- CODE ----
 function isLeapYear(yearNumber) {
@@ -46,6 +46,6 @@ for (const yearNumber of yearsToTest) {
 // year = 2100 | naive (%4 only) = true | correct = false | one line = false
 // year = 1600 | naive (%4 only) = true | correct = true | one line = true
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0.
-// Sudhu %4 dekhle 1900 ar 2100 bhul kore leap year hoye jay.
+// Checking only %4 incorrectly makes 1900 and 2100 leap years.

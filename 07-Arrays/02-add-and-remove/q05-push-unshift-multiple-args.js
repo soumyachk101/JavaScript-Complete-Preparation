@@ -6,12 +6,12 @@
 // Add three items at once to the end of a shopping cart with push(), and two
 // items at once to the front with unshift(). Show the order the items land in.
 
-// ---- BEKKHA (Bangla) ----
-// push() ar unshift() dutoi ek sathe onek argument nite pare, comma diye.
-// push("a","b","c") -> je order-e likhben sei order-e sesh-e boshbe.
-// unshift("a","b") -> eta-o same order rakhe, "a" age "b" pore, ulta hoy na.
-// Beginner-ra bhabe unshift ulta kore dey - kore na, group hisebe samne bosay.
-// Dutoi final length return kore, ekbar-i return kore, per-item na.
+// ---- EXPLANATION ----
+// Both push() and unshift() can take many arguments at once, separated by commas.
+// push("a","b","c") -> they land at the end in the order you wrote them.
+// unshift("a","b") -> this also preserves the order, "a" first then "b", it doesn't get reversed.
+// Beginners often think unshift reverses the order - it doesn't, it places them as a group at the front.
+// Both return the final length, returned once, not per item.
 
 // ---- CODE ----
 const cartItems = ["rice"];
@@ -32,6 +32,6 @@ console.log("After unshift cartItems ->", cartItems);
 // unshift() returned -> 6
 // After unshift cartItems -> [ 'milk', 'bread', 'rice', 'oil', 'salt', 'sugar' ]
 
-// ---- UTTOR (short answer) ----
-// push/unshift multiple argument ek sathe nite pare ebong likha order thik rakhe.
-// Return value sob somoy final length.
+// ---- ANSWER ----
+// push/unshift can take multiple arguments at once and preserve the written order.
+// The return value is always the final length.

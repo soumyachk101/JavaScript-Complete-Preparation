@@ -6,13 +6,13 @@
 // Use Array.isArray() to test an array, an object, a string and null, and print
 // each result with a clear label.
 
-// ---- BEKKHA (Bangla) ----
-// Array.isArray() holo ekmatro nirbhorjogyo upay array chena-r jonno.
-// Eta true return kore shudhu tokhon jokhon value ekta real array, baki shob false.
-// typeof-er cheye eta valo karon typeof object ar array-ke alada korte pare na.
-// Trap: object jar length property ache (jemon {length: 3}) seta array-er moto dekhale-o
-// isArray false dey - array-like object ar array ek jinis noy.
-// Bonus: isArray cross-frame situation-eo thik kaj kore, instanceof shob somoy kore na.
+// ---- EXPLANATION ----
+// Array.isArray() is the only reliable way to identify an array.
+// It returns true only when the value is a real array; everything else returns false.
+// It's better than typeof because typeof cannot distinguish an object from an array.
+// Trap: an object that has a length property (like {length: 3}) may look array-like,
+// but isArray still returns false - an array-like object is not the same as an array.
+// Bonus: isArray also works correctly across frames/contexts, unlike instanceof which doesn't always.
 
 // ---- CODE ----
 const cartItems = ["pen", "book"];
@@ -34,6 +34,6 @@ console.log("isArray emptyValue ->", Array.isArray(emptyValue));
 // isArray shopName -> false
 // isArray emptyValue -> false
 
-// ---- UTTOR (short answer) ----
-// Array.isArray() ekmatro shothik array check.
-// Array-like object (length ache) tobuo false dey.
+// ---- ANSWER ----
+// Array.isArray() is the only correct way to check for an array.
+// An array-like object (with a length property) still returns false.

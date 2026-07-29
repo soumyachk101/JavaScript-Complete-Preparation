@@ -6,12 +6,12 @@
 // How can a plain lookup object replace a switch that only maps a key to a
 // value, and what must you watch out for?
 
-// ---- BEKKHA (Bangla) ----
-// Switch jodi sudhu key -> value map kore, tahole ekta object-i jothestho.
-// Object lookup choto, porte sohoj, ar notun option add kora sohoj.
-// Fallback-er jonno ?? operator diye default value dao.
-// Sabdhan: "toString" ba "constructor" er moto inherited key-o match kore jete pare.
-// Tai Object.hasOwn() diye check kora ba Map use kora nirapod.
+// ---- EXPLANATION ----
+// If a switch only maps key -> value, then an object alone is enough.
+// An object lookup is short, easy to read, and easy to add new options to.
+// Use the `??` operator to give a fallback default value.
+// Careful: inherited keys like "toString" or "constructor" can also match.
+// So checking with Object.hasOwn() or using a Map is safer.
 
 // ---- CODE ----
 function feeWithSwitch(membershipType) {
@@ -43,8 +43,13 @@ function safeFee(membershipType) {
 console.log("safeFee('toString') ->", safeFee("toString"));
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// silver -> switch: 100 | lookup: 100
+// gold -> switch: 200 | lookup: 200
+// platinum -> switch: 500 | lookup: 500
+// bronze -> switch: 0 | lookup: 0
+// trap -> membershipFees['toString'] is: function
+// safeFee('toString') -> 0
 
-// ---- UTTOR (short answer) ----
-// Sudhu key -> value map hole object lookup switch-er cheye choto ar porishkar.
-// Inherited key theke bachte Object.hasOwn() ba Map use koro.
+// ---- ANSWER ----
+// For a plain key -> value mapping, an object lookup is shorter and cleaner than a switch.
+// To avoid inherited keys, use Object.hasOwn() or a Map.

@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you split a block of multi-line text into an array of lines?
 
-// ---- BEKKHA (Bangla) ----
-// "\n" holo newline character, tai split("\n") diye line-er array pai.
-// Text-er shesh-e ekta newline thakle sheshe ekta empty line ase - trap.
-// Sheita saraate filter diye khali line bad dewa jay.
-// Line count debug korar somoy ei empty line-tai bhul hisab dey.
+// ---- EXPLANATION ----
+// "\n" is the newline character, so split("\n") gives an array of lines.
+// If the text has a trailing newline at the end, you'll get an extra
+// empty line at the end — a trap.
+// You can remove that with filter to drop empty lines.
+// When debugging a line count, this empty line is exactly what throws the count off.
 
 // ---- CODE ----
 const noteBlock = "line one\nline two\nline three\n";
@@ -18,11 +19,14 @@ const usefulLines = rawLines.filter((line) => line !== "");
 
 console.log("raw lines       :", JSON.stringify(rawLines));
 console.log("raw count       :", rawLines.length);
-console.log("khali bad diye  :", JSON.stringify(usefulLines));
+console.log("after removing empties  :", JSON.stringify(usefulLines));
 console.log("useful count    :", usefulLines.length);
 
 // ---- OUTPUT ----
-// placeholder
+// raw lines       : ["line one","line two","line three",""]
+// raw count       : 4
+// after removing empties  : ["line one","line two","line three"]
+// useful count    : 3
 
-// ---- UTTOR (short answer) ----
-// split("\n") line-er array dey; sheshe newline thakle ekta khali element ase, filter kore felun.
+// ---- ANSWER ----
+// split("\n") gives an array of lines; a trailing newline adds an empty element, so filter it out.

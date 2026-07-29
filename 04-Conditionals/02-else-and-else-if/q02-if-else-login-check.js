@@ -6,12 +6,12 @@
 // How do you use a simple `if / else` to show one message to a logged-in
 // user and a different message to a guest?
 
-// ---- BEKKHA (Bangla) ----
-// Login check holo classic if/else example. isLoggedIn ekta boolean.
-// isLoggedIn true hole if block, false hole else block cholé.
-// Khoyal rakho: `if (isLoggedIn)` likhlei hoy, `if (isLoggedIn === true)` extra.
-// Karon isLoggedIn nijei ekta boolean, ar condition boolean-i chay.
-// Duita alada user diye cheak korle difference-ta poriskar bojha jay.
+// ---- EXPLANATION ----
+// A login check is the classic if/else example. isLoggedIn is a boolean.
+// If isLoggedIn is true, the if block runs; if false, the else block runs.
+// Note: writing `if (isLoggedIn)` is enough, `if (isLoggedIn === true)` is extra.
+// Because isLoggedIn is already a boolean, and a condition only wants a boolean.
+// Checking with two different users makes the difference clear.
 
 // ---- CODE ----
 const userName = "Rahim";
@@ -32,13 +32,13 @@ if (guestIsLoggedIn) {
   console.log("Please log in first, " + guestName);
 }
 
-console.log("isLoggedIn === true likha dorkar nei:", isLoggedIn === true);
+console.log("Writing isLoggedIn === true isn't necessary:", isLoggedIn === true);
 
 // ---- OUTPUT ----
 // Welcome back, Rahim
 // Please log in first, Guest
-// isLoggedIn === true likha dorkar nei: true
+// Writing isLoggedIn === true isn't necessary: true
 
-// ---- UTTOR (short answer) ----
-// if (isLoggedIn) true hole welcome, false hole else block-er login message.
-// Boolean variable-ke `=== true` diye compare kora dorkar nei.
+// ---- ANSWER ----
+// if (isLoggedIn) shows the welcome message when true, and the else block's login message when false.
+// A boolean variable doesn't need to be compared with `=== true`.

@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // What is the practical difference between search() and indexOf()?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf() shudhu plain string khoje ar fromIndex support kore.
-// search() regex khoje kintu start position ney -- second argument ignore hoy.
-// Trap: indexOf-e regex dile ta string-e convert hoye jay, tai -1 ashe.
-// Pattern lagle search(), simple word ar position lagle indexOf() nao.
+// ---- EXPLANATION ----
+// indexOf() only searches for a plain string and supports a fromIndex.
+// search() searches with a regex but doesn't take a start position — its
+// second argument is ignored.
+// The trap: passing a regex to indexOf() converts it to a string, so you
+// get -1. Use search() when you need a pattern, and indexOf() when you
+// need a simple word and a position.
 
 // ---- CODE ----
 const priceLine = "price is 30 dollars and 40 taka";
@@ -29,5 +31,5 @@ console.log("search ignores 2nd arg ->", priceLine.search(/[0-9]+/, 12));
 // indexOf from 12 -> 25
 // search ignores 2nd arg -> 9
 
-// ---- UTTOR (short answer) ----
-// search() regex-e kaj kore kintu fromIndex ney na; indexOf() ulta -- string ar fromIndex.
+// ---- ANSWER ----
+// search() works with a regex but ignores fromIndex; indexOf() is the opposite — a string plus fromIndex.

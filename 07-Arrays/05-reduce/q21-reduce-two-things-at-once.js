@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you compute sum, count and max in a single reduce() pass?
 
-// ---- BEKKHA (Bangla) ----
-// Accumulator hisebe ekta OBJECT nile ek-sathe koyekta jinis track kora jay.
-// Ek bar-i array ghure, tai teen bar loop chalanor cheye efficient.
-// Initial value-te protita field-er starting value dite bhulbe na.
-// Trap: object-ta jodi beshi boro hoy, code porhte kothin - tokhon alada loop-i bhalo.
+// ---- EXPLANATION ----
+// Using an OBJECT as the accumulator lets you track several things at once.
+// It traverses the array only once, so it's more efficient than running three separate loops.
+// Don't forget to give a starting value for every field in the initial value.
+// Trap: if the object gets too large, the code becomes hard to read - in that case separate loops may be better.
 
 // ---- CODE ----
 const dailySales = [1200, 850, 2300, 640, 1750];
@@ -34,5 +34,5 @@ console.log("average ->", salesSummary.average);
 // highest -> 2300
 // average -> 1348
 
-// ---- UTTOR (short answer) ----
-// Object accumulator nile ek pass-e sum, count, max shob ek-sathe pawa jay.
+// ---- ANSWER ----
+// Using an object accumulator lets you get the sum, count, and max all in one pass.

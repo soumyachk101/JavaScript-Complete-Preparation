@@ -6,12 +6,12 @@
 // Show that indexOf() compares with strict equality by searching for the string "5"
 // inside an array that holds the number 5, and then fix the search properly.
 
-// ---- BEKKHA (Bangla) ----
-// indexOf() bhitore === (strict equality) use kore, == noy.
-// Tai string "5" ar number 5 alada jinis - type match na korle match hobe na.
-// Eta khub common bug: form input ba URL param theke asha data sob somoy string thake.
-// Trap: console.log-e "5" ar 5 prai ekoi rokom dekhay, kintu typeof alada.
-// Solution: compare korar age Number() ba String() diye type normalize kore nite hobe.
+// ---- EXPLANATION ----
+// Internally, indexOf() uses === (strict equality), not ==.
+// So the string "5" and the number 5 are different things - if the types don't match, there's no match.
+// This is a very common bug: data coming from form input or URL params is always a string.
+// Trap: console.log often displays "5" and 5 almost identically, but their typeof is different.
+// Solution: normalize the type using Number() or String() before comparing.
 
 // ---- CODE ----
 const scoreValues = [3, 5, 8, 13];
@@ -50,6 +50,6 @@ console.log("Step 12 - indexOf(\"1\"):", mixedFlags.indexOf("1"));
 // Step 11 - indexOf(1): 1
 // Step 12 - indexOf("1"): 2
 
-// ---- UTTOR (short answer) ----
-// indexOf() strict === use kore, tai "5" ar 5 kokhono match korbe na, -1 asbe.
-// Input string hole age Number() diye convert kore tarpor search korte hobe.
+// ---- ANSWER ----
+// indexOf() uses strict ===, so "5" and 5 will never match, giving -1.
+// If the input is a string, convert it with Number() first before searching.

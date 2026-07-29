@@ -5,33 +5,34 @@
 // ---- QUESTION ----
 // What is `querySelector` and how is its argument different from `getElementById`?
 
-// ---- BEKKHA (Bangla) ----
-// querySelector CSS selector ney - tai "#id", ".class", "tag", sob-i chole.
-// Eta PROTHOM match ferot dey, na pele null.
-// getElementById-te sudhu id-r nam dite hoy, kintu ekhane "#" LAGBE.
-// Trap: "#" bhule gele browser eta-ke tag name mone kore -> null.
+// ---- EXPLANATION ----
+// querySelector takes a CSS selector - so "#id", ".class", "tag", all
+// work.
+// It returns the FIRST match, or null if not found.
+// With getElementById you only give the id's name, but here you NEED the "#".
+// Trap: forgetting the "#" makes the browser think it's a tag name -> null.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const pageTitleElement = document.querySelector("#pageTitle");
-  console.log("Id diye:", pageTitleElement.textContent);
+  console.log("with an id:", pageTitleElement.textContent);
 
   const firstTaskElement = document.querySelector(".task");
-  console.log("Class diye (prothom-ta):", firstTaskElement.textContent);
+  console.log("with a class (the first one):", firstTaskElement.textContent);
 
   const firstListElement = document.querySelector("ul");
-  console.log("Tag diye:", firstListElement.id);
+  console.log("with a tag:", firstListElement.id);
 
-  console.log("'#' bhule gele:", document.querySelector("pageTitle"));
+  console.log("forgetting the '#':", document.querySelector("pageTitle"));
 }
 
 // ---- OUTPUT ----
-// Console: Id diye: DOM Practice Page
-//          Class diye (prothom-ta): Learn selectors
-//          Tag diye: taskList
-//          '#' bhule gele: null
+// Console: with an id: DOM Practice Page
+//          with a class (the first one): Learn selectors
+//          with a tag: taskList
+//          forgetting the '#': null
 
-// ---- UTTOR (short answer) ----
-// querySelector CSS selector ney ar prothom match dey; id-te "#" lagbe.
+// ---- ANSWER ----
+// querySelector takes a CSS selector and returns the first match; an id needs a "#".

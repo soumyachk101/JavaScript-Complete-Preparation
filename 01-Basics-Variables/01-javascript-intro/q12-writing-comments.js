@@ -6,12 +6,14 @@
 // What are the two comment styles in JavaScript, and what does the engine do
 // with commented lines?
 
-// ---- BEKKHA (Bangla) ----
-// Duita style: // single line comment, ar slash-star ... star-slash multi line.
-// Engine comment purota IGNORE kore -- ekhane jai likho, kono code chole na.
-// Multi-line comment nest kora jay na (bhitore aro ekta star-slash dile
-// prothom-tai comment sesh kore dey, tarpor SyntaxError).
-// Comment ta lekho KENO ei code, KI kore ta noy -- code nijei ki bole dey.
+// ---- EXPLANATION ----
+// There are two styles: // for a single line comment, and slash-star ...
+// star-slash for multiple lines. The engine completely IGNORES comments --
+// whatever you write there, no code runs. Multi-line comments cannot be
+// nested (if there's another star-slash inside, the first one already
+// ends the comment, then you get a SyntaxError).
+// Write comments explaining WHY this code exists, not WHAT it does -- the
+// code itself already shows that.
 
 // ---- CODE ----
 // This single line comment is ignored by the engine.
@@ -41,6 +43,6 @@ try {
 // Final price: 450
 // Nested block comment threw: SyntaxError
 
-// ---- UTTOR (short answer) ----
-// // ek line-er jonno, slash-star block-er jonno; comment engine sompurno
-// ignore kore ar nest kora jay na.
+// ---- ANSWER ----
+// // is for a single line, slash-star block for multiple lines; comments
+// are completely ignored by the engine and cannot be nested.

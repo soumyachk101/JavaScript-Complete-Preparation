@@ -5,23 +5,26 @@
 // ---- QUESTION ----
 // How does split("") turn a string into an array of single characters?
 
-// ---- BEKKHA (Bangla) ----
-// Empty string separator mane protita position-e cut, tai proti character
-// alada element hoy - space-o ekta character hisebe thake.
-// Mone rakhun eta UTF-16 code unit dhore katey, tai emoji ba kichhu
-// special character bhenge jete pare - normal English text-e safe.
+// ---- EXPLANATION ----
+// An empty string separator means a cut at every position, so each
+// character becomes a separate element — even a space stays as its own character.
+// Note that this cuts on UTF-16 code units, so an emoji or certain special
+// characters could get split incorrectly — it's safe for normal English text.
 
 // ---- CODE ----
 const shortWord = "code js";
 const characterList = shortWord.split("");
 
-console.log("mul string      :", shortWord);
+console.log("original string      :", shortWord);
 console.log("character array :", JSON.stringify(characterList));
-console.log("koyta character :", characterList.length);
-console.log("index 4 er char :", JSON.stringify(characterList[4]));
+console.log("character count :", characterList.length);
+console.log("char at index 4 :", JSON.stringify(characterList[4]));
 
 // ---- OUTPUT ----
-// placeholder
+// original string      : code js
+// character array : ["c","o","d","e"," ","j","s"]
+// character count : 7
+// char at index 4 : " "
 
-// ---- UTTOR (short answer) ----
-// split("") proti character-ke alada element kore, space-o bad jay na.
+// ---- ANSWER ----
+// split("") makes each character a separate element; spaces are kept too.

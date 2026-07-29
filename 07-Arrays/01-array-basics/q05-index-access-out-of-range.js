@@ -6,13 +6,13 @@
 // Read the first, second and a far out-of-range index from an array, and show
 // what JavaScript returns when the index does not exist.
 
-// ---- BEKKHA (Bangla) ----
-// Array index 0 theke shuru hoy, tai prothom element fruitList[0].
-// Je index nei sekhane access korle JavaScript error dey na - shudhu undefined dey.
-// Karon array ekta object, ar object-e na-thaka key chaile undefined pao.
-// Trap: undefined pele mone hoy code thik ache, kintu porer line-e
-// undefined.toUpperCase() korle tokhon TypeError bhange - error deri kore ashe.
-// Tai boro index niye kaj korar age length check kora bhalo obhyash.
+// ---- EXPLANATION ----
+// Array indexes start at 0, so the first element is fruitList[0].
+// Accessing an index that doesn't exist does not throw an error - it just returns undefined.
+// This is because an array is an object, and requesting a key that doesn't exist on an object gives undefined.
+// Trap: getting undefined can make it seem like the code is fine, but on the next line
+// calling undefined.toUpperCase() throws a TypeError - the error shows up late.
+// So it's good practice to check the length before working with a large index.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "mango"];
@@ -35,6 +35,6 @@ try {
 // is index 99 undefined -> true
 // late error message -> Cannot read properties of undefined (reading 'toUpperCase')
 
-// ---- UTTOR (short answer) ----
-// Out-of-range index error dey na, undefined dey.
-// Error pore ashe jokhon oi undefined-ke use kora hoy.
+// ---- ANSWER ----
+// An out-of-range index does not throw an error, it returns undefined.
+// The error shows up later, when that undefined value is actually used.

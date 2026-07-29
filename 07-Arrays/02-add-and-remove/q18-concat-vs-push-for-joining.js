@@ -6,12 +6,12 @@
 // Join two arrays using concat() and again using push(). Show the difference in
 // mutation, and show what happens if you push an array directly.
 
-// ---- BEKKHA (Bangla) ----
-// concat() duita array jure ekta NOTUN array dey, kono original mutate kore na.
-// push(otherList) korle purota array ekta SINGLE nested item hisebe dhuke jay - trap.
-// Thik vabe merge korte hole push(...otherList) mane spread lagbe.
-// concat() safe kintu prottek bar notun array banay; boro loop-e push beshi fast.
-// Choice: original bachate chaile concat, jaygay-i add korte chaile push spread.
+// ---- EXPLANATION ----
+// concat() joins two arrays into a NEW array, without mutating either original.
+// Doing push(otherList) inserts the whole array as a SINGLE nested item - a trap.
+// To merge properly you need push(...otherList), meaning spread.
+// concat() is safe but creates a new array every time; in a big loop, push is faster.
+// Choice: use concat if you want to protect the original, use push with spread if you want to add in place.
 
 // ---- CODE ----
 const morningTaskList = ["wake-up", "jog"];
@@ -41,6 +41,6 @@ console.log("Length is now ->", rightMergeList.length);
 // push(...array) merged flat -> [ 'wake-up', 'jog', 'study', 'sleep' ]
 // Length is now -> 4
 
-// ---- UTTOR (short answer) ----
-// concat() notun merged array dey ar original safe rakhe.
-// push(list) nested kore fele, flat merge chaile push(...list) likhte hoy.
+// ---- ANSWER ----
+// concat() gives a new merged array and keeps the original safe.
+// push(list) nests it as a single item; for a flat merge use push(...list).

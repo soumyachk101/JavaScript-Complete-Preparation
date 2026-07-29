@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does the spread syntax [...text] do to a string, and how is it different from split("")?
 
-// ---- BEKKHA (Bangla) ----
-// String iterable, tai [...text] likhle character-er array toiri hoy.
-// Difference: spread code POINT dhore chole, split("") code UNIT dhore.
-// Tai surrogate pair (jemon boro Unicode character) spread-e thik thake,
-// split("")-e dui tukro hoye jay. Normal ASCII text-e dutoi same.
+// ---- EXPLANATION ----
+// Strings are iterable, so writing [...text] creates an array of characters.
+// Difference: spread works on code POINTS, while split("") works on code UNITS.
+// So a surrogate pair (like a large Unicode character) stays intact with
+// spread, but gets split into two pieces with split(""). For normal ASCII
+// text, both behave the same.
 
 // ---- CODE ----
 const plainText = "node";
@@ -22,7 +23,10 @@ console.log("spread length (big text):", [...bigCharText].length);
 console.log("split length (big text) :", bigCharText.split("").length);
 
 // ---- OUTPUT ----
-// placeholder
+// spread result   : ["n","o","d","e"]
+// split result    : ["n","o","d","e"]
+// spread length (big text): 3
+// split length (big text) : 4
 
-// ---- UTTOR (short answer) ----
-// [...text] character array dey ar code point dhore chole, tai split("") theke beshi safe.
+// ---- ANSWER ----
+// [...text] gives a character array based on code points, making it safer than split("").

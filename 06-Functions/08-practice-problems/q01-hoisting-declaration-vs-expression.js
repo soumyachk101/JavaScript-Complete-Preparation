@@ -6,13 +6,12 @@
 // What does this program print when a function declaration and a function
 // expression are both used before the line where they are written, and why?
 
-// ---- BEKKHA (Bangla) ----
-// Function declaration purota hoist hoy, tai definition er age o call kora jay.
-// Kintu `var expressionGreeting = function(){}` er khetre sudhu `var` name ta
-// hoist hoy, value ny -> tai age typeof dile "undefined" ashe.
-// Common bug: student mone kore sob function hoist hoy, tar por call korle
-// "is not a function" TypeError khay.
-// Mone rakho: declaration = name + body hoist, expression = sudhu name hoist.
+// ---- EXPLANATION ----
+// A function declaration is fully hoisted, so it can be called before its definition line.
+// But for `var expressionGreeting = function(){}`, only the `var` name is
+// hoisted, not the value -> so typeof early on gives "undefined".
+// Common bug: a student thinks all functions are hoisted, then calling it gives an "is not a function" TypeError.
+// Remember: declaration = name + body hoisted, expression = only the name hoisted.
 
 // ---- CODE ----
 console.log("typeof declaredGreeting ->", typeof declaredGreeting);
@@ -42,6 +41,6 @@ console.log(expressionGreeting());
 // hello from declaration
 // hello from expression
 
-// ---- UTTOR (short answer) ----
-// Declaration age theke ready, expression assignment line na pouchano porjonto undefined.
-// Tai expression ke definition er age call korle TypeError hoy.
+// ---- ANSWER ----
+// A declaration is ready ahead of time, an expression stays undefined until the assignment line is reached.
+// So calling an expression before its definition gives a TypeError.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Does encodeURIComponent followed by decodeURIComponent give back the exact original string?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, encode -> decode round trip lossless - accented letter ba emoji thakleo
-// hubohu original text-i firbe.
-// Kintu decodeURIComponent-ke broken percent sequence (jemon "%E0%A4" er
-// ordhek ba lone "%") dile URIError throw kore - tai user data decode korle
-// try/catch dia rakha uchit.
+// ---- EXPLANATION ----
+// Yes, encode -> decode round trip is lossless — even with accented
+// letters or emoji, you get back the exact original text.
+// But if decodeURIComponent receives a broken percent sequence (like half
+// of "%E0%A4" or a lone "%"), it throws a URIError — so decoding user data
+// should be wrapped in try/catch.
 
 // ---- CODE ----
 const originalText = "caf\u00E9 & tea \u{1F375}";
@@ -42,6 +42,6 @@ try {
 // broken sequence -> URIError
 // lone percent -> URIError
 
-// ---- UTTOR (short answer) ----
-// Ha, round trip lossless - original text hubohu fire ashe.
-// Kintu invalid % sequence-e URIError hoy, tai try/catch rakho.
+// ---- ANSWER ----
+// Yes, the round trip is lossless — the exact original text comes back.
+// But an invalid % sequence throws a URIError, so keep it in try/catch.

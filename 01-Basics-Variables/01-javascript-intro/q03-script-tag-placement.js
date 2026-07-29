@@ -6,12 +6,12 @@
 // Why does a plain <script> tag placed in the <head> often fail to find page
 // elements, while the same script at the end of <body> works?
 
-// ---- BEKKHA (Bangla) ----
-// Browser HTML ke upor theke niche pore. Head-e thaka plain script tokhoni
-// chole jokhon body-r element gulo EKHONO toiri hoy ni -- tai element khujle
-// null pawa jay. Body-r sesh-e rakhle sob element already ready thake.
-// Ekhane amra Node-e sei order-ta simulate korchi (browser nei), jate
-// bojha jay somossha-ta timing-er, code-er noy.
+// ---- EXPLANATION ----
+// The browser parses HTML from top to bottom. A plain script placed in the
+// head runs right away, while the body's elements are NOT yet created --
+// so looking for an element gives null. If placed at the end of the body,
+// all elements already exist by then. Here we simulate that order in Node
+// (there's no browser) so it's clear the problem is timing, not the code.
 
 // ---- CODE ----
 const pageElementsLoaded = [];
@@ -33,6 +33,6 @@ runScriptAt("script at end of <body>");
 // browser finished parsing <body>
 // script at end of <body> -> found: heading element
 
-// ---- UTTOR (short answer) ----
-// Head-e thaka script element toiri howar AGE chole, tai null pay; body-r
-// sesh-e rakhle element ready thake.
+// ---- ANSWER ----
+// A script in the head runs BEFORE the element is created, so it gets null;
+// placed at the end of the body, the element is already ready.

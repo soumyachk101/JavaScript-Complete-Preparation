@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write a recursive function that counts down from a given number and then prints a final message.
 
-// ---- BEKKHA (Bangla) ----
-// Countdown recursion er sob theke sohoj example: print koro, tarpor n-1 diye call koro.
-// Base case: currentNumber 0 hole "Blast off" print kore return kore dey.
-// Recursive case er age print kora mane number gulo boro theke chhoto asbe.
-// WHY: ekhane clearly bojha jay ek ek ta call ek ekta step handle korche.
-// Common bug: `currentNumber - 1` er bodole `currentNumber` pathano -> infinite recursion.
+// ---- EXPLANATION ----
+// Countdown is the simplest recursion example: print, then call with n-1.
+// Base case: when currentNumber is 0, print "Blast off" and return.
+// Printing before the recursive case means numbers go from big to small.
+// WHY: this clearly shows each call handling one step.
+// Common bug: passing `currentNumber` instead of `currentNumber - 1` -> infinite recursion.
 
 // ---- CODE ----
 function countdownFrom(currentNumber) {
@@ -32,6 +32,6 @@ countdownFrom(5);
 // Counting down: 1
 // Blast off!
 
-// ---- UTTOR (short answer) ----
-// Print kore n-1 diye call korle countdown pawa jay.
-// Base case 0 te "Blast off" print kore recursion thamay.
+// ---- ANSWER ----
+// Printing then calling with n-1 gives a countdown.
+// The base case at 0 prints "Blast off" and stops the recursion.

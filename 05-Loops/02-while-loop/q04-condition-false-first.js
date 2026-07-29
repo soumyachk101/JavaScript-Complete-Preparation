@@ -5,9 +5,9 @@
 // ---- QUESTION ----
 // If the while condition is false at the start, how many times does the body run?
 
-// ---- BEKKHA (Bangla) ----
-// Ek bar-o na. while age check kore, tarpor body chalay (pre-test loop).
-// Eta-i do-while-er sathe main parthokko — do-while onto ek bar chalabei.
+// ---- EXPLANATION ----
+// Not even once. while checks first, then runs the body (pre-test loop).
+// This is the main difference from do-while — do-while always runs at least once.
 
 // ---- CODE ----
 let itemCount = 0;
@@ -18,10 +18,10 @@ while (itemCount > 0) {
   itemCount--;
 }
 
-console.log("body chollo:", processedCount, "bar");
+console.log("body ran:", processedCount, "times");
 
 // ---- OUTPUT ----
-// body chollo: 0 bar
+// body ran: 0 times
 
-// ---- UTTOR (short answer) ----
-// Ek bar-o cholé na — while age condition check kore.
+// ---- ANSWER ----
+// It never runs — while checks the condition first.

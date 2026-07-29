@@ -6,12 +6,12 @@
 // Given an array of user objects, write reusable lookup helpers with find() that
 // search by email and by a combination of role and active status.
 
-// ---- BEKKHA (Bangla) ----
-// find()-er predicate-e jekono complex condition lekha jay, sudhu equality noy.
-// Predicate 3-ta argument pay: (element, index, wholeArray) - dorkar hole use kora jay.
-// Ekta helper function banale sei lookup logic bar bar reuse kora jay.
-// Trap: email compare korar age case normalize (toLowerCase) na korle match miss hobe.
-// Aro trap: find() sudhu PROTHOM match dey - sob match chaile filter() lagbe.
+// ---- EXPLANATION ----
+// find()'s predicate can express any complex condition, not just equality.
+// The predicate receives 3 arguments: (element, index, wholeArray) - use them if needed.
+// Wrapping the lookup logic in a helper function makes it reusable.
+// Trap: forgetting to normalize case (toLowerCase) before comparing emails will cause missed matches.
+// Another trap: find() only returns the FIRST match - if you need all matches, use filter().
 
 // ---- CODE ----
 const registeredUsers = [
@@ -66,6 +66,6 @@ console.log("Step 7 - first active user in the second half:", secondHalfMatch.na
 // Step 6 - all active editors: [ 'Karim', 'Sumi' ]
 // Step 7 - first active user in the second half: Sumi
 
-// ---- UTTOR (short answer) ----
-// find()-e jekono predicate deya jay, tai object array-te multi-condition lookup sohoj.
-// Kintu find() sudhu prothom match dey - sob match chaile filter() use korte hobe.
+// ---- ANSWER ----
+// find() accepts any predicate, making multi-condition lookups on object arrays easy.
+// But find() only returns the first match - if you need all matches, use filter().

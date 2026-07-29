@@ -5,34 +5,33 @@
 // ---- QUESTION ----
 // What are `document.forms`, `document.images` and `document.links` shortcuts?
 
-// ---- BEKKHA (Bangla) ----
-// Purano kintu ekhono kaje lage emon shortcut collection:
+// ---- EXPLANATION ----
+// Older but still useful shortcut collections:
 // document.forms, document.images, document.links, document.scripts.
-// Form-er nam ba id diye direct dhora jay: document.forms.signupForm.
-// Trap: eguli LIVE collection, ar modern code-e mostly querySelector-i use hoy.
+// A form can be grabbed directly by its name or id: document.forms.signupForm.
+// Trap: these are LIVE collections, and modern code mostly uses querySelector instead.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
-  console.log("Form koyta:", document.forms.length);
-  console.log("Image koyta:", document.images.length);
-  console.log("Link koyta:", document.links.length);
+  console.log("Number of forms:", document.forms.length);
+  console.log("Number of images:", document.images.length);
+  console.log("Number of links:", document.links.length);
 
   const signupFormElement = document.forms.signupForm;
-  console.log("Form-er id:", signupFormElement.id);
-  console.log("Form-er bhitor koyta control:", signupFormElement.elements.length);
-  console.log("Name diye input:", signupFormElement.elements.userName.type);
+  console.log("Form's id:", signupFormElement.id);
+  console.log("Controls inside the form:", signupFormElement.elements.length);
+  console.log("Input by name:", signupFormElement.elements.userName.type);
 }
 
 // ---- OUTPUT ----
-// Console: Form koyta: 1
-//          Image koyta: 3
-//          Link koyta: 1
-//          Form-er id: signupForm
-//          Form-er bhitor koyta control: 10 (kachakachi)
-//          Name diye input: text
+// Console: Number of forms: 1
+//          Number of images: 3
+//          Number of links: 1
+//          Form's id: signupForm
+//          Controls inside the form: around 10
+//          Input by name: text
 
-// ---- UTTOR (short answer) ----
-// document.forms / images / links holo live shortcut collection; form.elements
-// diye name dhore input paoa jay.
+// ---- ANSWER ----
+// document.forms / images / links are live shortcut collections; form.elements gives inputs by name.

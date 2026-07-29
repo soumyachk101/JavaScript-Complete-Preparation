@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How can a labeled break inside a switch exit an outer loop directly?
 
-// ---- BEKKHA (Bangla) ----
-// Loop-er agey ekta label (jemon searchLoop:) boshiye dile take target kora jay.
-// Tokhon switch-er bhitor theke break searchLoop; likhle puro loop-i sesh hoy.
-// Ei bhabe extra flag variable rakhar dorkar pore na.
-// Nested loop-e labeled break khub kaje lage, kintu beshi use korle code jotil hoy.
+// ---- EXPLANATION ----
+// Placing a label (like searchLoop:) before a loop lets you target it directly.
+// Then writing `break searchLoop;` from inside the switch ends the entire loop.
+// This way, there's no need to keep an extra flag variable.
+// A labeled break is really useful in nested loops, but overusing it makes code complex.
 
 // ---- CODE ----
 const matrixRows = [
@@ -25,12 +25,12 @@ searchLoop:
 for (let rowIndex = 0; rowIndex < matrixRows.length; rowIndex++) {
   for (let columnIndex = 0; columnIndex < matrixRows[rowIndex].length; columnIndex++) {
     const currentValue = matrixRows[rowIndex][columnIndex];
-    console.log("dekhchi value =", currentValue);
+    console.log("looking at value =", currentValue);
     switch (currentValue) {
       case 99:
         foundAtRow = rowIndex;
         foundAtColumn = columnIndex;
-        console.log("99 pelam -> labeled break diye duito loop-i chharlam");
+        console.log("found 99 -> exited both loops with a labeled break");
         break searchLoop;
       default:
         break;
@@ -41,8 +41,14 @@ for (let rowIndex = 0; rowIndex < matrixRows.length; rowIndex++) {
 console.log("foundAtRow =", foundAtRow, "| foundAtColumn =", foundAtColumn);
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// looking at value = 1
+// looking at value = 2
+// looking at value = 3
+// looking at value = 4
+// looking at value = 99
+// found 99 -> exited both loops with a labeled break
+// foundAtRow = 1 | foundAtColumn = 1
 
-// ---- UTTOR (short answer) ----
-// Loop-e label diye switch-er bhitor theke break labelName; likhle puro loop sesh hoy.
-// Flag variable chhara nested loop theke sorasori bera jay.
+// ---- ANSWER ----
+// Labeling a loop and writing break labelName; from inside a switch ends the whole loop.
+// This lets you break directly out of a nested loop without a flag variable.

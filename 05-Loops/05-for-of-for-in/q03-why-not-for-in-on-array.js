@@ -5,37 +5,37 @@
 // ---- QUESTION ----
 // Why should you NOT use `for...in` to loop over an array?
 
-// ---- BEKKHA (Bangla) ----
-// Tinte karon:
-//   1) index STRING hisebe ashe, number noy — "0" + 1 = "01" hoye jabe
-//   2) array-e kono extra property thakle seta-o loop-e ashbe
-//   3) order guarantee nei (practically thik thake, kintu spec-e nei)
-// Array-e for...of ba classic for use koro.
+// ---- EXPLANATION ----
+// Three reasons:
+//   1) the index comes as a STRING, not a number — "0" + 1 becomes "01"
+//   2) any extra property on the array also gets included in the loop
+//   3) there's no guaranteed order (it practically works, but isn't in the spec)
+// Use for...of or a classic for loop for arrays instead.
 
 // ---- CODE ----
 const priceList = [100, 200, 300];
-priceList.discountCode = "SAVE10";      // array-eo property boshano jay
+priceList.discountCode = "SAVE10";      // a property can also be set on an array
 
-console.log("for...in diye:");
+console.log("using for...in:");
 for (const key in priceList) {
   console.log("  key:", key, "| typeof key:", typeof key);
 }
 
-console.log("for...of diye:");
+console.log("using for...of:");
 for (const price of priceList) {
   console.log("  price:", price, "| typeof price:", typeof price);
 }
 
 // ---- OUTPUT ----
-// for...in diye:
+// using for...in:
 //   key: 0 | typeof key: string
 //   key: 1 | typeof key: string
 //   key: 2 | typeof key: string
 //   key: discountCode | typeof key: string
-// for...of diye:
+// using for...of:
 //   price: 100 | typeof price: number
 //   price: 200 | typeof price: number
 //   price: 300 | typeof price: number
 
-// ---- UTTOR (short answer) ----
-// for...in index-ke string dey ar extra property-o dey. Array-e for...of use koro.
+// ---- ANSWER ----
+// for...in gives string indexes and includes extra properties. Use for...of for arrays.

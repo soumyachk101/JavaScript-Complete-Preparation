@@ -6,12 +6,12 @@
 // How do you extract the text sitting between two marker characters, such as
 // the value inside brackets?
 
-// ---- BEKKHA (Bangla) ----
-// Duita indexOf lage: opening marker ar closing marker.
-// Opening-er index + 1 theke closing-er index porjonto slice korle bhitorer
-// text pao. Closing marker khujte indexOf-er second argument (start position)
-// dile nested case-e sahajjo hoy.
-// Kono ekta marker na thakle -1 ashbe, tai check kora joruri.
+// ---- EXPLANATION ----
+// You need two indexOf calls: for the opening marker and the closing marker.
+// Slicing from the opening's index + 1 to the closing's index gives the
+// inner text. Passing the closing marker's search a second argument (a
+// start position) helps in nested cases.
+// If either marker is missing, you'll get -1, so checking for that is important.
 
 // ---- CODE ----
 function getTextInsideBrackets(rawText) {
@@ -25,12 +25,12 @@ function getTextInsideBrackets(rawText) {
 
 console.log("log line ->", getTextInsideBrackets("2024-05-01 [ERROR] disk full"));
 console.log("tag line ->", getTextInsideBrackets("price [1299] rupees"));
-console.log("bracket nei ->", JSON.stringify(getTextInsideBrackets("no marker here")));
+console.log("no bracket ->", JSON.stringify(getTextInsideBrackets("no marker here")));
 
 // ---- OUTPUT ----
 // log line -> ERROR
 // tag line -> 1299
-// bracket nei -> ""
+// no bracket -> ""
 
-// ---- UTTOR (short answer) ----
-// Duita marker-er index ber koro, tarpor slice(open + 1, close).
+// ---- ANSWER ----
+// Find both markers' indexes, then slice(open + 1, close).

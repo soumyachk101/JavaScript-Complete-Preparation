@@ -5,32 +5,32 @@
 // ---- QUESTION ----
 // How do you read and change the text of an element with `textContent`?
 
-// ---- BEKKHA (Bangla) ----
-// textContent element-er bhitorer SOB text dey (hidden text soho), ar
-// set korle bhitorer sob kichu muche notun text bosay.
-// Eta druto ar SAFE - je text-i dao, seta text hishebei dekhabe, tag hishebe noy.
-// Trap: set korle bhitorer child element gulo-o hariye jay.
+// ---- EXPLANATION ----
+// textContent gives ALL the text inside an element (including hidden
+// text), and setting it erases everything inside and places new text.
+// It's fast and SAFE - whatever text you give will show up as text, not as a tag.
+// Trap: setting it also removes any child elements inside.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const cardTitleElement = document.querySelector(".card-title");
-  console.log("Age:", cardTitleElement.textContent);
+  console.log("Before:", cardTitleElement.textContent);
 
-  cardTitleElement.textContent = "Notun Title";
-  console.log("Pore:", cardTitleElement.textContent);
+  cardTitleElement.textContent = "New Title";
+  console.log("After:", cardTitleElement.textContent);
 
   const productCardElement = document.getElementById("productCard");
-  console.log("Card-er sob text ek sathe:", productCardElement.textContent.trim().slice(0, 30));
+  console.log("All of the card's text together:", productCardElement.textContent.trim().slice(0, 30));
 }
 
 // ---- OUTPUT ----
-// Browser: card-er heading bodle "Notun Title" hobe.
-// Console: Age: Product Card
-//          Pore: Notun Title
-//          Card-er sob text ek sathe: Notun Title
-//          Ei text-ta que...
+// Browser: the card's heading changes to "New Title".
+// Console: Before: Product Card
+//          After: New Title
+//          All of the card's text together: New Title
+//          This is som...
 
-// ---- UTTOR (short answer) ----
-// textContent = bhitorer sob text porhe/bosay, ar set korle purano content muche jay.
+// ---- ANSWER ----
+// textContent reads/writes all the text inside; setting it erases the previous content.

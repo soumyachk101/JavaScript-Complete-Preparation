@@ -6,12 +6,12 @@
 // Check whether a permission exists in a list of granted permissions using includes(),
 // and explain why includes() reads better than writing indexOf(...) !== -1.
 
-// ---- BEKKHA (Bangla) ----
-// includes() sorasori true ba false dey, tai code-ta English bakya-r moto pora jay.
-// indexOf(...) !== -1 lekhle du-ta jinis mone rakhte hoy: -1 magic number ar comparison.
-// Onek somoy manush bhule !== -1 na likhe khali if(indexOf(...)) likhe fele.
-// Trap: index 0-e thaka item falsy hoye jay, tai oi bug chup chap pass hoye jay.
-// Jokhon sudhu "ache ki nai" janar dorkar, tokhon includes() sob somoy better choice.
+// ---- EXPLANATION ----
+// includes() returns true or false directly, so the code reads almost like an English sentence.
+// Writing indexOf(...) !== -1 requires remembering two things: the -1 magic number and the comparison.
+// People often forget the !== -1 and just write if(indexOf(...)) instead.
+// Trap: an item at index 0 becomes falsy, so that bug passes silently.
+// When you only need to know "is it there or not", includes() is always the better choice.
 
 // ---- CODE ----
 const grantedPermissions = ["read", "write", "delete"];
@@ -44,6 +44,6 @@ console.log("Step 9 - canUserDelete on empty list:", canUserDelete([]));
 // Step 8 - canUserDelete: true
 // Step 9 - canUserDelete on empty list: false
 
-// ---- UTTOR (short answer) ----
-// includes() sorasori boolean dey, tai presence check-er jonno eta clean ar nirapod.
-// indexOf() sudhu tokhon lagbe jokhon actual position-tao dorkar.
+// ---- ANSWER ----
+// includes() gives a direct boolean, so it's clean and safe for presence checks.
+// indexOf() is only needed when you also need the actual position.

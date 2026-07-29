@@ -6,12 +6,12 @@
 // Use slice() with no arguments to copy an array, then show that the copy is a
 // different array but still shares the same nested objects (shallow copy).
 
-// ---- BEKKHA (Bangla) ----
-// slice() argument chhara puro array-er ekta copy dey - classic clone trick.
-// Copy ta ALADA array, tai copy-te push korle original-e kichu hoy na.
-// Kintu eta SHALLOW copy: bhitorer object gulor reference-i copy hoy, notun object hoy na.
-// Tai copy-r bhitorer object-er property bodlale original-eo bodle jay - boro trap.
-// Deep copy lagle structuredClone() ba per-item notun object banano lage.
+// ---- EXPLANATION ----
+// slice() with no arguments gives a copy of the entire array - the classic clone trick.
+// The copy is a DIFFERENT array, so pushing onto the copy doesn't affect the original.
+// But this is a SHALLOW copy: the references to inner objects are copied, not new objects.
+// So changing a property of an object inside the copy also changes it in the original - a big trap.
+// If you need a deep copy, use structuredClone() or create new objects for each item.
 
 // ---- CODE ----
 const originalTaskList = ["write", "review"];
@@ -47,6 +47,6 @@ console.log("Deep copy ->", deepCopiedUserList[0]);
 // After deep copy edit, original -> { userName: 'Rina', city: 'Khulna' }
 // Deep copy -> { userName: 'Rina', city: 'Sylhet' }
 
-// ---- UTTOR (short answer) ----
-// slice() = shallow copy: bairer array notun, kintu bhitorer object gulo share kora.
-// Nested data safe rakhte structuredClone() use korun.
+// ---- ANSWER ----
+// slice() = shallow copy: the outer array is new, but the inner objects are shared.
+// Use structuredClone() to keep nested data safe.

@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // How do you loop over a 2D array (matrix) and sum every element?
 
-// ---- BEKKHA (Bangla) ----
-// Baire-r loop row dhore, bhitorer loop oi row-er column dhore.
-// matrix[rowIndex][columnIndex] — prothom bracket row, dwitiyo bracket column.
-// for...of diye likhle aro porishkar hoy (dwitiyo version dekho).
+// ---- EXPLANATION ----
+// The outer loop holds the row, the inner loop holds the column within that row.
+// matrix[rowIndex][columnIndex] — first bracket is the row, second is the column.
+// Writing it with for...of makes it even clearer (see the second version below).
 
 // ---- CODE ----
 const marksMatrix = [
@@ -23,7 +23,7 @@ for (let rowIndex = 0; rowIndex < marksMatrix.length; rowIndex++) {
     totalSum += marksMatrix[rowIndex][columnIndex];
   }
 }
-console.log("index diye sum:", totalSum);
+console.log("sum using index:", totalSum);
 
 let totalSumWithForOf = 0;
 for (const currentRow of marksMatrix) {
@@ -31,11 +31,11 @@ for (const currentRow of marksMatrix) {
     totalSumWithForOf += currentMark;
   }
 }
-console.log("for...of diye sum:", totalSumWithForOf);
+console.log("sum using for...of:", totalSumWithForOf);
 
 // ---- OUTPUT ----
-// index diye sum: 440
-// for...of diye sum: 440
+// sum using index: 440
+// sum using for...of: 440
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // Outer = row, inner = column. matrix[row][column].

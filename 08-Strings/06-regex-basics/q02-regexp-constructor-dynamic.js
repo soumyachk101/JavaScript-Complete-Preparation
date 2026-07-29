@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // When should you use the RegExp constructor, and why do backslashes need to be doubled?
 
-// ---- BEKKHA (Bangla) ----
-// Pattern jodi runtime-e toiri hoy (user input, variable) tokhon literal
-// diye hobe na, new RegExp(patternString, flags) lagbe.
-// Trap: string-er bhitor "\d" likhle JS oi backslash ta kheye fele, tai
-// pattern hoye jay just "d". Sothik ta holo "\\d" - ek ta backslash bache.
-// Mone rakhbe: literal-e ek backslash, constructor string-e dui backslash.
+// ---- EXPLANATION ----
+// If the pattern is built at runtime (user input, a variable), you can't
+// use a literal — you need new RegExp(patternString, flags).
+// Trap: writing "\d" inside a string, JS eats that backslash, so the
+// pattern ends up being just "d". The correct way is "\\d" — that keeps one backslash.
+// Remember: a literal needs one backslash, a constructor string needs two.
 
 // ---- CODE ----
 const wordFromUser = "cat";
@@ -27,7 +27,13 @@ console.log("wrong on 'code' ->", wrongDigitPattern.test("code"));
 console.log("right on 'ab5' ->", rightDigitPattern.test("ab5"));
 
 // ---- OUTPUT ----
-// placeholder
+// dynamic source -> cat
+// dynamic test   -> true
+// single backslash source -> d
+// double backslash source -> \d
+// wrong on 'ab5' -> false
+// wrong on 'code' -> true
+// right on 'ab5' -> true
 
-// ---- UTTOR (short answer) ----
-// Dynamic pattern-e new RegExp lagbe; string-er moddhe "\\d" likhte hoy.
+// ---- ANSWER ----
+// For a dynamic pattern you need new RegExp; inside the string you must write "\\d".

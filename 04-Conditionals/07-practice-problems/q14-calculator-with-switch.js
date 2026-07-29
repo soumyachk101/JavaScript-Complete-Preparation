@@ -6,11 +6,11 @@
 // Build a simple calculator that takes two numbers and an operator, using a
 // switch, and guards against division by zero.
 
-// ---- BEKKHA (Bangla) ----
-// Operator ekta fixed set theke ashe, tai switch use kora sob theke porishkar.
-// Divide-er case-e alada guard lagbe, karon JS 5 / 0 -> Infinity dey, error noy.
-// Sei Infinity chup kore porer hisheb-e chole jay, tai age dhore felo.
-// default case unknown operator dhorbe.
+// ---- EXPLANATION ----
+// Since the operator comes from a fixed set, using a switch is the clearest approach.
+// The divide case needs a separate guard, because JS gives `5 / 0` -> Infinity, not an error.
+// That Infinity would silently move into the next calculation, so catch it beforehand.
+// The default case catches an unknown operator.
 
 // ---- CODE ----
 function calculate(firstNumber, operatorSymbol, secondNumber) {
@@ -49,7 +49,7 @@ const testCases = [
 for (const testCase of testCases) {
   console.log(testCase[0], testCase[1], testCase[2], "=", calculate(testCase[0], testCase[1], testCase[2]));
 }
-console.log("guard chhara 10 / 0 hoto ->", 10 / 0);
+console.log("without a guard, 10 / 0 would be ->", 10 / 0);
 
 // ---- OUTPUT ----
 // 10 + 5 = 15
@@ -59,8 +59,8 @@ console.log("guard chhara 10 / 0 hoto ->", 10 / 0);
 // 10 / 0 = cannot divide by zero
 // 10 % 3 = 1
 // 10 ^ 2 = unknown operator
-// guard chhara 10 / 0 hoto -> Infinity
+// without a guard, 10 / 0 would be -> Infinity
 
-// ---- UTTOR (short answer) ----
-// Operator-er jonno switch, ar divide-er age secondNumber === 0 guard rakho.
-// JS 10 / 0 e error dey na, Infinity dey.
+// ---- ANSWER ----
+// Use a switch for the operator, and guard with secondNumber === 0 before dividing.
+// JS doesn't error on 10 / 0, it gives Infinity.

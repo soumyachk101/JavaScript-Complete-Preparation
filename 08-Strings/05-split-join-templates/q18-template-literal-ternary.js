@@ -5,25 +5,27 @@
 // ---- QUESTION ----
 // How do you choose between two words inside a template literal using a ternary?
 
-// ---- BEKKHA (Bangla) ----
-// if-statement ${ } er bhitore chole na, kintu ternary expression chole
-// karon ternary value return kore. Tai condition-based text ekhane likha jay.
-// Singular / plural ba status message-er jonno eta best tool.
-// Trap: ternary-r bhitore beshi logic dhukale line unreadable hoye jay.
+// ---- EXPLANATION ----
+// An if-statement doesn't work inside ${ }, but a ternary expression does,
+// since a ternary returns a value. So condition-based text can be written here.
+// This is the best tool for singular/plural or status messages.
+// Trap: cramming too much logic inside the ternary makes the line unreadable.
 
 // ---- CODE ----
 const messageCount = 1;
 const isUserOnline = false;
 
-const inboxLine = `Tomar ${messageCount} ta ${messageCount === 1 ? "message" : "messages"} ache`;
+const inboxLine = `You have ${messageCount} ${messageCount === 1 ? "message" : "messages"}`;
 const statusLine = `Status: ${isUserOnline ? "online" : "offline"}`;
 
-console.log("count 1 hole    :", inboxLine);
+console.log("when count is 1    :", inboxLine);
 console.log("status line     :", statusLine);
-console.log("count 5 hole    :", `Tomar 5 ta ${5 === 1 ? "message" : "messages"} ache`);
+console.log("when count is 5    :", `You have 5 ${5 === 1 ? "message" : "messages"}`);
 
 // ---- OUTPUT ----
-// placeholder
+// when count is 1    : You have 1 message
+// status line     : Status: offline
+// when count is 5    : You have 5 messages
 
-// ---- UTTOR (short answer) ----
-// ${condition ? "a" : "b"} likhe template-er bhitore condition onujayi text bacha jay.
+// ---- ANSWER ----
+// Write ${condition ? "a" : "b"} inside the template to choose text based on a condition.

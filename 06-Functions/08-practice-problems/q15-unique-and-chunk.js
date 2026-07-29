@@ -6,12 +6,12 @@
 // Write a function that removes duplicate values from an array and another that
 // splits an array into chunks of a given size.
 
-// ---- BEKKHA (Bangla) ----
-// Duplicate sorate `new Set()` sob theke lazy upay -- Set e duplicate thakte pare na,
-// tarpor spread diye abar array banai.
-// Chunk er jonno index `chunkSize` kore barai ar `slice()` diye tukro nei;
-// slice er end index array length ceye boro hole automatic thamiye dey.
-// Common bug: loop e `startIndex++` likhe fela -> overlapping chunk ar infinite-ish output.
+// ---- EXPLANATION ----
+// `new Set()` is the laziest way to remove duplicates -- a Set can't hold
+// duplicates, then spread rebuilds it into an array.
+// For chunking, the index is increased by `chunkSize` each time and pieces are
+// taken with `slice()`; if slice's end index exceeds the array length, it stops automatically.
+// Common bug: writing `startIndex++` in the loop -> overlapping chunks and an almost-infinite output.
 
 // ---- CODE ----
 function removeDuplicates(itemList) {
@@ -37,6 +37,6 @@ console.log("chunk bigger than array ->", chunkArray(["a", "b", "c"], 5));
 // chunks of 3 -> [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8 ] ]
 // chunk bigger than array -> [ [ 'a', 'b', 'c' ] ]
 
-// ---- UTTOR (short answer) ----
-// Duplicate sorate Set + spread, chunk korte step-wise slice.
-// Loop e chunkSize kore barate hobe, 1 kore noy.
+// ---- ANSWER ----
+// Use Set + spread to remove duplicates, use step-wise slice to chunk.
+// The loop must increase by chunkSize, not by 1.

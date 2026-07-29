@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How does Object.values() help when you only care about the data, not the key names?
 
-// ---- BEKKHA (Bangla) ----
-// Object.values(obj) sudhu value gulor array dey, key gulo bad.
-// Tai total, average, max ber korte hole eta shob cheye sohoj rasta.
-// Order Object.keys()-er sathe hubohu meleche - tai index diye milano jay.
-// Value gulo reference-e ashe, mane bhitorer object copy hoy na.
+// ---- EXPLANATION ----
+// Object.values(obj) gives an array of just the values, no keys.
+// So for computing a total, average, or max, this is the easiest route.
+// The order matches Object.keys() exactly, so you can line them up by index.
+// The values come by reference, meaning inner objects aren't copied.
 
 // ---- CODE ----
 const monthlyExpense = {
@@ -20,11 +20,13 @@ const monthlyExpense = {
 
 const expenseValues = Object.values(monthlyExpense);
 console.log("values =", expenseValues);
-console.log("total kharoch =", expenseValues.reduce((sum, amount) => sum + amount, 0));
-console.log("sob cheye beshi =", Math.max(...expenseValues));
+console.log("total expense =", expenseValues.reduce((sum, amount) => sum + amount, 0));
+console.log("highest =", Math.max(...expenseValues));
 
 // ---- OUTPUT ----
-//__AUTO__
+// values = [ 12000, 6000, 2500 ]
+// total expense = 20500
+// highest = 12000
 
-// ---- UTTOR (short answer) ----
-// Object.values sudhu value-r array dey, tai sum/max-er kaj sohoj hoy.
+// ---- ANSWER ----
+// Object.values gives just an array of values, making sum/max operations easy.

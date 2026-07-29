@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you check whether a string contains a given substring using includes()?
 
-// ---- BEKKHA (Bangla) ----
-// includes() ekta boolean return kore -- true ba false, kono index noy.
-// Tai simple "ache ki nai" check-er jonno eta sob theke clean way.
-// Trap: onek student bhabe includes() position dey, kintu na -- shudhu true/false.
-// Substring ta exact match hote hobe, spelling ek akkhor alada holeo false.
+// ---- EXPLANATION ----
+// includes() returns a boolean — true or false, not an index.
+// So for a simple "does it exist or not" check, this is the cleanest way.
+// The trap: many students think includes() returns a position, but it
+// doesn't — only true/false. The substring must be an exact match; even
+// a single letter difference makes it false.
 
 // ---- CODE ----
 const fullSentence = "JavaScript strings are powerful";
@@ -25,5 +26,5 @@ console.log("has 'python' ->", fullSentence.includes("python"));
 // has 'powerful' -> true
 // has 'python' -> false
 
-// ---- UTTOR (short answer) ----
-// includes() substring thakle true dey, na thakle false -- index dey na.
+// ---- ANSWER ----
+// includes() gives true if the substring exists, false otherwise — no index.

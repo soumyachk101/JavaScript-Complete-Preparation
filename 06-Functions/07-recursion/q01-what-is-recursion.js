@@ -5,20 +5,20 @@
 // ---- QUESTION ----
 // What is recursion, and how does a function that calls itself finally stop?
 
-// ---- BEKKHA (Bangla) ----
-// Recursion mane ekta function nijeke abar call kore, choto problem e bhenge.
-// Prottek call e input ektu kore chhoto hoy, tai ek somoy base case e giye thame.
-// Base case holo sei condition jekhane recursion ar call na kore return kore.
-// WHY: onek problem (tree, nested data) loop diye lekha kothin, recursion e sohoj.
-// Common bug: input chhoto na kore same value diye call kora -> function kokhono thame na.
+// ---- EXPLANATION ----
+// Recursion means a function calls itself again, breaking the problem into a smaller one.
+// With each call, the input gets a bit smaller, so eventually it reaches the base case and stops.
+// The base case is the condition where recursion returns without calling again.
+// WHY: many problems (trees, nested data) are hard to write with loops, but easy with recursion.
+// Common bug: calling with the same value instead of shrinking the input -> the function never stops.
 
 // ---- CODE ----
 function sayHello(remainingTimes) {
   if (remainingTimes === 0) {
-    return; // base case: ekhane recursion thame
+    return; // base case: recursion stops here
   }
   console.log("Hello! remainingTimes = " + remainingTimes);
-  sayHello(remainingTimes - 1); // recursive case: input chhoto hocche
+  sayHello(remainingTimes - 1); // recursive case: input is shrinking
 }
 
 sayHello(3);
@@ -30,6 +30,6 @@ console.log("Function finished without any loop keyword");
 // Hello! remainingTimes = 1
 // Function finished without any loop keyword
 
-// ---- UTTOR (short answer) ----
-// Recursion = function nijeke call kore, input chhoto kore kore.
-// Base case na thakle kokhono thambe na.
+// ---- ANSWER ----
+// Recursion = a function calls itself, shrinking the input each time.
+// Without a base case, it never stops.

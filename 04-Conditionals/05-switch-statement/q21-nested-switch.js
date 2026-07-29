@@ -6,11 +6,11 @@
 // How do nested switch statements work, and which switch does an inner `break`
 // belong to?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta switch-er case-er bhitore arekta switch lekha jay -> nested switch.
-// Bhitorer break sudhu bhitorer switch-take sesh kore, baiche-r ta noy.
-// Tai baiche-r case-erO nijer break dorkar, na hole fallthrough hobe.
-// Duito level-er beshi nesting hole readability nosto hoy -> function-e bhag koro.
+// ---- EXPLANATION ----
+// A switch can be written inside another switch's case -> a nested switch.
+// An inner break only ends the inner switch, not the outer one.
+// So the outer case also needs its own break, otherwise it falls through.
+// Nesting beyond two levels hurts readability -> split it into functions.
 
 // ---- CODE ----
 function routeRequest(httpMethod, resourceName) {
@@ -18,20 +18,20 @@ function routeRequest(httpMethod, resourceName) {
     case "GET":
       switch (resourceName) {
         case "users":
-          console.log(httpMethod, resourceName, "-> user list dilam");
+          console.log(httpMethod, resourceName, "-> returned the user list");
           break;
         case "orders":
-          console.log(httpMethod, resourceName, "-> order list dilam");
+          console.log(httpMethod, resourceName, "-> returned the order list");
           break;
         default:
           console.log(httpMethod, resourceName, "-> unknown resource");
       }
       break;
     case "POST":
-      console.log(httpMethod, resourceName, "-> notun record banalam");
+      console.log(httpMethod, resourceName, "-> created a new record");
       break;
     default:
-      console.log(httpMethod, "-> method support kori na");
+      console.log(httpMethod, "-> method not supported");
   }
 }
 
@@ -41,8 +41,11 @@ routeRequest("POST", "orders");
 routeRequest("DELETE", "users");
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// GET users -> returned the user list
+// GET invoices -> unknown resource
+// POST orders -> created a new record
+// DELETE -> method not supported
 
-// ---- UTTOR (short answer) ----
-// Bhitorer break sudhu bhitorer switch bondho kore, baiche-r switch cholte thake.
-// Tai baiche-r case-eO alada break dite hobe.
+// ---- ANSWER ----
+// An inner break only closes the inner switch, the outer switch keeps going.
+// So the outer case needs its own separate break too.

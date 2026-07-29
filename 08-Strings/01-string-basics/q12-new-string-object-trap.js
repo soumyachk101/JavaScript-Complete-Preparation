@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What goes wrong when you create a string with new String("hi") instead of just "hi"?
 
-// ---- BEKKHA (Bangla) ----
-// new String() primitive dey na, dey ekta object, tai typeof ashe "object".
-// === diye primitive-er sathe milale false ashe, karon type-i alada.
-// == diye milale true ashe, karon coercion hoye value compare hoy.
-// Trap holo: object always truthy, tai new String("") o if-e true dey.
-// Tai practical code-e new String() kokhono use korte nei.
+// ---- EXPLANATION ----
+// new String() doesn't give you a primitive, it gives you an object, so
+// typeof reports "object". Comparing it to a primitive with === gives
+// false, because the types are different. Comparing with == gives true,
+// because coercion happens and the values are compared. The trap is that
+// objects are always truthy, so even new String("") is true in an if
+// statement. That's why you should never use new String() in practical code.
 
 // ---- CODE ----
 const primitiveText = "hi";
@@ -35,5 +36,5 @@ console.log("plain '' truthy? ->", Boolean(""));
 // new String('') truthy? -> true
 // plain '' truthy? -> false
 
-// ---- UTTOR (short answer) ----
-// new String() object banay, typeof "object" ar === fail kore; use korio na.
+// ---- ANSWER ----
+// new String() creates an object; typeof is "object" and === fails — avoid using it.

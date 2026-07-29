@@ -6,26 +6,26 @@
 // What is the complete list of falsy values in JavaScript, and how many are
 // there in total?
 
-// ---- BEKKHA (Bangla) ----
-// Falsy value-er list-ta khub choto, mukhostho kore fela shob theke shohoj.
+// ---- EXPLANATION ----
+// The list of falsy values is short, and it's the easiest thing to memorize.
 // false, 0, -0, 0n (BigInt zero), "" (empty string), null, undefined, NaN.
-// Ei 8-ta chhara baki JS-er SOB value truthy.
-// Mane [] truthy, {} truthy, "0" truthy, "false" truthy, function truthy.
-// Beginner-ra ulto shekhe: "kon gulo truthy" mukhostho korte jay -> list-ta ononto.
-// Tai sudhu falsy list mone rakho, baki sob automatic truthy.
+// Apart from these 8, EVERY other value in JS is truthy.
+// That means [] is truthy, {} is truthy, "0" is truthy, "false" is truthy, functions are truthy.
+// Beginners often try to memorize "which are truthy" the wrong way -> that list is endless.
+// So just remember the falsy list, everything else is automatically truthy.
 
 // ---- CODE ----
 const falsyLabels = ["false", "0", "-0", "0n", '"" (empty string)', "null", "undefined", "NaN"];
 const falsyValues = [false, 0, -0, 0n, "", null, undefined, NaN];
 
-console.log("Falsy value gulo:");
+console.log("The falsy values:");
 for (let index = 0; index < falsyValues.length; index++) {
   console.log(" ", falsyLabels[index], "-> Boolean() =", Boolean(falsyValues[index]));
 }
 
-console.log("Moot falsy value:", falsyValues.length, "ta");
+console.log("Total falsy values:", falsyValues.length);
 
-console.log("Ekhon kichu truthy example:");
+console.log("Now some truthy examples:");
 const truthyLabels = ['"0"', '"false"', "[]", "{}", "-1", "Infinity"];
 const truthyValues = ["0", "false", [], {}, -1, Infinity];
 for (let index = 0; index < truthyValues.length; index++) {
@@ -33,7 +33,7 @@ for (let index = 0; index < truthyValues.length; index++) {
 }
 
 // ---- OUTPUT ----
-// Falsy value gulo:
+// The falsy values:
 //   false -> Boolean() = false
 //   0 -> Boolean() = false
 //   -0 -> Boolean() = false
@@ -42,8 +42,8 @@ for (let index = 0; index < truthyValues.length; index++) {
 //   null -> Boolean() = false
 //   undefined -> Boolean() = false
 //   NaN -> Boolean() = false
-// Moot falsy value: 8 ta
-// Ekhon kichu truthy example:
+// Total falsy values: 8
+// Now some truthy examples:
 //   "0" -> Boolean() = true
 //   "false" -> Boolean() = true
 //   [] -> Boolean() = true
@@ -51,6 +51,6 @@ for (let index = 0; index < truthyValues.length; index++) {
 //   -1 -> Boolean() = true
 //   Infinity -> Boolean() = true
 
-// ---- UTTOR (short answer) ----
-// Falsy: false, 0, -0, 0n, "", null, undefined, NaN -> moot 8 ta.
-// Ei 8-ta chhara JS-er baki sob value truthy.
+// ---- ANSWER ----
+// Falsy: false, 0, -0, 0n, "", null, undefined, NaN -> 8 total.
+// Apart from these 8, everything else in JS is truthy.

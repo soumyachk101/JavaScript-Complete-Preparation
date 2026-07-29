@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What are the three common ways to pass an object method as a callback safely?
 
-// ---- BEKKHA (Bangla) ----
-// Method sorasori callback-e pathale this hariye jay. Teen ta fix ache:
-// (1) .bind(obj), (2) arrow wrapper () => obj.method(), (3) object-er bhitorei
-// arrow property banano. Prottek-tai kaj kore, arrow wrapper shob cheye common.
-// Bhul: obj.method sorasori pathano - eta-i original bug.
+// ---- EXPLANATION ----
+// Passing a method directly as a callback loses this. There are three fixes:
+// (1) .bind(obj), (2) an arrow wrapper () => obj.method(), (3) making an
+// arrow property inside the object itself. All three work, and the arrow
+// wrapper is the most common.
+// Mistake: passing obj.method directly — that's the original bug.
 
 // ---- CODE ----
 const loggerService = {
@@ -20,15 +21,17 @@ const loggerService = {
 };
 
 function runWithMessage(handlerFunction) {
-  return handlerFunction("server chalu holo");
+  return handlerFunction("server started");
 }
 
-console.log("sorasori =", runWithMessage(loggerService.writeLine));
-console.log("bind diye =", runWithMessage(loggerService.writeLine.bind(loggerService)));
+console.log("directly =", runWithMessage(loggerService.writeLine));
+console.log("with bind =", runWithMessage(loggerService.writeLine.bind(loggerService)));
 console.log("arrow wrapper =", runWithMessage((msg) => loggerService.writeLine(msg)));
 
 // ---- OUTPUT ----
-//__AUTO__
+// directly = undefined server started
+// with bind = [APP] server started
+// arrow wrapper = [APP] server started
 
-// ---- UTTOR (short answer) ----
-// Callback-e method pathate bind koro ba arrow wrapper diye call koro.
+// ---- ANSWER ----
+// To pass a method as a callback, bind it or call it through an arrow wrapper.

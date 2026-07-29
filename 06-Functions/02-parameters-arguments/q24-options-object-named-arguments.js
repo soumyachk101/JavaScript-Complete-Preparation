@@ -6,14 +6,14 @@
 // How do you build a named-arguments style API in JavaScript using an options
 // object?
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript e Python er moto named argument nai, tai standard pattern holo ekta
-// options object pathano ar parameter e destructure kora.
-// Ei pattern e call site poriskar hoy (kono rohossoymoy true/false noy), argument
-// order matter kore na, ar notun option add korle purono call gulo bhange na.
-// Common bug 1: "= {}" default dite bhule jawa -> no-argument call e TypeError.
-// Common bug 2: default gulo Object.assign diye merge kora ar 0 / false / ""
-// valid value ke overwrite kore fela -- destructuring default eta thik kore dey.
+// ---- EXPLANATION ----
+// JavaScript doesn't have named arguments like Python, so the standard pattern
+// is to pass an options object and destructure it in the parameter.
+// With this pattern, the call site is clear (no mysterious true/false),
+// argument order doesn't matter, and adding a new option doesn't break old calls.
+// Common bug 1: forgetting the "= {}" default -> a no-argument call throws a TypeError.
+// Common bug 2: merging defaults with Object.assign and accidentally
+// overwriting valid values like 0 / false / "" -- destructuring defaults fix this.
 
 // ---- CODE ----
 // Boolean-trap version -> unreadable at the call site
@@ -69,6 +69,6 @@ startJob({ jobName: "cleanup", priority: "high", timeoutMs: 2000 });
 // server -> localhost:9000 | logs: false | cors: false | retries: 0
 // jobName: cleanup | extraOptions: { priority: 'high', timeoutMs: 2000 }
 
-// ---- UTTOR (short answer) ----
-// Options object + destructuring default = JavaScript er named-arguments pattern.
-// Call site poriskar hoy, order matter kore na, ar "= {}" default dile no-arg call o safe.
+// ---- ANSWER ----
+// An options object + destructuring defaults is JavaScript's named-arguments pattern.
+// The call site stays clean, order doesn't matter, and a "= {}" default makes no-argument calls safe too.

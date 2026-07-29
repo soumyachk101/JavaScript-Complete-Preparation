@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // What is the key difference between `while` and `do-while`?
 
-// ---- BEKKHA (Bangla) ----
-// while  -> age check, pore kaj. Condition false hole ek bar-o cholé na.
-// do-while -> age kaj, pore check. Onto EK BAR cholbei.
-// Niche duito loop-e eki false condition — parthokko sposhto.
+// ---- EXPLANATION ----
+// while  -> checks first, acts after. If the condition is false, it never runs.
+// do-while -> acts first, checks after. It always runs AT LEAST ONCE.
+// Below, both loops use the same false condition — the difference is clear.
 
 // ---- CODE ----
 let counterForWhile = 0;
@@ -25,12 +25,12 @@ do {
   doWhileRunCount++;
 } while (counterForDoWhile > 5);
 
-console.log("while chollo:", whileRunCount, "bar");
-console.log("do-while chollo:", doWhileRunCount, "bar");
+console.log("while ran:", whileRunCount, "times");
+console.log("do-while ran:", doWhileRunCount, "times");
 
 // ---- OUTPUT ----
-// while chollo: 0 bar
-// do-while chollo: 1 bar
+// while ran: 0 times
+// do-while ran: 1 times
 
-// ---- UTTOR (short answer) ----
-// do-while onto ek bar chalabei, karon condition pore check hoy.
+// ---- ANSWER ----
+// do-while always runs at least once, because the condition is checked afterward.

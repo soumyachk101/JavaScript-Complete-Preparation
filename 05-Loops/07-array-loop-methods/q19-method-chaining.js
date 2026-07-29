@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How does chaining filter -> map -> reduce work, and what is the cost?
 
-// ---- BEKKHA (Bangla) ----
-// Protita method notun array return kore, tai dot diye ektar por ekta
-// lagano jay — porte golper moto sohoj. Khoroch: protita step puro array
-// ek bar ghore, mane 3 ta chain = 3 bar loop + 2 ta temporary array.
-// Choto data-te kono somossa nei. Filter age rakho, tate porer step-e kom
-// element ghurte hoy.
+// ---- EXPLANATION ----
+// Each method returns a new array, so you can chain them one after another
+// with dots — reads like a story. Cost: each step loops over the whole
+// array once, so 3 chained calls = 3 loops + 2 temporary arrays. Not a
+// problem for small data. Put filter first, so later steps have fewer
+// elements to loop over.
 
 // ---- CODE ----
 const orderList = [
@@ -24,20 +24,20 @@ const paidTotalTaka = orderList
   .map((currentOrder) => currentOrder.amountTaka)
   .reduce((runningTotal, currentAmount) => runningTotal + currentAmount, 0);
 
-console.log("Paid order gulo:", orderList.filter((currentOrder) => currentOrder.isPaid).length);
-console.log("Paid total taka:", paidTotalTaka);
+console.log("paid orders count:", orderList.filter((currentOrder) => currentOrder.isPaid).length);
+console.log("paid total (taka):", paidTotalTaka);
 
-// Ek pass-e ekoi kaj
+// Doing the same thing in a single pass
 const singlePassTotal = orderList.reduce(
   (runningTotal, currentOrder) => (currentOrder.isPaid ? runningTotal + currentOrder.amountTaka : runningTotal),
   0
 );
-console.log("Ek pass-e total:", singlePassTotal);
+console.log("total in a single pass:", singlePassTotal);
 
 // ---- OUTPUT ----
-// Paid order gulo: 2
-// Paid total taka: 800
-// Ek pass-e total: 800
+// paid orders count: 2
+// paid total (taka): 800
+// total in a single pass: 800
 
-// ---- UTTOR (short answer) ----
-// Chain = porte sohoj kintu protita step ek bar loop chalay; filter age rakho.
+// ---- ANSWER ----
+// Chaining is easy to read but loops once per step; put filter first.

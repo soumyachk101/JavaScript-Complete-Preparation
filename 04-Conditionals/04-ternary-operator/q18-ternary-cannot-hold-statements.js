@@ -6,11 +6,11 @@
 // Can you put multiple statements, or a statement like `let`, inside a branch of
 // a ternary operator?
 
-// ---- BEKKHA (Bangla) ----
-// Na. Ternary-r branch-e sudhu expression bose, statement bose na.
-// let, const, if, for, return -- egulo statement, tai SyntaxError hobe.
-// Ei error parse-time-e hoy, tai normal try / catch dhorte pare na.
-// Niche eval() diye string hisebe cholano hoyeche jate file clean run kore.
+// ---- EXPLANATION ----
+// No. Only an expression fits in a ternary's branch, not a statement.
+// let, const, if, for, return -- these are all statements, so a SyntaxError occurs.
+// This error happens at parse-time, so a normal try/catch can't catch it.
+// Below, eval() is used to run it as a string so the file itself still runs cleanly.
 
 // ---- CODE ----
 const badCode = 'const orderStatus = true ? let temporaryValue = 1 : 2;';
@@ -21,7 +21,7 @@ try {
   console.log("error name:", caughtError.name);
 }
 
-// Right way: statement lagle if / else use koro
+// Right way: use if / else when a statement is needed
 const isPaid = true;
 let orderStatus;
 if (isPaid) {
@@ -37,6 +37,6 @@ console.log("orderStatus =", orderStatus);
 // error name: SyntaxError
 // orderStatus = confirmed (payment received)
 
-// ---- UTTOR (short answer) ----
-// Ternary-r branch-e sudhu expression bose, statement noy -> SyntaxError.
-// Ekadhik statement lagle if / else use koro.
+// ---- ANSWER ----
+// Only an expression fits in a ternary's branch, not a statement -> SyntaxError otherwise.
+// Use if/else when multiple statements are needed.

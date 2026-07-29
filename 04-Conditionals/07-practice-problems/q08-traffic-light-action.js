@@ -6,11 +6,11 @@
 // Write a function that tells a driver what to do at a traffic light, handling
 // red, yellow, green and any unknown colour.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta value-r sathe kichu fixed option match korte hocche, tai switch perfect.
-// Prottek case-e break dite hobe, na hole fallthrough hoye porer case-o cholé.
-// default case unknown colour dhorbe, jemon signal noshto thakle.
-// Input lowercase kore nile "RED" ar "red" dutoi kaj korbe.
+// ---- EXPLANATION ----
+// Matching a value against a few fixed options is exactly what a switch is for.
+// Each case needs a break, otherwise fallthrough causes the next case to run too.
+// The default case catches unknown colors, like when a signal is broken.
+// Lowercasing the input means "RED" and "red" both work.
 
 // ---- CODE ----
 function actionForLight(lightColour) {
@@ -38,6 +38,6 @@ for (const lightColour of coloursToTest) {
 // light = blue -> signal not working, drive carefully
 // light = Red -> stop
 
-// ---- UTTOR (short answer) ----
-// Fixed option gulor jonno switch use koro, default-e unknown case dhoro.
-// Input lowercase kore nile case sensitivity-r bug hoy na.
+// ---- ANSWER ----
+// Use a switch for fixed options, and catch unknown cases in default.
+// Lowercasing the input avoids case-sensitivity bugs.

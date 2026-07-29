@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // What does `break` do inside a loop?
 
-// ---- BEKKHA (Bangla) ----
-// Loop-ke sathe sathe purota thamiye dey. Baki iteration cholé na, ar
-// break-er niche-r line gulo-o oi iteration-e cholé na.
-// Loop-er PORER code kintu cholé.
+// ---- EXPLANATION ----
+// It stops the loop entirely, right away. Remaining iterations don't run,
+// and lines after break in that iteration don't run either.
+// Code AFTER the loop still runs.
 
 // ---- CODE ----
 const numberList = [4, 8, 15, 16, 23, 42];
@@ -17,20 +17,20 @@ for (let index = 0; index < numberList.length; index++) {
   const currentNumber = numberList[index];
 
   if (currentNumber > 10) {
-    console.log("10-er boro paoa gelo:", currentNumber, "- loop thamlam");
+    console.log("found a number bigger than 10:", currentNumber, "- stopping the loop");
     break;
   }
 
-  console.log("dekhchi:", currentNumber);
+  console.log("checking:", currentNumber);
 }
 
-console.log("loop-er porer code cholé");
+console.log("code after the loop runs");
 
 // ---- OUTPUT ----
-// dekhchi: 4
-// dekhchi: 8
-// 10-er boro paoa gelo: 15 - loop thamlam
-// loop-er porer code cholé
+// checking: 4
+// checking: 8
+// found a number bigger than 10: 15 - stopping the loop
+// code after the loop runs
 
-// ---- UTTOR (short answer) ----
-// break puro loop thamay, ar loop-er porer line theke code cholte thake.
+// ---- ANSWER ----
+// break stops the whole loop, and code continues from the line after the loop.

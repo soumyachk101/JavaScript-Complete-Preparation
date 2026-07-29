@@ -6,30 +6,31 @@
 // What is a conditional statement in JavaScript, and how does a basic
 // `if` statement decide whether to run its block of code?
 
-// Conditional mane holo shorto. Program-ke siddhanto nite shekhay.
-// if (condition) { ... } -> condition true hole block cholé, false hole skip hoy.
-// Condition-e je kono expression dite paro, JS take boolean-e convert kore ney.
-// Beginner trap: block skip hole kono error hoy na, code chup kore agiye jay.
+// ---- EXPLANATION ----
+// Conditional means a decision. It teaches a program to make choices.
+// `if (condition) { ... }` -> if the condition is true the block runs, if false it's skipped.
+// You can put any expression in the condition, JS converts it to a boolean.
+// Beginner trap: skipping a block doesn't cause an error, the code quietly moves on.
 
 // ---- CODE ----
 const userAge = 20;
 console.log("userAge =", userAge);
 
 if (userAge >= 18) {
-  console.log("Condition true -> block chollo: adult user");
+  console.log("Condition true -> block ran: adult user");
 }
 
 if (userAge >= 60) {
-  console.log("Ei line kokhono chhapbe na");
+  console.log("This line will never print");
 }
 
-console.log("if-er por-er line sob somoy cholé");
+console.log("The line after the if always runs");
 
 // ---- OUTPUT ----
 // userAge = 20
-// Condition true -> block chollo: adult user
-// if-er por-er line sob somoy cholé
+// Condition true -> block ran: adult user
+// The line after the if always runs
 
-// ---- (short answer) ----
-// if (condition) { ... } -> condition true hole block cholé, na hole skip.
-// Condition false hole error hoy na, sudhu block-ta bad jay.
+// ---- ANSWER ----
+// if (condition) { ... } -> if the condition is true the block runs, otherwise it's skipped.
+// If the condition is false there's no error, just the block is skipped.

@@ -6,12 +6,12 @@
 // Get the last element of an array using the classic length - 1 index, and show
 // what happens when you apply the same formula to an empty array.
 
-// ---- BEKKHA (Bangla) ----
-// Index 0 theke shuru hoy bole shesh element-er index shob somoy length - 1.
-// Ei formula purano code-e shob jaygay dekhbe, tai bujhe rakha joruri.
-// Trap: empty array-e length 0, tai length - 1 hoy -1, ar array[-1] undefined dey -
-// crash hoy na kintu chupchap bhul value ashe.
-// Tai last element chaile hoy length check koro, na hoy at(-1) use koro.
+// ---- EXPLANATION ----
+// Since indexes start at 0, the index of the last element is always length - 1.
+// You'll see this formula everywhere in older code, so it's important to understand it.
+// Trap: an empty array has length 0, so length - 1 becomes -1, and array[-1] returns undefined -
+// it doesn't crash, but it silently gives a wrong value.
+// So if you want the last element, either check the length first or use at(-1).
 
 // ---- CODE ----
 const studentNames = ["Karim", "Nusrat", "Rafi"];
@@ -30,6 +30,6 @@ console.log("empty last value ->", emptyClassList[emptyClassList.length - 1]);
 // empty lastIndex -> -1
 // empty last value -> undefined
 
-// ---- UTTOR (short answer) ----
-// Shesh element = array[length - 1].
-// Empty array-e eta -1 index hoy ar undefined dey, error noy.
+// ---- ANSWER ----
+// The last element = array[length - 1].
+// For an empty array this becomes index -1 and returns undefined, not an error.

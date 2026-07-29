@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Count how many digits a number has, using a while loop.
 
-// ---- BEKKHA (Bangla) ----
-// Number-ke bar bar 10 diye bhag koro (Math.floor niye), joto bar bhag korle
-// 0 hoy toto ta digit.
-// Ekhane while perfect — koto bar loop hobe seta age theke jana nei.
-// 0-er khetre alada check lagbe, na hole 0 uttor ashbe.
+// ---- EXPLANATION ----
+// Repeatedly divide the number by 10 (using Math.floor); the number of
+// divisions needed to reach 0 is the digit count.
+// This is a perfect case for while — we don't know in advance how many
+// times the loop will run.
+// 0 needs a separate check, otherwise it would give an answer of 0.
 
 // ---- CODE ----
 function countDigits(inputNumber) {
@@ -35,5 +36,5 @@ console.log("-450 ->", countDigits(-450));
 // 0 -> 1
 // -450 -> 3
 
-// ---- UTTOR (short answer) ----
-// while (n > 0) { n = Math.floor(n / 10); count++; } — 0-er jonno alada check.
+// ---- ANSWER ----
+// while (n > 0) { n = Math.floor(n / 10); count++; } — with a separate check for 0.

@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // Can you push new items into an array that was declared with const?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, kora jay -- karon array-o ekta object, ar const sudhu reference lock kore.
-// push, pop, splice, index-e assign -- sob-i bhitorer poriborton, tai chole.
-// Tai const array mane "khali array" noy; eta bodle-o jete pare.
-// Sotti lock chaile Object.freeze lagbe (pore alada question-e ache).
+// ---- EXPLANATION ----
+// Yes, it works -- because an array is also an object, and const only
+// locks the reference.
+// push, pop, splice, assigning by index -- these are all internal changes,
+// so they're allowed.
+// So a const array doesn't mean "an empty array"; it can still change.
+// To truly lock it, you'd need Object.freeze (covered in a later question).
 
 // ---- CODE ----
 const shoppingCart = ["laptop"];
@@ -33,6 +35,6 @@ console.log("Length is now:", shoppingCart.length);
 // After pop: [ 'gaming laptop' ]
 // Length is now: 1
 
-// ---- UTTOR (short answer) ----
-// const array-e push/pop/index change sob chole, karon reference-i lock,
-// content noy.
+// ---- ANSWER ----
+// push/pop/index changes all work on a const array, because only the
+// reference is locked, not the content.

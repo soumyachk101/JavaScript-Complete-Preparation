@@ -6,13 +6,12 @@
 // One default parameter reads an earlier parameter and another default reads a
 // parameter declared after it. What does each call print, and why does one throw?
 
-// ---- BEKKHA (Bangla) ----
-// Default parameter gulo bam theke dan dike ek ek kore evaluate hoy, ar tara
-// nijeder ekta chotto scope e thake.
-// Tai age er parameter use kora safe, kintu pore declare kora parameter use
-// korle TDZ hit kore ReferenceError ashe.
-// Common bug: `function f(tax = price * 0.1, price = 100)` -- dekhe thik mone
-// hoy, kintu call korlei "Cannot access before initialization" error.
+// ---- EXPLANATION ----
+// Default parameters are evaluated one by one, left to right, and each has its own small scope.
+// So using an earlier parameter is safe, but using a parameter declared later
+// hits the TDZ and gives a ReferenceError.
+// Common bug: `function f(tax = price * 0.1, price = 100)` -- looks fine at a
+// glance, but calling it throws "Cannot access before initialization".
 
 // ---- CODE ----
 function buildLabel(productName, displayLabel = productName.toUpperCase()) {
@@ -40,6 +39,6 @@ console.log("brokenOrder(5) ->", brokenOrder(5));
 // caught: Cannot access 'basePrice' before initialization
 // brokenOrder(5) -> 105
 
-// ---- UTTOR (short answer) ----
-// Default parameter bam theke dan e evaluate hoy, tai sudhu age er parameter use kora jay.
-// Pore declare kora parameter dhorle TDZ ReferenceError.
+// ---- ANSWER ----
+// Default parameters are evaluated left to right, so only an earlier parameter can be used.
+// Referencing a parameter declared later triggers a TDZ ReferenceError.

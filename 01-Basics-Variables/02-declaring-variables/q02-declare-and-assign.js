@@ -6,11 +6,11 @@
 // What are the three keywords used to create a variable, and what does each line
 // of a declaration actually mean?
 
-// ---- BEKKHA (Bangla) ----
-// Teenta keyword: var (purono), let (badlanor jonno), const (na badlanor jonno).
-// Ekta declaration-e duita bhag ache: keyword + naam (declaration), ar
-// = value (initialization). Duita ek sathe likhle "declare and initialize".
-// Notun code-e var use kora hoy na; default const, dorkar hole let.
+// ---- EXPLANATION ----
+// Three keywords: var (old), let (for changing), const (for not changing).
+// A declaration has two parts: keyword + name (declaration), and
+// = value (initialization). Writing both together is "declare and initialize".
+// In new code var isn't used; default to const, and use let when needed.
 
 // ---- CODE ----
 var oldStyleCounter = 0;
@@ -33,6 +33,6 @@ console.log("Report:", cityName, "is at", currentTemperature, "degrees");
 // let can be reassigned, now = 31
 // Report: Kolkata is at 31 degrees
 
-// ---- UTTOR (short answer) ----
-// var, let, const -- keyword + naam holo declaration, = value holo
+// ---- ANSWER ----
+// var, let, const -- keyword + name is the declaration, = value is the
 // initialization.

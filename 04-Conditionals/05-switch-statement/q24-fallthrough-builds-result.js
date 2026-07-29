@@ -6,12 +6,12 @@
 // How can deliberate fallthrough be used to build up a result, so that a higher
 // plan automatically collects all the features of the lower plans?
 
-// ---- BEKKHA (Bangla) ----
-// Fallthrough-e match kora case theke shuru kore niche-r sob case cholé.
-// Tai plan gulo boro theke choto sajiye rakhle upore theke jodi shuru koro,
-// niche-r sob feature apne apni jog hoye jabe -> "cumulative" pattern.
-// Sudhu sesh case-er por break, majhe kono break rakha jabe na.
-// Ei pattern shokti-shali kintu porar somoy comment likhe rakha uchit.
+// ---- EXPLANATION ----
+// With fallthrough, every case below the matched one runs too.
+// So if plans are arranged from highest to lowest, starting at the top,
+// all the lower features automatically get added -> a "cumulative" pattern.
+// A break only goes after the last case, no break in between.
+// This pattern is powerful, but it should be commented for readability.
 
 // ---- CODE ----
 function listFeatures(planName) {
@@ -19,10 +19,10 @@ function listFeatures(planName) {
   switch (planName) {
     case "elite":
       featureList.push("priority support");
-    // fallthrough (icche kore)
+    // fallthrough (intentional)
     case "pro":
       featureList.push("advanced reports");
-    // fallthrough (icche kore)
+    // fallthrough (intentional)
     case "basic":
       featureList.push("basic dashboard");
       break;
@@ -37,8 +37,11 @@ for (const planName of ["basic", "pro", "elite", "trial"]) {
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// basic -> basic dashboard
+// pro -> advanced reports + basic dashboard
+// elite -> priority support + advanced reports + basic dashboard
+// trial -> no features
 
-// ---- UTTOR (short answer) ----
-// Break na dile match-er por niche-r sob case cholé, tai result jomte thake.
-// Boro plan upore rakhle choto plan-er sob feature apne apni jog hoy.
+// ---- ANSWER ----
+// Without a break, every case below the match runs too, so the result builds up.
+// Placing the highest plan on top means all the lower plans' features get added automatically.

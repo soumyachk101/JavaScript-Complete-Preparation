@@ -6,11 +6,11 @@
 // Calculate an electricity bill where each slab of units is charged at its own
 // rate: first 100 units cheap, next 100 costlier, and so on.
 
-// ---- BEKKHA (Bangla) ----
-// Ei slab cumulative, mane pura amount ek rate-e noy -- prottek slab alada rate.
-// Beginner bhul: sob unit-ke sesh slab-er rate diye guna kore dey.
-// Thik niyom: prothom 100 unit 5 taka, porer 100 unit 7 taka, evabe.
-// Prottek slab-er contribution alada print korle bujha onek sohoj hoy.
+// ---- EXPLANATION ----
+// These slabs are cumulative, meaning the whole amount isn't charged at one rate -- each slab has its own rate.
+// Beginner mistake: multiplying all the units by the last slab's rate.
+// Correct rule: the first 100 units at 5 taka, the next 100 units at 7 taka, and so on.
+// Printing each slab's contribution separately makes it much easier to understand.
 
 // ---- CODE ----
 function calculateBill(unitsUsed) {
@@ -36,7 +36,7 @@ function calculateBill(unitsUsed) {
   return totalBill;
 }
 
-// Bhul poddhoti: sob unit ek-i rate-e
+// Wrong approach: charging all units at the same rate
 function calculateBillWrong(unitsUsed) {
   if (unitsUsed <= 100) return unitsUsed * 5;
   if (unitsUsed <= 200) return unitsUsed * 7;
@@ -56,6 +56,6 @@ for (const unitsUsed of unitsToTest) {
 // units = 250 | correct slab bill = 1700 | wrong flat-rate bill = 2500
 // units = 600 | correct slab bill = 5600 | wrong flat-rate bill = 8400
 
-// ---- UTTOR (short answer) ----
-// Slab bill cumulative: prottek slab-er unit take tar nijer rate diye guno.
-// Pura amount sesh slab-er rate diye guna korle bill onek beshi dekhabe.
+// ---- ANSWER ----
+// Cumulative billing means each slab's units are multiplied by their own rate.
+// Multiplying the whole amount by the last slab's rate makes the bill look much higher.

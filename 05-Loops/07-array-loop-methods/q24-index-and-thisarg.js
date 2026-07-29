@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What are the second and third arguments every array callback receives?
 
-// ---- BEKKHA (Bangla) ----
-// forEach, map, filter, some, every — sobar callback pay
-// (value, index, wholeArray). Index diye "prothom item" alada kora jay,
-// ar wholeArray diye ager/porer element dekha jay (jemon duplicate
-// remove). Ei extra argument gulo chup-chap chole ase — sei jonnoi
-// map(parseInt) er moto trap hoy.
+// ---- EXPLANATION ----
+// forEach, map, filter, some, every — all of their callbacks receive
+// (value, index, wholeArray). The index lets you single out "the first
+// item", and wholeArray lets you look at nearby elements (like removing
+// duplicates). These extra arguments are passed silently — that's exactly
+// why the map(parseInt) trap happens.
 
 // ---- CODE ----
 const cityList = ["Dhaka", "Khulna", "Dhaka", "Sylhet"];
@@ -19,7 +19,7 @@ cityList.forEach((currentCity, currentIndex, wholeArray) => {
   console.log(currentIndex, currentCity, "| total:", wholeArray.length);
 });
 
-// wholeArray diye duplicate remove
+// using wholeArray to remove duplicates
 const uniqueCityList = cityList.filter(
   (currentCity, currentIndex, wholeArray) => wholeArray.indexOf(currentCity) === currentIndex
 );
@@ -32,5 +32,5 @@ console.log("Unique:", uniqueCityList);
 // 3 Sylhet | total: 4
 // Unique: [ 'Dhaka', 'Khulna', 'Sylhet' ]
 
-// ---- UTTOR (short answer) ----
-// Callback pay (value, index, wholeArray) — index/array diye onek trick kora jay.
+// ---- ANSWER ----
+// The callback receives (value, index, wholeArray) — index/array enable many useful tricks.

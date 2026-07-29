@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How is `a && a.b` different from `a?.b` when `a` is 0 or an empty string?
 
-// ---- BEKKHA (Bangla) ----
-// Purano style-e a && a.b likhto. Kintu && falsy value (0, "", false) pele-o
-// theme jay ar sei falsy value-tai return kore - undefined noy.
-// ?. sudhu null ar undefined dekhe, baki shob falsy value-r upor kaj chalie jay.
-// Tai count 0 ba naam "" hole && bhul answer dey, ?. thik thake.
+// ---- EXPLANATION ----
+// The old style was writing a && a.b. But && stops at ANY falsy value (0,
+// "", false) and returns that falsy value — not undefined.
+// ?. only checks for null and undefined, and continues working on every
+// other falsy value.
+// So when count is 0 or the name is "", && gives the wrong answer, while ?. stays correct.
 
 // ---- CODE ----
 const statsHolder = {
@@ -17,13 +18,16 @@ const statsHolder = {
   label: "",
 };
 
-console.log("&& diye count =", statsHolder.visitorCount && statsHolder.visitorCount.toFixed(2));
-console.log("?. diye count =", statsHolder.visitorCount?.toFixed(2));
-console.log("&& diye label =", statsHolder.label && statsHolder.label.length);
-console.log("?. diye label =", statsHolder.label?.length);
+console.log("count with && =", statsHolder.visitorCount && statsHolder.visitorCount.toFixed(2));
+console.log("count with ?. =", statsHolder.visitorCount?.toFixed(2));
+console.log("label with && =", statsHolder.label && statsHolder.label.length);
+console.log("label with ?. =", statsHolder.label?.length);
 
 // ---- OUTPUT ----
-//__AUTO__
+// count with && = 0
+// count with ?. = 0.00
+// label with && = 
+// label with ?. = 0
 
-// ---- UTTOR (short answer) ----
-// && shob falsy value-te thame, ?. sudhu null/undefined-e thame - tai ?. besi thik.
+// ---- ANSWER ----
+// && stops at any falsy value, ?. only stops at null/undefined — so ?. is more correct.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How does structuredClone() give a true deep copy?
 
-// ---- BEKKHA (Bangla) ----
-// structuredClone(obj) protita level-e notun object banay, reference share kore na.
-// Tai nested object bodlale original ekdom-i bodlay na - Object.assign ba spread-er
-// cheye ekhane-i eta jite.
-// Bonus: Date, Map, Set, ar circular reference-o thik bhabe copy kore.
+// ---- EXPLANATION ----
+// structuredClone(obj) creates new objects at every level, sharing no references.
+// So changing a nested object doesn't touch the original at all — this is
+// where it beats Object.assign or spread.
+// Bonus: it correctly clones Date, Map, Set, and even circular references.
 
 // ---- CODE ----
 const originalOrder = {
@@ -24,12 +24,16 @@ clonedOrder.customer.tags.push("new");
 
 console.log("original name =", originalOrder.customer.name);
 console.log("original tags =", originalOrder.customer.tags);
-console.log("nested alada? ->", originalOrder.customer !== clonedOrder.customer);
-console.log("Date thik ache? ->", clonedOrder.placedOn instanceof Date);
+console.log("nested is different? ->", originalOrder.customer !== clonedOrder.customer);
+console.log("Date is correct? ->", clonedOrder.placedOn instanceof Date);
 console.log("Date value =", clonedOrder.placedOn.toISOString());
 
 // ---- OUTPUT ----
-//__AUTO__
+// original name = Soumya
+// original tags = [ 'vip', 'repeat' ]
+// nested is different? -> true
+// Date is correct? -> true
+// Date value = 2024-01-15T00:00:00.000Z
 
-// ---- UTTOR (short answer) ----
-// structuredClone shob level-e notun object banay, Date/Map/Set-o bachiye rakhe.
+// ---- ANSWER ----
+// structuredClone creates new objects at every level, preserving Date/Map/Set correctly.

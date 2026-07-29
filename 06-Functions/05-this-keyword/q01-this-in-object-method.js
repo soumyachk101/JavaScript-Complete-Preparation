@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does `this` refer to when a function is called as a method of an object?
 
-// ---- BEKKHA (Bangla) ----
-// `this` ta function kothay LEKHA hoyeche tar upor depend kore na, kothay theke
-// CALL hoyeche tar upor depend kore. Dot-er bam dike je object thake, seta-i
-// hoy `this`. Tai userProfile.showName() call korle this === userProfile.
-// Beginner-ra bhabe this manei "nijer object", kintu call-site badle this-o bodlay.
+// ---- EXPLANATION ----
+// `this` doesn't depend on where the function was WRITTEN, it depends on where
+// it was CALLED from. Whatever object is to the left of the dot becomes `this`.
+// So calling userProfile.showName() makes this === userProfile.
+// Beginners think this always means "its own object", but changing the call site changes this too.
 
 // ---- CODE ----
 const userProfile = {
@@ -26,5 +26,5 @@ userProfile.showName();
 // this.userName = Soumya
 // this === userProfile -> true
 
-// ---- UTTOR (short answer) ----
-// Method hishebe call korle dot-er bam dikher object-i hoy `this`.
+// ---- ANSWER ----
+// When called as a method, `this` is the object to the left of the dot.

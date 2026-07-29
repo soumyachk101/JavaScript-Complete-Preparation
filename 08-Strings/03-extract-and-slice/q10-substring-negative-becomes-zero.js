@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does substring treat a negative index?
 
-// ---- BEKKHA (Bangla) ----
-// substring negative index ke 0 dhore ney - shesh theke ginti kore na.
-// Tai substring(-4) puro string fire dey, kintu slice(-4) shesh 4 ta dey.
-// Keu jodi slice bhebe substring likhe fele, output ekdom onno hobe.
-// Shesh theke kichu chaile SHOBSHOMOY slice use koro.
+// ---- EXPLANATION ----
+// substring treats a negative index as 0 — it does not count from the end.
+// So substring(-4) returns the whole string, but slice(-4) returns the last 4 characters.
+// If someone writes substring while thinking like slice, the output will
+// be completely different.
+// If you need something from the end, ALWAYS use slice.
 
 // ---- CODE ----
 const invoiceCode = "INV-88231";
@@ -23,5 +24,5 @@ console.log("substring(-4) same as substring(0) ->", invoiceCode.substring(-4) =
 // slice(-4) -> 8231
 // substring(-4) same as substring(0) -> true
 
-// ---- UTTOR (short answer) ----
-// substring negative ke 0 kore dey; shesh theke chaile slice lagbe.
+// ---- ANSWER ----
+// substring turns a negative index into 0; for counting from the end, you need slice.

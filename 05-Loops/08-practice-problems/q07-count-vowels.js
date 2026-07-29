@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // Count the vowels in a string.
 
-// ---- BEKKHA (Bangla) ----
-// Protita character-er upor ghure dekho seta vowel kina. Trap: "A" ar "a"
-// alada character, tai age lowercase kore nao — na hole capital vowel
-// bad pore jabe. Check korar sob theke porishkar upay:
+// ---- EXPLANATION ----
+// Loop over every character and check if it's a vowel. Trap: "A" and "a"
+// are different characters, so lowercase it first — otherwise capital
+// vowels get missed. The clearest way to check is
 // "aeiou".includes(currentCharacter).
 
 // ---- CODE ----
@@ -24,17 +24,17 @@ for (const currentCharacter of inputText.toLowerCase()) {
 console.log("Text:", inputText);
 console.log("Vowel count:", vowelCount);
 
-// Lowercase na korle ki hoy
+// What happens without lowercasing
 let wrongCount = 0;
 for (const currentCharacter of inputText) {
   if ("aeiou".includes(currentCharacter)) wrongCount++;
 }
-console.log("Lowercase na korle:", wrongCount);
+console.log("without lowercasing:", wrongCount);
 
 // ---- OUTPUT ----
 // Text: JavaScript Is Awesome
 // Vowel count: 8
-// Lowercase na korle: 6
+// without lowercasing: 6
 
-// ---- UTTOR (short answer) ----
-// Age toLowerCase() koro, tarpor "aeiou".includes(char) diye gono.
+// ---- ANSWER ----
+// Call toLowerCase() first, then count with "aeiou".includes(char).

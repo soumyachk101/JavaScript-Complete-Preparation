@@ -6,11 +6,12 @@
 // Why does a return statement with the returned value on the NEXT line give back
 // undefined?
 
-// ---- BEKKHA (Bangla) ----
-// ASI (Automatic Semicolon Insertion) er ekta kothin niyom: return-er PORE
-// jodi line sesh hoye jay, JavaScript sathe sathe semicolon boshiye dey.
-// Tai `return` ar niche-r object ek sathe pore na -- function undefined ferot dey.
-// Somadhan: return-er sathe SAME line-e opening brace rakho.
+// ---- EXPLANATION ----
+// ASI (Automatic Semicolon Insertion) has one tricky rule: if the line ends
+// right AFTER return, JavaScript immediately inserts a semicolon there.
+// So `return` and the object below it don't get read together -- the
+// function returns undefined. Fix: keep the opening brace on the SAME
+// line as return.
 
 // ---- CODE ----
 function getBrokenUserProfile() {
@@ -31,6 +32,6 @@ console.log("Working version returns:", getWorkingUserProfile());
 // Broken version returns: undefined
 // Working version returns: { userName: 'Soumya' }
 
-// ---- UTTOR (short answer) ----
-// return-er por line bhangle ASI semicolon dhukiye dey, tai undefined ase --
-// brace same line-e rakhte hobe.
+// ---- ANSWER ----
+// Breaking the line right after return makes ASI insert a semicolon there,
+// so you get undefined -- the brace must be on the same line.

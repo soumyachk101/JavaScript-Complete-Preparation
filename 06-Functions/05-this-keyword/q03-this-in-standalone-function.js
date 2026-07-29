@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is `this` inside a plain function called without any object, in a normal Node file?
 
-// ---- BEKKHA (Bangla) ----
-// Kono object chara sudhu functionName() likhe call korle, non-strict mode-e
-// `this` hoye jay globalThis. Ekta CommonJS .js file default non-strict, tai
-// ekhane globalThis pawa jay. Bipod holo bhul kore global object-e property
-// likhe fela. Note: globalThis khub boro object, tai puro print korte nei.
+// ---- EXPLANATION ----
+// Calling just functionName() with no object, in non-strict mode, makes `this` become globalThis.
+// A CommonJS .js file is non-strict by default, so globalThis is what's found here.
+// The danger is accidentally writing a property onto the global object.
+// Note: globalThis is a huge object, so it shouldn't be printed in full.
 
 // ---- CODE ----
 function checkStandaloneThis() {
@@ -23,5 +23,5 @@ checkStandaloneThis();
 // typeof this -> object
 // this === globalThis -> true
 
-// ---- UTTOR (short answer) ----
-// Standalone call-e non-strict mode-e `this` hoy globalThis.
+// ---- ANSWER ----
+// In a standalone call, in non-strict mode, `this` becomes globalThis.

@@ -6,11 +6,11 @@
 // Solve the same problem twice, once with an if / else if chain and once with a
 // switch. When is each one the better choice?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta value-ke onek fixed option-er sathe milate hole switch porte sohoj.
-// Range ba complex condition (age > 18 && isMember) lagle if / else if bhalo.
-// Switch sudhu === diye ek-i value compare kore, condition lekha jay na.
-// Duitor result ek-i, sudhu readability ar intent alada.
+// ---- EXPLANATION ----
+// When one value needs to match many fixed options, a switch reads more easily.
+// For a range or complex condition (age > 18 && isMember), if/else if is better.
+// A switch only compares the same value with ===, you can't write a condition in it.
+// Both give the same result, only the readability and intent differ.
 
 // ---- CODE ----
 function feeWithIfChain(membershipType) {
@@ -46,8 +46,11 @@ for (const membershipType of membershipList) {
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// silver -> if: 100 | switch: 100 | same: true
+// gold -> if: 200 | switch: 200 | same: true
+// platinum -> if: 500 | switch: 500 | same: true
+// bronze -> if: 0 | switch: 0 | same: true
 
-// ---- UTTOR (short answer) ----
-// Ek value bonam onek fixed option -> switch porishkar.
-// Range ba jotil condition -> if / else if chain-i thik.
+// ---- ANSWER ----
+// One value against many fixed options -> a switch is clearer.
+// A range or complex condition -> an if/else if chain is right.

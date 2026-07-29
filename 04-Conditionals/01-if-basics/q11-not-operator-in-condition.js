@@ -6,12 +6,12 @@
 // How does the NOT operator `!` work inside an `if` condition, and what
 // does the double NOT `!!` do to a value?
 
-// ---- BEKKHA (Bangla) ----
-// ! operator boolean ulte dey: true hoy false, false hoy true.
-// Non-boolean value-eo cholé - age truthy/falsy dekhe, tarpor ulte dey.
-// !isLoggedIn mane "jodi login kora na thake" - eta khub common guard.
-// !! (double NOT) sudhu value-take boolean-e convert kore, Boolean() er moto.
-// Beginner trap: !userAge > 5 ar !(userAge > 5) ek jinis noy, brace-e khyal rakho.
+// ---- EXPLANATION ----
+// The `!` operator flips a boolean: true becomes false, false becomes true.
+// It also works on non-boolean values - it first checks truthy/falsy, then flips it.
+// `!isLoggedIn` means "if not logged in" - a very common guard.
+// `!!` (double NOT) simply converts a value to a boolean, like Boolean().
+// Beginner trap: `!userAge > 5` and `!(userAge > 5)` are not the same thing, watch the parentheses.
 
 // ---- CODE ----
 const isLoggedIn = false;
@@ -21,33 +21,33 @@ const stockCount = 5;
 console.log("!isLoggedIn ->", !isLoggedIn);
 
 if (!isLoggedIn) {
-  console.log("User logged in noy -> login page dekhao");
+  console.log("User is not logged in -> show login page");
 }
 
 if (!userName) {
-  console.log("userName empty -> naam chao");
+  console.log("userName is empty -> ask for a name");
 }
 
 console.log("!stockCount ->", !stockCount);
 console.log("!!stockCount ->", !!stockCount);
 
 if (!!stockCount) {
-  console.log("Double NOT value-take boolean-e convert kore");
+  console.log("Double NOT converts the value to a boolean");
 }
 
 if (!(stockCount > 10)) {
-  console.log("Bracket diye pura comparison-take NOT kora holo");
+  console.log("Using parentheses to NOT the whole comparison");
 }
 
 // ---- OUTPUT ----
 // !isLoggedIn -> true
-// User logged in noy -> login page dekhao
-// userName empty -> naam chao
+// User is not logged in -> show login page
+// userName is empty -> ask for a name
 // !stockCount -> false
 // !!stockCount -> true
-// Double NOT value-take boolean-e convert kore
-// Bracket diye pura comparison-take NOT kora holo
+// Double NOT converts the value to a boolean
+// Using parentheses to NOT the whole comparison
 
-// ---- UTTOR (short answer) ----
-// ! condition-ke ulte dey, ar non-boolean value-o age truthy/falsy hoye ney.
-// !! sudhu boolean-e convert kore, Boolean() er shortcut.
+// ---- ANSWER ----
+// ! flips the condition, and it converts non-boolean values to truthy/falsy first.
+// !! just converts to a boolean, a shortcut for Boolean().

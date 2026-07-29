@@ -5,35 +5,35 @@
 // ---- QUESTION ----
 // What is the `document` object and what kind of information does it hold?
 
-// ---- BEKKHA (Bangla) ----
-// `document` holo puro page-er entry point object. Etar bhitor diye
-// tumi je kono element khunjte paro, banate paro, bodlate paro.
-// Er kichu ready-made property ache: title, URL, body, head.
-// Trap: `document` sudhu browser-e ache, plain Node.js-e nei - tai guard lage.
+// ---- EXPLANATION ----
+// `document` is the entry point object for the whole page. Through it, you
+// can find, create, or change any element.
+// It has some ready-made properties: title, URL, body, head.
+// Trap: `document` only exists in the browser, not in plain Node.js — so a
+// guard is needed.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
-  console.log("document er type:", typeof document);
+  console.log("type of document:", typeof document);
   console.log("Page title:", document.title);
   console.log("Page URL:", document.URL);
-  console.log("body ache?", document.body !== null);
-  console.log("head ache?", document.head !== null);
+  console.log("has body?", document.body !== null);
+  console.log("has head?", document.head !== null);
 
-  document.title = "Notun Tab Title";
-  console.log("Bodlanor por title:", document.title);
+  document.title = "New Tab Title";
+  console.log("title after change:", document.title);
 }
 
 // ---- OUTPUT ----
-// Browser: browser tab-er nam bodle "Notun Tab Title" hoye jabe.
-// Console: document er type: object
+// Browser: the browser tab's name changes to "New Tab Title".
+// Console: type of document: object
 //          Page title: 10-DOM / 01-dom-introduction
 //          Page URL: file:///.../index.html
-//          body ache? true
-//          head ache? true
-//          Bodlanor por title: Notun Tab Title
+//          has body? true
+//          has head? true
+//          title after change: New Tab Title
 
-// ---- UTTOR (short answer) ----
-// `document` holo puro page-take represent kora object - sob DOM kaj
-// ekhan theke shuru hoy.
+// ---- ANSWER ----
+// `document` is the object representing the whole page - all DOM work starts from here.

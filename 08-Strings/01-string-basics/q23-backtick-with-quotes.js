@@ -5,28 +5,29 @@
 // ---- QUESTION ----
 // Can you put single and double quotes inside a backtick string without escaping them?
 
-// ---- BEKKHA (Bangla) ----
-// Backtick string-e ' ar " duitai sorasori bosano jay, kono escape lage na,
-// karon engine shudhu backtick khoje sesh korar jonno.
-// Tai quote-bhora text-er jonno template literal shob theke porishkar.
-// Trap holo: bhitore abar backtick lagle ba literal ${ lekhte chaile
-// backslash diye escape korte-i hobe.
+// ---- EXPLANATION ----
+// Inside a backtick string, both ' and " can be used directly with no
+// escaping needed, because the engine only looks for a backtick to end the string.
+// That makes template literals the cleanest choice for quote-heavy text.
+// The trap is that if you need a literal backtick inside, or want to write
+// a literal ${ without it being treated as an expression, you must escape
+// it with a backslash.
 
 // ---- CODE ----
 const mixedQuotes = `She said "it's Soumya's code" loudly`;
-const escapedBacktick = `ei ta ekta \` backtick`;
-const literalDollarBrace = `literal \${notAVariable} thaklo`;
+const escapedBacktick = `this is a \` backtick`;
+const literalDollarBrace = `literal \${notAVariable} stayed as-is`;
 
 console.log("mixed quotes ->", mixedQuotes);
-console.log("bhitore backtick ->", escapedBacktick);
+console.log("backtick inside ->", escapedBacktick);
 console.log("literal dollar-brace ->", literalDollarBrace);
 console.log("mixed quotes length ->", mixedQuotes.length);
 
 // ---- OUTPUT ----
 // mixed quotes -> She said "it's Soumya's code" loudly
-// bhitore backtick -> ei ta ekta ` backtick
-// literal dollar-brace -> literal ${notAVariable} thaklo
+// backtick inside -> this is a ` backtick
+// literal dollar-brace -> literal ${notAVariable} stayed as-is
 // mixed quotes length -> 36
 
-// ---- UTTOR (short answer) ----
-// Ha, ' ar " free-te bose; shudhu backtick ar ${ escape korte hoy.
+// ---- ANSWER ----
+// Yes, ' and " sit freely; only the backtick and ${ need escaping.

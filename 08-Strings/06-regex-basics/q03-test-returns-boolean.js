@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What does the test() method return, and when should you prefer it over match()?
 
-// ---- BEKKHA (Bangla) ----
-// regex.test(text) shudhu true/false dey - ki match holo ta dey na.
-// Tai "ache ki nai" check korte test() best, karon eta fast ar
-// null check korte hoy na.
-// Trap: keu bhabe test() match string return kore - kore na. Match text
-// lagle match() ba exec() use korte hobe.
+// ---- EXPLANATION ----
+// regex.test(text) only returns true/false — it doesn't tell you what matched.
+// So for a simple "does it exist" check, test() is best, since it's fast
+// and needs no null check.
+// The trap: some think test() returns the matched string — it doesn't.
+// If you need the matched text, use match() or exec() instead.
 
 // ---- CODE ----
 const digitPattern = /\d/;
@@ -26,7 +26,12 @@ for (const candidateName of nameList) {
 }
 
 // ---- OUTPUT ----
-// placeholder
+// has digit in 'abc' -> false
+// has digit in 'ab3' -> true
+// typeof result      -> boolean
+// name: Soumya -> valid: true
+// name: Rafi 2 -> valid: false
+// name: Anik Das -> valid: true
 
-// ---- UTTOR (short answer) ----
-// test() shudhu boolean dey; match text lagle match() ba exec() lagbe.
+// ---- ANSWER ----
+// test() only gives a boolean; if you need the matched text, use match() or exec().

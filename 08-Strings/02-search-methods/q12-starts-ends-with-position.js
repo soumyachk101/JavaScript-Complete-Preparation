@@ -5,11 +5,14 @@
 // ---- QUESTION ----
 // What do the extra position arguments of startsWith() and endsWith() actually mean?
 
-// ---- BEKKHA (Bangla) ----
-// startsWith(search, position) mane oi position theke string ta shuru dhora hobe.
-// endsWith(search, endPosition) mane string-ta oi length porjonto kata ache dhore check.
-// Trap: duito argument ek jinis noy -- ekta start point, onnyta virtual length.
-// Mone rakho endsWith-er number ta index noy, koto ta character niye bhabbe seta.
+// ---- EXPLANATION ----
+// startsWith(search, position) means the string is treated as starting from that position.
+// endsWith(search, endPosition) means the check treats the string as if it
+// were cut off at that length.
+// The trap: the two arguments are not the same kind of thing — one is a
+// start point, the other is a virtual length.
+// Remember that endsWith's number is not an index, it's how many
+// characters to consider.
 
 // ---- CODE ----
 const orderCode = "ORD-2026-XY";
@@ -29,5 +32,5 @@ console.log("endsWith 2026 in first 8 ->", orderCode.endsWith("2026", 8));
 // endsWith ORD in first 3 -> true
 // endsWith 2026 in first 8 -> true
 
-// ---- UTTOR (short answer) ----
-// startsWith-er number start index; endsWith-er number holo string-ke koto length dhorbe.
+// ---- ANSWER ----
+// startsWith's number is a start index; endsWith's number is how much of the string's length to consider.

@@ -5,33 +5,33 @@
 // ---- QUESTION ----
 // Why can't you call `.map()` or `.filter()` on the result of `getElementsByClassName`?
 
-// ---- BEKKHA (Bangla) ----
-// HTMLCollection ekta "array-like" object - length ar index ache, kintu
-// Array.prototype-er method (map, filter, forEach) nei.
-// Tai age Array.from() ba spread diye real array banate hoy.
-// Trap: forEach-o nei ekhane (NodeList-e ache, HTMLCollection-e nei).
+// ---- EXPLANATION ----
+// An HTMLCollection is an "array-like" object - it has length and index,
+// but not the Array.prototype methods (map, filter, forEach).
+// So you need to build a real array with Array.from() or spread first.
+// Trap: forEach isn't here either (it exists on NodeList, not on HTMLCollection).
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskItemCollection = document.getElementsByClassName("task");
 
-  console.log("Array?", Array.isArray(taskItemCollection));
-  console.log("map ache?", typeof taskItemCollection.map);
-  console.log("forEach ache?", typeof taskItemCollection.forEach);
+  console.log("Is it an array?", Array.isArray(taskItemCollection));
+  console.log("does map exist?", typeof taskItemCollection.map);
+  console.log("does forEach exist?", typeof taskItemCollection.forEach);
 
   const taskTextArray = Array.from(taskItemCollection).map(function (taskItemElement) {
     return taskItemElement.textContent;
   });
-  console.log("Convert korar por map cholche:", taskTextArray);
+  console.log("map works after converting:", taskTextArray);
 }
 
 // ---- OUTPUT ----
-// Console: Array? false
-//          map ache? undefined
-//          forEach ache? undefined
-//          Convert korar por map cholche: [ 'Learn selectors', 'Learn events', 'Build a todo app' ]
+// Console: Is it an array? false
+//          does map exist? undefined
+//          does forEach exist? undefined
+//          map works after converting: [ 'Learn selectors', 'Learn events', 'Build a todo app' ]
 
-// ---- UTTOR (short answer) ----
-// HTMLCollection array-like matro - array method pete Array.from() koro.
+// ---- ANSWER ----
+// An HTMLCollection is only array-like - use Array.from() to get array methods.

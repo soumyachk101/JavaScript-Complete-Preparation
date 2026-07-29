@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How do you perform a case-insensitive search by normalizing both strings?
 
-// ---- BEKKHA (Bangla) ----
-// Duito string-ke toLowerCase() kore ek same case-e ana hoy, tarpor compare.
-// Eta regex chhara-i kaj kore, tai includes/indexOf-er sathe bhalo mile.
-// Trap: ek dik lowercase korle hobe na -- search term ar text duitai korte hobe.
-// Original string change hoy na, karon string immutable -- notun copy ashe.
+// ---- EXPLANATION ----
+// Convert both strings with toLowerCase() so they're in the same casing, then compare.
+// This works without regex, so it pairs nicely with includes()/indexOf().
+// The trap: lowercasing only one side isn't enough — both the search term
+// and the text need it.
+// The original string doesn't change, because strings are immutable — you get a new copy.
 
 // ---- CODE ----
 const productTitle = "Gaming LAPTOP Pro";
@@ -33,5 +34,5 @@ console.log("original untouched ->", productTitle);
 // normalized index -> 7
 // original untouched -> Gaming LAPTOP Pro
 
-// ---- UTTOR (short answer) ----
-// Dui dik-i toLowerCase() kore compare korle case-insensitive search hoy.
+// ---- ANSWER ----
+// Apply toLowerCase() to both sides before comparing to get a case-insensitive search.

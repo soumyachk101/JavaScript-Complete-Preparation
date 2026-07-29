@@ -6,11 +6,11 @@
 // How do you extract the last word of a sentence, and how do trailing spaces
 // break the naive approach?
 
-// ---- BEKKHA (Bangla) ----
-// lastIndexOf(" ") + 1 theke slice korle shesh shobdo pao.
-// Kintu sentence-er shese jodi space thake, tahole tumi faka string pabe.
-// Tai age trim() kore neoa buddhimaner kaj - eta real user input-e prai lage.
-// Alternative: trim().split(" ") kore array-r shesh element neoa.
+// ---- EXPLANATION ----
+// Slicing from lastIndexOf(" ") + 1 gives the last word.
+// But if there's a trailing space at the end of the sentence, you'll get an empty string.
+// So it's wise to trim() first — this comes up often with real user input.
+// Alternative: trim().split(" ") and take the last element of the array.
 
 // ---- CODE ----
 function getLastWord(sentenceText) {
@@ -19,13 +19,13 @@ function getLastWord(sentenceText) {
 }
 
 console.log("normal ->", getLastWord("I love JavaScript"));
-console.log("trailing space soho ->", getLastWord("I love JavaScript   "));
-console.log("trim chara bhul ->", JSON.stringify("I love JavaScript   ".slice("I love JavaScript   ".lastIndexOf(" ") + 1)));
+console.log("with a trailing space ->", getLastWord("I love JavaScript   "));
+console.log("wrong without trim ->", JSON.stringify("I love JavaScript   ".slice("I love JavaScript   ".lastIndexOf(" ") + 1)));
 
 // ---- OUTPUT ----
 // normal -> JavaScript
-// trailing space soho -> JavaScript
-// trim chara bhul -> ""
+// with a trailing space -> JavaScript
+// wrong without trim -> ""
 
-// ---- UTTOR (short answer) ----
-// trim() koro, tarpor lastIndexOf(" ") + 1 theke slice koro.
+// ---- ANSWER ----
+// trim() first, then slice from lastIndexOf(" ") + 1.

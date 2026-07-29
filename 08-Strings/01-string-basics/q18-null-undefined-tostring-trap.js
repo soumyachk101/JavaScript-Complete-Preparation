@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // Why does calling .toString() on null or undefined throw, while String(null) works fine?
 
-// ---- BEKKHA (Bangla) ----
-// null ar undefined-er kono wrapper object nei, tai tader upor kono
-// method-i call kora jay na, sathe sathe TypeError ashe.
-// String() function er bhitore alada check ache, tai seta "null" ba
-// "undefined" text return kore.
-// Trap holo: API theme asha value undefined hote pare, tar upor
-// .toString() korle app crash kore; tai String() ba template use koro.
+// ---- EXPLANATION ----
+// null and undefined have no wrapper object, so no method can be called on
+// them at all — it throws a TypeError immediately.
+// The String() function has a special check built in, so it returns the
+// text "null" or "undefined" instead.
+// The trap is that a value coming from an API might be undefined, and
+// calling .toString() on it crashes the app; use String() or a template
+// literal instead.
 
 // ---- CODE ----
 const missingValue = null;
@@ -40,5 +41,5 @@ try {
 // null.toString() -> Cannot read properties of null (reading 'toString')
 // undefined.toString() -> Cannot read properties of undefined (reading 'toString')
 
-// ---- UTTOR (short answer) ----
-// null/undefined-er method nei tai throw kore; String() safe bhabe text dey.
+// ---- ANSWER ----
+// null/undefined have no methods so they throw; String() safely returns text for them.

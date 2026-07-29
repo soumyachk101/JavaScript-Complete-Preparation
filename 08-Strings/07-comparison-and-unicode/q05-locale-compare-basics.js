@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What does localeCompare return, and what do the three possible values mean?
 
-// ---- BEKKHA (Bangla) ----
-// localeCompare number return kore - negative mane caller string age ashe,
-// 0 mane dutoi same position, positive mane caller string pore ashe.
-// Exact -1/1 guarantee nei, sudhu sign-tai guaranteed - tai
-// result === -1 na likhe result < 0 likha safe.
-// Eta code unit noy, language rule mene compare kore.
+// ---- EXPLANATION ----
+// localeCompare returns a number — negative means the calling string comes
+// first, 0 means both are in the same position, positive means the calling
+// string comes after.
+// There's no guarantee of an exact -1/1, only the sign is guaranteed — so
+// writing result < 0 is safer than result === -1.
+// It doesn't compare by code unit; it follows language rules instead.
 
 // ---- CODE ----
 const nameAmit = "Amit";
@@ -34,6 +35,6 @@ console.log("code unit way -> apple < Zebra ->", "apple" < "Zebra");
 // locale aware -> apple vs Zebra -> -1
 // code unit way -> apple < Zebra -> false
 
-// ---- UTTOR (short answer) ----
-// Negative = age, 0 = same, positive = pore.
-// Sign check koro (< 0), exact -1 er upor bharsha korio na.
+// ---- ANSWER ----
+// Negative = comes first, 0 = same, positive = comes after.
+// Check the sign (< 0), don't rely on an exact -1.

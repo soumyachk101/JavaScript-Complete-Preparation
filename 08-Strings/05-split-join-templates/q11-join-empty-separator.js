@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How do you rebuild the original string from a character array using join("")?
 
-// ---- BEKKHA (Bangla) ----
-// join("") majhe kichhui bosay na, tai character array abar ek string hoy.
-// split("") ar join("") eksathe perfect round trip - eta reverse korar
-// classic recipe: split -> reverse -> join.
-// Trap: join() khali chhere dile default comma ase, tai "" likhte bhulben na.
+// ---- EXPLANATION ----
+// join("") puts nothing in between, so the character array becomes a
+// string again.
+// split("") and join("") together form a perfect round trip — this is the
+// classic recipe for reversing text: split -> reverse -> join.
+// Trap: leaving join() with no argument gives a default comma, so don't
+// forget to write "".
 
 // ---- CODE ----
 const originalWord = "stream";
@@ -18,12 +20,15 @@ const rebuiltWord = letterList.join("");
 const reversedWord = originalWord.split("").reverse().join("");
 
 console.log("letter array    :", JSON.stringify(letterList));
-console.log("rebuild kora    :", rebuiltWord);
-console.log("mul-er sathe mile?:", rebuiltWord === originalWord);
-console.log("ulto kore        :", reversedWord);
+console.log("rebuilt    :", rebuiltWord);
+console.log("matches the original?:", rebuiltWord === originalWord);
+console.log("reversed        :", reversedWord);
 
 // ---- OUTPUT ----
-// placeholder
+// letter array    : ["s","t","r","e","a","m"]
+// rebuilt    : stream
+// matches the original?: true
+// reversed        : maerts
 
-// ---- UTTOR (short answer) ----
-// join("") separator chhara jode dey, tai split("") + join("") mul string firiye ane.
+// ---- ANSWER ----
+// join("") joins with no separator, so split("") + join("") restores the original string.

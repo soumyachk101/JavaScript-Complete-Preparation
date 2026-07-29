@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What is a method, and how is it different from a normal property?
 
-// ---- BEKKHA (Bangla) ----
-// Property-r value jodi function hoy, take method bola hoy. Ar kono jadu nei.
-// Method call korte hole bracket lagbe: obj.method(). Bracket na dile function-tai
-// return hobe, tar result noy - ei ta notun der khub common bhul.
-// Method object-er nijer data niye kaj kore, tai code ek jaygay guchano thake.
+// ---- EXPLANATION ----
+// If a property's value is a function, it's called a method. There's no
+// magic beyond that.
+// Calling a method needs parentheses: obj.method(). Without them, you get
+// the function itself, not its result — a very common beginner mistake.
+// A method works with the object's own data, keeping related code organized in one place.
 
 // ---- CODE ----
 const calculatorTool = {
@@ -21,10 +22,12 @@ const calculatorTool = {
 
 console.log("normal property =", calculatorTool.brandName);
 console.log("method call =", calculatorTool.addNumbers(4, 6));
-console.log("bracket chara =", typeof calculatorTool.addNumbers);
+console.log("without parentheses =", typeof calculatorTool.addNumbers);
 
 // ---- OUTPUT ----
-//__AUTO__
+// normal property = CasioClone
+// method call = 10
+// without parentheses = function
 
-// ---- UTTOR (short answer) ----
-// Function value wala property-i method; call korte bracket () lagbe.
+// ---- ANSWER ----
+// A property whose value is a function is a method; calling it needs () parentheses.

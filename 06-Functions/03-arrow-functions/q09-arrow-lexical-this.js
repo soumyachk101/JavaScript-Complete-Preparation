@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What does it mean that an arrow function has no `this` of its own and uses lexical `this` instead?
 
-// ---- BEKKHA (Bangla) ----
-// Normal function call howar shomoy nijer `this` toiri kore, ja depend kore ke call korche.
-// Arrow function nijer `this` banay NA -- je scope e likha hoyeche, sekhan theke `this` newa hoy.
-// Er mane call/apply/bind diyeo arrow function er `this` change kora jay na.
-// Common bug: keu bhabe `arrowFn.call(userObject)` diye this set kore felbe, kintu kichui hoy na
-// ar undefined property ashe. Emon khetre normal function use korte hobe.
+// ---- EXPLANATION ----
+// A normal function creates its own `this` when called, which depends on who calls it.
+// An arrow function does NOT create its own `this` -- it takes `this` from the
+// scope where it was written.
+// This means even call/apply/bind cannot change an arrow function's `this`.
+// Common bug: someone thinks `arrowFn.call(userObject)` will set this, but
+// nothing happens and undefined properties appear. A normal function should be used in such cases.
 
 // ---- CODE ----
 const profileData = { userName: "Soumya" };
@@ -36,6 +37,6 @@ console.log("module level this is:", this);
 // arrow function this.userName: undefined
 // module level this is: {}
 
-// ---- UTTOR (short answer) ----
-// Arrow function er nijer `this` nei, outer scope theke `this` neya hoy.
-// Tai call/apply/bind diye arrow er `this` bodlano jay na.
+// ---- ANSWER ----
+// An arrow function has no own `this`, it takes `this` from the outer scope.
+// So call/apply/bind cannot change an arrow's `this`.

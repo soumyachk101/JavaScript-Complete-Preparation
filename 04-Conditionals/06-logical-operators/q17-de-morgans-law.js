@@ -6,12 +6,12 @@
 // What is De Morgan's law for logical operators, and can you prove that
 // `!(a && b)` equals `!a || !b` for every combination of values?
 
-// ---- BEKKHA (Bangla) ----
-// De Morgan bole: NOT bhitore dhukale && ar || jaega bodlay.
+// ---- EXPLANATION ----
+// De Morgan's law says: pushing NOT inside swaps && and ||.
 // !(A && B) === !A || !B
 // !(A || B) === !A && !B
-// Proof: char-ta combination-e dutoi side milie dekho, sob khetre same.
-// Kaje lage jokhon negative condition ke positive kore lekhte chao.
+// Proof: check both sides against all four combinations, they match every time.
+// Useful when you want to rewrite a negative condition in a positive form.
 
 // ---- CODE ----
 const booleanValues = [true, false];
@@ -24,7 +24,7 @@ for (const isOnline of booleanValues) {
   }
 }
 
-console.log("---- doshor niyom ----");
+console.log("---- second rule ----");
 for (const isOnline of booleanValues) {
   for (const hasPermission of booleanValues) {
     const leftSide = !(isOnline || hasPermission);
@@ -34,8 +34,16 @@ for (const isOnline of booleanValues) {
 }
 
 // ---- OUTPUT ----
-// TO_FILL
+// isOnline = true | hasPermission = true | !(a && b) = false | !a || !b = false | same = true
+// isOnline = true | hasPermission = false | !(a && b) = true | !a || !b = true | same = true
+// isOnline = false | hasPermission = true | !(a && b) = true | !a || !b = true | same = true
+// isOnline = false | hasPermission = false | !(a && b) = true | !a || !b = true | same = true
+// ---- second rule ----
+// isOnline = true | hasPermission = true | !(a || b) = false | !a && !b = false | same = true
+// isOnline = true | hasPermission = false | !(a || b) = false | !a && !b = false | same = true
+// isOnline = false | hasPermission = true | !(a || b) = false | !a && !b = false | same = true
+// isOnline = false | hasPermission = false | !(a || b) = true | !a && !b = true | same = true
 
-// ---- UTTOR (short answer) ----
-// !(a && b) === !a || !b ebong !(a || b) === !a && !b.
-// NOT bhitore dhukale operator ulte jay.
+// ---- ANSWER ----
+// !(a && b) === !a || !b and !(a || b) === !a && !b.
+// Pushing NOT inside flips the operator.

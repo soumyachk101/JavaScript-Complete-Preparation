@@ -5,24 +5,28 @@
 // ---- QUESTION ----
 // How do you break a sentence into individual words using split(" ")?
 
-// ---- BEKKHA (Bangla) ----
-// split() string-ke kete array banay, mul string ta change hoy na.
-// Separator hisebe " " dile protita space-e ekta cut hoy.
-// Mone rakhte hobe return type array, string noy - tai length mane
-// word count, character count noy.
+// ---- EXPLANATION ----
+// split() cuts a string into an array; the original string doesn't change.
+// Passing " " as the separator makes a cut at every space.
+// Remember that the return type is an array, not a string — so length
+// means word count, not character count.
 
 // ---- CODE ----
 const sentence = "Soumya loves plain JavaScript";
 const wordList = sentence.split(" ");
 
-console.log("mul sentence    :", sentence);
+console.log("original sentence    :", sentence);
 console.log("split result    :", JSON.stringify(wordList));
-console.log("koyta word      :", wordList.length);
-console.log("prothom word    :", wordList[0]);
-console.log("mul string ekhono:", sentence);
+console.log("word count      :", wordList.length);
+console.log("first word    :", wordList[0]);
+console.log("original is still:", sentence);
 
 // ---- OUTPUT ----
-// placeholder
+// original sentence    : Soumya loves plain JavaScript
+// split result    : ["Soumya","loves","plain","JavaScript"]
+// word count      : 4
+// first word    : Soumya
+// original is still: Soumya loves plain JavaScript
 
-// ---- UTTOR (short answer) ----
-// split(" ") space-e kete word-er array dey; original string unchanged thake.
+// ---- ANSWER ----
+// split(" ") cuts on spaces into an array of words; the original string stays unchanged.

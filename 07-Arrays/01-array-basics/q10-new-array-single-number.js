@@ -6,13 +6,13 @@
 // Create an array with new Array(3) and show that its length is 3 but it contains
 // no real elements at all.
 
-// ---- BEKKHA (Bangla) ----
-// new Array(3) mane "3 ta element wala array" noy - eta mane "length 3 wala khali array".
-// Bhitore kono index nei, shudhu length property 3 set kora ache - eke bole holes.
-// Node console-e eta dekhay [ <3 empty items> ], mane fanka jayga.
-// Trap: emptySlots[0] chaile undefined pabe, kintu 0 index asole exist-i kore na -
-// proman: Object.keys() khali array dey, ar forEach kono bar-o chole na.
-// Tai length 3 dekhe bhabbe na je 3 ta value ache.
+// ---- EXPLANATION ----
+// new Array(3) does not mean "an array with 3 elements" - it means "an empty array with length 3".
+// There are no actual indexes inside, only the length property is set to 3 - these are called holes.
+// The Node console shows this as [ <3 empty items> ], meaning empty slots.
+// Trap: requesting emptySlots[0] gives undefined, but index 0 doesn't actually exist -
+// proof: Object.keys() returns an empty array, and forEach never runs even once.
+// So don't assume that a length of 3 means there are 3 actual values.
 
 // ---- CODE ----
 const emptySlots = new Array(3);
@@ -37,6 +37,6 @@ console.log("forEach ran times ->", visitCount);
 // real keys -> []
 // forEach ran times -> 0
 
-// ---- UTTOR (short answer) ----
-// new Array(3) shudhu length 3 banay, kono element banay na.
-// forEach oi hole gulo skip kore.
+// ---- ANSWER ----
+// new Array(3) only creates a length of 3, it doesn't create any elements.
+// forEach skips over those holes.

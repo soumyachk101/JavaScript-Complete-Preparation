@@ -6,12 +6,12 @@
 // Use lastIndexOf() on an array of log entries to find the most recent occurrence
 // of a value, and compare its result with indexOf() on the same array.
 
-// ---- BEKKHA (Bangla) ----
-// lastIndexOf() array-ke sesh theke shuru-r dike khoje, tai sesh match-er index dey.
-// Na pele indexOf()-er motoi -1 dey, ar comparison o strict === diye hoy.
-// lastIndexOf-er fromIndex ulto kaj kore: oi index theke pichon dike khoja shuru hoy.
-// Trap: lastIndexOf(value, 0) mane sudhu index 0 dekhbe, purota array noy.
-// Log ba history array-te "sob sesh kobe hoyeche" janar jonno eta perfect.
+// ---- EXPLANATION ----
+// lastIndexOf() searches the array starting from the end towards the beginning, so it gives the index of the last match.
+// If not found it returns -1 just like indexOf(), and the comparison also uses strict ===.
+// lastIndexOf's fromIndex works in reverse: it starts searching backward from that index.
+// Trap: lastIndexOf(value, 0) means it only looks at index 0, not the whole array.
+// This is perfect for finding "when did this last happen" in a log or history array.
 
 // ---- CODE ----
 const loginEvents = ["login", "logout", "login", "purchase", "logout"];
@@ -38,6 +38,6 @@ console.log("Step 8 - events after the last logout:", loginEvents.slice(lastLogo
 // Step 7 - lastIndexOf logout searching back from 0: -1
 // Step 8 - events after the last logout: []
 
-// ---- UTTOR (short answer) ----
-// lastIndexOf() sesh theke khoje ar sesh match-er index dey, na pele -1.
-// Er fromIndex pichon dike khoja shuru korar point, tai indexOf-er ulto kaj kore.
+// ---- ANSWER ----
+// lastIndexOf() searches from the end and gives the index of the last match, or -1 if not found.
+// Its fromIndex is the point to start searching backward from, so it works the opposite of indexOf.

@@ -5,35 +5,36 @@
 // ---- QUESTION ----
 // What happens if you call reduce without an initial value?
 
-// ---- BEKKHA (Bangla) ----
-// Initial value na dile reduce prothom element-ke accumulator baniye
-// second element theke suru kore. Number sum-e eta thik kaj kore. Kintu
-// KHALI array-e initial value chara reduce TypeError throw kore. Ar
-// object banate chaile initial value na dile prothom element-i object
-// hoye jabe — puro logic bhenge jabe. Tai always initial value dao.
+// ---- EXPLANATION ----
+// Without an initial value, reduce makes the first element the accumulator
+// and starts from the second element. This works fine for summing numbers.
+// But on an EMPTY array without an initial value, reduce throws a
+// TypeError. And if you're building an object, skipping the initial value
+// would make the first element become the object — breaking the whole
+// logic. So always provide an initial value.
 
 // ---- CODE ----
 const numberList = [5, 10, 15];
 
-console.log("Initial soho:", numberList.reduce((acc, cur) => acc + cur, 0));
-console.log("Initial chara:", numberList.reduce((acc, cur) => acc + cur));
+console.log("with initial:", numberList.reduce((acc, cur) => acc + cur, 0));
+console.log("without initial:", numberList.reduce((acc, cur) => acc + cur));
 
 try {
   const emptyList = [];
   emptyList.reduce((acc, cur) => acc + cur);
 } catch (caughtError) {
-  console.log("Khali array + no initial ->", caughtError.constructor.name);
+  console.log("empty array + no initial ->", caughtError.constructor.name);
   console.log("Message:", caughtError.message);
 }
 
-console.log("Khali array + initial:", [].reduce((acc, cur) => acc + cur, 0));
+console.log("empty array + initial:", [].reduce((acc, cur) => acc + cur, 0));
 
 // ---- OUTPUT ----
-// Initial soho: 30
-// Initial chara: 30
-// Khali array + no initial -> TypeError
+// with initial: 30
+// without initial: 30
+// empty array + no initial -> TypeError
 // Message: Reduce of empty array with no initial value
-// Khali array + initial: 0
+// empty array + initial: 0
 
-// ---- UTTOR (short answer) ----
-// Initial value always dao — khali array-e na dile TypeError khabe.
+// ---- ANSWER ----
+// Always provide an initial value — skipping it on an empty array throws a TypeError.

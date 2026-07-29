@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Reverse a string using recursion instead of a loop or the built-in array reverse.
 
-// ---- BEKKHA (Bangla) ----
-// Idea: prothom character ke bad diye baki ongsho reverse koro, tarpor prothom ta sesh e joro.
-// Base case: khali string ba ek character er string - segulo already reversed.
-// slice(1) proti call e string ek character choto kore, tai base case e pouchay.
-// WHY: string ke "first + rest" hisebe bhabte parle onek string problem sohoj hoye jay.
-// Common bug: slice(1) er bodole slice(0) pathano -> string chhoto hoy na, stack overflow.
+// ---- EXPLANATION ----
+// Idea: drop the first character, reverse the rest, then attach the first character at the end.
+// Base case: an empty string or a single character - these are already reversed.
+// slice(1) shrinks the string by one character each call, so it reaches the base case.
+// WHY: thinking of a string as "first + rest" makes many string problems easier.
+// Common bug: passing slice(0) instead of slice(1) -> the string never shrinks, stack overflow.
 
 // ---- CODE ----
 function reverseString(inputText) {
@@ -34,6 +34,6 @@ for (const wordValue of wordList) {
 // reverseString("Soumya") = "aymuoS"
 // reverseString("recursion") = "noisrucer"
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // reverse(text) = reverse(text.slice(1)) + text[0], base case length <= 1.
-// Proti call e string ek character kome, tai recursion thame.
+// The string shrinks by one character each call, so recursion stops.

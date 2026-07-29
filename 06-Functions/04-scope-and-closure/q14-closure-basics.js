@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is a closure, and how does a returned inner function still remember the outer function's variables after that outer function has finished?
 
-// ---- BEKKHA (Bangla) ----
-// Closure mane ekta function ar tar lexical environment ekhane ek sathe bache thake.
-// Outer function return kore gele o, jodi tar bhitorer function kono outer variable use kore,
-// tahole oi variable memory theke muche jay na - inner function ta ke dhore rakhe.
-// Tai createGreeter ses hoye jawar poreo greet() userName janey.
-// Common bug: bhaba je outer function ses manei sob value gone -> tai closure er behaviour ke "magic" mone hoy.
+// ---- EXPLANATION ----
+// A closure means a function and its lexical environment stay alive together.
+// Even after the outer function returns, if its inner function uses any outer
+// variable, that variable is not erased from memory - the inner function holds onto it.
+// So even after createGreeter finishes, greet() still knows userName.
+// Common bug: assuming that once the outer function ends, all its values are
+// gone -> this makes closure behavior seem like "magic".
 
 // ---- CODE ----
 function createGreeter(userName) {
@@ -49,6 +50,6 @@ console.log("tripleNumber(10) ->", tripleNumber(10));
 // doubleNumber(10) -> 20
 // tripleNumber(10) -> 30
 
-// ---- UTTOR (short answer) ----
-// Closure mane inner function outer function er variable dhore rakhe, outer ses hoye gele o.
-// Tai protita call alada remembered value niye kaj kore.
+// ---- ANSWER ----
+// A closure means an inner function holds onto the outer function's variables, even after the outer one ends.
+// So each call works with its own remembered value.

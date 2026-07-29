@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How do you implement throttle using timestamps, and how is it different from debounce?
 
-// ---- BEKKHA (Bangla) ----
-// Throttle mane: nirdisto somoy e sudhu ekbar function chalte dao, majher call gulo bad.
-// Timestamp version e closure te lastRunTime rakha hoy; Date.now() - lastRunTime jodi
-// limit er cheye boro hoy tobei chalano hoy, na hole chup chap ignore.
-// Debounce er sathe parthokko: debounce sesh call er por chole, throttle regular interval e chole.
-// Use case: scroll ba resize event - protita pixel e na chalie protita 100ms e ekbar.
-// Common bug: lastRunTime = 0 na diye Date.now() diye shuru kora - tokhon first call o block hoy.
+// ---- EXPLANATION ----
+// Throttle means: let the function run only once within a fixed time window, skipping the calls in between.
+// In the timestamp version, lastRunTime is kept in a closure; if Date.now() -
+// lastRunTime is greater than the limit, it runs, otherwise it's silently ignored.
+// Difference from debounce: debounce runs after the last call, throttle runs at a regular interval.
+// Use case: scroll or resize events - not running on every pixel, but once every 100ms.
+// Common bug: starting with lastRunTime = Date.now() instead of 0 - then even the first call gets blocked.
 
 // ---- CODE ----
 function throttleFunction(originalFunction, limitMilliseconds) {
@@ -47,8 +47,15 @@ setTimeout(() => {
 console.log("sync code finished, timers are pending");
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// scroll events start ...
+// SCROLL HANDLER RAN at position: 0
+// sync code finished, timers are pending
+// throttled (ignored) call with: 40
+// SCROLL HANDLER RAN at position: 140
+// throttled (ignored) call with: 170
+// SCROLL HANDLER RAN at position: 280
+// five scroll events happened, only three ran
 
-// ---- UTTOR (short answer) ----
-// Throttle timestamp dekhe protita limit somoy e ekbar chalay, majher call bad dey.
-// Debounce sesh e ekbar, throttle regular interval e.
+// ---- ANSWER ----
+// Throttle checks the timestamp and runs once per limit window, skipping calls in between.
+// Debounce runs once at the end, throttle runs at a regular interval.

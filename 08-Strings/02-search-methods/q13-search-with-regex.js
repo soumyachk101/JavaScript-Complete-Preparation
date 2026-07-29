@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does the search() method find a pattern and what does it return?
 
-// ---- BEKKHA (Bangla) ----
-// search() regex pattern-er first match-er index dey, na paile -1.
-// Fixed word noy, pattern khujte hole (jemon je kono digit) eta lage.
-// Trap: search() kono fromIndex ney na, tai partial scan kora jay na.
-// Return type number, tai indexOf-er motoi === -1 diye check korte hoy.
+// ---- EXPLANATION ----
+// search() returns the index of the first match of a regex pattern, or -1 if not found.
+// It's not for a fixed word — it's for when you need to search for a
+// pattern (like any digit).
+// The trap: search() doesn't accept a fromIndex, so you can't do a partial
+// scan. The return type is a number, so like indexOf, check it with === -1.
 
 // ---- CODE ----
 const invoiceLine = "Invoice total is 4500 taka";
@@ -27,5 +28,5 @@ console.log("missing pattern ->", invoiceLine.search(/[!@#]/));
 // word total at -> 8
 // missing pattern -> -1
 
-// ---- UTTOR (short answer) ----
-// search() regex-er first match-er index dey, na peleto -1.
+// ---- ANSWER ----
+// search() gives the index of the first regex match, or -1 if not found.

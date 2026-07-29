@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens when you switch on NaN and one of the cases is also NaN?
 
-// ---- BEKKHA (Bangla) ----
-// NaN === NaN false, karon NaN nijer sathe-o soman noy.
-// Switch === use kore, tai NaN kokhono case NaN-er sathe match korbe na.
-// Result: sob somoy default cholé, ba kichhui cholé na.
-// Fix: Number.isNaN(value) diye switch-er agei alada check koro.
+// ---- EXPLANATION ----
+// `NaN === NaN` is false, because NaN isn't even equal to itself.
+// switch uses ===, so NaN will never match a case of NaN.
+// Result: default always runs, or nothing runs at all.
+// Fix: check separately with `Number.isNaN(value)` before the switch.
 
 // ---- CODE ----
 const parsedPrice = Number("abc");
@@ -18,25 +18,28 @@ console.log("NaN === NaN ->", NaN === NaN);
 
 switch (parsedPrice) {
   case NaN:
-    console.log("NaN case match korlo");
+    console.log("NaN case matched");
     break;
   case 0:
-    console.log("zero case match korlo");
+    console.log("zero case matched");
     break;
   default:
-    console.log("kono case match koreni -> default (NaN kokhono match kore na)");
+    console.log("no case matched -> default (NaN never matches)");
 }
 
-// Right way: age NaN dhoro
+// Right way: catch NaN beforehand
 if (Number.isNaN(parsedPrice)) {
-  console.log("Number.isNaN() diye dhorlam -> input ta valid number noy");
+  console.log("Caught with Number.isNaN() -> the input isn't a valid number");
 } else {
   console.log("valid number:", parsedPrice);
 }
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// parsedPrice = NaN
+// NaN === NaN -> false
+// no case matched -> default (NaN never matches)
+// Caught with Number.isNaN() -> the input isn't a valid number
 
-// ---- UTTOR (short answer) ----
-// NaN nijer sathe-o === noy, tai case NaN kokhono match kore na.
-// Switch-er age Number.isNaN() diye check koro.
+// ---- ANSWER ----
+// NaN isn't even === to itself, so a case of NaN never matches.
+// Check with Number.isNaN() before the switch.

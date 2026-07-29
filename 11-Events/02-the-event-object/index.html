@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 02-the-event-object</title>
+<!-- Demo page for 11-Events / 02-the-event-object.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  #cardBox, #panelBox, #saveBox, #recapBox { padding: 14px; background: #eef; }
+  #phaseOuter { padding: 20px; background: #eef; }
+  #phaseInner { padding: 20px; background: #dde; }
+  #cancelBox, #cartBox, #pingBox { padding: 10px; border: 1px dashed #999; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>The Event Object</h1>
+
+<section>
+  <button id="actionButton">Action</button>
+  <button id="typeButton">Type</button>
+  <button id="thisButton">This</button>
+  <button id="arrowButton">Arrow</button>
+  <button id="safeButton">Safe</button>
+  <button id="timeButton">Time stamp</button>
+  <button id="trustButton">Is trusted</button>
+  <button id="detailButton">Click detail</button>
+  <button id="labelButton"><span class="button-label">Label inside a span</span></button>
+</section>
+
+<section>
+  <h2>Task list</h2>
+  <ul id="taskList">
+    <li id="taskOne">Write the notes</li>
+    <li id="taskTwo">Buy milk</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Card</h2>
+  <div id="cardBox">
+    card box
+    <button id="cardButton">Card button</button>
+  </div>
+</section>
+
+<section>
+  <a id="demoLink" href="https://example.com">A link to example.com</a>
+</section>
+
+<section>
+  <label><input id="agreeCheckbox" type="checkbox"> I agree</label>
+</section>
+
+<section>
+  <div id="panelBox">
+    panel box
+    <a id="panelLink" href="https://example.com">Link inside the panel</a>
+  </div>
+</section>
+
+<section>
+  <div id="saveBox">
+    save box
+    <a id="saveLink" href="https://example.com">Save</a>
+  </div>
+</section>
+
+<section>
+  <div id="cancelBox">Cancelable demo box</div>
+</section>
+
+<section id="toolbar">
+  <h2>Toolbar</h2>
+  <button id="copyButton" data-action="copy" data-item-id="42">Copy</button>
+  <button id="deleteButton" data-action="delete" data-item-id="43">Delete</button>
+</section>
+
+<section>
+  <h2>Words</h2>
+  <ul id="wordList">
+    <li id="wordItem">apple</li>
+    <li id="wordItemTwo">banana</li>
+  </ul>
+  <input id="searchInputField" type="text" placeholder="Search words">
+</section>
+
+<section>
+  <div id="cartBox">Cart box</div>
+</section>
+
+<section>
+  <div id="pingBox">Ping box</div>
+</section>
+
+<section>
+  <div id="phaseOuter">
+    outer box
+    <div id="phaseInner">inner box</div>
+  </div>
+</section>
+
+<section>
+  <div id="recapBox">
+    recap box
+    <a id="recapLink" href="https://example.com"><span class="link-label">Recap link</span></a>
+  </div>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-the-event-parameter.js"></script>
+</body>
+</html>

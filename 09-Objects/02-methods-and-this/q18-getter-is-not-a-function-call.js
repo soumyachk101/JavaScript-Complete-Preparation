@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What does Object.keys() and typeof show for a getter property?
 
-// ---- BEKKHA (Bangla) ----
-// Getter Object.keys()-e normal key-r motoi ashe, function bole alada dekhay na.
-// typeof obj.getterName dile getter chole ar tar RESULT-er type ashe.
-// Chena upay: Object.getOwnPropertyDescriptor-e value-r bodle get/set thake.
-// Ar bracket lagale TypeError - karon result function noy.
+// ---- EXPLANATION ----
+// A getter shows up in Object.keys() just like a normal key, with no
+// special indication that it's a function.
+// typeof obj.getterName runs the getter and gives the type of its RESULT.
+// One way to tell: Object.getOwnPropertyDescriptor shows get/set instead of a value.
+// And adding parentheses throws a TypeError, since the result isn't a function.
 
 // ---- CODE ----
 const rectangleShape = {
@@ -23,17 +24,21 @@ const rectangleShape = {
 console.log("keys =", Object.keys(rectangleShape));
 console.log("typeof area =", typeof rectangleShape.area);
 const areaDescriptor = Object.getOwnPropertyDescriptor(rectangleShape, "area");
-console.log("descriptor-e get ache? ->", typeof areaDescriptor.get === "function");
-console.log("descriptor-e value ache? ->", "value" in areaDescriptor);
+console.log("descriptor has get? ->", typeof areaDescriptor.get === "function");
+console.log("descriptor has value? ->", "value" in areaDescriptor);
 
 try {
   rectangleShape.area();
 } catch (bracketError) {
-  console.log("bracket dile =", bracketError.constructor.name);
+  console.log("calling it with () gives =", bracketError.constructor.name);
 }
 
 // ---- OUTPUT ----
-//__AUTO__
+// keys = [ 'width', 'height', 'area' ]
+// typeof area = number
+// descriptor has get? -> true
+// descriptor has value? -> false
+// calling it with () gives = TypeError
 
-// ---- UTTOR (short answer) ----
-// Getter normal key-r moto dekhay; descriptor-e value nei, get function thake.
+// ---- ANSWER ----
+// A getter shows up like a normal key; its descriptor has no value, but has a get function.

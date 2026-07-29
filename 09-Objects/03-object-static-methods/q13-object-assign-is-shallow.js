@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why is Object.assign() called a shallow copy?
 
-// ---- BEKKHA (Bangla) ----
-// Shallow mane sudhu EK level copy hoy. Top-level value gulo copy hoy, kintu
-// jodi kono value nijei object hoy tahole tar REFERENCE copy hoy, notun object noy.
-// Fole copy.nested.x bodlale original.nested.x-o bodle jay - bhoyonkor bug.
-// Deep copy chaile structuredClone ba manual recursion lagbe.
+// ---- EXPLANATION ----
+// Shallow means only ONE level gets copied. Top-level values are copied,
+// but if a value is itself an object, its REFERENCE is copied, not a new object.
+// So changing copy.nested.x also changes original.nested.x — a nasty bug.
+// If you need a deep copy, you need structuredClone or manual recursion.
 
 // ---- CODE ----
 const originalUser = {
@@ -23,10 +23,12 @@ shallowCopy.address.city = "Delhi";
 
 console.log("original name =", originalUser.name);
 console.log("original city =", originalUser.address.city);
-console.log("nested same reference? ->", originalUser.address === shallowCopy.address);
+console.log("nested is the same reference? ->", originalUser.address === shallowCopy.address);
 
 // ---- OUTPUT ----
-//__AUTO__
+// original name = Soumya
+// original city = Delhi
+// nested is the same reference? -> true
 
-// ---- UTTOR (short answer) ----
-// Shallow copy-te nested object-er reference share hoy, tai bhitore change dutotei lage.
+// ---- ANSWER ----
+// A shallow copy shares the reference to nested objects, so changing them affects both.

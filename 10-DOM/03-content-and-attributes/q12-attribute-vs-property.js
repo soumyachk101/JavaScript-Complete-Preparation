@@ -5,35 +5,34 @@
 // ---- QUESTION ----
 // What is the difference between an HTML attribute and a DOM property?
 
-// ---- BEKKHA (Bangla) ----
-// Attribute = HTML-e ja LEKHA chilo (string, initial value).
-// Property = DOM object-er live value (proper type: boolean, number, object).
-// Beshirbhag khetre eta sync thake, kintu input-er value ar checkbox-er
-// checked-e alada hoye jay - attribute purano value dhore rakhe.
-// Niyom: current state chaile PROPERTY use koro.
+// ---- EXPLANATION ----
+// Attribute = what was WRITTEN in the HTML (string, the initial value).
+// Property = the DOM object's live value (proper type: boolean, number, object).
+// In most cases they stay in sync, but they diverge for an input's value
+// and a checkbox's checked - the attribute keeps the old value.
+// Rule: use the PROPERTY if you need the current state.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const userNameInputElement = document.getElementById("userNameInput");
 
-  userNameInputElement.setAttribute("value", "HTML theke");
+  userNameInputElement.setAttribute("value", "from HTML");
   console.log("Attribute:", userNameInputElement.getAttribute("value"));
   console.log("Property:", userNameInputElement.value);
 
-  userNameInputElement.value = "JS theke bodlano";
-  console.log("Property bodlanor por -> attribute:", userNameInputElement.getAttribute("value"));
-  console.log("Property bodlanor por -> property:", userNameInputElement.value);
+  userNameInputElement.value = "changed from JS";
+  console.log("after changing the property -> attribute:", userNameInputElement.getAttribute("value"));
+  console.log("after changing the property -> property:", userNameInputElement.value);
 }
 
 // ---- OUTPUT ----
-// Browser: name input-e "JS theke bodlano" lekha thakbe.
-// Console: Attribute: HTML theke
-//          Property: HTML theke
-//          Property bodlanor por -> attribute: HTML theke
-//          Property bodlanor por -> property: JS theke bodlano
+// Browser: the name input will show "changed from JS".
+// Console: Attribute: from HTML
+//          Property: from HTML
+//          after changing the property -> attribute: from HTML
+//          after changing the property -> property: changed from JS
 
-// ---- UTTOR (short answer) ----
-// Attribute = initial HTML string, property = live current value; current
-// state-er jonno property.
+// ---- ANSWER ----
+// Attribute = the initial HTML string, property = the live current value; use the property for current state.

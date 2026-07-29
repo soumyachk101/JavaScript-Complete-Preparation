@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What goes wrong if you forget to return the accumulator from the reduce callback?
 
-// ---- BEKKHA (Bangla) ----
-// return na dile callback undefined dey, ar sei undefined-i porer accumulator hoy.
-// Ek step por-i shob hisheb noshto - number hole NaN ashe.
-// Object accumulator hole aro kharap - porer step-e crash korte pare.
-// Rule: reduce()-er callback-e sesh line-e accumulator return korte-i hobe.
+// ---- EXPLANATION ----
+// If the callback doesn't return anything, it gives undefined, and that undefined becomes the accumulator for the next step.
+// One step later, everything is ruined - for numbers you'll get NaN.
+// It's even worse with an object accumulator - it might crash on the next step.
+// Rule: the reduce() callback must return the accumulator on its last line.
 
 // ---- CODE ----
 const numberList = [1, 2, 3];
@@ -22,12 +22,12 @@ const fixedTotal = numberList.reduce(function (runningTotal, currentNumber) {
   return runningTotal + currentNumber;
 }, 0);
 
-console.log("return chhara ->", brokenTotal);
-console.log("return dile ->", fixedTotal);
+console.log("without return ->", brokenTotal);
+console.log("with return ->", fixedTotal);
 
 // ---- OUTPUT ----
-// return chhara -> undefined
-// return dile -> 6
+// without return -> undefined
+// with return -> 6
 
-// ---- UTTOR (short answer) ----
-// Return na dile accumulator undefined hoye jay ar result NaN/undefined ashe.
+// ---- ANSWER ----
+// Without a return, the accumulator becomes undefined, and the result comes out as NaN/undefined.

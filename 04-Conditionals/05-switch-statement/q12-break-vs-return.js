@@ -6,11 +6,11 @@
 // What is the difference between using `break` and using `return` inside a
 // switch that is written inside a function?
 
-// ---- BEKKHA (Bangla) ----
-// break sudhu switch block theke ber kore, function-er baki code cholte thake.
-// return puro function-i sesh kore dey, tar por-er kono line cholé na.
-// Switch-er por-eo kichhu kaj (log, cleanup) korte hole break use koro.
-// Sathe sathe value ferot dite hole return-i sohoj.
+// ---- EXPLANATION ----
+// break only exits the switch block, the rest of the function's code keeps running.
+// return ends the entire function right away, no line after it runs.
+// If there's more work to do after the switch (logging, cleanup), use break.
+// If you want to return a value immediately, return is simpler.
 
 // ---- CODE ----
 function withBreak(orderStatus) {
@@ -23,7 +23,7 @@ function withBreak(orderStatus) {
       messageText = "payment pending";
       break;
   }
-  console.log("  [withBreak] switch-er por-er line cholé");
+  console.log("  [withBreak] the line after the switch runs");
   return messageText;
 }
 
@@ -35,15 +35,17 @@ function withReturn(orderStatus) {
       return "payment pending";
   }
   // eslint-disable-next-line no-unreachable
-  console.log("  [withReturn] ei line kokhono chholbe na");
+  console.log("  [withReturn] this line will never run");
 }
 
 console.log("withBreak('paid') ->", withBreak("paid"));
 console.log("withReturn('paid') ->", withReturn("paid"));
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+//   [withBreak] the line after the switch runs
+// withBreak('paid') -> payment complete
+// withReturn('paid') -> payment complete
 
-// ---- UTTOR (short answer) ----
-// break sudhu switch chere, function chalu thake; return puro function sesh kore.
-// Switch-er por-o kaj thakle break, na thakle return.
+// ---- ANSWER ----
+// break only leaves the switch, the function keeps running; return ends the whole function.
+// Use break if there's more work after the switch, otherwise use return.

@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // Why does a class field arrow function keep its `this` even when detached, while a normal method does not?
 
-// ---- BEKKHA (Bangla) ----
-// Normal class method prototype-e thake, tai detach korle this hariye jay ar
-// class strict mode bole undefined hoy. Class FIELD arrow protiti instance-e
-// alada kore toiri hoy ebong constructor-er this lexically dhore rakhe.
-// Tai detach korleo kaaj kore. Dam: prottek instance-e ekta kore extra function.
+// ---- EXPLANATION ----
+// A normal class method lives on the prototype, so detaching it loses this,
+// and because a class is strict mode, this becomes undefined.
+// A class FIELD arrow is created separately per instance and lexically
+// captures the constructor's this.
+// So it works even when detached. Cost: one extra function per instance.
 
 // ---- CODE ----
 class ClickCounter {
@@ -44,5 +45,5 @@ detachedArrow();
 // arrow field -> 1
 // arrow field -> 2
 
-// ---- UTTOR (short answer) ----
-// Class field arrow instance-er this lexically dhore rakhe, tai detach korleo thik thake.
+// ---- ANSWER ----
+// A class field arrow lexically captures the instance's this, so it stays correct even when detached.

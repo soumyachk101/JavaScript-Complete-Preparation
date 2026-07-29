@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // What does `for...of` give you on each iteration?
 
-// ---- BEKKHA (Bangla) ----
-// VALUE dey — index noy. Tai array ghorate eta sobcheye porishkar.
-// Index-er dorkar na thakle eta-i use koro: kono length, kono i++, kono
-// off-by-one bug.
+// ---- EXPLANATION ----
+// It gives you the VALUE — not the index. So it's the clearest way to loop
+// over an array. Use it whenever you don't need the index: no length, no
+// i++, no off-by-one bugs.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "mango"];
@@ -17,18 +17,18 @@ for (const currentFruit of fruitList) {
   console.log("fruit:", currentFruit);
 }
 
-// Purono classic for-er sathe milao:
+// Compare with the classic for loop:
 for (let index = 0; index < fruitList.length; index++) {
-  console.log("index diye:", fruitList[index]);
+  console.log("using index:", fruitList[index]);
 }
 
 // ---- OUTPUT ----
 // fruit: apple
 // fruit: banana
 // fruit: mango
-// index diye: apple
-// index diye: banana
-// index diye: mango
+// using index: apple
+// using index: banana
+// using index: mango
 
-// ---- UTTOR (short answer) ----
-// for...of value dey. Array-r jonno sobcheye porishkar loop.
+// ---- ANSWER ----
+// for...of gives values. The clearest loop for arrays.

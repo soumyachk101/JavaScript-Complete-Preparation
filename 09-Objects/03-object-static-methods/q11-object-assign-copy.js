@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How do you make a copy of an object with Object.assign()?
 
-// ---- BEKKHA (Bangla) ----
-// Object.assign({}, source) - prothom argument-ta TARGET, sekhane shob copy hoy.
-// Khali {} dile notun object pao, tai original safe thake.
-// Bhul kore Object.assign(source, extra) likhle SOURCE-take-i bodle dey - trap.
-// Return value target-ta-i, notun kichu noy.
+// ---- EXPLANATION ----
+// Object.assign({}, source) — the first argument is the TARGET, and
+// everything gets copied there.
+// Passing an empty {} gives you a new object, keeping the original safe.
+// Mistakenly writing Object.assign(source, extra) changes the SOURCE
+// itself — that's the trap.
+// The return value is the target itself, not something new.
 
 // ---- CODE ----
 const defaultSettings = { theme: "light", fontSize: 14 };
@@ -19,14 +21,17 @@ copiedSettings.theme = "dark";
 
 console.log("original =", defaultSettings);
 console.log("copy =", copiedSettings);
-console.log("alada object? ->", defaultSettings !== copiedSettings);
+console.log("different objects? ->", defaultSettings !== copiedSettings);
 
 const targetHolder = {};
 const returnedValue = Object.assign(targetHolder, defaultSettings);
 console.log("return === target ->", returnedValue === targetHolder);
 
 // ---- OUTPUT ----
-//__AUTO__
+// original = { theme: 'light', fontSize: 14 }
+// copy = { theme: 'dark', fontSize: 14 }
+// different objects? -> true
+// return === target -> true
 
-// ---- UTTOR (short answer) ----
-// Object.assign({}, src) copy dey; prothom argument-i target, seta mutate hoy.
+// ---- ANSWER ----
+// Object.assign({}, src) gives you a copy; the first argument is the target, and it gets mutated.

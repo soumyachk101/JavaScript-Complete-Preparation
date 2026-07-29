@@ -6,14 +6,14 @@
 // How does the spread operator work at a function call site to turn an array
 // into separate arguments?
 
-// ---- BEKKHA (Bangla) ----
-// Call er somoy fn(...arrayName) likhle array ta khule giye ek ekta alada
-// argument hoye jay -- jemon Math.max(...numbers) mane Math.max(10, 20, 30).
-// Ei jonnoi Math.max(numbersArray) NaN dey -- karon puro array ekta single
-// argument hisebe jay ar number e convert hoy na.
-// Common bug: purono apply() er bodole spread likhte bhule jawa, ba khub boro
-// array (100k+) spread kore "Maximum call stack size exceeded" khawa.
-// Spread multiple array ar single value ek sathe mix koreo lekha jay.
+// ---- EXPLANATION ----
+// Writing fn(...arrayName) at a call unpacks the array into separate individual
+// arguments -- e.g., Math.max(...numbers) means Math.max(10, 20, 30).
+// This is why Math.max(numbersArray) gives NaN -- because the whole array goes
+// in as a single argument and doesn't convert to a number.
+// Common bug: forgetting to use spread instead of the old apply(), or spreading
+// a very large array (100k+) and getting "Maximum call stack size exceeded".
+// Spread can also be mixed with multiple arrays and single values together.
 
 // ---- CODE ----
 const monthlySales = [4500, 8200, 1300, 9600];
@@ -51,6 +51,6 @@ countLetters(..."NODE");
 // Mixed spread total: 1075
 // letters: [ 'N', 'O', 'D', 'E' ] | count: 4
 
-// ---- UTTOR (short answer) ----
-// Call site e ...arrayName array ke alada alada argument e khule dey.
-// Tai Math.max(...numbers) thik, kintu Math.max(numbers) NaN dey.
+// ---- ANSWER ----
+// At a call site, ...arrayName unpacks an array into separate individual arguments.
+// So Math.max(...numbers) is correct, but Math.max(numbers) gives NaN.

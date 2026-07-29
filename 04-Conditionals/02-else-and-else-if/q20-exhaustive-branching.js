@@ -6,33 +6,33 @@
 // What is the difference between exhaustive and non-exhaustive branching, and
 // why is a default `else` safer when new values appear later?
 
-// ---- BEKKHA (Bangla) ----
-// Exhaustive mane: sombhabbo SOB case-er jonno ekta branch ache (ba else ache).
-// Non-exhaustive mane: kichu value kono branch-e pore na -- undefined result ase.
-// Ajke tomar 3ta status thakte pare, kal team ekta notun status jog korlo.
-// else fallback thakle notun value-o ekta safe/known result pay, crash hoy na.
-// else na thakle chup kore undefined chole jay ar bug onek pore dhora pore.
+// ---- EXPLANATION ----
+// Exhaustive means: there's a branch (or an else) for every possible case.
+// Non-exhaustive means: some values don't match any branch -- the result is undefined.
+// Today you might have 3 statuses, tomorrow the team might add a new one.
+// With an else fallback, even a new value gets a safe/known result, no crash.
+// Without an else, it silently returns undefined and the bug is caught much later.
 
 // ---- CODE ----
 function labelNonExhaustive(orderStatus) {
   if (orderStatus === "pending") {
-    return "Opekkhay ache";
+    return "Waiting";
   } else if (orderStatus === "shipped") {
-    return "Pathano hoyeche";
+    return "Shipped";
   } else if (orderStatus === "delivered") {
-    return "Pouche geche";
+    return "Delivered";
   }
 }
 
 function labelExhaustive(orderStatus) {
   if (orderStatus === "pending") {
-    return "Opekkhay ache";
+    return "Waiting";
   } else if (orderStatus === "shipped") {
-    return "Pathano hoyeche";
+    return "Shipped";
   } else if (orderStatus === "delivered") {
-    return "Pouche geche";
+    return "Delivered";
   } else {
-    return "Ojana status: " + String(orderStatus);
+    return "Unknown status: " + String(orderStatus);
   }
 }
 
@@ -44,20 +44,20 @@ for (let index = 0; index < statusList.length; index++) {
 
 try {
   const badLabel = labelNonExhaustive("cancelled");
-  console.log("badLabel.toUpperCase() try kortesi...");
+  console.log("Trying badLabel.toUpperCase()...");
   console.log(badLabel.toUpperCase());
 } catch (error) {
-  console.log("Runtime error dhora porlo:", error.message);
+  console.log("Caught runtime error:", error.message);
 }
 
 // ---- OUTPUT ----
-// status pending -> non-exhaustive: Opekkhay ache | exhaustive: Opekkhay ache
-// status delivered -> non-exhaustive: Pouche geche | exhaustive: Pouche geche
-// status cancelled -> non-exhaustive: undefined | exhaustive: Ojana status: cancelled
-// status undefined -> non-exhaustive: undefined | exhaustive: Ojana status: undefined
-// badLabel.toUpperCase() try kortesi...
-// Runtime error dhora porlo: Cannot read properties of undefined (reading 'toUpperCase')
+// status pending -> non-exhaustive: Waiting | exhaustive: Waiting
+// status delivered -> non-exhaustive: Delivered | exhaustive: Delivered
+// status cancelled -> non-exhaustive: undefined | exhaustive: Unknown status: cancelled
+// status undefined -> non-exhaustive: undefined | exhaustive: Unknown status: undefined
+// Trying badLabel.toUpperCase()...
+// Caught runtime error: Cannot read properties of undefined (reading 'toUpperCase')
 
-// ---- UTTOR (short answer) ----
-// Exhaustive branching-e sob case cover thake, tai kokhono silent undefined ase na.
-// Default else rakhle notun/ojana value-o safe result pay ar bug taratari dhora pore.
+// ---- ANSWER ----
+// Exhaustive branching covers every case, so it never silently returns undefined.
+// Keeping a default else means new/unknown values get a safe result and bugs are caught sooner.

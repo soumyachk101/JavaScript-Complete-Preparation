@@ -6,12 +6,12 @@
 // When you only need a true/false answer, why is `const isAdult = age >= 18`
 // better than setting a boolean flag inside an `if / else`?
 
-// ---- BEKKHA (Bangla) ----
-// Beginner-ra prai likhe: if (age >= 18) { flag = true } else { flag = false }.
-// Kintu `age >= 18` nijei already ekta boolean, tai if/else purota extra.
-// Direct assignment: const isAdult = age >= 18; -- ek line, let-o lagbe na.
-// Kom code mane kom bug: flag-er ekta branch bhule gele bug hoy, ekhane hoy na.
-// Niche duita version-er result mile ki na seta cheak kore dekhachhi.
+// ---- EXPLANATION ----
+// Beginners often write: `if (age >= 18) { flag = true } else { flag = false }`.
+// But `age >= 18` is already a boolean itself, so the entire if/else is redundant.
+// Direct assignment: `const isAdult = age >= 18;` -- one line, no `let` needed either.
+// Less code means fewer bugs: forgetting a branch of the flag causes a bug, this avoids that.
+// Below we check whether both versions give the same result.
 
 // ---- CODE ----
 const userAge = 22;
@@ -28,7 +28,7 @@ console.log("Flag version -> isAdultFlag =", isAdultFlag);
 const isAdultDirect = userAge >= 18;
 console.log("Direct version -> isAdultDirect =", isAdultDirect);
 
-console.log("Duita same kina:", isAdultFlag === isAdultDirect);
+console.log("Are both the same:", isAdultFlag === isAdultDirect);
 
 const ageSamples = [10, 18, 65];
 for (let index = 0; index < ageSamples.length; index++) {
@@ -36,7 +36,7 @@ for (let index = 0; index < ageSamples.length; index++) {
   console.log("age " + age + " -> isAdult:", age >= 18);
 }
 
-// Extra note: negation-o direct bhabe lekha jay
+// Extra note: negation can also be written directly
 const isMinor = !(userAge >= 18);
 console.log("isMinor =", isMinor);
 
@@ -44,12 +44,12 @@ console.log("isMinor =", isMinor);
 // userAge = 22
 // Flag version -> isAdultFlag = true
 // Direct version -> isAdultDirect = true
-// Duita same kina: true
+// Are both the same: true
 // age 10 -> isAdult: false
 // age 18 -> isAdult: true
 // age 65 -> isAdult: true
 // isMinor = false
 
-// ---- UTTOR (short answer) ----
-// Comparison nijei boolean dey, tai flag-er jonno if/else lekha purai extra kaj.
-// `const isAdult = userAge >= 18;` -- ek line, kom bug, porte sohoj.
+// ---- ANSWER ----
+// A comparison already gives a boolean, so writing if/else for a flag is extra work.
+// `const isAdult = userAge >= 18;` -- one line, fewer bugs, easier to read.

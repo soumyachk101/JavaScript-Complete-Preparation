@@ -6,11 +6,11 @@
 // What happens to readability when you nest a ternary inside the TRUE branch of
 // another ternary, and how can you make it clearer?
 
-// ---- BEKKHA (Bangla) ----
-// True branch-er bhitore ternary boshale nesting toiri hoy, ja porte kothin.
-// Result thik-i ashe, kintu manush pore bujhte pare na kon branch kothay.
-// Solution: bracket dao, ba if / else e bhenge felo.
-// Rule of thumb: dui-tar beshi nesting hole if / else e jao.
+// ---- EXPLANATION ----
+// Putting a ternary inside the TRUE branch of another creates nesting, which is hard to read.
+// The result comes out correctly, but people struggle to tell which branch is which.
+// Solution: add parentheses, or break it apart into if/else.
+// Rule of thumb: if nesting goes beyond two levels, switch to if/else.
 
 // ---- CODE ----
 const isLoggedIn = true;
@@ -37,6 +37,6 @@ console.log("same result?", dashboardHard === dashboardClear);
 // if / else      -> admin panel
 // same result? true
 
-// ---- UTTOR (short answer) ----
-// Nested ternary kaj kore kintu porte kothin hoye jay.
-// Bracket dao othoba if / else e bhenge lekho.
+// ---- ANSWER ----
+// A nested ternary works, but it becomes hard to read.
+// Add parentheses, or rewrite it as if/else.

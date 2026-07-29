@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you break out of BOTH loops in a nested loop?
 
-// ---- BEKKHA (Bangla) ----
-// Label use koro: loop-er age ekta naam dao (naam-er por colon), tarpor
-// break labelName likho.
-// Beshirbhag khetre-i eta chara-o kaj hoy — nested loop-ke function-e mure
-// return korle aro porishkar (porer question dekho).
+// ---- EXPLANATION ----
+// Use a label: give a name before the loop (colon after the name), then
+// write break labelName.
+// In most cases this can be avoided anyway — wrapping the nested loop in a
+// function and using return is often clearer (see the next question).
 
 // ---- CODE ----
 const productGrid = [
@@ -23,23 +23,23 @@ let foundLocation = null;
 searchLoop:
 for (let rowIndex = 0; rowIndex < productGrid.length; rowIndex++) {
   for (let columnIndex = 0; columnIndex < productGrid[rowIndex].length; columnIndex++) {
-    console.log("dekhchi:", productGrid[rowIndex][columnIndex]);
+    console.log("checking:", productGrid[rowIndex][columnIndex]);
 
     if (productGrid[rowIndex][columnIndex] === "target-item") {
       foundLocation = { rowIndex, columnIndex };
-      break searchLoop;              // duito loop-i thamlo
+      break searchLoop;              // stops both loops
     }
   }
 }
 
-console.log("paoa gelo ekhane:", foundLocation);
+console.log("found at:", foundLocation);
 
 // ---- OUTPUT ----
-// dekhchi: pen
-// dekhchi: book
-// dekhchi: bag
-// dekhchi: target-item
-// paoa gelo ekhane: { rowIndex: 1, columnIndex: 1 }
+// checking: pen
+// checking: book
+// checking: bag
+// checking: target-item
+// found at: { rowIndex: 1, columnIndex: 1 }
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // labelName: for (...) { for (...) { break labelName; } }

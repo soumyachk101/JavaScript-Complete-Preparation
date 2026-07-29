@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you turn an array of user objects into a lookup object keyed by id?
 
-// ---- BEKKHA (Bangla) ----
-// Array-te khujte gele protibar O(n) search, kintu object-e key diye O(1)-e pawa jay.
-// reduce() diye protita object-ke tar id key-r niche bosiye di.
-// Ei "normalise" pattern Redux/React state-e khub common.
-// Trap: duplicate id thakle pore-r ta age-r ta-ke chup-chap overwrite kore dey.
+// ---- EXPLANATION ----
+// Searching an array each time is O(n), but with an object keyed lookup you get O(1).
+// Using reduce(), we place each object under its id key.
+// This "normalize" pattern is very common in Redux/React state.
+// Trap: if there's a duplicate id, the later one silently overwrites the earlier one.
 
 // ---- CODE ----
 const userList = [
@@ -24,8 +24,8 @@ const userById = userList.reduce(function (lookupObject, currentUser) {
 }, {});
 
 console.log("userById ->", userById);
-console.log("102 ke ->", userById[102].name);
-console.log("nei erokom id ->", userById[999]);
+console.log("id 102 is ->", userById[102].name);
+console.log("a non-existent id ->", userById[999]);
 
 // ---- OUTPUT ----
 // userById -> {
@@ -33,8 +33,8 @@ console.log("nei erokom id ->", userById[999]);
 //   '102': { id: 102, name: 'Arnab' },
 //   '103': { id: 103, name: 'Sneha' }
 // }
-// 102 ke -> Arnab
-// nei erokom id -> undefined
+// id 102 is -> Arnab
+// a non-existent id -> undefined
 
-// ---- UTTOR (short answer) ----
-// reduce() diye array-ke id-keyed object banale lookup O(1) hoye jay.
+// ---- ANSWER ----
+// Using reduce() to turn an array into an id-keyed object makes lookups O(1).

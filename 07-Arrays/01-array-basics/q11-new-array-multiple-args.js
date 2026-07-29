@@ -6,13 +6,13 @@
 // Compare new Array(3) with new Array(3, 4) and print both arrays plus their
 // lengths to show the inconsistent behaviour of the Array constructor.
 
-// ---- BEKKHA (Bangla) ----
-// Array constructor-er niyom dui rokom: ek ta number dile seta length hoye jay,
-// kintu ekadhik argument dile shob gulo element hoye jay.
-// Tai new Array(3) length 3 er khali array, ar new Array(3, 4) holo [3, 4] - length 2.
-// Trap: dynamic value diye new Array(userCount) likhle, userCount 1 hole ekta khali
-// array pabe, 2 hole [ ... ] onno rokom - ei inconsistency bug er karon.
-// Aro kharap: new Array(2.5) direct RangeError dey karon length integer hote hobe.
+// ---- EXPLANATION ----
+// The Array constructor behaves in two different ways: passing a single number makes it the length,
+// but passing multiple arguments makes them all elements.
+// So new Array(3) is an empty array with length 3, while new Array(3, 4) is [3, 4] - length 2.
+// Trap: if you write new Array(userCount) with a dynamic value, when userCount is 1 you get an empty
+// array, but when it's 2 you get [ ... ] - this inconsistency causes bugs.
+// Even worse: new Array(2.5) throws a RangeError directly because length must be an integer.
 
 // ---- CODE ----
 const lengthOnlyArray = new Array(3);
@@ -35,6 +35,6 @@ try {
 // new Array('3') -> [ '3' ] | length -> 1
 // new Array(2.5) error -> Invalid array length
 
-// ---- UTTOR (short answer) ----
-// Ek number dile length, ekadhik dile element - constructor inconsistent.
-// Bhogno length (2.5) dile RangeError.
+// ---- ANSWER ----
+// A single number sets the length, multiple numbers become elements - the constructor is inconsistent.
+// A non-integer length (2.5) throws a RangeError.

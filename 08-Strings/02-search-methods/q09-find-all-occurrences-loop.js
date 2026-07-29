@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How can you collect the positions of every occurrence of a word using indexOf() in a loop?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf() ek bar-e ekta match dey, tai loop chaliye porer bar theke khujte hoy.
-// Protibar next search fromIndex hoy currentIndex + 1 (ba word length).
-// Trap: fromIndex na barale same index bar bar ashbe ar infinite loop hobe.
-// Loop thame jokhon indexOf() -1 return kore -- setai stop condition.
+// ---- EXPLANATION ----
+// indexOf() gives one match at a time, so you loop and search again from
+// the next position each time.
+// Each time, the next fromIndex is currentIndex + 1 (or the word's length).
+// The trap: if you don't advance fromIndex, the same index keeps coming up
+// and you get an infinite loop.
+// The loop stops when indexOf() returns -1 — that's the stop condition.
 
 // ---- CODE ----
 const noticeText = "buy one get one free one time";
@@ -31,5 +33,5 @@ console.log("total found ->", foundPositions.length);
 // all positions -> [ 4, 12, 21 ]
 // total found -> 3
 
-// ---- UTTOR (short answer) ----
-// Loop-e fromIndex barate barate indexOf() dako; -1 pele thamo.
+// ---- ANSWER ----
+// Keep advancing fromIndex and calling indexOf() in a loop; stop when you get -1.

@@ -6,11 +6,11 @@
 // Calculate a cinema ticket price from the visitor's age and whether it is a
 // weekend, with children and seniors getting a discount.
 
-// ---- BEKKHA (Bangla) ----
-// Duita factor ache: age ar weekend, tai age base price ber koro, tarpor
-// weekend surcharge add koro. Ekshathe sob mishiye felle bug khuje pawa jay na.
-// Step-e step-e korle prottek step-er value console-e dekha jay.
-// Trap: age boundary (5, 12, 60) e >= naki > seta thik kore nao.
+// ---- EXPLANATION ----
+// There are two factors here: age and weekend, so find the base price first,
+// then add the weekend surcharge. Mixing everything together makes bugs hard to find.
+// Doing it step by step lets each step's value be checked in the console.
+// Trap: get the age boundaries (5, 12, 60) right using >= or > correctly.
 
 // ---- CODE ----
 function findTicketPrice(visitorAge, isWeekend) {
@@ -51,6 +51,6 @@ for (const visitor of visitorsToTest) {
 // age = 30 | weekend = true | base = 200 | surcharge = 50 | final = 250
 // age = 65 | weekend = true | base = 120 | surcharge = 50 | final = 170
 
-// ---- UTTOR (short answer) ----
-// Age theke base price ber koro, tarpor weekend surcharge alada kore jodo.
-// Step alada rakhle prottek value dekha jay ar debug sohoj hoy.
+// ---- ANSWER ----
+// Get the base price from age, then add the weekend surcharge separately.
+// Keeping the steps separate lets you see each value and makes debugging easier.

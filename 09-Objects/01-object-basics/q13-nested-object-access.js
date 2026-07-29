@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you read a value that sits inside an object inside another object?
 
-// ---- BEKKHA (Bangla) ----
-// Object-er bhitor object thakle dot chain kore nabte hoy: a.b.c.
-// Prottek dot ekta step - age a evaluate hoy, tarpor tar b, tarpor tar c.
-// Array bhitore thakle index-o mix kora jay: a.list[0].name.
-// Chain-er kono step undefined hole porer dot-e error khabe - eta mone rakho.
+// ---- EXPLANATION ----
+// When an object contains another object, you chain dots to go deeper: a.b.c.
+// Each dot is one step — first a is evaluated, then its b, then that b's c.
+// If there's an array inside, you can mix in an index too: a.list[0].name.
+// If any step in the chain is undefined, the next dot throws an error — keep that in mind.
 
 // ---- CODE ----
 const companyProfile = {
@@ -23,11 +23,14 @@ const companyProfile = {
 
 console.log("city =", companyProfile.address.city);
 console.log("pin =", companyProfile.address.pin);
-console.log("prothom founder =", companyProfile.founders[0].name);
-console.log("ditiyo founder =", companyProfile.founders[1].name);
+console.log("first founder =", companyProfile.founders[0].name);
+console.log("second founder =", companyProfile.founders[1].name);
 
 // ---- OUTPUT ----
-//__AUTO__
+// city = Bengaluru
+// pin = 560001
+// first founder = Meera
+// second founder = Karan
 
-// ---- UTTOR (short answer) ----
-// Dot ba bracket chain kore ek ek step nabte hoy: obj.inner.key.
+// ---- ANSWER ----
+// Chain dots or brackets to go one step deeper at a time: obj.inner.key.

@@ -6,30 +6,35 @@
 // What does it mean that `&&` short circuits, and how can you prove that the
 // right hand side is never evaluated when the left hand side is falsy?
 
-// ---- BEKKHA (Bangla) ----
-// && bam pash age dekhe. Bam pash falsy hole dan pash chalano-i hoy na.
-// Karon ekta false hole-i uttor pakka false, baki dekhar dorkar nei.
-// Proof: dan pash-e ekta function rakho ja console.log kore.
-// Function-er line na chapa mane sheta call-i hoy ni -> short circuit.
+// ---- EXPLANATION ----
+// && looks at the left side first. If it's falsy, the right side doesn't even run.
+// Because if one side is false, the answer is already false, there's no need to check further.
+// Proof: put a function on the right side that does a console.log.
+// If that function's line doesn't print, it means it was never called -> short circuit.
 
 // ---- CODE ----
 function checkStock(orderLabel) {
-  console.log("  checkStock() cholchhe for", orderLabel);
+  console.log("  checkStock() is running for", orderLabel);
   return true;
 }
 
 let isPaymentDone = false;
 console.log("isPaymentDone =", isPaymentDone);
 console.log("result =", isPaymentDone && checkStock("order-1"));
-console.log("upore checkStock ekbar-o chole ni -> short circuit");
+console.log("checkStock never ran above -> short circuit");
 
 isPaymentDone = true;
 console.log("isPaymentDone =", isPaymentDone);
 console.log("result =", isPaymentDone && checkStock("order-2"));
 
 // ---- OUTPUT ----
-// TO_FILL
+// isPaymentDone = false
+// result = false
+// checkStock never ran above -> short circuit
+// isPaymentDone = true
+//   checkStock() is running for order-2
+// result = true
 
-// ---- UTTOR (short answer) ----
-// && er bam pash falsy hole dan pash evaluate-i hoy na, sathe sathe bam pash-er
-// value return hoy.
+// ---- ANSWER ----
+// If &&'s left side is falsy, the right side isn't evaluated at all, and the left
+// side's value is returned immediately.

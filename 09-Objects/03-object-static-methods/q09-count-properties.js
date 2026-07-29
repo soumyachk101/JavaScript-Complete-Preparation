@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does an object have no .length, and how do you count its properties?
 
-// ---- BEKKHA (Bangla) ----
-// Array-r length ache, object-er nei - object.length dile undefined pabe.
-// Ginte hole Object.keys(obj).length use koro.
-// Mone rakho eta sudhu own enumerable key gonone - symbol key ba prototype-er
-// key ekhane dhora pore na.
+// ---- EXPLANATION ----
+// Arrays have a length, objects don't — object.length gives undefined.
+// To count them, use Object.keys(obj).length.
+// Remember that this only counts own enumerable keys — symbol keys or
+// prototype keys aren't caught here.
 
 // ---- CODE ----
 const formFields = {
@@ -21,12 +21,15 @@ const formFields = {
 console.log("obj.length =", formFields.length);
 console.log("Object.keys().length =", Object.keys(formFields).length);
 
-formFields[Symbol("hidden")] = "lukono";
-console.log("symbol add-er por count =", Object.keys(formFields).length);
-console.log("symbol soho count =", Object.keys(formFields).length + Object.getOwnPropertySymbols(formFields).length);
+formFields[Symbol("hidden")] = "hidden";
+console.log("count after adding a symbol =", Object.keys(formFields).length);
+console.log("count including symbols =", Object.keys(formFields).length + Object.getOwnPropertySymbols(formFields).length);
 
 // ---- OUTPUT ----
-//__AUTO__
+// obj.length = undefined
+// Object.keys().length = 3
+// count after adding a symbol = 3
+// count including symbols = 4
 
-// ---- UTTOR (short answer) ----
-// Object-er length nei; Object.keys(obj).length diye property gono.
+// ---- ANSWER ----
+// Objects have no length; count properties with Object.keys(obj).length.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What happens when you use the `arguments` object inside an arrow function?
 
-// ---- BEKKHA (Bangla) ----
-// Normal function er nijer ekta `arguments` object thake, ja shob passed value dhore rakhe.
-// Arrow function er nijer `arguments` NEI -- `this` er motoi eta outer function theke ashe.
-// Tai arrow er bhitore `arguments` likhle nijer argument na, baire wala function er argument dekhabe.
-// Common bug: arrow function e `arguments.length` diye count korar chesta -- ekdom bhul answer ashe,
-// karon eta enclosing function er arguments count dekhay.
+// ---- EXPLANATION ----
+// A normal function has its own `arguments` object, which holds all passed values.
+// An arrow function has NO own `arguments` -- just like `this`, it comes from the outer function.
+// So writing `arguments` inside an arrow shows the outer function's arguments, not its own.
+// Common bug: trying to count with `arguments.length` inside an arrow function
+// -- gives a completely wrong answer, because it shows the enclosing function's argument count.
 
 // ---- CODE ----
 function normalCounter() {
@@ -34,6 +34,6 @@ outerLogger("outer-one", "outer-two");
 // arrow arguments length: 2
 // arrow arguments[0]: outer-one
 
-// ---- UTTOR (short answer) ----
-// Arrow function er nijer `arguments` object nei, se outer function er ta dekhe.
-// Tai arrow e argument count korte `arguments` use kora jabe na.
+// ---- ANSWER ----
+// An arrow function has no own `arguments` object, it sees the outer function's.
+// So `arguments` can't be used to count arguments inside an arrow.

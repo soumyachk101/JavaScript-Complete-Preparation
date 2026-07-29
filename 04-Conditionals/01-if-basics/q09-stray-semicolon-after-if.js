@@ -6,12 +6,13 @@
 // What does an accidental semicolon do in `if (isReady); { ... }`, and why
 // does the block still run even when the condition is false?
 
-// ---- BEKKHA (Bangla) ----
-// if (isReady); likhle semicolon-ta i if-er body hoye jay - ekta khali statement.
-// Tar por-er curly brace block ekhon if-er sathe juktoi noy, seta ekta
-// alada standalone block, tai sob somoy cholé.
-// Kono error ba warning ashe na, tai eta khuje ber kora kothin.
-// Rule: if-er bracket-er por kokhono semicolon dio na.
+// ---- EXPLANATION ----
+// Writing `if (isReady);` makes the semicolon itself the body of the if - an
+// empty statement.
+// The curly-brace block after it is no longer connected to the if, it's a
+// separate standalone block, so it always runs.
+// No error or warning appears, which makes this bug hard to find.
+// Rule: never put a semicolon right after an if's parentheses.
 
 // ---- CODE ----
 const isReady = false;
@@ -19,20 +20,20 @@ console.log("isReady =", isReady);
 
 if (isReady);
 {
-  console.log("BUG: ei block sob somoy cholé, if-er sathe jog nei");
+  console.log("BUG: this block always runs, it's not connected to the if");
 }
 
 if (isReady) {
-  console.log("Ei line chhapbe na, karon isReady false");
+  console.log("This line won't print, because isReady is false");
 }
 
-console.log("Shesh line");
+console.log("Last line");
 
 // ---- OUTPUT ----
 // isReady = false
-// BUG: ei block sob somoy cholé, if-er sathe jog nei
-// Shesh line
+// BUG: this block always runs, it's not connected to the if
+// Last line
 
-// ---- UTTOR (short answer) ----
-// if (...) er por semicolon dile empty statement i body hoye jay.
-// Por-er block tokhon swadhin block, condition nirbisheshe cholé.
+// ---- ANSWER ----
+// A semicolon right after if(...) makes an empty statement the body.
+// The following block then becomes an independent block, running regardless of the condition.

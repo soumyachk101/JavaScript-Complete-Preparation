@@ -5,22 +5,22 @@
 // ---- QUESTION ----
 // What does `querySelectorAll` return, and how do you loop over it?
 
-// ---- BEKKHA (Bangla) ----
-// querySelectorAll ekta STATIC NodeList dey - matching sob element.
-// NodeList-e forEach ACHE (HTMLCollection-e nei), tai direct loop kora jay.
-// Kintu map/filter nei - tai olo dorkar hole Array.from koro.
-// Na pele khali NodeList (length 0), null noy.
+// ---- EXPLANATION ----
+// querySelectorAll gives a STATIC NodeList - all matching elements.
+// A NodeList HAS forEach (an HTMLCollection doesn't), so a direct loop
+// works. But it doesn't have map/filter - convert with Array.from if needed.
+// If nothing matches, it's an empty NodeList (length 0), not null.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskNodeList = document.querySelectorAll("#taskList .task");
 
-  console.log("Koyta:", taskNodeList.length);
-  console.log("Kon jinis:", taskNodeList.constructor.name);
-  console.log("forEach ache?", typeof taskNodeList.forEach);
-  console.log("map ache?", typeof taskNodeList.map);
+  console.log("How many:", taskNodeList.length);
+  console.log("What kind of thing:", taskNodeList.constructor.name);
+  console.log("does forEach exist?", typeof taskNodeList.forEach);
+  console.log("does map exist?", typeof taskNodeList.map);
 
   taskNodeList.forEach(function (taskItemElement, itemIndex) {
     console.log(itemIndex + 1, taskItemElement.textContent);
@@ -28,13 +28,13 @@ if (typeof document === "undefined") {
 }
 
 // ---- OUTPUT ----
-// Console: Koyta: 3
-//          Kon jinis: NodeList
-//          forEach ache? function
-//          map ache? undefined
+// Console: How many: 3
+//          What kind of thing: NodeList
+//          does forEach exist? function
+//          does map exist? undefined
 //          1 Learn selectors
 //          2 Learn events
 //          3 Build a todo app
 
-// ---- UTTOR (short answer) ----
-// Static NodeList dey; forEach direct chole, map-er jonno array banate hobe.
+// ---- ANSWER ----
+// It gives a static NodeList; forEach works directly, map needs converting to an array first.

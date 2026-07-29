@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you pull out a portion of a string using slice(start, end)?
 
-// ---- BEKKHA (Bangla) ----
-// slice(start, end) string-er ekta tukro fire dey, original string ekdom
-// unchanged thake (string immutable). start hocche kon index theke shuru,
-// end hocche kon index-e giye THEME jabe. Notun ekta string return hoy,
-// tai result ta ekta variable-e dhorte hobe, na hole kichu hobe na.
+// ---- EXPLANATION ----
+// slice(start, end) returns a portion of the string, and the original
+// string stays completely unchanged (strings are immutable). start is the
+// index to begin from, end is the index it will stop before. It returns a
+// new string, so you must capture the result in a variable, or nothing happens.
 
 // ---- CODE ----
 const fullSentence = "JavaScript is fun";
@@ -17,12 +17,12 @@ const fullSentence = "JavaScript is fun";
 const firstWord = fullSentence.slice(0, 10);
 console.log("original string ->", fullSentence);
 console.log("slice(0, 10) ->", firstWord);
-console.log("original ekhono same ->", fullSentence);
+console.log("original is still the same ->", fullSentence);
 
 // ---- OUTPUT ----
 // original string -> JavaScript is fun
 // slice(0, 10) -> JavaScript
-// original ekhono same -> JavaScript is fun
+// original is still the same -> JavaScript is fun
 
-// ---- UTTOR (short answer) ----
-// slice(start, end) notun sub-string dey, original string kokhono bodlay na.
+// ---- ANSWER ----
+// slice(start, end) gives a new substring; it never changes the original string.

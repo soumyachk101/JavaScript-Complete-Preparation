@@ -6,11 +6,11 @@
 // What does the nullish coalescing operator `??` do, and exactly how is it
 // different from `||`?
 
-// ---- BEKKHA (Bangla) ----
-// ?? sudhu dui-ta value-ke "nai" bole dhore: undefined ar null.
-// Tai 0, "", false, NaN eguloke ?? nijer value hishebe rekhe dey.
-// || kintu shob falsy value-ke default-e pathay.
-// Config ba settings-er default dite ?? beshirbhag khetre thik choice.
+// ---- EXPLANATION ----
+// `??` only treats two values as "missing": undefined and null.
+// So 0, "", false, NaN keep their own value with ??.
+// || instead sends every falsy value to the default.
+// For defaulting config or settings, ?? is the right choice most of the time.
 
 // ---- CODE ----
 const userDiscount = 0;
@@ -31,8 +31,15 @@ console.log("NaN ?? 5 =", NaN ?? 5);
 console.log("NaN || 5 =", NaN || 5);
 
 // ---- OUTPUT ----
-// TO_FILL
+// userDiscount || 10 = 10
+// userDiscount ?? 10 = 0
+// userNickname || 'Anonymous' = Anonymous
+// userNickname ?? 'Anonymous' =
+// undefined ?? 'default' = default
+// null ?? 'default'      = default
+// NaN ?? 5 = NaN
+// NaN || 5 = 5
 
-// ---- UTTOR (short answer) ----
-// ?? sudhu undefined ar null hole dan pash-e jay, || shob falsy value-tei jay.
-// Valid 0 / "" / false rakhte chaile ?? use koro.
+// ---- ANSWER ----
+// ?? only falls to the right side for undefined and null, || falls through for every falsy value.
+// Use ?? when you want to keep a valid 0 / "" / false.

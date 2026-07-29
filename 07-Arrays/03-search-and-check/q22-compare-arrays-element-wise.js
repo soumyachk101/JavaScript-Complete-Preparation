@@ -6,13 +6,13 @@
 // Write a reliable array equality check using a length comparison plus every() with
 // index-based element comparison, and extend it to handle NaN and arrays of objects.
 
-// ---- BEKKHA (Bangla) ----
-// Sothik uttor: age length compare koro, tarpor every((value, position) => ...) diye milao.
-// every()-er second parameter index dey, tai onno array-er ekoi position-er value pawa jay.
-// Length check age korar karon - eta o(1), ar khali every() holo [1] vs [1,2] bhul bolto.
-// NaN handle korte Object.is() use koro, karon Object.is(NaN, NaN) true dey.
-// Trap: eta shallow compare - nested array ba object holo abar reference-e atke jabe,
-// tai object array-er jonno nijer comparator (jemon id compare) pass korte hobe.
+// ---- EXPLANATION ----
+// The correct answer: first compare the length, then match with every((value, position) => ...).
+// every()'s second parameter gives the index, so you can get the value at the same position in the other array.
+// Checking length first matters because it's an O(1) check that catches length mismatches immediately.
+// To handle NaN, use Object.is(), because Object.is(NaN, NaN) is true.
+// Trap: this is a shallow comparison - nested arrays or objects will still hit the reference issue,
+// so for arrays of objects you need to pass your own comparator (e.g. comparing by id).
 
 // ---- CODE ----
 function areArraysEqual(leftList, rightList, compareValues = Object.is) {
@@ -60,6 +60,6 @@ console.log("Step 12 - id comparator on different ids:", areArraysEqual(leftUser
 // Step 11 - object arrays with id comparator: true
 // Step 12 - id comparator on different ids: false
 
-// ---- UTTOR (short answer) ----
-// Length check + every((value, position) => Object.is(value, rightList[position])) holo
-// nirbhorjoggo shallow equality; nested/object element-er jonno nijer comparator dite hobe.
+// ---- ANSWER ----
+// Length check + every((value, position) => Object.is(value, rightList[position])) is a
+// reliable shallow equality check; for nested/object elements you need to supply your own comparator.

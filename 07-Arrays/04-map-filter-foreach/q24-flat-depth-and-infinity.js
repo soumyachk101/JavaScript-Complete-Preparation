@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you completely flatten an array when you do not know how deep it is?
 
-// ---- BEKKHA (Bangla) ----
-// flat(2) duita level khole, flat(3) tinta - kintu depth aage janle tobei.
-// Depth jana na thakle flat(Infinity) dao - joto gobhir hok shob khule debe.
-// Number.POSITIVE_INFINITY o same kaj kore.
-// Trap: flat() shudhu ARRAY khole, object bhitor-er array khole na.
+// ---- EXPLANATION ----
+// flat(2) unwraps two levels, flat(3) unwraps three - but only if you know the depth beforehand.
+// If you don't know the depth, use flat(Infinity) - it unwraps as deep as it goes.
+// Number.POSITIVE_INFINITY works the same way.
+// Trap: flat() only unwraps ARRAYs, it doesn't unwrap arrays nested inside objects.
 
 // ---- CODE ----
 const deepMenu = [1, [2, [3, [4, [5]]]]];
@@ -27,5 +27,5 @@ console.log("original unchanged ->", deepMenu);
 // flat(Infinity) -> [ 1, 2, 3, 4, 5 ]
 // original unchanged -> [ 1, [ 2, [ 3, [Array] ] ] ]
 
-// ---- UTTOR (short answer) ----
-// Depth jana na thakle flat(Infinity) diye puro nesting khola jay.
+// ---- ANSWER ----
+// If you don't know the depth, use flat(Infinity) to unwrap all the nesting.

@@ -6,12 +6,12 @@
 // Write a function that converts a camelCase identifier into snake_case,
 // for example "firstUserName" becomes "first_user_name".
 
-// ---- BEKKHA (Bangla) ----
-// Protita character ghure dekho ota uppercase letter kina. Uppercase hole
-// tar age ekta underscore boshao ar letter-take lowercase koro.
-// Loop diye korle beginner-der jonno regex-er cheye onek clear hoy.
-// Trap: prothom character uppercase hole (PascalCase) shurute extra
-// underscore chole ashte pare - tai index 0 alada bhabe handle korchi.
+// ---- EXPLANATION ----
+// Go through each character and check if it's an uppercase letter. If it
+// is, place an underscore before it and lowercase the letter.
+// Doing this with a loop is much clearer for beginners than a regex.
+// Trap: if the first character is uppercase (PascalCase), an extra
+// underscore could end up at the start — so index 0 is handled separately.
 
 // ---- CODE ----
 function camelToSnakeCase(camelCaseText) {
@@ -37,8 +37,10 @@ console.log("Test 3 (PascalCase):", camelToSnakeCase("UserProfileCard"));
 console.log("Test 4 (no capitals):", camelToSnakeCase("total"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1: first_user_name
+// Test 2: background_color
+// Test 3 (PascalCase): user_profile_card
+// Test 4 (no capitals): total
 
-// ---- UTTOR (short answer) ----
-// Uppercase letter pele tar age "_" boshiye letter-take lowercase koro;
-// index 0 chhar dao jate shurute underscore na ashe.
+// ---- ANSWER ----
+// When you hit an uppercase letter, place a "_" before it and lowercase the letter; skip index 0 to avoid a leading underscore.

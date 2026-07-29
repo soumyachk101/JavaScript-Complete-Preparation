@@ -5,30 +5,30 @@
 // ---- QUESTION ----
 // How do you write an IIFE using an arrow function and pass arguments to it?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow diye IIFE: `(() => { ... })();` - kaaj eki, likhte chhoto.
-// Argument-o pathano jay, jemon `((taxRate) => {...})(0.18)`.
-// Modern code-e arrow IIFE beshi dekha jay, especially async setup-er jonno.
-// Bug: arrow function-take bracket-er baire rekhe `()` dile chole na.
+// ---- EXPLANATION ----
+// Arrow IIFE: `(() => { ... })();` - same behavior, shorter to write.
+// Arguments can also be passed, like `((taxRate) => {...})(0.18)`.
+// Arrow IIFEs are more common in modern code, especially for async setup.
+// Bug: if the arrow function is left outside the parentheses before calling `()`, it won't work.
 
 // ---- CODE ----
 (() => {
-  console.log("arrow IIFE cholechhe");
+  console.log("arrow IIFE ran");
 })();
 
 const priceWithTax = ((basePrice, taxRate) => {
   return basePrice + basePrice * taxRate;
 })(1000, 0.18);
 
-console.log("tax soho dam ->", priceWithTax);
+console.log("price with tax ->", priceWithTax);
 
 const startupLog = (() => "app ready")();
-console.log("chhoto arrow IIFE ->", startupLog);
+console.log("short arrow IIFE ->", startupLog);
 
 // ---- OUTPUT ----
-// arrow IIFE cholechhe
-// tax soho dam -> 1180
-// chhoto arrow IIFE -> app ready
+// arrow IIFE ran
+// price with tax -> 1180
+// short arrow IIFE -> app ready
 
-// ---- UTTOR (short answer) ----
-// `(() => {})()` holo arrow IIFE - sathe sathe chole ar argument-o ney.
+// ---- ANSWER ----
+// `(() => {})()` is an arrow IIFE - it runs immediately and can also take arguments.

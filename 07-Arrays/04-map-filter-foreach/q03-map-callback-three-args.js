@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What three arguments does the map() callback receive on every iteration?
 
-// ---- BEKKHA (Bangla) ----
-// Callback pay (element, index, wholeArray) - ei tin-ta argument.
-// Beshirbhag somoy shudhu element lage, tai baki duita likhi na.
-// Kintu index dorkar hole second parameter nite hobe, skip kora jay na.
-// Third argument holo puro array-tai, kom lage kintu ache.
+// ---- EXPLANATION ----
+// The callback receives (element, index, wholeArray) - these three arguments.
+// Most of the time only the element is needed, so we skip writing the other two.
+// But if you need the index, you must take the second parameter - it can't be skipped in between.
+// The third argument is the whole array itself - rarely needed, but it exists.
 
 // ---- CODE ----
 const cityNames = ["Kolkata", "Delhi", "Mumbai"];
@@ -27,5 +27,5 @@ console.log("detailList ->", detailList);
 // element -> Mumbai | index -> 2 | array length -> 3
 // detailList -> [ 'KOLKATA', 'DELHI', 'MUMBAI' ]
 
-// ---- UTTOR (short answer) ----
-// Callback pay (element, index, array); index chaile second parameter likhte hobe.
+// ---- ANSWER ----
+// The callback receives (element, index, array); if you need the index, you must write the second parameter.

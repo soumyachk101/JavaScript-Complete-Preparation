@@ -5,36 +5,34 @@
 // ---- QUESTION ----
 // What bug can a live HTMLCollection cause inside a loop that removes elements?
 
-// ---- BEKKHA (Bangla) ----
-// Live collection theke element remove korle collection-er length
-// sathe sathe komey jay, kintu loop-er index barte thake -> kichu item
-// skip hoye jay.
-// Fix: array-te convert kore nao ([...collection]), ba pichon theke loop koro.
+// ---- EXPLANATION ----
+// Removing an element from a live collection immediately shrinks the
+// collection's length, but the loop's index keeps increasing -> some items get skipped.
+// Fix: convert it to an array ([...collection]), or loop backward.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const taskListElement = document.getElementById("taskList");
   const liveTaskCollection = taskListElement.getElementsByClassName("task");
 
-  console.log("Shurute:", liveTaskCollection.length);
+  console.log("At the start:", liveTaskCollection.length);
 
   const safeTaskArray = Array.from(liveTaskCollection);
   safeTaskArray.forEach(function (taskItemElement) {
     taskItemElement.remove();
   });
 
-  console.log("Array-te convert kore delete korar por:", liveTaskCollection.length);
-  console.log("Live collection-e siddha loop korle kichu item beche jeto.");
+  console.log("After converting to an array and deleting:", liveTaskCollection.length);
+  console.log("Looping directly over the live collection would have left some items.");
 }
 
 // ---- OUTPUT ----
-// Browser: task list puro fanka hoye jabe.
-// Console: Shurute: 3
-//          Array-te convert kore delete korar por: 0
-//          Live collection-e siddha loop korle kichu item beche jeto.
+// Browser: the task list becomes completely empty.
+// Console: At the start: 3
+//          After converting to an array and deleting: 0
+//          Looping directly over the live collection would have left some items.
 
-// ---- UTTOR (short answer) ----
-// Live collection-e loop kore delete korle index skip hoy - age Array.from
-// kore nao.
+// ---- ANSWER ----
+// Looping and deleting from a live collection skips indexes - convert with Array.from first.

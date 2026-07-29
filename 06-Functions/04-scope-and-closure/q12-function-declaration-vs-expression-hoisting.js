@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why can you call a function declaration before it is written, but not a function expression stored in a var?
 
-// ---- BEKKHA (Bangla) ----
-// Function declaration puro function ta sohoto hoist hoy, tai declaration er upore theke o call kora jay.
-// Kintu var diye lekha function expression e shudhu var naam ta hoist hoy, value undefined thake.
-// Tai age call korle "x is not a function" TypeError ashe, ReferenceError noy - ei difference ta mone rakho.
-// const/let diye lekha arrow function hole TDZ hit kore ReferenceError dey.
-// Common bug: file er upore helper call kore niche const helper = () => {} likhe rakha -> crash.
+// ---- EXPLANATION ----
+// A function declaration is fully hoisted, so it can be called even above where it's written.
+// But for a function expression written with var, only the var name is hoisted, its value stays undefined.
+// So calling it early throws a "x is not a function" TypeError, not a ReferenceError - remember this difference.
+// If it's an arrow function written with const/let, it hits the TDZ instead and gives a ReferenceError.
+// Common bug: calling a helper at the top of the file, while `const helper = () => {}` is written further down -> crash.
 
 // ---- CODE ----
 console.log("declaration called early ->", addNumbers(2, 3));
@@ -47,6 +47,6 @@ console.log("after definition ->", divideNumbers(10, 2));
 // const arrow function -> ReferenceError: Cannot access 'divideNumbers' before initialization
 // after definition -> 5
 
-// ---- UTTOR (short answer) ----
-// Function declaration pura hoist hoy tai age call kora jay; var function expression undefined thake (TypeError),
-// const/arrow TDZ e thake (ReferenceError).
+// ---- ANSWER ----
+// A function declaration is fully hoisted so it can be called early; a var function expression stays undefined (TypeError),
+// while a const/arrow stays in the TDZ (ReferenceError).

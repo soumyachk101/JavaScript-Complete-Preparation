@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Remove duplicate values from an array.
 
-// ---- BEKKHA (Bangla) ----
-// Loop diye korte hole ekta notun array rakho ar includes() diye dekho
-// value age ache kina. Eta O(n^2), karon includes protibar puro array
-// khoje. Sob theke sohoj ar fast upay [...new Set(list)] — Set duplicate
-// rakhtei pare na. Kintu mone rekho Set object-er khetre REFERENCE dekhe,
-// tai duita alada {a:1} duitai thakbe.
+// ---- EXPLANATION ----
+// With a loop, keep a new array and check with includes() whether the
+// value already exists. This is O(n^2), since includes searches the whole
+// array each time. The simplest and fastest approach is
+// [...new Set(list)] — a Set cannot hold duplicates. But remember a Set
+// compares objects by REFERENCE, so two separate {a:1} objects both stay.
 
 // ---- CODE ----
 const numberList = [1, 2, 2, 3, 1, 4];
@@ -22,16 +22,16 @@ for (const currentNumber of numberList) {
   }
 }
 
-console.log("Loop diye:", uniqueViaLoop);
-console.log("Set diye:", [...new Set(numberList)]);
+console.log("using a loop:", uniqueViaLoop);
+console.log("using a Set:", [...new Set(numberList)]);
 
 const objectList = [{ itemId: 1 }, { itemId: 1 }];
-console.log("Object-e Set kaj kore na:", [...new Set(objectList)].length);
+console.log("Set doesn't work for objects:", [...new Set(objectList)].length);
 
 // ---- OUTPUT ----
-// Loop diye: [ 1, 2, 3, 4 ]
-// Set diye: [ 1, 2, 3, 4 ]
-// Object-e Set kaj kore na: 2
+// using a loop: [ 1, 2, 3, 4 ]
+// using a Set: [ 1, 2, 3, 4 ]
+// Set doesn't work for objects: 2
 
-// ---- UTTOR (short answer) ----
-// [...new Set(list)] sob theke sohoj; object-er khetre reference dekhe, tai kaj kore na.
+// ---- ANSWER ----
+// [...new Set(list)] is the simplest; it compares objects by reference, so it won't dedupe them.

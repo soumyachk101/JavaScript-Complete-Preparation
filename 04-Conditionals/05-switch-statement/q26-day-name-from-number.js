@@ -6,11 +6,11 @@
 // Write a function that turns a day number (0 to 6) into the day name using a
 // switch, and rejects invalid numbers.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript-er Date.getDay() 0 (Sunday) theke 6 (Saturday) porjonto dey.
-// Sei number-er upor switch chaliye name ber kora khub common practice.
-// Invalid number (jemon 9 ba 1.5) default case-e dhora porbe.
-// Mone rekho: switch === use kore, tai "3" string diteo match hobe na.
+// ---- EXPLANATION ----
+// JavaScript's `Date.getDay()` gives 0 (Sunday) through 6 (Saturday).
+// Running a switch on that number to get the name is a very common practice.
+// An invalid number (like 9 or 1.5) falls into the default case.
+// Remember: switch uses ===, so passing the string "3" won't match either.
 
 // ---- CODE ----
 function getDayName(dayNumber) {
@@ -41,8 +41,16 @@ console.log(9, "->", getDayName(9));
 console.log('"3" (string) ->', getDayName("3"));
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// 0 -> Sunday
+// 1 -> Monday
+// 2 -> Tuesday
+// 3 -> Wednesday
+// 4 -> Thursday
+// 5 -> Friday
+// 6 -> Saturday
+// 9 -> invalid day number
+// "3" (string) -> invalid day number
 
-// ---- UTTOR (short answer) ----
-// 0 theke 6 proti number-er ekta case, baki sob default -> invalid.
-// String "3" match kore na, karon switch === diye compare kore.
+// ---- ANSWER ----
+// Each number 0 through 6 has its own case, everything else falls to default -> invalid.
+// The string "3" doesn't match, because switch compares using ===.

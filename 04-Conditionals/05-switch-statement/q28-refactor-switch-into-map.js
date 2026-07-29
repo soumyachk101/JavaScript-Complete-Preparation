@@ -6,12 +6,12 @@
 // How do you refactor a large switch into a Map of handler functions, and how do
 // the two versions compare?
 
-// ---- BEKKHA (Bangla) ----
-// Boro switch onek somoy sudhu "key -> ki kaj" table, tokhon Map bhalo choice.
-// Map-e key jekono type hote pare ar map.get(key) diye handler pao.
-// Notun option add korte switch edit korte hoy na, sudhu map.set() korlei hoy.
-// Map-e prototype key-er ("toString") problem nei, ar map.size soja pao.
-// Kintu choto ba fallthrough-wala logic-e switch-i sohoj ar tortori.
+// ---- EXPLANATION ----
+// A large switch is often just a "key -> what to do" table, and a Map is a good choice then.
+// In a Map, keys can be any type, and `map.get(key)` gives you the handler.
+// Adding a new option doesn't require editing the switch, just call `map.set()`.
+// A Map has no prototype key problem (like "toString"), and `map.size` is easy to get.
+// But for small or fallthrough-based logic, a switch is still simpler and faster.
 
 // ---- CODE ----
 function handleWithSwitch(eventName, payloadValue) {
@@ -49,13 +49,19 @@ for (const eventName of eventList) {
 }
 
 eventHandlers.set("refund", (payloadValue) => "refund started for " + payloadValue);
-console.log("map-e notun handler add korlam, switch chhute hoy ni");
+console.log("added a new handler to the map, the switch wasn't touched");
 console.log("refund ->", handleWithMap("refund", "rina"));
 console.log("eventHandlers.size =", eventHandlers.size);
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// login -> switch: welcome rina | map: welcome rina | same: true
+// logout -> switch: bye rina | map: bye rina | same: true
+// purchase -> switch: invoice for rina | map: invoice for rina | same: true
+// refund -> switch: unhandled event: refund | map: unhandled event: refund | same: true
+// added a new handler to the map, the switch wasn't touched
+// refund -> refund started for rina
+// eventHandlers.size = 4
 
-// ---- UTTOR (short answer) ----
-// Boro switch-ke Map<key, handlerFunction> banao, tar por map.get(key) call koro.
-// Map extend kora sohoj; choto ba fallthrough logic-e switch-i bhalo.
+// ---- ANSWER ----
+// Turn a large switch into a Map<key, handlerFunction>, then call map.get(key).
+// A Map is easy to extend; for small or fallthrough logic, a switch is still better.

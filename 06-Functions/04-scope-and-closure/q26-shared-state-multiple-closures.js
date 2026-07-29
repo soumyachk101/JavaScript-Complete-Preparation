@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // When one function returns several closures, how do they share the same state, and why does a closure keep that data alive in memory?
 
-// ---- BEKKHA (Bangla) ----
-// Ek factory call theke jotogulo inner function return koro, sobai EK i lexical environment share kore.
-// Tai ekta closure state change korle baki closure gulo sathe sathe notun value dekhe - eta shared state.
-// Ei environment memory te bache thake jotokkhon kono ekta closure alive - tai closure garbage collection block kore.
-// Common bug: boro data (array, DOM node) closure e dhore rekhe dewa ar function ta kokhono release na kora -> memory leak.
-// Data lagbe na hole closure ta null kore dao, ba shudhu joruri value capture koro.
+// ---- EXPLANATION ----
+// When several inner functions are returned from one factory call, they all share the SAME lexical environment.
+// So if one closure changes the state, the other closures immediately see the new value too - this is shared state.
+// This environment stays alive in memory as long as any one closure is alive - so closures block garbage collection.
+// Common bug: holding onto large data (array, DOM node) in a closure and
+// never releasing that function -> memory leak.
+// If the data isn't needed anymore, set the closure to null, or only capture the necessary value.
 
 // ---- CODE ----
 function createTaskList(listName) {
@@ -82,6 +83,6 @@ console.log("closure released, array can now be garbage collected");
 // plain return keeps only the number -> 1000
 // closure released, array can now be garbage collected
 
-// ---- UTTOR (short answer) ----
-// Ek factory call er sob closure ek i environment share kore, tai state common thake.
-// Jotokkhon closure alive, oi data memory te thake - tai boro data dhore rakhle memory leak hoy.
+// ---- ANSWER ----
+// All closures from one factory call share the same environment, so state stays common.
+// As long as a closure is alive, that data stays in memory - holding onto large data causes a memory leak.

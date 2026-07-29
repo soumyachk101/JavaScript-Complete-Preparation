@@ -6,14 +6,15 @@
 // How does nested destructuring work in a parameter list and what is its
 // biggest danger?
 
-// ---- BEKKHA (Bangla) ----
-// Nested destructuring e object er bhitorer object theke sorasori field tana jay,
-// jemon { userProfile: { address: { cityName } } }.
-// Bhalo dik: ek line e deep value pao. Kharap dik: majher kono level missing
-// hole sathe sathe TypeError -- karon undefined er bhitore destructure kora jay na.
-// Common bug: API response er optional nested object dhore neoa. Fix -> protyekta
-// nested level e "= {}" default dao, na hole function er bhitore optional
-// chaining (?.) use koro.
+// ---- EXPLANATION ----
+// Nested destructuring can pull fields directly from an object nested inside
+// another object, like { userProfile: { address: { cityName } } }.
+// Benefit: you get a deep value in one line. Downside: if any level in between
+// is missing, you get an immediate TypeError -- because you can't destructure
+// inside undefined.
+// Common bug: assuming an API response's optional nested object will always
+// exist. Fix -> give a "= {}" default at every nested level, or use optional
+// chaining (?.) inside the function.
 
 // ---- CODE ----
 function showCity({ userName, address: { cityName, pinCode } }) {
@@ -59,6 +60,6 @@ keepAddress({ address: { cityName: "Howrah", pinCode: 711101 } });
 // customerName: Karim | productName: undefined | quantity: undefined
 // fullAddress: { cityName: 'Howrah', pinCode: 711101 } | cityName: Howrah
 
-// ---- UTTOR (short answer) ----
-// Nested destructuring deep value ek line e ene dey, kintu majher level missing hole TypeError.
-// Protyek level e "= {}" default dao, na hole bhitore optional chaining use koro.
+// ---- ANSWER ----
+// Nested destructuring pulls a deep value in one line, but a missing intermediate level throws a TypeError.
+// Give a "= {}" default at every level, or use optional chaining inside the function.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // When should you use find() instead of filter(), and what do they return?
 
-// ---- BEKKHA (Bangla) ----
-// filter() SHOB match niye ekta ARRAY dey; find() PROTHOM match-er ELEMENT dey.
-// Ekta jinis khujchho (jemon id diye user) -> find() use koro.
-// find() na pele undefined dey, filter() na pele khali array dey.
-// Trap: filter()[0] likhe kaj cholbe kintu find() faster ar porishkar.
+// ---- EXPLANATION ----
+// filter() gives an ARRAY of ALL matches; find() gives the ELEMENT of the FIRST match.
+// If you're looking for one specific thing (like a user by id) -> use find().
+// find() returns undefined if not found, filter() returns an empty array if not found.
+// Trap: writing filter()[0] would technically work, but find() is faster and clearer.
 
 // ---- CODE ----
 const orderList = [
@@ -30,7 +30,7 @@ const missingOrder = orderList.find(function (currentOrder) {
 
 console.log("filter result ->", kolkataOrders);
 console.log("find result ->", firstKolkataOrder);
-console.log("find na pele ->", missingOrder);
+console.log("find when not found ->", missingOrder);
 
 // ---- OUTPUT ----
 // filter result -> [
@@ -38,7 +38,7 @@ console.log("find na pele ->", missingOrder);
 //   { orderId: 103, city: 'Kolkata' }
 // ]
 // find result -> { orderId: 101, city: 'Kolkata' }
-// find na pele -> undefined
+// find when not found -> undefined
 
-// ---- UTTOR (short answer) ----
-// filter() shob match-er array dey, find() prothom element ba undefined dey.
+// ---- ANSWER ----
+// filter() gives an array of all matches, find() gives the first element or undefined.

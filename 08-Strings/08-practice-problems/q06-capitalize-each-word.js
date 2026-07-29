@@ -6,12 +6,12 @@
 // Write a function that capitalizes the first letter of every word in a
 // sentence and keeps the rest of each word in lowercase.
 
-// ---- BEKKHA (Bangla) ----
-// Sentence-ke space diye split koro, protita word-e prothom character
-// toUpperCase koro ar baki ongsho slice(1) diye niye toLowerCase koro.
-// Sesh-e join(" ") diye jora lagao.
-// Trap: word[0] = "A" likhe bodlanor cheshta korle kichui hobe na, karon
-// string immutable - notun string banate hobe.
+// ---- EXPLANATION ----
+// Split the sentence by spaces, then for each word, uppercase the first
+// character and lowercase the rest with slice(1).
+// Finally, join(" ") to stitch them back together.
+// Trap: trying to change word[0] = "A" does nothing, since strings are
+// immutable — you must build a new string.
 
 // ---- CODE ----
 function capitalizeWords(inputSentence) {
@@ -32,8 +32,9 @@ console.log("Test 2:", capitalizeWords("jAVAsCRIPT is FUN"));
 console.log("Test 3:", capitalizeWords("soumya"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1: Hello World From Dhaka
+// Test 2: Javascript Is Fun
+// Test 3: Soumya
 
-// ---- UTTOR (short answer) ----
-// Word-e bhag koro, prothom letter upper + baki lower jure notun word banao,
-// tarpor join koro.
+// ---- ANSWER ----
+// Split into words, build each new word with an uppercase first letter + lowercase rest, then join.

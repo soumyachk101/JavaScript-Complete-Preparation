@@ -6,12 +6,12 @@
 // Why are functions and every kind of object always truthy in JavaScript, even
 // objects that look "empty" or "false"?
 
-// ---- BEKKHA (Bangla) ----
-// Falsy list-e sudhu primitive value ache: false, 0, -0, 0n, "", null, undefined, NaN.
-// Object type-er kono kichu-i falsy list-e nei.
-// Tai function, array, {}, new Date(), emonki new Boolean(false) - sob truthy.
-// new Boolean(false) truthy kintu tar .valueOf() false -> ei jonno new Boolean use korte nei.
-// Kaje lage: if (typeof callback === "function") noy, sudhu if (callback) diyeo check kora jay.
+// ---- EXPLANATION ----
+// The falsy list only contains primitive values: false, 0, -0, 0n, "", null, undefined, NaN.
+// Nothing of object type is in the falsy list.
+// So functions, arrays, {}, new Date(), even `new Boolean(false)` - all are truthy.
+// `new Boolean(false)` is truthy but its `.valueOf()` is false -> this is why you should never use `new Boolean`.
+// Useful trick: instead of `if (typeof callback === "function")`, you can just check `if (callback)`.
 
 // ---- CODE ----
 function saveUser() {
@@ -30,14 +30,14 @@ console.log("new Boolean(false).valueOf() =", new Boolean(false).valueOf());
 
 const optionalCallback = saveUser;
 if (optionalCallback) {
-  console.log("callback ache -> call korchi:", optionalCallback());
+  console.log("callback exists -> calling it:", optionalCallback());
 }
 
 const missingCallback = null;
 if (missingCallback) {
-  console.log("Ei line ashbe na");
+  console.log("This line won't print");
 } else {
-  console.log("callback nei (null falsy) -> skip korchi");
+  console.log("No callback (null is falsy) -> skipping");
 }
 
 // ---- OUTPUT ----
@@ -47,9 +47,9 @@ if (missingCallback) {
 // Boolean(new Date()) = true
 // Boolean(new Boolean(false)) = true
 // new Boolean(false).valueOf() = false
-// callback ache -> call korchi: saved
-// callback nei (null falsy) -> skip korchi
+// callback exists -> calling it: saved
+// No callback (null is falsy) -> skipping
 
-// ---- UTTOR (short answer) ----
-// Object ar function kokhono falsy list-e nei, tai sob somoy truthy.
-// Emonki new Boolean(false) truthy - tai wrapper object kokhono use korbe na.
+// ---- ANSWER ----
+// Objects and functions are never in the falsy list, so they're always truthy.
+// Even new Boolean(false) is truthy - so never use the wrapper object.

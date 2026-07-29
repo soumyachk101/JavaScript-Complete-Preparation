@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is lexical scope, and does a function see variables from where it was written or from where it was called?
 
-// ---- BEKKHA (Bangla) ----
-// Lexical scope mane function kon variable dekhbe seta thik hoy code kothay LEKHA hoyeche tar upor.
-// Kothay theke CALL kora hocche tar upor noy - JavaScript e dynamic scope nei.
-// Tai bhitorer function baiirer function er variable pay, ulta hoy na.
-// Common bug: caller function e same naam er variable rekhe bhaba je called function seta dekhbe -> dekhe na,
-// se tar nijer lekhar jaygar variable e dekhe.
+// ---- EXPLANATION ----
+// Lexical scope means which variables a function sees is decided by where the code was WRITTEN.
+// It doesn't depend on where it's CALLED from - JavaScript has no dynamic scope.
+// So an inner function gets the outer function's variables, not the other way around.
+// Common bug: keeping a variable with the same name in the caller function and
+// assuming the called function will see it -> it doesn't, it sees the variable
+// from where it was written.
 
 // ---- CODE ----
 const outerLevel = "outer value";
@@ -54,6 +55,6 @@ callerWithOwnTheme();
 // caller has its own themeColor -> red
 // showTheme sees themeColor -> blue
 
-// ---- UTTOR (short answer) ----
-// JavaScript lexical scope use kore - function tar LEKHAR jaygar variable dekhe, call er jaygar noy.
-// Tai showTheme sob somoy blue i dekhbe.
+// ---- ANSWER ----
+// JavaScript uses lexical scope - a function sees variables from where it was WRITTEN, not where it was called.
+// So showTheme will always see blue.

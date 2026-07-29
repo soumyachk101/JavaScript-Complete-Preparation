@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you implement your own map, and how is it different from forEach?
 
-// ---- BEKKHA (Bangla) ----
-// map = forEach er moto loop, kintu protita callback er return value notun array te jomay.
-// Original array change hoy na - map sob somoy same length er notun array dey.
-// Keno dorkar: data transform korte, jemon price list theke price-with-tax list banate.
-// Common bug: callback e return likhte bhule jaoa - tokhon puro array [undefined, undefined] hoy.
-// Arrow function e curly brace dile return likhtei hobe, brace na dile implicit return.
+// ---- EXPLANATION ----
+// map is a loop like forEach, but it collects each callback's return value into a new array.
+// The original array isn't changed - map always gives a new array of the same length.
+// Why it's needed: to transform data, like building a price-with-tax list from a price list.
+// Common bug: forgetting to write return in the callback - then the whole array becomes [undefined, undefined].
+// With curly braces in an arrow function, return must be written; without braces, it's an implicit return.
 
 // ---- CODE ----
 function customMap(inputArray, callbackFunction) {
@@ -44,8 +44,13 @@ console.log("map with return gives:", fixedMap);
 console.log("built-in map matches ours:", JSON.stringify(priceList.map((p) => p * 2)) === JSON.stringify(fixedMap));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// priceWithTaxList: [ 110.00000000000001, 220.00000000000003, 385.00000000000006 ]
+// original priceList is untouched: [ 100, 200, 350 ]
+// labelList: [ '1-pen', '2-book' ]
+// map without return gives: [ undefined, undefined, undefined ]
+// map with return gives: [ 200, 400, 700 ]
+// built-in map matches ours: true
 
-// ---- UTTOR (short answer) ----
-// map protita callback return value niye same length er notun array banay.
-// return bhule gele puro array undefined hoye jay.
+// ---- ANSWER ----
+// map builds a new array of the same length from each callback's return value.
+// Forgetting the return makes the whole array undefined.

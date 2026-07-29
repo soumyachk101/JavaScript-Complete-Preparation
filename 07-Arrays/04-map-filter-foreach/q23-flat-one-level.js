@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does flat() do by default when called with no arguments?
 
-// ---- BEKKHA (Bangla) ----
-// flat() default-e SHUDHU ek level nested array khule dey.
-// Tai [[1,2],[3,[4]]].flat() -> [1, 2, 3, [4]] - bhitor-er [4] theke-i jay.
-// Original array bodlay na, notun array ashe.
-// Bonus: flat() hole-o (empty slot) fele dey.
+// ---- EXPLANATION ----
+// By default, flat() unwraps ONLY one level of nested arrays.
+// So [[1,2],[3,[4]]].flat() -> [1, 2, 3, [4]] - the inner [4] stays as is.
+// It doesn't change the original array, it returns a new one.
+// Bonus: flat() also drops holes (empty slots).
 
 // ---- CODE ----
 const classGroups = [["Riya", "Arnab"], ["Sneha"], ["Bikash", ["Tapas"]]];
@@ -25,5 +25,5 @@ console.log("last item still array? ->", Array.isArray(oneLevelFlat[oneLevelFlat
 // flat() -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', [ 'Tapas' ] ]
 // last item still array? -> true
 
-// ---- UTTOR (short answer) ----
-// flat() default depth 1, tai shudhu ek level khole, gobhir nesting thake.
+// ---- ANSWER ----
+// flat() has a default depth of 1, so it only unwraps one level, leaving deeper nesting intact.

@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // Why is `obj.key === undefined` a bad way to test whether a property exists?
 
-// ---- BEKKHA (Bangla) ----
-// Duita alada obostha ek-i undefined dey: (1) key ta nei, (2) key ache kintu
-// value-tai undefined. === undefined check ei duita-ke alada korte pare na.
-// Tai "user ki middleName dey ni" naki "middleName field-i nei" bujhbe na.
-// Existence dekhte hole Object.hasOwn ba in operator lagbe.
+// ---- EXPLANATION ----
+// Two different situations both give undefined: (1) the key doesn't exist,
+// (2) the key exists but its value is undefined. The === undefined check
+// can't tell these two apart.
+// So you can't tell whether "the user didn't provide a middleName" or "the
+// middleName field doesn't exist at all".
+// To check existence properly, you need Object.hasOwn or the in operator.
 
 // ---- CODE ----
 const formInput = {
@@ -23,7 +25,10 @@ console.log("hasOwn middleName ->", Object.hasOwn(formInput, "middleName"));
 console.log("hasOwn lastName   ->", Object.hasOwn(formInput, "lastName"));
 
 // ---- OUTPUT ----
-//__AUTO__
+// middleName === undefined -> true
+// lastName  === undefined -> true
+// hasOwn middleName -> true
+// hasOwn lastName   -> false
 
-// ---- UTTOR (short answer) ----
-// undefined check "key nei" ar "value undefined" alada korte pare na; hasOwn use koro.
+// ---- ANSWER ----
+// An undefined check can't tell "key doesn't exist" apart from "value is undefined"; use hasOwn instead.

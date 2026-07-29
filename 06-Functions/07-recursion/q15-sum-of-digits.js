@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write a recursive function that returns the sum of all digits of a positive integer.
 
-// ---- BEKKHA (Bangla) ----
-// Sesh digit pai `number % 10` diye, ar baki number pai `Math.floor(number / 10)` diye.
-// Tai sumOfDigits(n) = (n % 10) + sumOfDigits(Math.floor(n / 10)).
-// Base case: number 0 hole ar kono digit nei, tai 0 return kore.
-// WHY: ekhane recursion string conversion chhara sudhu math diye kaj korche.
-// Common bug: Math.floor bhule sudhu `/ 10` kora -> decimal ase ar recursion thame na.
+// ---- EXPLANATION ----
+// The last digit is found with `number % 10`, and the rest of the number with `Math.floor(number / 10)`.
+// So sumOfDigits(n) = (n % 10) + sumOfDigits(Math.floor(n / 10)).
+// Base case: when the number is 0, there are no more digits, so return 0.
+// WHY: here recursion works purely with math, without any string conversion.
+// Common bug: forgetting Math.floor and just using `/ 10` -> decimals appear and recursion never stops.
 
 // ---- CODE ----
 function sumOfDigits(inputNumber) {
@@ -33,6 +33,6 @@ for (const numberValue of numberList) {
 // sumOfDigits(999) = 27
 // sumOfDigits(12345) = 15
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // sumOfDigits(n) = n % 10 + sumOfDigits(Math.floor(n / 10)), base case 0 -> 0.
-// Math.floor na dile decimal ese recursion kokhono thambe na.
+// Without Math.floor, decimals appear and recursion never stops.

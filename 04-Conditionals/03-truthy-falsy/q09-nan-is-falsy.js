@@ -6,12 +6,12 @@
 // Why is `NaN` falsy, and what is the safe way to detect a NaN result after a
 // failed number conversion?
 
-// ---- BEKKHA (Bangla) ----
-// NaN mane "Not a Number" - kono failed number calculation-er result.
-// NaN falsy, tai if (NaN) block chalabe na.
-// Kintu NaN === NaN false! NaN nijer sathe-o soman noy.
-// Tai comparison diye NaN dhora jay na, Number.isNaN() lagbe.
-// Number("abc") -> NaN, ei rokom parse fail sob somoy check kora dorkar.
+// ---- EXPLANATION ----
+// NaN means "Not a Number" - the result of a failed number calculation.
+// NaN is falsy, so `if (NaN)` won't run its block.
+// But `NaN === NaN` is false! NaN isn't even equal to itself.
+// So NaN can't be detected with a comparison, you need `Number.isNaN()`.
+// `Number("abc")` -> NaN, this kind of parse failure should always be checked.
 
 // ---- CODE ----
 const badPrice = Number("abc");
@@ -22,16 +22,16 @@ console.log("badPrice === NaN ->", badPrice === NaN);
 console.log("Number.isNaN(badPrice) ->", Number.isNaN(badPrice));
 
 if (badPrice) {
-  console.log("Ei line ashbe na, karon NaN falsy");
+  console.log("This line won't print, because NaN is falsy");
 } else {
-  console.log("NaN falsy -> else block chollo");
+  console.log("NaN is falsy -> else block ran");
 }
 
 const goodPrice = Number("250");
 console.log("goodPrice =", goodPrice, "-> Number.isNaN =", Number.isNaN(goodPrice));
 
 if (Number.isNaN(badPrice)) {
-  console.log("Thik way -> parse fail hoyeche, user-ke bhalo number chaite hobe");
+  console.log("Correct way -> parsing failed, ask the user for a valid number");
 }
 
 // ---- OUTPUT ----
@@ -39,10 +39,10 @@ if (Number.isNaN(badPrice)) {
 // Boolean(badPrice) = false
 // badPrice === NaN -> false
 // Number.isNaN(badPrice) -> true
-// NaN falsy -> else block chollo
+// NaN is falsy -> else block ran
 // goodPrice = 250 -> Number.isNaN = false
-// Thik way -> parse fail hoyeche, user-ke bhalo number chaite hobe
+// Correct way -> parsing failed, ask the user for a valid number
 
-// ---- UTTOR (short answer) ----
-// NaN falsy, tai if (NaN) block skip kore.
-// NaN === NaN false, tai NaN dhorte sob somoy Number.isNaN() use koro.
+// ---- ANSWER ----
+// NaN is falsy, so if (NaN) skips its block.
+// NaN === NaN is false, so always use Number.isNaN() to detect NaN.

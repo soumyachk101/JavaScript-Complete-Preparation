@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What does typeof return for a function, and how do you safely check before calling?
 
-// ---- BEKKHA (Bangla) ----
-// `typeof someFunction` dey "function", jodio function asole ekta object.
-// Callback nite gele call korar age `typeof cb === "function"` check kora bhalo,
-// nahole undefined ba string pele TypeError phatbe.
-// Mone rakho: `typeof greetUser()` dey return value-r type, function noy.
-// Array-er jonno typeof dey "object", tai Array.isArray lage - alada golpo.
+// ---- EXPLANATION ----
+// `typeof someFunction` gives "function", even though a function is actually an object.
+// Before calling a received callback, it's good to check `typeof cb === "function"`,
+// otherwise getting undefined or a string would throw a TypeError.
+// Remember: `typeof greetUser()` gives the type of the return value, not the function.
+// For arrays, typeof gives "object", so Array.isArray is needed - a different story.
 
 // ---- CODE ----
 function greetUser(userName) {
@@ -21,28 +21,28 @@ const arrowGreeting = () => "hi";
 
 console.log("declaration ->", typeof greetUser);
 console.log("arrow ->", typeof arrowGreeting);
-console.log("call korar por ->", typeof greetUser("Soumya"));
-console.log("class-o function ->", typeof class UserModel {});
+console.log("after calling ->", typeof greetUser("Soumya"));
+console.log("class is also a function ->", typeof class UserModel {});
 
 function runIfCallable(maybeFunction, inputValue) {
   if (typeof maybeFunction !== "function") {
-    return "callback deoa hoy ni, skip kora holo";
+    return "no callback given, skipping";
   }
   return maybeFunction(inputValue);
 }
 
 console.log(runIfCallable(greetUser, "Rahul"));
-console.log(runIfCallable("ami string", "Rahul"));
+console.log(runIfCallable("I am a string", "Rahul"));
 console.log(runIfCallable(undefined, "Rahul"));
 
 // ---- OUTPUT ----
 // declaration -> function
 // arrow -> function
-// call korar por -> string
-// class-o function -> function
+// after calling -> string
+// class is also a function -> function
 // Hello Rahul
-// callback deoa hoy ni, skip kora holo
-// callback deoa hoy ni, skip kora holo
+// no callback given, skipping
+// no callback given, skipping
 
-// ---- UTTOR (short answer) ----
-// typeof function dey "function"; call korar age ei check korle crash bache.
+// ---- ANSWER ----
+// typeof a function gives "function"; checking this before calling prevents crashes.

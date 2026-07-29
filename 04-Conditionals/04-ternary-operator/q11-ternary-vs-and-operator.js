@@ -6,11 +6,12 @@
 // When should you use a ternary instead of the && operator for producing a
 // conditional value?
 
-// ---- BEKKHA (Bangla) ----
-// && condition false hole condition-er value-i firiye dey, "" ba false type.
-// Ternary always tomar dewa dui value-r ekta dey, controlled result.
-// Tai display string banate ternary safe, && surprise dite pare.
-// Trap: 0 && "text" -> 0 pao, screen-e "0" print hoye jay.
+// ---- EXPLANATION ----
+// If a condition is false, `&&` returns the condition's own value, which
+// might be "" or false type.
+// A ternary always gives one of the two values you provided, a controlled result.
+// So a ternary is safer for building a display string, `&&` can surprise you.
+// Trap: `0 && "text"` -> you get 0, and the screen prints "0".
 
 // ---- CODE ----
 const cartItemCount = 0;
@@ -33,6 +34,6 @@ console.log("filled ?: ->", filledCart ? "items in cart" : "cart is empty");
 // filled && -> items in cart
 // filled ?: -> items in cart
 
-// ---- UTTOR (short answer) ----
-// && falsy hole sei falsy value-i dey, ternary always tomar dui value-r ekta dey.
-// Display-er jonno ternary beshi safe.
+// ---- ANSWER ----
+// && gives back the falsy value itself when falsy, a ternary always gives one of your two values.
+// A ternary is safer for display purposes.

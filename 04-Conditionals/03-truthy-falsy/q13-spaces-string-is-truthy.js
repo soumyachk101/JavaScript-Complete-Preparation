@@ -6,12 +6,13 @@
 // Why is a string containing only spaces `"   "` truthy, and how should a form
 // input be validated so that whitespace-only input is rejected?
 
-// ---- BEKKHA (Bangla) ----
-// String-er truthiness sudhu length dekhe, bhitorer character-er maane dekhe na.
-// "   " er length 3, tai eta truthy - jodio user kichu-i lekheni.
-// Ei karone if (userInput) space-only input pass kore dey -> validation bug.
-// Thik upay: userInput.trim() kore tarpor truthiness check kora.
-// trim() shuru ar sesher whitespace (space, tab, newline) sorie dey.
+// ---- EXPLANATION ----
+// A string's truthiness only looks at length, not the meaning of the characters inside.
+// "   " has length 3, so it's truthy - even though the user typed nothing meaningful.
+// Even " " (a single space) is truthy, because a space is still a character.
+// Because of this, `if (userInput)` lets whitespace-only input pass -> a validation bug.
+// The correct way: call `userInput.trim()` first, then check truthiness.
+// trim() removes whitespace (spaces, tabs, newlines) from the start and end.
 
 // ---- CODE ----
 const spaceOnlyInput = "   ";
@@ -21,33 +22,33 @@ console.log("spaceOnlyInput length =", spaceOnlyInput.length);
 console.log("Boolean(spaceOnlyInput) =", Boolean(spaceOnlyInput));
 
 if (spaceOnlyInput) {
-  console.log("Bhul way -> valid mone korche, kintu asole faka");
+  console.log("Wrong way -> treated as valid, but it's actually empty");
 }
 
 const trimmedSpaceInput = spaceOnlyInput.trim();
-console.log("trim korar por =", JSON.stringify(trimmedSpaceInput), "length =", trimmedSpaceInput.length);
+console.log("After trim =", JSON.stringify(trimmedSpaceInput), "length =", trimmedSpaceInput.length);
 
 if (trimmedSpaceInput) {
-  console.log("Ei line ashbe na");
+  console.log("This line won't run");
 } else {
-  console.log("Thik way -> trim korar por khali, input reject");
+  console.log("Correct way -> empty after trim, input rejected");
 }
 
 const trimmedRealInput = realInput.trim();
-console.log("realInput trim korar por =", JSON.stringify(trimmedRealInput));
+console.log("realInput after trim =", JSON.stringify(trimmedRealInput));
 if (trimmedRealInput) {
-  console.log("Thik way -> asol name paoa gelo:", trimmedRealInput);
+  console.log("Correct way -> got the real name:", trimmedRealInput);
 }
 
 // ---- OUTPUT ----
 // spaceOnlyInput length = 3
 // Boolean(spaceOnlyInput) = true
-// Bhul way -> valid mone korche, kintu asole faka
-// trim korar por = "" length = 0
-// Thik way -> trim korar por khali, input reject
-// realInput trim korar por = "Soumya"
-// Thik way -> asol name paoa gelo: Soumya
+// Wrong way -> treated as valid, but it's actually empty
+// After trim = "" length = 0
+// Correct way -> empty after trim, input rejected
+// realInput after trim = "Soumya"
+// Correct way -> got the real name: Soumya
 
-// ---- UTTOR (short answer) ----
-// "   " truthy, karon tar length 0 noy.
-// Form check korte sob somoy value.trim() kore tarpor truthiness dekho.
+// ---- ANSWER ----
+// "   " is truthy, because its length isn't 0.
+// When validating a form, always call value.trim() before checking truthiness.

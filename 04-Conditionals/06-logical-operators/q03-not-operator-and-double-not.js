@@ -6,11 +6,11 @@
 // What does the NOT operator `!` do, and why do people write a double negation
 // `!!` in front of a value?
 
-// ---- BEKKHA (Bangla) ----
-// ! value-take ulto kore dey ar sob somoy ekta boolean return kore.
-// ! bhitor-e age truthy / falsy check hoy, tarpor ulto hoy.
-// !! mane dubar ulto -> original truthiness, kintu ekhon pakka boolean.
-// !!value ar Boolean(value) ek-i kaj kore, !! sudhu choto likhon.
+// ---- EXPLANATION ----
+// `!` flips a value and always returns a boolean.
+// Inside `!`, truthy/falsy is checked first, then flipped.
+// `!!` means flipped twice -> the original truthiness, but now a real boolean.
+// `!!value` and `Boolean(value)` do exactly the same thing, `!!` is just shorter to write.
 
 // ---- CODE ----
 console.log("!true  =", !true);
@@ -30,8 +30,16 @@ console.log("!!itemCount       =", !!itemCount);
 console.log("Boolean(itemCount) =", Boolean(itemCount));
 
 // ---- OUTPUT ----
-// TO_FILL
+// !true  = false
+// !false = true
+// isLoggedIn = false | !isLoggedIn = true
+// userName is an empty string
+// !userName  = true
+// !!userName = false | typeof = boolean
+// itemCount = 7
+// !!itemCount       = true
+// Boolean(itemCount) = true
 
-// ---- UTTOR (short answer) ----
-// ! ulto boolean dey, !! same truthiness rakhe kintu type boolean banay.
+// ---- ANSWER ----
+// ! gives the flipped boolean, !! keeps the same truthiness but forces the boolean type.
 // !!value === Boolean(value).

@@ -5,15 +5,15 @@
 // ---- QUESTION ----
 // How do you return an object literal directly from an arrow function, and why does it need extra parentheses?
 
-// ---- BEKKHA (Bangla) ----
-// `=>` er por `{` dekhle JavaScript seta function BODY dhore ney, object noy.
-// Tai `(userName) => { userName: userName }` object return kore na -- undefined dey.
-// Solution: object ke parentheses e mure dao -> `(userName) => ({ userName: userName })`.
-// Common bug: eta arrow function er sobcheye popular bug, especially map() er bhitore.
-// Mone rakho: object return korte hole parens wrap koro, ba braces + explicit return use koro.
+// ---- EXPLANATION ----
+// When JavaScript sees `{` right after `=>`, it treats it as a function BODY, not an object.
+// So `(userName) => { userName: userName }` doesn't return an object -- it gives undefined.
+// Solution: wrap the object in parentheses -> `(userName) => ({ userName: userName })`.
+// Common bug: this is one of the most popular arrow function bugs, especially inside map().
+// Remember: to return an object, wrap it in parens, or use braces with an explicit return.
 
 // ---- CODE ----
-// ek key hole silent bug: label statement hoye jay, undefined return kore
+// with one key, it's a silent bug: it becomes a label statement, returns undefined
 const brokenUserMaker = (userName) => { userName: userName };
 const fixedUserMaker = (userName, userAge) => ({ userName: userName, userAge: userAge });
 const longFormUserMaker = (userName, userAge) => {
@@ -24,7 +24,7 @@ console.log("broken version:", brokenUserMaker("Soumya"));
 console.log("fixed with parens:", fixedUserMaker("Soumya", 22));
 console.log("long form:", longFormUserMaker("Soumya", 22));
 
-// duita key dile silent bug o thake na, shorasori SyntaxError ashe
+// with two keys there's no silent bug, it's a direct SyntaxError
 try {
   eval('const twoKeyBroken = (userName, userAge) => { userName: userName, userAge: userAge };');
 } catch (err) {
@@ -43,6 +43,6 @@ console.log("map with parens:", nameList.map((itemName) => ({ itemName: itemName
 // map without parens: [ undefined, undefined ]
 // map with parens: [ { itemName: 'pen' }, { itemName: 'book' } ]
 
-// ---- UTTOR (short answer) ----
-// Object literal return korte hole parens diye wrap koro: `=> ({ key: value })`.
-// Na hole `{` ke body dhore neya hoy ar undefined return hoy.
+// ---- ANSWER ----
+// To return an object literal, wrap it in parens: `=> ({ key: value })`.
+// Otherwise `{` is treated as the body and undefined is returned.

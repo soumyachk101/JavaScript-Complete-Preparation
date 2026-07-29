@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What arguments does the reduce() callback receive on each step?
 
-// ---- BEKKHA (Bangla) ----
-// reduce()-er callback pay (accumulator, currentValue, index, wholeArray).
-// Accumulator holo "ekhon porjonto joma hoye thaka" value - protibar update hoy.
-// Jeta return korbe seta-i porer step-er accumulator hobe - ei chain-ta-i asol.
-// Sesh step-er return value-i reduce()-er final result.
+// ---- EXPLANATION ----
+// reduce()'s callback receives (accumulator, currentValue, index, wholeArray).
+// The accumulator is the "value accumulated so far" - it gets updated at every step.
+// Whatever you return becomes the accumulator for the next step - this chaining is the core idea.
+// The return value of the final step becomes reduce()'s final result.
 
 // ---- CODE ----
 const priceList = [10, 20, 30];
@@ -27,5 +27,5 @@ console.log("finalTotal ->", finalTotal);
 // index 2 | runningTotal -> 30 | currentPrice -> 30
 // finalTotal -> 60
 
-// ---- UTTOR (short answer) ----
-// Callback pay (accumulator, currentValue, index, array); return value porer accumulator hoy.
+// ---- ANSWER ----
+// Callback receives (accumulator, currentValue, index, array); the return value becomes the next accumulator.

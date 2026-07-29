@@ -5,28 +5,29 @@
 // ---- QUESTION ----
 // What happens when you try to change a single character with someString[0] = "X"?
 
-// ---- BEKKHA (Bangla) ----
-// String JavaScript-e immutable, mane ekbar toiri hole tar bhitorer
-// character bodlano jay na.
-// Tai someString[0] = "X" likhle kono error-o ashe na (sloppy mode-e),
-// abar kichu bodlay-o na, chupchap ignore hoy.
-// Trap holo: eta chup kore fail kore, tai bug dhora kothin. Bodlate
-// chaile notun string banate hobe, jemon slice diye joda kore.
+// ---- EXPLANATION ----
+// Strings in JavaScript are immutable, meaning once created, their
+// characters cannot be changed.
+// So writing someString[0] = "X" doesn't throw an error (in sloppy mode),
+// but it also doesn't change anything — it's silently ignored.
+// The trap is that it fails silently, making the bug hard to spot. To
+// actually change it, you need to build a new string, for example by
+// joining pieces with slice.
 
 // ---- CODE ----
 let greetingText = "hello";
 greetingText[0] = "X";
 
-console.log("assign korar por ->", greetingText);
+console.log("after the assignment ->", greetingText);
 
 const changedText = "X" + greetingText.slice(1);
-console.log("notun string baniye ->", changedText);
-console.log("purono ta ekhono ->", greetingText);
+console.log("after building a new string ->", changedText);
+console.log("the original is still ->", greetingText);
 
 // ---- OUTPUT ----
-// assign korar por -> hello
-// notun string baniye -> Xello
-// purono ta ekhono -> hello
+// after the assignment -> hello
+// after building a new string -> Xello
+// the original is still -> hello
 
-// ---- UTTOR (short answer) ----
-// Kichui hoy na, string immutable; bodlate hole notun string banate hobe.
+// ---- ANSWER ----
+// Nothing happens; strings are immutable — to change one, you must build a new string.

@@ -6,11 +6,11 @@
 // Take a long if / else if chain that assigns a shipping zone label and rewrite
 // it as a chained ternary. Which version is easier to read?
 
-// ---- BEKKHA (Bangla) ----
-// Dutoi ek-i kaj kore, output milbe.
-// Ternary version choto, kintu branch-er bhitore ekta kore value thakleI valo.
-// Branch-e ekadhik kaj thakle if / else if-i porishkar.
-// Judge korar niyom: line boro hole ba nesting barle if / else e phire jao.
+// ---- EXPLANATION ----
+// Both do the same job, the outputs match.
+// The ternary version is shorter, and it's good as long as each branch has just one value.
+// If a branch needs to do multiple things, if/else if is clearer.
+// Rule of thumb: if a line gets long or nesting increases, go back to if/else.
 
 // ---- CODE ----
 function zoneByIfElse(distanceKm) {
@@ -45,6 +45,6 @@ for (const distanceKm of distanceList) {
 // distanceKm = 300 | if/else = state | ternary = state | same = true
 // distanceKm = 900 | if/else = national | ternary = national | same = true
 
-// ---- UTTOR (short answer) ----
-// Dutoi same result dey. Branch-e ek-ta value hole ternary chain porishkar,
-// branch-e kaj barle if / else if better.
+// ---- ANSWER ----
+// Both give the same result. A ternary chain is clean when each branch is a single value,
+// if/else if is better when a branch needs to do more work.

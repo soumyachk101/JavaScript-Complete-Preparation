@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why is a base case required, and what happens when the recursion steps right past it?
 
-// ---- BEKKHA (Bangla) ----
-// Base case na thakle ba base case miss hole recursion infinite hoye jay.
-// Ekhane amra 2 kore komacchi; even number theke suru korle thik 0 te pouchai.
-// Kintu odd number theke suru korle 0 ke skip kore -1, -3 ... chole jay.
-// WHY: base case condition ta recursion er step er sathe match korte hobe.
-// Common bug: `=== 0` likhe negative dike chole jaowa; `<= 0` likhle safe hoto.
+// ---- EXPLANATION ----
+// Without a base case, or if the base case is missed, recursion becomes infinite.
+// Here we're decreasing by 2; starting from an even number reaches exactly 0.
+// But starting from an odd number skips past 0 and goes to -1, -3, and so on.
+// WHY: the base case condition must match the step of the recursion.
+// Common bug: writing `=== 0` and drifting into negatives; writing `<= 0` would have been safe.
 
 // ---- CODE ----
 function reachZero(currentValue, safetySteps) {
@@ -44,6 +44,6 @@ reachZero(5, 4);
 // currentValue = -1
 // safety stop! base case never hit, currentValue = -3
 
-// ---- UTTOR (short answer) ----
-// Base case recursion ke thamay, ar seta step er sathe match korte hobe.
-// `=== 0` er bodole `<= 0` likhle odd start eo safe thakto.
+// ---- ANSWER ----
+// The base case stops recursion, and it must match the step direction.
+// Writing `<= 0` instead of `=== 0` would keep an odd start safe too.

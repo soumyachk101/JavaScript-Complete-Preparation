@@ -5,14 +5,14 @@
 // ---- QUESTION ----
 // What happens when you pass more arguments than the function declares?
 
-// ---- BEKKHA (Bangla) ----
-// Extra argument pathale JavaScript kono error dey na -- named parameter er baire
-// jei value gulo thake segulo silently ignore hoy.
-// Kintu segulo puropuri hariye jay na -- arguments object ba rest parameter diye
-// dhora jay.
-// Common bug: array method e callback pathano, jemon ["10","20"].map(parseInt) --
-// map 3 ta argument pathay (value, index, array) ar parseInt second ta ke radix
-// hisebe niye nay, tai result totally wrong ase.
+// ---- EXPLANATION ----
+// Passing extra arguments doesn't cause an error in JavaScript -- values beyond
+// the named parameters are silently ignored.
+// But they aren't completely lost -- they can be caught via the arguments
+// object or a rest parameter.
+// Common bug: passing a callback to an array method, like ["10","20"].map(parseInt) --
+// map passes 3 arguments (value, index, array) and parseInt takes the second one
+// as the radix, so the result is totally wrong.
 
 // ---- CODE ----
 function addTwoNumbers(firstNumber, secondNumber) {
@@ -48,6 +48,6 @@ logAllScores(90, 75, 60);
 // Named mainScore: 90
 // All values passed: [ 90, 75, 60 ]
 
-// ---- UTTOR (short answer) ----
-// Extra argument silently ignore hoy, error hoy na, kintu arguments object e thake.
-// Tai map(parseInt) er moto jaygay hidden extra argument bug toiri hoy.
+// ---- ANSWER ----
+// Extra arguments are silently ignored, no error occurs, but they still exist in the arguments object.
+// This is how hidden extra-argument bugs happen in places like map(parseInt).

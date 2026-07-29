@@ -6,41 +6,41 @@
 // What actually happens when you write `if (userAge = 5)` with a single
 // equals sign instead of `if (userAge === 5)`?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta = mane assignment, tin ta === mane comparison.
-// if (userAge = 5) prothome userAge-ke 5 banay, tarpor 5 ta i condition hoy.
-// 5 truthy, tai block sob somoy cholé - ar variable-er purono value nosto hoye jay.
-// Jodi value 0 boshao, tahole 0 falsy, block kokhono cholé na - equally bhul.
-// Mone rakho: condition-e = dekhle sheta prai sob somoy bug.
+// ---- EXPLANATION ----
+// A single `=` means assignment, while `===` means comparison.
+// `if (userAge = 5)` first sets userAge to 5, then that 5 becomes the condition.
+// 5 is truthy, so the block always runs - and the variable's old value is lost.
+// If you assign 0 instead, then 0 is falsy and the block never runs - equally wrong.
+// Remember: seeing `=` in a condition is almost always a bug.
 
 // ---- CODE ----
 let userAge = 30;
-console.log("Shuru te userAge =", userAge);
+console.log("Initially userAge =", userAge);
 
 if (userAge = 5) {
-  console.log("BUG: block chollo, karon (userAge = 5) 5 return kore ar 5 truthy");
+  console.log("BUG: block ran, because (userAge = 5) returns 5 and 5 is truthy");
 }
-console.log("if-er por userAge =", userAge, "-> purono 30 harie gelo");
+console.log("After the if, userAge =", userAge, "-> the old 30 is lost");
 
 let orderTotal = 99;
 if (orderTotal = 0) {
-  console.log("Ei line chhapbe na, karon 0 falsy");
+  console.log("This line won't print, because 0 is falsy");
 }
-console.log("orderTotal ekhon =", orderTotal, "-> eta o chup-chap bodle gelo");
+console.log("orderTotal is now =", orderTotal, "-> this changed silently too");
 
 let correctAge = 30;
 if (correctAge === 5) {
-  console.log("Ei line chhapbe na, === diye thik compare hoyeche");
+  console.log("This line won't print, === compared correctly");
 }
-console.log("correctAge ekhono =", correctAge);
+console.log("correctAge is still =", correctAge);
 
 // ---- OUTPUT ----
-// Shuru te userAge = 30
-// BUG: block chollo, karon (userAge = 5) 5 return kore ar 5 truthy
-// if-er por userAge = 5 -> purono 30 harie gelo
-// orderTotal ekhon = 0 -> eta o chup-chap bodle gelo
-// correctAge ekhono = 30
+// Initially userAge = 30
+// BUG: block ran, because (userAge = 5) returns 5 and 5 is truthy
+// After the if, userAge = 5 -> the old 30 is lost
+// orderTotal is now = 0 -> this changed silently too
+// correctAge is still = 30
 
-// ---- UTTOR (short answer) ----
-// if (userAge = 5) compare kore na, assign kore ar assigned value-take condition banay.
-// Compare korte hole sob somoy === lekho.
+// ---- ANSWER ----
+// if (userAge = 5) doesn't compare, it assigns and turns the assigned value into the condition.
+// Always write === when you mean to compare.

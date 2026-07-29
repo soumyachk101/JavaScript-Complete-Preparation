@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do array methods behave with holes (empty slots) in a sparse array?
 
-// ---- BEKKHA (Bangla) ----
-// new Array(3) ba [1, , 3] banale "hole" toiri hoy — slot ache kintu
-// value nei. forEach ar map hole gulo SKIP kore (map result-e hole
-// theke jay). Tai new Array(3).map(...) kichui kore na — ei kaj-e
-// beginner atke jay. Fix: Array.from({ length: 3 }, ...) ba fill()
-// use koro, karon segulo real undefined bosay.
+// ---- EXPLANATION ----
+// Creating new Array(3) or [1, , 3] creates "holes" — the slot exists but
+// has no value. forEach and map SKIP holes (map leaves the hole in the
+// result). So new Array(3).map(...) does nothing at all — beginners often
+// get stuck on this. Fix: use Array.from({ length: 3 }, ...) or fill(),
+// since those place real undefined values.
 
 // ---- CODE ----
 const sparseList = new Array(3);
@@ -18,18 +18,18 @@ const sparseList = new Array(3);
 console.log("Sparse length:", sparseList.length);
 let visitCount = 0;
 sparseList.forEach(() => visitCount++);
-console.log("forEach koto bar cholo?", visitCount);
-console.log("map er cheshta:", sparseList.map(() => "x"));
+console.log("how many times did forEach run?", visitCount);
+console.log("attempting map:", sparseList.map(() => "x"));
 
-console.log("fill diye:", new Array(3).fill(0).map((currentValue, currentIndex) => currentIndex));
-console.log("Array.from diye:", Array.from({ length: 3 }, (unusedValue, currentIndex) => currentIndex));
+console.log("using fill:", new Array(3).fill(0).map((currentValue, currentIndex) => currentIndex));
+console.log("using Array.from:", Array.from({ length: 3 }, (unusedValue, currentIndex) => currentIndex));
 
 // ---- OUTPUT ----
 // Sparse length: 3
-// forEach koto bar cholo? 0
-// map er cheshta: [ <3 empty items> ]
-// fill diye: [ 0, 1, 2 ]
-// Array.from diye: [ 0, 1, 2 ]
+// how many times did forEach run? 0
+// attempting map: [ <3 empty items> ]
+// using fill: [ 0, 1, 2 ]
+// using Array.from: [ 0, 1, 2 ]
 
-// ---- UTTOR (short answer) ----
-// Hole gulo forEach/map skip kore; new Array(n).fill() ba Array.from() use koro.
+// ---- ANSWER ----
+// forEach/map skip holes; use new Array(n).fill() or Array.from() instead.

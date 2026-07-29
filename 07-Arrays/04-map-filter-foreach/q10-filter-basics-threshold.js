@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you use filter() to keep only the products priced above 100?
 
-// ---- BEKKHA (Bangla) ----
-// filter() protita element-er jonno callback chalay ar callback true dile
-// sei element notun array-te rakhe, false dile bad dey.
-// Element-ta bodlay na - shudhu select/reject hoy.
-// Output-er length input-er cheye kom ba soman hote pare.
+// ---- EXPLANATION ----
+// filter() runs the callback for every element, and if the callback is true,
+// that element is kept in the new array; if false, it's dropped.
+// The element itself doesn't change - it's only selected or rejected.
+// The output length can be less than or equal to the input length.
 
 // ---- CODE ----
 const productPrices = [45, 150, 99, 320, 100];
@@ -18,14 +18,14 @@ const costlyProducts = productPrices.filter(function (currentPrice) {
   return currentPrice > 100;
 });
 
-console.log("shob price ->", productPrices);
-console.log("100 er beshi ->", costlyProducts);
-console.log("koyta bad porlo ->", productPrices.length - costlyProducts.length);
+console.log("all prices ->", productPrices);
+console.log("above 100 ->", costlyProducts);
+console.log("how many dropped ->", productPrices.length - costlyProducts.length);
 
 // ---- OUTPUT ----
-// shob price -> [ 45, 150, 99, 320, 100 ]
-// 100 er beshi -> [ 150, 320 ]
-// koyta bad porlo -> 3
+// all prices -> [ 45, 150, 99, 320, 100 ]
+// above 100 -> [ 150, 320 ]
+// how many dropped -> 3
 
-// ---- UTTOR (short answer) ----
-// filter() callback true dile element rakhe, false dile bad dey.
+// ---- ANSWER ----
+// filter() keeps the element if the callback returns true, and drops it if false.

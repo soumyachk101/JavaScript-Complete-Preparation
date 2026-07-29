@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you write your own higher-order function that accepts a callback so the same loop can do different jobs?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta HOF likhle "repeat kora" ba "loop chalano" part ek jaygay thake,
-// ar protibar ki kaj hobe seta callback theke ase.
-// Ei bhabe copy-paste kome jay ar test kora sohoj hoy.
-// Common bug: callback ke validate na kore call kore fela - jodi keu string pathay
-// tahole "is not a function" TypeError ase, tai typeof check kora bhalo.
+// ---- EXPLANATION ----
+// Writing a HOF keeps the "repeating" or "looping" part in one place,
+// while what to do each time comes from the callback.
+// This way, copy-pasting is reduced and testing becomes easier.
+// Common bug: calling the callback without validating it - if someone passes a
+// string, an "is not a function" TypeError appears, so a typeof check is a good idea.
 
 // ---- CODE ----
 function repeatTask(repeatCount, taskCallback) {
@@ -51,8 +51,14 @@ try {
 }
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// round number: 1
+// round number: 2
+// round number: 3
+// runningTotal after 4 rounds: 10
+// no discount total: 400
+// ten percent off total: 360
+// caught error: repeatTask expects a callback function
 
-// ---- UTTOR (short answer) ----
-// HOF er bhitore loop thake, ar "ki korbe" ta callback bole dey.
-// Ekta function diye onek rokom kaj kora jay.
+// ---- ANSWER ----
+// A HOF holds the loop inside, and the callback tells it "what to do".
+// One function can do many different jobs this way.

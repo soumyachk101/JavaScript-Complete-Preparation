@@ -5,12 +5,14 @@
 // ---- QUESTION ----
 // Inside a block, why does reading a name fail with a TDZ error even though an outer variable with the same name exists?
 
-// ---- BEKKHA (Bangla) ----
-// Block er bhitor let/const diye kono naam declare korlei oi naam pura block er jonno block e "reserve" hoye jay.
-// Tai declaration line er ager code e oi naam porle engine bairer variable e jay na - TDZ error dey.
-// Karon shadow already toiri, shudhu value ekhono set hoy ni.
-// Common bug: block er suru te bairer config read korar chesta, ar niche same naam e ekta local const rakha -> hothat crash.
-// Fix: bhitorer variable er alada naam dao, ba declaration ta block er ekdom upore rakho.
+// ---- EXPLANATION ----
+// Declaring a name with let/const anywhere inside a block "reserves" that name for the whole block.
+// So reading that name before the declaration line means the engine doesn't
+// fall back to the outer variable - it gives a TDZ error instead.
+// This is because the shadow is already created, only its value isn't set yet.
+// Common bug: trying to read an outer config at the start of a block, while a
+// local const with the same name exists further down -> a sudden crash.
+// Fix: give the inner variable a different name, or put the declaration at the very top of the block.
 
 // ---- CODE ----
 const cityName = "Kolkata";
@@ -57,5 +59,5 @@ loadConfig();
 // local appMode -> debug
 // outer appMode still -> production
 
-// ---- UTTOR (short answer) ----
-// Block e let/const naam declare korlei pura block e sei naam reserve, tai age porle bairer ta na peye TDZ error hoy.
+// ---- ANSWER ----
+// Declaring a let/const name anywhere in a block reserves that name for the whole block, so reading it early gives a TDZ error instead of falling back to the outer variable.

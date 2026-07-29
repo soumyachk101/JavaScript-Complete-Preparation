@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 06-bubbling-and-delegation</title>
+<!-- Demo page for 11-Events / 06-bubbling-and-delegation.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  #outerBox { padding: 20px; background: #eef; }
+  #middleBox { padding: 20px; background: #dde; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Bubbling and Delegation</h1>
+
+<section>
+  <h2>Nested boxes</h2>
+  <div id="outerBox">
+    outer box
+    <div id="middleBox">
+      middle box
+      <button id="innerButton"><span class="button-label">Inner button</span></button>
+      <a id="demoLink" href="https://example.com">A link to example.com</a>
+      <label><input id="agreeCheckbox" type="checkbox"> I agree</label>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Menu (delegation)</h2>
+  <ul id="menuList">
+    <li class="menu-item"><button class="menu-button" data-menu-id="m1"><span class="button-label">Open</span></button></li>
+    <li class="menu-item"><button class="menu-button" data-menu-id="m2"><span class="button-label">Save</span></button></li>
+    <li class="menu-item"><button class="menu-button" data-menu-id="m3"><span class="button-label">Close</span></button></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Item list (grows and shrinks)</h2>
+  <ul id="itemList">
+    <li class="list-item" data-item-id="i1">Item one</li>
+    <li class="list-item" data-item-id="i2">Item two</li>
+    <li class="list-item" data-item-id="i3">Item three</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Toolbar (data-action)</h2>
+  <div id="toolbar">
+    <button data-action="save">Save</button>
+    <button data-action="copy">Copy</button>
+    <button data-action="delete">Delete</button>
+    <span id="toolbarNote">no action on this text</span>
+  </div>
+</section>
+
+<section>
+  <h2>Form fields (focus and blur)</h2>
+  <div id="formBox">
+    <input id="nameInput" type="text" placeholder="Your name">
+    <input id="cityInput" type="text" placeholder="Your city">
+  </div>
+</section>
+
+<section>
+  <h2>Image (load does not bubble)</h2>
+  <div id="imageBox">
+    <img id="demoImage" alt="A tiny demo image" width="40" height="40"
+         src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  </div>
+</section>
+
+<section>
+  <h2>Grid (one listener vs many)</h2>
+  <div id="gridContainer">
+    <button class="grid-cell" data-cell="0">0</button>
+    <button class="grid-cell" data-cell="1">1</button>
+    <button class="grid-cell" data-cell="2">2</button>
+    <button class="grid-cell" data-cell="3">3</button>
+    <button class="grid-cell" data-cell="4">4</button>
+    <button class="grid-cell" data-cell="5">5</button>
+    <button class="grid-cell" data-cell="6">6</button>
+    <button class="grid-cell" data-cell="7">7</button>
+    <button class="grid-cell" data-cell="8">8</button>
+    <button class="grid-cell" data-cell="9">9</button>
+    <button class="grid-cell" data-cell="10">10</button>
+    <button class="grid-cell" data-cell="11">11</button>
+  </div>
+</section>
+
+<section>
+  <h2>Todo recap</h2>
+  <ul id="todoList">
+    <li class="todo-item" data-todo-id="t1">
+      <span class="todo-text">Read the spec</span>
+      <button data-action="done"><span class="button-label">Done</span></button>
+      <button data-action="remove"><span class="button-label">Remove</span></button>
+    </li>
+    <li class="todo-item" data-todo-id="t2">
+      <span class="todo-text">Write the code</span>
+      <button data-action="done"><span class="button-label">Done</span></button>
+      <button data-action="remove"><span class="button-label">Remove</span></button>
+    </li>
+    <li class="todo-item" data-todo-id="t3">
+      <span class="todo-text">Ship the code</span>
+      <button data-action="done"><span class="button-label">Done</span></button>
+      <button data-action="remove"><span class="button-label">Remove</span></button>
+    </li>
+  </ul>
+  <p id="todoStatus">0 done</p>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-three-phases-overview.js"></script>
+</body>
+</html>

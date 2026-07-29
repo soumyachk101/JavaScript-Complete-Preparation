@@ -6,12 +6,12 @@
 // What is a guard clause, and how does it flatten deeply nested `if / else`
 // code inside a function?
 
-// ---- BEKKHA (Bangla) ----
-// Guard clause mane: bhul / edge case gulo agei check kore taratari return koro.
-// Tokhon function-er baki ongsho "happy path" hoye jay, kono nesting lage na.
-// Nested version-e prottek check-er jonno ekta notun brace layer bare.
-// Guard version-e sob check flat, ekdom uporer dike, porte onek sohoj.
-// Behaviour ek-i, sudhu readability onek bhalo hoy.
+// ---- EXPLANATION ----
+// A guard clause means: check bad/edge cases first and return quickly.
+// Then the rest of the function becomes the "happy path", with no nesting needed.
+// In a nested version, each check adds another layer of braces.
+// In a guard version, all checks are flat, right at the top, and much easier to read.
+// The behavior is identical, only the readability is much better.
 
 // ---- CODE ----
 function checkoutNested(user) {
@@ -21,24 +21,24 @@ function checkoutNested(user) {
         if (user.balance >= 100) {
           return "Order placed for " + user.name;
         } else {
-          return "Balance kom";
+          return "Balance too low";
         }
       } else {
-        return "Cart khali";
+        return "Cart is empty";
       }
     } else {
-      return "Login koro";
+      return "Please log in";
     }
   } else {
-    return "User nei";
+    return "No user";
   }
 }
 
 function checkoutGuard(user) {
-  if (!user) return "User nei";
-  if (!user.isLoggedIn) return "Login koro";
-  if (user.cartItems === 0) return "Cart khali";
-  if (user.balance < 100) return "Balance kom";
+  if (!user) return "No user";
+  if (!user.isLoggedIn) return "Please log in";
+  if (user.cartItems === 0) return "Cart is empty";
+  if (user.balance < 100) return "Balance too low";
   return "Order placed for " + user.name;
 }
 
@@ -58,12 +58,12 @@ for (let index = 0; index < testUsers.length; index++) {
 }
 
 // ---- OUTPUT ----
-// user 0 -> nested: User nei | guard: User nei | same: true
-// user 1 -> nested: Login koro | guard: Login koro | same: true
-// user 2 -> nested: Cart khali | guard: Cart khali | same: true
-// user 3 -> nested: Balance kom | guard: Balance kom | same: true
+// user 0 -> nested: No user | guard: No user | same: true
+// user 1 -> nested: Please log in | guard: Please log in | same: true
+// user 2 -> nested: Cart is empty | guard: Cart is empty | same: true
+// user 3 -> nested: Balance too low | guard: Balance too low | same: true
 // user 4 -> nested: Order placed for Nadia | guard: Order placed for Nadia | same: true
 
-// ---- UTTOR (short answer) ----
-// Guard clause holo shuru-tei bhul case check kore taratari return kore deoa.
-// Ete deep if/else nesting flat hoye jay, result same kintu code onek poriskar.
+// ---- ANSWER ----
+// A guard clause checks bad cases right at the start and returns quickly.
+// This flattens deep if/else nesting - the result is the same but the code is much cleaner.

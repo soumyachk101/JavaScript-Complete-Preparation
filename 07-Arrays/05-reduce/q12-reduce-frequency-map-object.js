@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How is building a frequency count with a Map different from using a plain object?
 
-// ---- BEKKHA (Bangla) ----
-// Map-e key jekono type hote pare (number, object), plain object-e key string hoye jay.
-// Map-e .get() ar .set() lage, ar count-er jonno .has() check korte hoy.
-// Map-e prototype key ("constructor", "toString") niye jhamela hoy na.
-// Object beshi common, kintu key jodi number ba object hoy tobe Map-i sothik.
+// ---- EXPLANATION ----
+// In a Map, keys can be any type (number, object); in a plain object, keys always become strings.
+// A Map needs .get() and .set(), and you check with .has() for counting.
+// A Map avoids any conflict with prototype keys ("constructor", "toString").
+// Objects are more common, but if the key is a number or object, a Map is the correct choice.
 
 // ---- CODE ----
 const scoreList = [10, 20, 10, 30, 20, 10];
@@ -25,15 +25,15 @@ const countWithObject = scoreList.reduce(function (countObject, currentScore) {
 }, {});
 
 console.log("Map size ->", countWithMap.size);
-console.log("Map-e 10 er count ->", countWithMap.get(10));
-console.log("Object-e key gulo ->", Object.keys(countWithObject));
-console.log("Object-er key type ->", typeof Object.keys(countWithObject)[0]);
+console.log("Map count for 10 ->", countWithMap.get(10));
+console.log("Object keys ->", Object.keys(countWithObject));
+console.log("Object key type ->", typeof Object.keys(countWithObject)[0]);
 
 // ---- OUTPUT ----
 // Map size -> 3
-// Map-e 10 er count -> 3
-// Object-e key gulo -> [ '10', '20', '30' ]
-// Object-er key type -> string
+// Map count for 10 -> 3
+// Object keys -> [ '10', '20', '30' ]
+// Object key type -> string
 
-// ---- UTTOR (short answer) ----
-// Map-e key-r original type thake, object-e key sob somoy string hoye jay.
+// ---- ANSWER ----
+// With a Map, keys keep their original type; with an object, keys always become strings.

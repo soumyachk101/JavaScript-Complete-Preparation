@@ -5,25 +5,29 @@
 // ---- QUESTION ----
 // How does join(separator) build one string out of an array?
 
-// ---- BEKKHA (Bangla) ----
-// join() split()-er ulto kaj kore: array theke ekta string banay.
-// Separator shudhu element-er MAJHE bosay, shuru ba shesh-e noy.
-// Tai n ta element hole separator boshe (n - 1) bar.
-// Array itself change hoy na, notun string return hoy.
+// ---- EXPLANATION ----
+// join() does the opposite of split(): it builds a string from an array.
+// The separator is placed only BETWEEN elements, not at the start or end.
+// So for n elements, the separator appears (n - 1) times.
+// The array itself doesn't change; a new string is returned.
 
 // ---- CODE ----
 const skillList = ["html", "css", "javascript"];
 const dashJoined = skillList.join(" - ");
 const arrowJoined = skillList.join(" -> ");
 
-console.log("mul array       :", JSON.stringify(skillList));
-console.log("dash diye join  :", dashJoined);
-console.log("arrow diye join :", arrowJoined);
-console.log("koyta separator :", skillList.length - 1);
-console.log("array ekhono    :", JSON.stringify(skillList));
+console.log("original array       :", JSON.stringify(skillList));
+console.log("joined with dash  :", dashJoined);
+console.log("joined with arrow :", arrowJoined);
+console.log("separator count :", skillList.length - 1);
+console.log("array is still    :", JSON.stringify(skillList));
 
 // ---- OUTPUT ----
-// placeholder
+// original array       : ["html","css","javascript"]
+// joined with dash  : html - css - javascript
+// joined with arrow : html -> css -> javascript
+// separator count : 2
+// array is still    : ["html","css","javascript"]
 
-// ---- UTTOR (short answer) ----
-// join(sep) array-r element-gulo majhe sep bosiye ek string banay; array ochol thake.
+// ---- ANSWER ----
+// join(sep) puts sep between the array's elements to build one string; the array stays unchanged.

@@ -7,50 +7,50 @@
 // `if (results.length > 0)` safer than both `if (results)` and
 // `if (results.length)`?
 
-// ---- BEKKHA (Bangla) ----
-// if (results) sudhu bole array-ta exist kore, khali ki na bole na.
-// if (results.length) kaj kore, karon 0 falsy - kintu results null hole crash.
-// Sob theke safe: array ache ki na + length > 0, dutoi ek sathe check kora.
-// Optional chaining diye eta ek line-e hoy: results?.length > 0.
-// null?.length -> undefined, ar undefined > 0 -> false, tai crash hoy na.
+// ---- EXPLANATION ----
+// `if (results)` only says the array exists, it doesn't say whether it's empty.
+// `if (results.length)` works, because 0 is falsy - but it crashes if results is null.
+// The safest way: check both that the array exists AND length > 0 together.
+// With optional chaining this can be done in one line: `results?.length > 0`.
+// `null?.length` -> undefined, and `undefined > 0` -> false, so it doesn't crash.
 
 // ---- CODE ----
 const emptyResults = [];
 const foundResults = ["laptop", "mouse"];
 const missingResults = null;
 
-console.log("if (emptyResults) ->", Boolean(emptyResults), "(bhul, khali holeo true)");
-console.log("if (emptyResults.length) ->", Boolean(emptyResults.length), "(thik)");
+console.log("if (emptyResults) ->", Boolean(emptyResults), "(wrong, true even when empty)");
+console.log("if (emptyResults.length) ->", Boolean(emptyResults.length), "(correct)");
 console.log("foundResults.length > 0 ->", foundResults.length > 0);
 
 if (foundResults.length > 0) {
-  console.log("Thik way -> paoa gelo", foundResults.length, "ta result");
+  console.log("Correct way -> found", foundResults.length, "results");
 }
 if (emptyResults.length > 0) {
-  console.log("Ei line ashbe na");
+  console.log("This line won't run");
 } else {
-  console.log("Thik way -> kono result nei");
+  console.log("Correct way -> there are no results");
 }
 
 try {
   console.log(missingResults.length);
 } catch (lengthError) {
-  console.log("null.length porle crash ->", lengthError.name);
+  console.log("Reading null.length crashes ->", lengthError.name);
 }
 
 console.log("missingResults?.length =", missingResults?.length);
 console.log("missingResults?.length > 0 ->", missingResults?.length > 0);
 
 // ---- OUTPUT ----
-// if (emptyResults) -> true (bhul, khali holeo true)
-// if (emptyResults.length) -> false (thik)
+// if (emptyResults) -> true (wrong, true even when empty)
+// if (emptyResults.length) -> false (correct)
 // foundResults.length > 0 -> true
-// Thik way -> paoa gelo 2 ta result
-// Thik way -> kono result nei
-// null.length porle crash -> TypeError
+// Correct way -> found 2 results
+// Correct way -> there are no results
+// Reading null.length crashes -> TypeError
 // missingResults?.length = undefined
 // missingResults?.length > 0 -> false
 
-// ---- UTTOR (short answer) ----
-// Array-r truthiness kichu bole na, length dekha lage.
-// Sob theke safe check: if (items?.length > 0).
+// ---- ANSWER ----
+// An array's truthiness doesn't tell you anything, you have to check its length.
+// The safest check: if (items?.length > 0).

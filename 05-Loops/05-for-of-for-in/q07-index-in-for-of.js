@@ -5,21 +5,21 @@
 // ---- QUESTION ----
 // How do you get the index while using `for...of` on an array?
 
-// ---- BEKKHA (Bangla) ----
-// array.entries() use koro — seta [index, value] jora dey.
-// Tarpor destructuring diye duitoi ek sathe nao.
+// ---- EXPLANATION ----
+// Use array.entries() — it gives [index, value] pairs.
+// Then use destructuring to get both at once.
 
 // ---- CODE ----
-const taskList = ["code likho", "test koro", "deploy koro"];
+const taskList = ["write code", "run tests", "deploy"];
 
 for (const [taskIndex, taskName] of taskList.entries()) {
   console.log(taskIndex + 1, ".", taskName);
 }
 
 // ---- OUTPUT ----
-// 1 . code likho
-// 2 . test koro
-// 3 . deploy koro
+// 1 . write code
+// 2 . run tests
+// 3 . deploy
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // for (const [index, value] of array.entries())

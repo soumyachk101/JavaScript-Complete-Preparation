@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you group an array of objects into a lookup object using reduce?
 
-// ---- BEKKHA (Bangla) ----
-// reduce-er accumulator shudhu number na — object o hote pare. Initial
-// value {} dile protita step-e accumulator-e key boshate paro. Trap:
-// accumulator-ke MUTATE kore return korte hobe; spread {...acc} likhle
-// protita step-e notun object copy hoy, choto array-te thik ache kintu
-// boro array-te O(n^2) hoye slow hoye jay.
+// ---- EXPLANATION ----
+// reduce's accumulator doesn't have to be a number — it can be an object
+// too. Giving {} as the initial value lets you set keys on the accumulator
+// at each step. Trap: you must MUTATE the accumulator and return it;
+// writing spread {...acc} would copy a new object at every step, which is
+// fine for small arrays but becomes O(n^2) and slow for large ones.
 
 // ---- CODE ----
 const employeeList = [
@@ -35,5 +35,5 @@ console.log("dev team:", employeeByDepartment.dev);
 // Grouped: { dev: [ 'Rina', 'Sumi' ], sales: [ 'Arif' ] }
 // dev team: [ 'Rina', 'Sumi' ]
 
-// ---- UTTOR (short answer) ----
-// reduce-e {} initial diye grouping hoy; accumulator mutate koro, spread na.
+// ---- ANSWER ----
+// Grouping works with {} as the initial value in reduce; mutate the accumulator, don't spread.

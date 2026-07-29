@@ -5,36 +5,36 @@
 // ---- QUESTION ----
 // Which selector method should you choose in practice, and why?
 
-// ---- BEKKHA (Bangla) ----
-// Simple niyom:
-// - Ekta unique jinis -> getElementById ba querySelector("#id").
-// - Onek jinis -> querySelectorAll (static, forEach ache -> predictable).
-// - Live count dorkar -> getElementsByClassName / children.
-// Beginner-der jonno querySelector/querySelectorAll-i default rakha bhalo,
-// karon CSS-er sathe ek-i syntax.
+// ---- EXPLANATION ----
+// Simple rule:
+// - One unique thing -> getElementById or querySelector("#id").
+// - Multiple things -> querySelectorAll (static, has forEach -> predictable).
+// - Need a live count -> getElementsByClassName / children.
+// For beginners, defaulting to querySelector/querySelectorAll is good,
+// since it shares syntax with CSS.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const submitButtonElement = document.querySelector("#submitButton");
   const allTaskNodeList = document.querySelectorAll(".task");
   const liveTaskCollection = document.getElementsByClassName("task");
 
-  console.log("Ekta jinis ->", submitButtonElement.tagName);
-  console.log("Onek jinis (static) ->", allTaskNodeList.length);
-  console.log("Live count ->", liveTaskCollection.length);
+  console.log("one thing ->", submitButtonElement.tagName);
+  console.log("many things (static) ->", allTaskNodeList.length);
+  console.log("live count ->", liveTaskCollection.length);
 
   document.getElementById("taskList").insertAdjacentHTML("beforeend", '<li class="task">Extra</li>');
-  console.log("Add-er por static:", allTaskNodeList.length, "| live:", liveTaskCollection.length);
+  console.log("after adding, static:", allTaskNodeList.length, "| live:", liveTaskCollection.length);
 }
 
 // ---- OUTPUT ----
-// Browser: list-e "Extra" naame item joma hobe.
-// Console: Ekta jinis -> BUTTON
-//          Onek jinis (static) -> 3
-//          Live count -> 3
-//          Add-er por static: 3 | live: 4
+// Browser: an item named "Extra" gets added to the list.
+// Console: one thing -> BUTTON
+//          many things (static) -> 3
+//          live count -> 3
+//          after adding, static: 3 | live: 4
 
-// ---- UTTOR (short answer) ----
-// Default querySelector/querySelectorAll; live count lagle getElementsBy* nao.
+// ---- ANSWER ----
+// Default to querySelector/querySelectorAll; use getElementsBy* when you need a live count.

@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you count the visible characters of a string that contains emoji?
 
-// ---- BEKKHA (Bangla) ----
-// Array.from(text).length string iterator use kore, tai surrogate pair
-// ek character hisebe gone hoy - .length-er cheye onek beshi accurate.
-// Tobe eta code point gone, grapheme noy: flag ba skin-tone emoji
-// (multiple code point jora) tokhono 2 ba beshi count hote pare.
-// Simple emoji-r jonno eta-i practical solution.
+// ---- EXPLANATION ----
+// Array.from(text).length uses the string's iterator, so a surrogate pair
+// counts as one character — much more accurate than .length.
+// However, it counts code points, not graphemes: an emoji with a flag or
+// skin tone (multiple joined code points) can still count as 2 or more.
+// For simple emoji, this is the practical solution.
 
 // ---- CODE ----
 const captionText = "ok\u{1F44D}\u{1F600}";
@@ -23,7 +23,7 @@ console.log("spread length (same thing) ->", [...captionText].length);
 console.log("each visible char ->", Array.from(captionText).join(" | "));
 
 const flagEmoji = "\u{1F1EE}\u{1F1F3}";
-console.log("flag Array.from length ->", Array.from(flagEmoji).length, "-> grapheme noy, code point");
+console.log("flag Array.from length ->", Array.from(flagEmoji).length, "-> not a grapheme count, a code point count");
 
 // ---- OUTPUT ----
 // caption -> ok👍😀
@@ -31,8 +31,8 @@ console.log("flag Array.from length ->", Array.from(flagEmoji).length, "-> graph
 // Array.from length (code points) -> 4
 // spread length (same thing) -> 4
 // each visible char -> o | k | 👍 | 😀
-// flag Array.from length -> 2 -> grapheme noy, code point
+// flag Array.from length -> 2 -> not a grapheme count, a code point count
 
-// ---- UTTOR (short answer) ----
-// Array.from(text).length code point gone, tai emoji thik count hoy.
-// Multi-code-point emoji-te tokhono beshi count ashte pare.
+// ---- ANSWER ----
+// Array.from(text).length counts code points, giving emoji the correct count.
+// Multi-code-point emoji can still count as more than one.

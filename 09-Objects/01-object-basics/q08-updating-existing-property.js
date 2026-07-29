@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens when you assign to a key that already exists?
 
-// ---- BEKKHA (Bangla) ----
-// Key already thakle assign korle purono value overwrite hoye jay, error hoy na.
-// JS bole na "ei key to ache", chup chap replace kore dey - ei ta trap.
-// Tai typo kore purono key overwrite kore fela khub common bug.
-// Position change hoy na, key sei purono jaygay-i thake.
+// ---- EXPLANATION ----
+// If the key already exists, assigning overwrites the old value — no error.
+// JS doesn't say "this key already exists", it silently replaces it — this is the trap.
+// So overwriting an old key by typo is a very common bug.
+// The position doesn't change — the key stays in the same old place.
 
 // ---- CODE ----
 const cartItem = {
@@ -18,14 +18,16 @@ const cartItem = {
   price: 60,
 };
 
-console.log("age =", cartItem);
+console.log("before =", cartItem);
 cartItem.quantity = 5;
 cartItem.price = cartItem.price + 10;
-console.log("pore =", cartItem);
-console.log("key order paltaye ni ->", Object.keys(cartItem));
+console.log("after =", cartItem);
+console.log("key order didn't change ->", Object.keys(cartItem));
 
 // ---- OUTPUT ----
-//__AUTO__
+// before = { productName: 'Notebook', quantity: 2, price: 60 }
+// after = { productName: 'Notebook', quantity: 5, price: 70 }
+// key order didn't change -> [ 'productName', 'quantity', 'price' ]
 
-// ---- UTTOR (short answer) ----
-// Existing key-te assign korle chup chap overwrite hoy, order change hoy na.
+// ---- ANSWER ----
+// Assigning to an existing key silently overwrites it, the order doesn't change.

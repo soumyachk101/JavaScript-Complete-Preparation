@@ -5,9 +5,10 @@
 // ---- QUESTION ----
 // Count how many numbers between 1 and 20 are divisible by 3.
 
-// ---- BEKKHA (Bangla) ----
-// Counter variable baire, loop-e if diye shorto milie counter barao.
-// % (modulus) baki (remainder) dey — 0 mane purota bhag jay.
+// ---- EXPLANATION ----
+// Keep the counter variable outside, and inside the loop use an if to check
+// the condition and increment the counter.
+// % (modulus) gives the remainder — 0 means it divides evenly.
 
 // ---- CODE ----
 let divisibleCount = 0;
@@ -20,12 +21,12 @@ for (let number = 1; number <= 20; number++) {
   }
 }
 
-console.log("koyta:", divisibleCount);
-console.log("kon gulo:", foundNumbers);
+console.log("count:", divisibleCount);
+console.log("which ones:", foundNumbers);
 
 // ---- OUTPUT ----
-// koyta: 6
-// kon gulo: [ 3, 6, 9, 12, 15, 18 ]
+// count: 6
+// which ones: [ 3, 6, 9, 12, 15, 18 ]
 
-// ---- UTTOR (short answer) ----
-// if (number % 3 === 0) counter++ — uttor 6.
+// ---- ANSWER ----
+// if (number % 3 === 0) counter++ — the answer is 6.

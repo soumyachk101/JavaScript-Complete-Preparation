@@ -6,55 +6,57 @@
 // What happens when you call a function inside an `if` condition, and why
 // can that be dangerous if the function has side effects?
 
-// ---- BEKKHA (Bangla) ----
-// Condition-e function call likhle function ta CHOLÉ, ar tar return value
-// condition hisebe kaj kore.
-// Somossa: function jodi kichhu bodlay (counter barano, log lekha, API call),
-// tahole prottek bar condition check korlei sei kaj ta abar hoy.
-// && ba || diye jog korle ek line-ei function duibar-o call hote pare.
-// Bhalo obhyash: ekbar call kore result ekta variable-e rakho, tarpor check koro.
+// ---- EXPLANATION ----
+// Writing a function call inside a condition RUNS the function, and its
+// return value acts as the condition.
+// Problem: if the function changes something (increments a counter, logs,
+// makes an API call), then every time the condition is checked, that action
+// happens again.
+// Combining with && or || means the function could even be called twice in
+// one line.
+// Good practice: call it once, store the result in a variable, then check that.
 
 // ---- CODE ----
 let checkCount = 0;
 
 function isEligible(userAge) {
   checkCount = checkCount + 1;
-  console.log("isEligible() call holo, checkCount =", checkCount);
+  console.log("isEligible() was called, checkCount =", checkCount);
   return userAge >= 18;
 }
 
 if (isEligible(20)) {
-  console.log("20 boyosh -> eligible");
+  console.log("Age 20 -> eligible");
 }
 
 if (isEligible(15)) {
-  console.log("Ei line chhapbe na");
+  console.log("This line won't print");
 }
 
 if (isEligible(20) && isEligible(30)) {
-  console.log("Duitoi eligible, kintu function duibar chollo");
+  console.log("Both eligible, but the function ran twice");
 }
 
-console.log("Ekhon porjonto mot call:", checkCount);
+console.log("Total calls so far:", checkCount);
 
 const eligibleResult = isEligible(40);
 if (eligibleResult) {
-  console.log("Ekbar call kore result variable-e rakha i bhalo obhyash");
+  console.log("Calling once and storing the result in a variable is good practice");
 }
-console.log("Shesh checkCount =", checkCount);
+console.log("Final checkCount =", checkCount);
 
 // ---- OUTPUT ----
-// isEligible() call holo, checkCount = 1
-// 20 boyosh -> eligible
-// isEligible() call holo, checkCount = 2
-// isEligible() call holo, checkCount = 3
-// isEligible() call holo, checkCount = 4
-// Duitoi eligible, kintu function duibar chollo
-// Ekhon porjonto mot call: 4
-// isEligible() call holo, checkCount = 5
-// Ekbar call kore result variable-e rakha i bhalo obhyash
-// Shesh checkCount = 5
+// isEligible() was called, checkCount = 1
+// Age 20 -> eligible
+// isEligible() was called, checkCount = 2
+// isEligible() was called, checkCount = 3
+// isEligible() was called, checkCount = 4
+// Both eligible, but the function ran twice
+// Total calls so far: 4
+// isEligible() was called, checkCount = 5
+// Calling once and storing the result in a variable is good practice
+// Final checkCount = 5
 
-// ---- UTTOR (short answer) ----
-// Condition-e function likhle seta cholé ar tar return value condition hoy.
-// Side effect thakle result ekbar variable-e rekhe tarpor if-e use koro.
+// ---- ANSWER ----
+// Writing a function in a condition runs it, and its return value becomes the condition.
+// If it has side effects, store the result in a variable once, then use that in the if.

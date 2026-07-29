@@ -5,33 +5,34 @@
 // ---- QUESTION ----
 // Why does map sometimes give an array full of undefined?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function-e curly brace { } dile seta ekta BLOCK hoye jay, tokhon
-// return nije nije hoy na — tumi likhte hobe. Brace na dile (concise body)
-// value automatically return hoy. Brace diye return bhule gele map protita
-// slot-e undefined bosay. Eta beginner-der sob theke common map bug.
+// ---- EXPLANATION ----
+// When you use curly braces { } with an arrow function, it becomes a BLOCK
+// body, and return doesn't happen automatically — you have to write it
+// yourself. Without braces (concise body), the value is returned
+// automatically. Forgetting return with braces makes map fill every slot
+// with undefined. This is the most common map bug for beginners.
 
 // ---- CODE ----
 const numberList = [1, 2, 3];
 
 const brokenResultList = numberList.map((currentNumber) => {
-  currentNumber * 2;              // return nei -> undefined
+  currentNumber * 2;              // no return -> undefined
 });
 
 const fixedResultList = numberList.map((currentNumber) => {
-  return currentNumber * 2;       // return ache -> thik
+  return currentNumber * 2;       // return present -> correct
 });
 
 const shortResultList = numberList.map((currentNumber) => currentNumber * 2);
 
-console.log("Brace kintu return nei:", brokenResultList);
-console.log("Brace ar return ache:", fixedResultList);
-console.log("Brace-i nei (concise):", shortResultList);
+console.log("braces but no return:", brokenResultList);
+console.log("braces with return:", fixedResultList);
+console.log("no braces (concise):", shortResultList);
 
 // ---- OUTPUT ----
-// Brace kintu return nei: [ undefined, undefined, undefined ]
-// Brace ar return ache: [ 2, 4, 6 ]
-// Brace-i nei (concise): [ 2, 4, 6 ]
+// braces but no return: [ undefined, undefined, undefined ]
+// braces with return: [ 2, 4, 6 ]
+// no braces (concise): [ 2, 4, 6 ]
 
-// ---- UTTOR (short answer) ----
-// map-e brace dile return likhtei hobe, na hole puro array undefined hobe.
+// ---- ANSWER ----
+// With braces in map, you must write return, otherwise the whole array becomes undefined.

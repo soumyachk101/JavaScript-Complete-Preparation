@@ -5,10 +5,11 @@
 // ---- QUESTION ----
 // What happens if you forget the update statement inside a while loop?
 
-// ---- BEKKHA (Bangla) ----
-// Condition kokhono false hobe na — infinite loop. Browser-e tab freeze,
-// Node-e process atke jabe (Ctrl+C lagbe).
-// Niche icche kore bhul-ta dekhano holo, kintu safety counter diye bacha holo.
+// ---- EXPLANATION ----
+// The condition never becomes false — infinite loop. In a browser, the tab
+// freezes; in Node, the process hangs (you'd need Ctrl+C).
+// Below, the mistake is shown deliberately, but a safety counter prevents it
+// from actually hanging.
 
 // ---- CODE ----
 let counterValue = 0;
@@ -17,17 +18,17 @@ let safetyLimit = 0;
 while (counterValue < 3) {
   safetyLimit++;
   if (safetyLimit > 5) {
-    console.log("counterValue kokhono barlo na, tai break korlam");
+    console.log("counterValue never increased, so breaking out");
     break;
   }
-  // counterValue++;   <- eta bhule gele infinite loop
+  // counterValue++;   <- forgetting this causes an infinite loop
 }
 
-console.log("body chollo:", safetyLimit, "bar | counterValue:", counterValue);
+console.log("body ran:", safetyLimit, "times | counterValue:", counterValue);
 
 // ---- OUTPUT ----
-// counterValue kokhono barlo na, tai break korlam
-// body chollo: 6 bar | counterValue: 0
+// counterValue never increased, so breaking out
+// body ran: 6 times | counterValue: 0
 
-// ---- UTTOR (short answer) ----
-// Infinite loop hoy. while likhle sathe sathe update line-ta likhe felo.
+// ---- ANSWER ----
+// You get an infinite loop. Write the update line as soon as you write while.

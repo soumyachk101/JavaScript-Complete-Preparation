@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Is Object.freeze() deep? What happens to a nested object inside a frozen object?
 
-// ---- BEKKHA (Bangla) ----
-// Freeze-o shallow. Sudhu top-level property lock hoy.
-// Bhitorer object ta ekhono purapuri mutable - tar bhitore change kora jay.
-// Deep freeze chaile nijer recursion likhe protita nested object freeze korte hobe.
-// Ei jinis test-e ar interview-te bar bar ashe.
+// ---- EXPLANATION ----
+// freeze is shallow too. Only the top-level properties are locked.
+// The inner object is still completely mutable — you can change things inside it.
+// If you need a deep freeze, you have to write your own recursion to freeze every nested object.
+// This exact thing shows up often in tests and interviews.
 
 // ---- CODE ----
 const frozenProfile = Object.freeze({
@@ -17,11 +17,11 @@ const frozenProfile = Object.freeze({
   socialLinks: { github: "old-handle" },
 });
 
-frozenProfile.name = "bodlanor cesta";
+frozenProfile.name = "trying to change";
 frozenProfile.socialLinks.github = "new-handle";
 
-console.log("top level bodlay ni =", frozenProfile.name);
-console.log("nested bodle gelo =", frozenProfile.socialLinks.github);
+console.log("top level unchanged =", frozenProfile.name);
+console.log("nested got changed =", frozenProfile.socialLinks.github);
 console.log("nested isFrozen =", Object.isFrozen(frozenProfile.socialLinks));
 
 function deepFreeze(targetObject) {
@@ -33,10 +33,13 @@ function deepFreeze(targetObject) {
 
 const deeplyFrozen = deepFreeze({ outer: { inner: 1 } });
 deeplyFrozen.outer.inner = 99;
-console.log("deep freeze-er por =", deeplyFrozen.outer.inner);
+console.log("after deep freeze =", deeplyFrozen.outer.inner);
 
 // ---- OUTPUT ----
-//__AUTO__
+// top level unchanged = Soumya
+// nested got changed = new-handle
+// nested isFrozen = false
+// after deep freeze = 1
 
-// ---- UTTOR (short answer) ----
-// freeze shallow - nested object mutable thake; deep freeze nijer recursion lage.
+// ---- ANSWER ----
+// freeze is shallow — nested objects stay mutable; a deep freeze needs your own recursion.

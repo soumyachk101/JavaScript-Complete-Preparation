@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-DOM / 01-dom-introduction</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; line-height: 1.6; }
+  h2 { margin-top: 24px; font-size: 1.1rem; }
+  .card { border: 1px solid #ccc; padding: 12px; max-width: 320px; }
+  .done { text-decoration: line-through; color: #888; }
+  .active { background: yellow; }
+  #outputBox { border: 1px dashed #999; padding: 12px; min-height: 1.6em; }
+  label { display: block; margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<!-- Demo page for 10-DOM / 01-dom-introduction.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console.
+
+     Keep this markup as it is: the OUTPUT sections in the qNN files quote the
+     real counts from this page (3 list items, 9 buttons, 3 images, 62 elements,
+     25 direct children of <body>, and exactly one <script> tag with no
+     async/defer). There is deliberately no element with the id "futureBox" -
+     q15 needs that lookup to return null. -->
+
+<h1 id="pageTitle">DOM Practice Page</h1>
+<p>A small page to practise reading and changing the DOM from JavaScript.</p>
+
+<h2>Tasks</h2>
+<ul id="taskList">
+  <li class="task" data-id="1">Learn selectors</li>
+  <li class="task" data-id="2">Learn events</li>
+  <li class="task" data-id="3">Build a todo app</li>
+</ul>
+
+<h2>Product</h2>
+<div id="productCard" class="card" data-product-id="p-100">
+  <h3 class="card-title">Product Card</h3>
+  <p class="card-text">A short description of the product.</p>
+  <button class="card-button">Click me</button>
+</div>
+
+<h2>Signup form</h2>
+<form id="signupForm" name="signupForm">
+  <label for="userNameInput">Name</label>
+  <input id="userNameInput" name="userName" type="text" placeholder="Your name">
+  <label for="emailInput">Email</label>
+  <input id="emailInput" name="email" type="email">
+  <label for="passwordInput">Password</label>
+  <input id="passwordInput" name="password" type="password">
+  <fieldset>
+    <legend>Plan</legend>
+    <label><input type="radio" name="plan" value="basic" checked> Basic</label>
+    <label><input type="radio" name="plan" value="pro"> Pro</label>
+  </fieldset>
+  <label for="termsCheckbox">Accept the terms</label>
+  <input id="termsCheckbox" name="terms" type="checkbox">
+  <label for="countrySelect">Country</label>
+  <select id="countrySelect" name="country">
+    <option value="in">India</option>
+    <option value="uk">United Kingdom</option>
+    <option value="us">United States</option>
+  </select>
+  <label for="notesInput">Notes</label>
+  <textarea id="notesInput" name="notes" rows="2"></textarea>
+  <button id="submitButton" type="submit">Submit</button>
+  <button id="resetButton" type="reset">Reset</button>
+</form>
+
+<h2>Gallery</h2>
+<img id="mainImage" width="240" height="120" alt="Main placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Crect width='240' height='120' fill='%23cdd9ee'/%3E%3C/svg%3E">
+<img id="sideImageOne" width="120" height="120" alt="First side placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23eed9cd'/%3E%3C/svg%3E">
+<img id="sideImageTwo" width="120" height="120" alt="Second side placeholder" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23d9eecd'/%3E%3C/svg%3E">
+
+<h2>Toolbar</h2>
+<button id="addButton">Add</button>
+<button id="removeButton">Remove</button>
+<button id="clearButton">Clear</button>
+<button id="countButton">Count</button>
+<button id="highlightButton">Highlight</button>
+<button id="resetPageButton">Reset page</button>
+
+<h2>Links</h2>
+<p><a id="demoLink" href="https://example.com">A demo link to example.com</a></p>
+
+<h2>Output</h2>
+<div id="outputBox"></div>
+
+<p>Open the console to see what each question prints.</p>
+
+<script src="q01-what-is-the-dom.js"></script>
+
+</body>
+</html>

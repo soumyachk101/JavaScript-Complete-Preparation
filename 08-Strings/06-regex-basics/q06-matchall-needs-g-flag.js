@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why does matchAll() throw an error when the regex is missing the g flag?
 
-// ---- BEKKHA (Bangla) ----
-// matchAll() shob match-er PURA detail (group + index) dite chay, tai
-// spec bole g flag baddhotamulok - na dile TypeError throw kore.
-// Eta iterator return kore, array noy; tai Array.from() ba spread lage.
-// Boro subidha: match() with g je capture group hariye fele, matchAll
-// sheta rakhe.
+// ---- EXPLANATION ----
+// matchAll() wants to give FULL detail (groups + index) for every match, so
+// the spec requires the g flag — without it, it throws a TypeError.
+// It returns an iterator, not an array, so you need Array.from() or spread.
+// Big advantage: while match() with g loses the capture groups, matchAll
+// keeps them.
 
 // ---- CODE ----
 const priceText = "pen 30 taka, khata 45 taka";
@@ -29,7 +29,12 @@ console.log("first index   ->", allPriceMatches[0].index);
 console.log("all numbers   ->", JSON.stringify(allPriceMatches.map((one) => one[1])));
 
 // ---- OUTPUT ----
-// placeholder
+// without g -> error name: TypeError
+// total matches -> 2
+// first full    -> 30 taka
+// first group   -> 30
+// first index   -> 4
+// all numbers   -> ["30","45"]
 
-// ---- UTTOR (short answer) ----
-// matchAll-e g flag must, na dile TypeError; eta iterator dey tai Array.from lage.
+// ---- ANSWER ----
+// matchAll requires the g flag or it throws a TypeError; it returns an iterator, so use Array.from.

@@ -6,12 +6,13 @@
 // What is the practical difference between one `else if` chain and several
 // separate `if` statements written one after another?
 
-// ---- BEKKHA (Bangla) ----
-// Chain: sob branch ekta group, prothom true branch cholé, tarpor chain sesh.
-// Alada if: prottekta nijer moto kore check hoy, ekadhik block cholte pare.
-// Discount example-e alada if hole discount barbar apply hoye bhul dam ase.
-// Chain hole sudhu ek bar discount bose, seta-i thik behaviour.
-// Rule: mutually exclusive case hole chain, independent check hole alada if.
+// ---- EXPLANATION ----
+// Chain: all branches are one group, the first true branch runs, then the chain ends.
+// Separate ifs: each one is checked on its own, so more than one block can run.
+// In the discount example, separate ifs cause the discount to apply repeatedly,
+// giving the wrong price.
+// With a chain, only one discount is applied, which is the correct behavior.
+// Rule: use a chain for mutually exclusive cases, use separate ifs for independent checks.
 
 // ---- CODE ----
 const orderTotal = 5000;
@@ -25,7 +26,7 @@ if (orderTotal >= 5000) {
 } else if (orderTotal >= 1000) {
   chainDiscount = 5;
 }
-console.log("Chain diye discount percent:", chainDiscount);
+console.log("Discount percent using a chain:", chainDiscount);
 
 let separateDiscount = 0;
 if (orderTotal >= 5000) {
@@ -37,16 +38,16 @@ if (orderTotal >= 2000) {
 if (orderTotal >= 1000) {
   separateDiscount = 5;
 }
-console.log("Alada if diye discount percent:", separateDiscount);
+console.log("Discount percent using separate ifs:", separateDiscount);
 
-console.log("Alada if-e shesh matching if-ta age-r value overwrite kore diyeche");
+console.log("With separate ifs, the last matching if overwrote the earlier value");
 
 // ---- OUTPUT ----
 // orderTotal = 5000
-// Chain diye discount percent: 20
-// Alada if diye discount percent: 5
-// Alada if-e shesh matching if-ta age-r value overwrite kore diyeche
+// Discount percent using a chain: 20
+// Discount percent using separate ifs: 5
+// With separate ifs, the last matching if overwrote the earlier value
 
-// ---- UTTOR (short answer) ----
-// Chain-e ekta branch cholé; alada if-e prottekta check hoy, ekadhik cholte pare.
-// Mutually exclusive case-e sob somoy else if chain use koro.
+// ---- ANSWER ----
+// In a chain, one branch runs; with separate ifs, each is checked and more than one can run.
+// For mutually exclusive cases, always use an else-if chain.

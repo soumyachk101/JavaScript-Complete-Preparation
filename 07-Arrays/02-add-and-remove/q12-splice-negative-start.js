@@ -6,12 +6,12 @@
 // Use a negative start index with splice() to remove the last two log entries,
 // and show what happens when the negative index is bigger than the array length.
 
-// ---- BEKKHA (Bangla) ----
-// splice()-e negative start dile seta sesh theke gona hoy: -1 mane sesh item.
+// ---- EXPLANATION ----
+// Passing a negative start to splice() counts from the end: -1 means the last item.
 // Formula: actual index = length + negativeStart. Length 5, start -2 -> index 3.
-// Sesh theke kichu muchte -N khub sohoj, length hisheb korte hoy na.
-// Trap: negative number length theke boro hole (jemon -99) JS seta 0 dhore ney.
-// deleteCount kintu kokhono negative hoy na - negative deleteCount mane 0, kichu muchbe na.
+// Using -N is a simple way to remove items from the end without calculating the length.
+// Trap: if the negative number is larger than the length (e.g. -99), JS treats it as 0.
+// deleteCount, however, is never negative - a negative deleteCount is treated as 0, so nothing gets removed.
 
 // ---- CODE ----
 const logEntryList = ["log-1", "log-2", "log-3", "log-4", "log-5"];
@@ -40,6 +40,6 @@ console.log("noticeList unchanged ->", noticeList);
 // splice(0, -5) removed -> []
 // noticeList unchanged -> [ 'notice-x', 'notice-y' ]
 
-// ---- UTTOR (short answer) ----
-// Negative start sesh theke gona hoy (length + start), beshi negative hole 0 dhora hoy.
-// Negative deleteCount mane 0, mane kichu-i muche na.
+// ---- ANSWER ----
+// A negative start is counted from the end (length + start); if it's too negative, it's treated as 0.
+// A negative deleteCount means 0, so nothing gets removed at all.

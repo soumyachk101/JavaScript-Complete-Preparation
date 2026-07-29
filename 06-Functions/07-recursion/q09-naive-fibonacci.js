@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write the naive recursive Fibonacci function and print the first ten Fibonacci numbers.
 
-// ---- BEKKHA (Bangla) ----
-// Fibonacci: fib(0) = 0, fib(1) = 1, ar fib(n) = fib(n-1) + fib(n-2).
-// Ekhane DUI ta base case lage, karon recursion dui step pichone jay.
-// Ekta function er vitor dui bar recursive call ke "tree recursion" bole.
-// WHY: ekhan theke bojha jay ek call theke onek call er gach toiri hote pare.
-// Common bug: shudhu fib(0) base case rakhle fib(1) theke negative index e chole jay.
+// ---- EXPLANATION ----
+// Fibonacci: fib(0) = 0, fib(1) = 1, and fib(n) = fib(n-1) + fib(n-2).
+// Two base cases are needed here, because recursion goes back two steps.
+// Calling itself twice inside one function is called "tree recursion".
+// WHY: this shows how one call can create a whole tree of many calls.
+// Common bug: keeping only the fib(0) base case makes fib(1) go into negative indices.
 
 // ---- CODE ----
 function fibonacciAt(positionIndex) {
@@ -34,6 +34,6 @@ console.log("fibonacciAt(12) = " + fibonacciAt(12));
 // first 10 fibonacci numbers: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34
 // fibonacciAt(12) = 144
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // fib(n) = fib(n-1) + fib(n-2) with two base cases 0 and 1.
-// Ek call theke dui call hoy, tai eta tree recursion.
+// One call becomes two calls, which is why it's called tree recursion.

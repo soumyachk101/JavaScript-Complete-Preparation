@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How does changing var to let in a for loop fix the closure bug where every callback saw the last value?
 
-// ---- BEKKHA (Bangla) ----
-// let diye loop likhle JavaScript protita iteration er jonno ekta ALADA binding toiri kore.
-// Tai protita closure nijer iteration er variable ke dhore rakhe, sobai alada value pay.
-// Eta shudhu for loop er let er special behaviour - engine per-iteration copy banay.
-// Common bug: shudhu loop head e let dile hoy, kintu bhitore var diye copy banale abar same problem.
-// Simplest rule: loop e sob somoy let use koro, IIFE ba bind er dorkar i pore na.
+// ---- EXPLANATION ----
+// Writing a loop with let makes JavaScript create a SEPARATE binding for each iteration.
+// So each closure holds onto its own iteration's variable, everyone gets a different value.
+// This is a special behavior of let specifically in for loops - the engine creates a per-iteration copy.
+// Common bug: only using let in the loop head is enough, but if a var copy is
+// made inside, the same problem returns.
+// Simplest rule: always use let in loops, no need for an IIFE or bind at all.
 
 // ---- CODE ----
 const letCallbackList = [];
@@ -57,5 +58,5 @@ console.log("for-of closure 2 ->", forOfCallbackList[2]());
 // for-of closure 0 -> Laptop
 // for-of closure 2 -> Tablet
 
-// ---- UTTOR (short answer) ----
-// let protita iteration e notun binding banay, tai protita closure nijer value dhore rakhe - bug ses.
+// ---- ANSWER ----
+// let creates a new binding for each iteration, so every closure holds onto its own value - bug fixed.

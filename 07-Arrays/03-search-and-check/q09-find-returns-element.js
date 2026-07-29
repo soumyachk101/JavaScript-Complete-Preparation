@@ -6,12 +6,12 @@
 // Use find() to get the first number greater than a target price, and show what
 // find() returns when no element satisfies the condition.
 
-// ---- BEKKHA (Bangla) ----
-// find() ekta predicate function ney ar prothom je element true kore, sei ELEMENT dey.
-// Kono element match na korle undefined dey - -1 noy, karon eta index dey na.
-// Prothom match paowa matroi thame, baki element gulo ar check kore na.
-// Trap: undefined-er upor sorasori property access korle TypeError hoy.
-// Tai result-ke sob somoy optional chaining ba if diye guard kore nite hobe.
+// ---- EXPLANATION ----
+// find() takes a predicate function and returns the first ELEMENT for which it's true.
+// If no element matches, it returns undefined - not -1, because it isn't returning an index.
+// It stops as soon as the first match is found, and doesn't check the remaining elements.
+// Trap: accessing a property directly on undefined throws a TypeError.
+// So always guard the result with optional chaining or an if check.
 
 // ---- CODE ----
 const orderAmounts = [250, 900, 1500, 400, 2200];
@@ -56,6 +56,6 @@ console.log("Step 10 - safe read with optional chaining:", firstHugeOrder?.toFix
 // Step 9 - caught error: Cannot read properties of undefined (reading 'toFixed')
 // Step 10 - safe read with optional chaining: undefined
 
-// ---- UTTOR (short answer) ----
-// find() prothom matching ELEMENT dey, na pele undefined dey ar sathe sathe thame.
-// Result use korar age undefined check ba optional chaining lagabe.
+// ---- ANSWER ----
+// find() returns the first matching ELEMENT, or undefined if not found, and stops immediately.
+// Guard the result with an undefined check or optional chaining before using it.

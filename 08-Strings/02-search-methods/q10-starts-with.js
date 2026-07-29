@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does startsWith() check the beginning of a string?
 
-// ---- BEKKHA (Bangla) ----
-// startsWith() shudhu shurur ongsho miliye boolean dey, index dey na.
-// URL protocol ba prefix check korar jonno eta sob theke porishkar way.
-// Trap: eta case-sensitive, tai "HTTPS://" dile false ashbe.
-// indexOf(x) === 0 diyeo hoy, kintu startsWith() bojhate onek sohoj.
+// ---- EXPLANATION ----
+// startsWith() only compares the beginning portion and returns a boolean, not an index.
+// It's the cleanest way to check a URL protocol or a prefix.
+// The trap: it's case-sensitive, so passing "HTTPS://" gives false.
+// indexOf(x) === 0 also works, but startsWith() communicates the intent
+// far more clearly.
 
 // ---- CODE ----
 const pageUrl = "https://example.com/docs";
@@ -27,5 +28,5 @@ console.log("old style check ->", pageUrl.indexOf("https://") === 0);
 // starts with HTTPS:// -> false
 // old style check -> true
 
-// ---- UTTOR (short answer) ----
-// startsWith() prefix match-e true dey, ar eta case-sensitive.
+// ---- ANSWER ----
+// startsWith() gives true for a matching prefix, and it's case-sensitive.

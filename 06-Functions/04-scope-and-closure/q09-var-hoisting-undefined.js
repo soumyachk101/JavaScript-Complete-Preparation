@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What value does a var variable hold if you read it before the line where it is assigned?
 
-// ---- BEKKHA (Bangla) ----
-// var hoisting mane declaration ta scope er upore uthe jay, kintu assignment upore jay na.
-// Tai assignment line er age variable ta exist kore, value thake undefined - error hoy na.
-// Eta silent, tai bug dhora kothin - crash na kore just undefined niye kaj chole jay.
-// Common bug: undefined er upor .length ba .toUpperCase() call kore "cannot read properties of undefined" pawa.
-// Fix: let/const use koro, tahole age use korle sathe sathe error dhora pore.
+// ---- EXPLANATION ----
+// var hoisting means the declaration moves to the top of the scope, but the assignment does not.
+// So before the assignment line, the variable already exists, holding undefined - no error occurs.
+// This is silent, so the bug is hard to catch - instead of crashing, the code just works with undefined.
+// Common bug: calling .length or .toUpperCase() on undefined and getting "cannot read properties of undefined".
+// Fix: use let/const, then using it early gets caught as an error immediately.
 
 // ---- CODE ----
 console.log("before assignment, userAge ->", userAge);
@@ -43,5 +43,5 @@ brokenUsage();
 // inside function after assignment, greetingText -> Hello Soumya
 // using hoisted undefined -> Cannot read properties of undefined (reading 'toUpperCase')
 
-// ---- UTTOR (short answer) ----
-// var er declaration hoist hoy kintu value hoy na, tai age porle undefined pao - error noy, tai bug lukiye thake.
+// ---- ANSWER ----
+// var's declaration is hoisted but not its value, so reading it early gives undefined - not an error, so the bug stays hidden.

@@ -6,17 +6,17 @@
 // Explain conceptually why shift() and unshift() are slower than push() and pop(),
 // by counting how many items have to be re-indexed in each case.
 
-// ---- BEKKHA (Bangla) ----
-// Array-e protita item-er ekta index thake, 0 theke suru.
-// push/pop sudhu SESH-e kaj kore, tai onno kono item-er index change hoy na -> O(1).
-// shift/unshift samne kaj kore, tai baki SOB item-ke ek ghor sore boste hoy -> O(n).
-// 1000 item thakle shift() korle 999 tar index notun kore boshate hoy - tai slow.
-// Ei demo-te amra hate count kore dekhachhi koyta item-ke sorte holo.
-// Note: time nite gele machine-e machine-e alada ashe, tai count-i shob cheye clear proof.
+// ---- EXPLANATION ----
+// Every item in an array has an index, starting at 0.
+// push/pop only work at the END, so no other item's index changes -> O(1).
+// shift/unshift work at the FRONT, so all the other items have to shift over by one position -> O(n).
+// With 1000 items, calling shift() means 999 of them need to be re-indexed - that's why it's slow.
+// In this demo we manually count how many items had to move.
+// Note: measuring actual time varies from machine to machine, so counting is the clearest proof.
 
 // ---- CODE ----
 function countReindexForShift(itemCount) {
-  // shift(): index 1..n-1 protita item ke ek ghor bame ante hoy
+  // shift(): every item at index 1..n-1 has to move one position to the left
   let moveCount = 0;
   for (let position = 1; position < itemCount; position++) {
     moveCount++;
@@ -25,7 +25,7 @@ function countReindexForShift(itemCount) {
 }
 
 function countReindexForPop() {
-  // pop(): sudhu sesh slot ta chhere dey, kauke sorte hoy na
+  // pop(): just frees up the last slot, nothing needs to move
   return 0;
 }
 
@@ -57,6 +57,6 @@ console.log("Proof -> every surviving item got a new index");
 // After shift  -> [ 20, 30, 40 ] index of 40 -> 2
 // Proof -> every surviving item got a new index
 
-// ---- UTTOR (short answer) ----
-// push/pop O(1) karon sudhu sesh-e kaj kore; shift/unshift O(n) karon baki sob item re-index korte hoy.
-// Boro array-e barbar shift korle performance khub kharap hoy.
+// ---- ANSWER ----
+// push/pop are O(1) because they only work at the end; shift/unshift are O(n) because all the other items need re-indexing.
+// Repeatedly calling shift on a large array causes very poor performance.

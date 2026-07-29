@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Does an arrow function have a `prototype` property, and why does that matter?
 
-// ---- BEKKHA (Bangla) ----
-// Normal function er ekta `prototype` object thake -- `new` diye banano instance oitar theke method paye.
-// Arrow function er `prototype` property NEI, value undefined.
-// Ei karonei arrow function constructor hishebe kaj korte pare na (Q14 er asol reason).
-// Common bug: `ArrowFn.prototype.someMethod = ...` likha -- tokhon
-// "Cannot set properties of undefined" TypeError ashe.
+// ---- EXPLANATION ----
+// A normal function has a `prototype` object -- instances created with `new` get methods from it.
+// An arrow function has NO `prototype` property, its value is undefined.
+// This is exactly why an arrow function can't work as a constructor (the real reason for Q14).
+// Common bug: writing `ArrowFn.prototype.someMethod = ...` --
+// then a "Cannot set properties of undefined" TypeError appears.
 
 // ---- CODE ----
 function NormalBuilder(itemName) {
@@ -40,6 +40,6 @@ try {
 // normal prototype method: item is pen
 // arrow prototype error: Cannot set properties of undefined (setting 'showName')
 
-// ---- UTTOR (short answer) ----
-// Arrow function er `prototype` property nei, tai undefined ashe.
-// Ei jonno arrow diye prototype method add kora ba `new` kora jay na.
+// ---- ANSWER ----
+// An arrow function has no `prototype` property, so it comes back as undefined.
+// This is why you can't add prototype methods to it or use `new` on it.

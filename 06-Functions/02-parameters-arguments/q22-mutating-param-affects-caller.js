@@ -6,13 +6,14 @@
 // Which array and object operations inside a function actually mutate the
 // caller's data?
 
-// ---- BEKKHA (Bangla) ----
-// Parameter er property set kora, delete kora, ba push/pop/splice/sort/reverse er
-// moto mutating array method call kora -- ei sob caller er original data-i bodle dey.
-// Kintu map/filter/slice/concat notun array return kore, original ke chhoy na.
-// Common bug: sort() ar reverse() in-place -- ekta "sorted copy" banate giye asol
-// list-i permanently bodle fela, tarpor UI e wrong order dekha.
-// Fix: age copy koro ([...list]) tarpor sort koro, ba toSorted() use koro.
+// ---- EXPLANATION ----
+// Setting a property on the parameter, deleting one, or calling a mutating
+// array method like push/pop/splice/sort/reverse -- all of these change the
+// caller's original data.
+// But map/filter/slice/concat return a new array, leaving the original untouched.
+// Common bug: sort() and reverse() are in-place -- trying to make a "sorted
+// copy" but permanently mutating the actual list, then seeing the wrong order in the UI.
+// Fix: copy first ([...list]) then sort, or use toSorted().
 
 // ---- CODE ----
 const orderTotals = [30, 10, 20];
@@ -69,6 +70,6 @@ console.log("orderRecord after moveCustomer:", JSON.stringify(orderRecord));
 // priceList after doublePrices: [ 100, 200, 300 ] (untouched)
 // orderRecord after moveCustomer: {"orderId":7,"customer":{"cityName":"Pune"}}
 
-// ---- UTTOR (short answer) ----
-// push/splice/sort/reverse, property set ba delete -- ei sob caller er original data bodlay.
-// map/filter/slice notun value return kore, tai original safe thake.
+// ---- ANSWER ----
+// push/splice/sort/reverse, setting or deleting a property -- all of these mutate the caller's original data.
+// map/filter/slice return new values, so the original stays safe.

@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // How do ranges like [a-z0-9] work inside a character class?
 
-// ---- BEKKHA (Bangla) ----
-// Class-er bhitor dash diye range dewa jay: [a-z] mane choto haater
-// shob letter, [0-9] mane shob digit. Ekadhik range ek class-e mishano
-// jay - [a-z0-9].
-// Range character CODE onujayi cholе, tai [a-z] boro haater letter dhore na;
-// dorkar hole [a-zA-Z0-9] likhte hobe.
-// Trap: ulto range [z-a] likhle SyntaxError - shuru chhoto, shesh boro hote hobe.
+// ---- EXPLANATION ----
+// Inside a class, a dash defines a range: [a-z] means all lowercase
+// letters, [0-9] means all digits. You can combine multiple ranges in one
+// class — [a-z0-9].
+// Ranges work by character CODE, so [a-z] does not include uppercase
+// letters; if you need those too, write [a-zA-Z0-9].
+// Trap: writing a reversed range [z-a] gives a SyntaxError — the start
+// must be smaller than the end.
 
 // ---- CODE ----
 const codeText = "Ab7-Zz9!";
@@ -28,7 +29,11 @@ try {
 }
 
 // ---- OUTPUT ----
-// placeholder
+// [a-z0-9]     -> ["b","7","z","9"]
+// [a-zA-Z0-9]  -> ["A","b","7","Z","z","9"]
+// [A-Z] only   -> ["A","Z"]
+// dash at end is literal -> ["b","-","z"]
+// reversed range -> error name: SyntaxError
 
-// ---- UTTOR (short answer) ----
-// [a-z0-9] mane oi range-gulor jekono ek character; ulto range dile SyntaxError.
+// ---- ANSWER ----
+// [a-z0-9] matches any one character from those ranges; a reversed range throws a SyntaxError.

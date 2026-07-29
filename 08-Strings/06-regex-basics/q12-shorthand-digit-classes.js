@@ -5,12 +5,14 @@
 // ---- QUESTION ----
 // What do the shorthand classes \d and \D stand for?
 
-// ---- BEKKHA (Bangla) ----
-// \d holo [0-9] er shortcut - ekta digit. \D holo tar ulto, mane
-// digit CHARA jekono character.
-// Boro haater letter mane ULTO - eta \w/\W, \s/\S shob khane ek niyom.
-// Ekta digit-er bodole pura number chaile quantifier lagbe: \d+.
-// Trap: constructor-e likhle "\\d" dorkar, literal-e /\d/ e ek backslash.
+// ---- EXPLANATION ----
+// \d is shorthand for [0-9] — a single digit. \D is the opposite, any
+// character that is NOT a digit.
+// The uppercase letter means the OPPOSITE — this rule is the same for
+// \w/\W and \s/\S too.
+// To match a whole number instead of a single digit, you need a
+// quantifier: \d+.
+// Trap: in a constructor you need "\\d", but in a literal /\d/ one backslash is enough.
 
 // ---- CODE ----
 const orderText = "order 42 ready";
@@ -23,7 +25,12 @@ console.log("\\d same as [0-9] ->", /\d+/.test("42") === /[0-9]+/.test("42"));
 console.log("strip digits  ->", orderText.replace(/\d/g, "#"));
 
 // ---- OUTPUT ----
-// placeholder
+// each digit    -> ["4","2"]
+// number chunk  -> 42
+// non-digit run -> "order "
+// all non-digit runs -> ["order "," ready"]
+// \d same as [0-9] -> true
+// strip digits  -> order ## ready
 
-// ---- UTTOR (short answer) ----
-// \d = [0-9] ekta digit, \D = digit chara jekono character.
+// ---- ANSWER ----
+// \d = [0-9] one digit, \D = any character that isn't a digit.

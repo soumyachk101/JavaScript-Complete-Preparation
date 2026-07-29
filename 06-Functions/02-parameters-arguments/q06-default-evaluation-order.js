@@ -6,14 +6,14 @@
 // Can a later default parameter use an earlier parameter, and what happens if
 // an earlier default tries to use a later one?
 
-// ---- BEKKHA (Bangla) ----
-// Parameter gulo left theke right e ek ek kore evaluate hoy, tai porer parameter
-// er default er moddhe ager parameter use kora jay.
-// Kintu ulta korle -- ager parameter er default e porer parameter use korle --
-// ReferenceError ase, karon tokhon porer parameter tar TDZ (temporal dead zone)
-// er moddhe thake, ekhono initialize hoy nai.
-// Common bug: signature e order ulta likhe fela ar runtime e
-// "Cannot access 'X' before initialization" dekhe confuse hoye jawa.
+// ---- EXPLANATION ----
+// Parameters are evaluated one by one, left to right, so a later parameter's
+// default can use an earlier parameter.
+// But doing the reverse -- an earlier parameter's default using a later
+// parameter -- throws a ReferenceError, because at that point the later
+// parameter is still in its TDZ (temporal dead zone), not yet initialized.
+// Common bug: writing the order backwards in the signature and getting confused
+// by "Cannot access 'X' before initialization" at runtime.
 
 // ---- CODE ----
 // RIGHT -> later default uses an earlier parameter
@@ -49,6 +49,6 @@ try {
 // titleText: Learn JavaScript Functions | slugText: learn-javascript-functions
 // Caught error: Cannot access 'basePrice' before initialization
 
-// ---- UTTOR (short answer) ----
-// Parameter left-to-right evaluate hoy, tai porer default ager parameter use korte pare.
-// Ulta korle TDZ ReferenceError ase -- order thik rakhte hobe.
+// ---- ANSWER ----
+// Parameters are evaluated left-to-right, so a later default can use an earlier parameter.
+// Doing it the other way causes a TDZ ReferenceError -- the order must be correct.

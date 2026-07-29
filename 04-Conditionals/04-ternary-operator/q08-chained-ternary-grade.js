@@ -6,11 +6,11 @@
 // How do you chain several ternary operators together to pick one value out of
 // many categories, like a student grade?
 
-// ---- BEKKHA (Bangla) ----
-// Ekta ternary-r false branch-e arekta ternary boshiye chain banano jay.
-// Eta if / else if / else chain-er expression version.
-// Upor theke niche check hoy, prothom je condition true tar value pao.
-// Trap: order thik na hole sob somoy prothom branch-tai match kore jabe.
+// ---- EXPLANATION ----
+// A chain can be built by placing another ternary in the false branch of one.
+// This is the expression version of an if / else if / else chain.
+// It checks from top to bottom, and you get the value of the first true condition.
+// Trap: if the order is wrong, the first branch always ends up matching.
 
 // ---- CODE ----
 function findGrade(marksObtained) {
@@ -33,6 +33,6 @@ for (const marks of marksList) {
 // marks = 61 -> grade = D
 // marks = 40 -> grade = F
 
-// ---- UTTOR (short answer) ----
-// False branch-e arekta ternary diye chain banao, if / else if-er motoi kaj kore.
-// Order boro theke choto rakhte hobe.
+// ---- ANSWER ----
+// Build a chain by putting another ternary in the false branch, it works like if / else if.
+// The order must go from largest to smallest.

@@ -5,17 +5,17 @@
 // ---- QUESTION ----
 // How do preventExtensions, seal and freeze compare on a single table?
 
-// ---- BEKKHA (Bangla) ----
-// Teen ta level ache, kora theke kora-r dike:
-// preventExtensions - notun add bondho, delete ar update chalu.
-// seal - notun add ar delete bondho, update chalu.
-// freeze - add, delete, update tin-tai bondho.
-// Tin-tai shallow, mane sudhu top level-e kaj kore.
+// ---- EXPLANATION ----
+// There are three levels, from least to most restrictive:
+// preventExtensions - blocks adding new properties, delete and update still work.
+// seal - blocks adding and deleting, update still works.
+// freeze - blocks all three: add, delete, and update.
+// All three are shallow, meaning they only affect the top level.
 
 // ---- CODE ----
 function testLockLevel(labelText, lockedObject) {
-  lockedObject.extraField = "add cesta";
-  lockedObject.existingField = "update cesta";
+  lockedObject.extraField = "trying to add";
+  lockedObject.existingField = "trying to update";
   delete lockedObject.deletableField;
   console.log(labelText, "->", lockedObject);
 }
@@ -25,7 +25,9 @@ testLockLevel("seal             ", Object.seal({ existingField: "old", deletable
 testLockLevel("freeze           ", Object.freeze({ existingField: "old", deletableField: 1 }));
 
 // ---- OUTPUT ----
-//__AUTO__
+// preventExtensions -> { existingField: 'trying to update' }
+// seal              -> { existingField: 'trying to update', deletableField: 1 }
+// freeze            -> { existingField: 'old', deletableField: 1 }
 
-// ---- UTTOR (short answer) ----
-// preventExtensions < seal < freeze - jto upore toto beshi lock, tin-tai shallow.
+// ---- ANSWER ----
+// preventExtensions < seal < freeze — the higher up, the more locked down; all three are shallow.

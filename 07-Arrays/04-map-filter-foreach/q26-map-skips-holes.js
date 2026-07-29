@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do map() and forEach() behave on a sparse array that contains holes?
 
-// ---- BEKKHA (Bangla) ----
-// new Array(3) ba [1, , 3] bananole hole (empty slot) toiri hoy - undefined NOY.
-// map()/forEach()/filter() hole-r upor callback chalay-i na, skip kore jay.
-// map() hole-gulo output-eo hole hisebe rekhe dey, tai length thik thake.
-// Fix: Array.from() ba spread diye age hole-gulo real undefined banao.
+// ---- EXPLANATION ----
+// Creating something like new Array(3) or [1, , 3] produces a hole (empty slot) - NOT undefined.
+// map()/forEach()/filter() don't even run the callback on holes, they just skip them.
+// map() also keeps the holes as holes in the output, so the length stays consistent.
+// Fix: use Array.from() or spread to first convert the holes into real undefined values.
 
 // ---- CODE ----
 const sparseList = [10, , 30];
@@ -28,17 +28,17 @@ const mappedFilled = filledList.map(function (currentValue) {
 });
 
 console.log("sparseList length ->", sparseList.length);
-console.log("map callback koto bar cholechhe ->", callbackCount);
+console.log("how many times the map callback ran ->", callbackCount);
 console.log("mapped sparse ->", mappedSparse);
-console.log("Array.from er por ->", filledList, "| callback count ->", filledCallbackCount);
+console.log("after Array.from ->", filledList, "| callback count ->", filledCallbackCount);
 console.log("mapped filled ->", mappedFilled);
 
 // ---- OUTPUT ----
 // sparseList length -> 3
-// map callback koto bar cholechhe -> 2
+// how many times the map callback ran -> 2
 // mapped sparse -> [ 20, <1 empty item>, 60 ]
-// Array.from er por -> [ 10, undefined, 30 ] | callback count -> 3
+// after Array.from -> [ 10, undefined, 30 ] | callback count -> 3
 // mapped filled -> [ 20, 0, 60 ]
 
-// ---- UTTOR (short answer) ----
-// map()/forEach() hole skip kore; Array.from() diye hole-ke undefined banale shob visit hoy.
+// ---- ANSWER ----
+// map()/forEach() skip holes; converting holes to undefined with Array.from() makes them all get visited.

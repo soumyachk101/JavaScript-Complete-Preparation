@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do chained arrow functions make currying easy, and how do you call a curried function?
 
-// ---- BEKKHA (Bangla) ----
-// Currying mane ekta multi-argument function ke onek gulo single-argument function e bhaga.
-// Arrow chain e eta ek line e lekha jay: `a => b => c => result`.
-// Call korar shomoy alada alada bracket lagbe -- `fn(a)(b)(c)`, ekshathe `fn(a, b, c)` na.
-// Common bug: `curried(10, 5)` likhe fela -- tokhon 2nd argument chup chap ignore hoy
-// ar tumi result er bodle ekta function peye jao.
+// ---- EXPLANATION ----
+// Currying means splitting a multi-argument function into several single-argument functions.
+// With an arrow chain, this can be written in one line: `a => b => c => result`.
+// At call time, separate parentheses are needed -- `fn(a)(b)(c)`, not `fn(a, b, c)` together.
+// Common bug: writing `curried(10, 5)` -- then the 2nd argument is silently
+// ignored and you get a function back instead of the result.
 
 // ---- CODE ----
 const applyDiscount = (discountPercent) => (taxPercent) => (basePrice) => {
@@ -34,6 +34,6 @@ console.log("wrong single call gives:", typeof wrongCall);
 // same config, new price: 420
 // wrong single call gives: function
 
-// ---- UTTOR (short answer) ----
-// Arrow chain `a => b => c => result` diye currying khub shohoj hoy.
-// Call korte hobe `fn(a)(b)(c)` bhabe, ek bracket e shob argument dile function ferot ashe.
+// ---- ANSWER ----
+// Currying becomes very easy with an arrow chain `a => b => c => result`.
+// It must be called as `fn(a)(b)(c)`, giving all arguments in one bracket returns a function instead.

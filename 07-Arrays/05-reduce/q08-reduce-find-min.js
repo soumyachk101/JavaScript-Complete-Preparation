@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you find the cheapest product price using reduce()?
 
-// ---- BEKKHA (Bangla) ----
-// Max-er ulto - accumulator-e "ekhon porjonto sob-cheye chhoto" ta rakhi.
-// Initial value abar prothom element, na hole bhul answer ashbe.
-// Chaile Math.min(currentPrice, lowestSoFar) likhleo eki kaj hoy - aro chhoto code.
-// Khali array-te ei approach undefined dey, tai age length check kora bhalo.
+// ---- EXPLANATION ----
+// The opposite of max - we keep the "smallest so far" in the accumulator.
+// Again the initial value should be the first element, otherwise you'll get a wrong answer.
+// You could also just write Math.min(currentPrice, lowestSoFar) - it does the same thing with even shorter code.
+// This approach gives undefined on an empty array, so it's good to check the length first.
 
 // ---- CODE ----
 const productPrices = [499, 199, 1299, 89, 250];
@@ -23,12 +23,12 @@ console.log("lowestPrice ->", lowestPrice);
 
 const emptyPrices = [];
 const lowestOfEmpty = emptyPrices.length === 0 ? null : emptyPrices.reduce(Math.min);
-console.log("khali array hole ->", lowestOfEmpty);
+console.log("if the array is empty ->", lowestOfEmpty);
 
 // ---- OUTPUT ----
 // productPrices -> [ 499, 199, 1299, 89, 250 ]
 // lowestPrice -> 89
-// khali array hole -> null
+// if the array is empty -> null
 
-// ---- UTTOR (short answer) ----
-// Min ber korte Math.min diye accumulator update koro, initial prothom element.
+// ---- ANSWER ----
+// To find the min, update the accumulator using Math.min, with the first element as the initial value.

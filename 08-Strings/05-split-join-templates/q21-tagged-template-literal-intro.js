@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What arguments does a tag function receive from a tagged template literal?
 
-// ---- BEKKHA (Bangla) ----
-// Function-er naam-er por sorasori backtick likhle seta tagged template.
-// Tag function pay: prothome text tukro-r array, tarpor ${ } er value gulo
-// rest parameter hisebe. Text array-r length sob somoy value-r cheye ek beshi.
-// Ekhane apni nijei thik korchen final string kemon hobe - eta-i asol power.
+// ---- EXPLANATION ----
+// Writing a backtick string directly after a function name makes it a tagged template.
+// The tag function receives: first, an array of the text pieces, then the
+// ${ } values as rest parameters. The text array's length is always one
+// more than the number of values.
+// This is where you decide exactly how the final string should look — that's its real power.
 
 // ---- CODE ----
 function highlight(textParts, ...insertedValues) {
@@ -24,12 +25,14 @@ function highlight(textParts, ...insertedValues) {
 
 const productName = "laptop";
 const productPrice = 55000;
-const taggedResult = highlight`Item ${productName} er dam ${productPrice} taka`;
+const taggedResult = highlight`Item ${productName} costs ${productPrice} taka`;
 
 console.log("final string    :", taggedResult);
 
 // ---- OUTPUT ----
-// placeholder
+// text parts      : ["Item "," costs "," taka"]
+// inserted values : ["laptop",55000]
+// final string    : Item **laptop** costs **55000** taka
 
-// ---- UTTOR (short answer) ----
-// Tag function prothom argument-e text tukro-r array pay, tarpor protita ${ } value pay.
+// ---- ANSWER ----
+// The tag function's first argument is the array of text pieces, followed by each ${ } value.

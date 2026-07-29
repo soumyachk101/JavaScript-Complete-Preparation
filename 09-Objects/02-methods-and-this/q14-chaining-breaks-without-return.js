@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What error do you get if one method in a chain forgets to return this?
 
-// ---- BEKKHA (Bangla) ----
-// Return na korle sei method undefined dey, ar undefined.nextMethod() korle
-// TypeError: nextMethod is not a function.
-// Chain-er MAJHER kono ekta method-e return bhule gele-o puro chain bhenge jay.
-// Error message-e jei method-er naam dekhabe, bug ta tar AGER method-e thake.
+// ---- EXPLANATION ----
+// If a method doesn't return anything, it gives undefined, and calling
+// undefined.nextMethod() throws TypeError: nextMethod is not a function.
+// Forgetting to return in the MIDDLE of a chain breaks the whole chain.
+// The error message shows the next method's name, but the actual bug is in
+// the method BEFORE it.
 
 // ---- CODE ----
 const counterTool = {
@@ -20,14 +21,14 @@ const counterTool = {
   },
   resetValue() {
     this.currentValue = 0;
-    // return this; -- icche kore bhola holo
+    // return this; -- intentionally forgotten
   },
   showValue() {
     return this.currentValue;
   },
 };
 
-console.log("thik chain =", counterTool.increaseBy(5).increaseBy(3).showValue());
+console.log("correct chain =", counterTool.increaseBy(5).increaseBy(3).showValue());
 
 try {
   counterTool.resetValue().showValue();
@@ -37,7 +38,9 @@ try {
 }
 
 // ---- OUTPUT ----
-//__AUTO__
+// correct chain = 8
+// error type = TypeError
+// message = Cannot read properties of undefined (reading 'showValue')
 
-// ---- UTTOR (short answer) ----
-// Return bhule gele undefined ashe ar porer method call-e TypeError hoy.
+// ---- ANSWER ----
+// Forgetting to return gives undefined, and calling the next method on it throws a TypeError.

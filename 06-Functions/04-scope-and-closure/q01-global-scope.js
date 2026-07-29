@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is global scope, and can a variable declared at the top of a file be read from inside any function?
 
-// ---- BEKKHA (Bangla) ----
-// Global scope mane holo shobcheye baiirer scope, jekhane theke pura program variable ta dekhte pare.
-// Top level e declare kora variable function er bhitor theke o read kora jay, karon scope chain baire khoje.
-// Kintu Node er CommonJS file e top-level var/let/const asole "module scope" e thake, globalThis e boshe na.
-// Common bug: bhaba je top-level var manei window/globalThis property -> Node e ta false, tai globalThis.x undefined ashe.
-// Real global banate hole globalThis.someName = value likhte hoy.
+// ---- EXPLANATION ----
+// Global scope means the outermost scope, from where the entire program can see the variable.
+// A variable declared at the top level can be read from inside a function too, because the scope chain looks outward.
+// But in a Node CommonJS file, top-level var/let/const actually live in "module scope", not on globalThis.
+// Common bug: assuming a top-level var means a window/globalThis property --
+// that's false in Node, so globalThis.x comes back undefined.
+// To create a real global, you must write globalThis.someName = value.
 
 // ---- CODE ----
 var appName = "JavaScript Full Course";
@@ -42,6 +43,6 @@ console.log("is siteOwner on globalThis? ->", "siteOwner" in globalThis);
 // is appName on globalThis? -> false
 // is siteOwner on globalThis? -> true
 
-// ---- UTTOR (short answer) ----
-// Top-level variable shob function theke read kora jay, kintu Node e seta module scope, true global noy.
-// True global chaile globalThis.name = value use koro.
+// ---- ANSWER ----
+// A top-level variable can be read from any function, but in Node it's module scope, not true global.
+// For a true global, use globalThis.name = value.

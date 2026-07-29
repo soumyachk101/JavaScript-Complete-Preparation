@@ -5,29 +5,32 @@
 // ---- QUESTION ----
 // Why does an arrow function used as an object method fail to see the object's data?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function-er nijer this NEI. Se bairer scope theke this dhar kore.
-// Object literal kono notun this scope banay na, tai arrow method-er this hoy
-// module/global this - object ta noy. Fole this.name undefined ashe.
-// Rule: object-er method hisebe kokhono arrow function likhbe na.
+// ---- EXPLANATION ----
+// An arrow function has no this of its own. It borrows this from the enclosing scope.
+// An object literal doesn't create a new this scope, so an arrow method's
+// this ends up being the module/global this — not the object. As a
+// result, this.name comes back undefined.
+// Rule: never write an arrow function as an object's method.
 
 // ---- CODE ----
 const musicPlayer = {
-  trackName: "Ekla Cholo",
+  trackName: "Morning Light",
   normalMethod() {
     return "Normal: " + this.trackName;
   },
   arrowMethod: () => {
-    return "Arrow: " + (this === undefined ? "this undefined" : this.trackName);
+    return "Arrow: " + (this === undefined ? "this is undefined" : this.trackName);
   },
 };
 
 console.log(musicPlayer.normalMethod());
 console.log(musicPlayer.arrowMethod());
-console.log("arrow-er this object noy ->", musicPlayer.trackName !== undefined);
+console.log("arrow's this isn't the object ->", musicPlayer.trackName !== undefined);
 
 // ---- OUTPUT ----
-//__AUTO__
+// Normal: Morning Light
+// Arrow: undefined
+// arrow's this isn't the object -> true
 
-// ---- UTTOR (short answer) ----
-// Arrow-er nijer this nei, tai object method hisebe arrow likhle data pabe na.
+// ---- ANSWER ----
+// An arrow function has no this of its own, so using it as an object method won't see the object's data.

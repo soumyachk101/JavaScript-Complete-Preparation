@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you get both index and value while using for...of?
 
-// ---- BEKKHA (Bangla) ----
-// Shudhu for...of dile value pao, index pao na. array.entries() ekta
-// iterator dey jekhane protita item [index, value] jora. Destructuring
-// diye dutoi ek line-e pao. Trap: entries() array na, iterator — direct
-// console.log korle "Object [Array Iterator] {}" dekhabe; array chaile
-// Array.from() ba spread lagbe.
+// ---- EXPLANATION ----
+// Plain for...of gives you the value, not the index. array.entries() gives
+// an iterator where each item is an [index, value] pair. With
+// destructuring you get both in one line. Trap: entries() is not an array,
+// it's an iterator — logging it directly shows "Object [Array Iterator]
+// {}"; use Array.from() or spread if you need an actual array.
 
 // ---- CODE ----
 const colorList = ["red", "green", "blue"];
@@ -19,17 +19,17 @@ for (const [currentIndex, currentColor] of colorList.entries()) {
   console.log(currentIndex, "->", currentColor);
 }
 
-console.log("entries() nijei:", colorList.entries());
-console.log("Array kore:", [...colorList.entries()]);
-console.log("Shudhu keys:", [...colorList.keys()]);
+console.log("entries() itself:", colorList.entries());
+console.log("converted to an array:", [...colorList.entries()]);
+console.log("keys only:", [...colorList.keys()]);
 
 // ---- OUTPUT ----
 // 0 -> red
 // 1 -> green
 // 2 -> blue
-// entries() nijei: Object [Array Iterator] {}
-// Array kore: [ [ 0, 'red' ], [ 1, 'green' ], [ 2, 'blue' ] ]
-// Shudhu keys: [ 0, 1, 2 ]
+// entries() itself: Object [Array Iterator] {}
+// converted to an array: [ [ 0, 'red' ], [ 1, 'green' ], [ 2, 'blue' ] ]
+// keys only: [ 0, 1, 2 ]
 
-// ---- UTTOR (short answer) ----
-// for (const [index, value] of list.entries()) -> index ar value dutoi pabe.
+// ---- ANSWER ----
+// for (const [index, value] of list.entries()) -> gives you both index and value.

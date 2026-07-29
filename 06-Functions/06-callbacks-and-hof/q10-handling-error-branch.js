@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How should the caller handle the error branch of an error-first callback, and what goes wrong if the error is ignored?
 
-// ---- BEKKHA (Bangla) ----
-// Caller er first kaj: "if (error) { handle koro; return; }" - tarpor success code.
-// Error ignore korle data undefined thake, ar niche giye data.userName porte gele
-// "Cannot read properties of null" crash ase.
-// Keno guard clause bhalo: nesting kome, ar success path porishkar thake.
-// Common bug: error branch e sudhu console.log kore return na deoa - tokhon dutoi chole.
-// Real world e error branch e retry, default value, ba upore error forward kora hoy.
+// ---- EXPLANATION ----
+// The caller's first job: "if (error) { handle it; return; }" - then the success code.
+// Ignoring the error leaves data as undefined, and later reading data.userName
+// crashes with "Cannot read properties of null".
+// Why a guard clause is good: nesting is reduced, and the success path stays clear.
+// Common bug: only console.log-ging in the error branch without returning - then both run.
+// In the real world, the error branch is used for retry, a default value, or forwarding the error upward.
 
 // ---- CODE ----
 function readConfigValue(configKey, resultCallback) {
@@ -57,8 +57,14 @@ readConfigValue("database", (readError, configValue) => {
 console.log("all three config reads are queued");
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// all three config reads are queued
+// port loaded from config: 3000
+// fallback used, reason: missing config key: timeout
+// finalTimeout: 5000
+// ignoring readError and using configValue directly ...
+// crash caught: Cannot read properties of undefined (reading 'length')
+// this is exactly why the error branch must be handled first
 
-// ---- UTTOR (short answer) ----
-// Sob somoy age error check koro, handle koro, tarpor return.
-// Error ignore korle undefined/null porte giye crash hoy.
+// ---- ANSWER ----
+// Always check the error first, handle it, then return.
+// Ignoring the error causes a crash when reading undefined/null.

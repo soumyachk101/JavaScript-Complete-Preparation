@@ -5,34 +5,34 @@
 // ---- QUESTION ----
 // How do you select elements using attribute selectors like `[type="checkbox"]`?
 
-// ---- BEKKHA (Bangla) ----
-// CSS attribute selector querySelector-eo kaj kore:
+// ---- EXPLANATION ----
+// CSS attribute selectors work in querySelector too:
 // [type="email"], [disabled], [href^="https"], [alt$="e"].
-// Form niye kaj korte eta khub kaje lage - alada class deoar dorkar nei.
-// Trap: value-te space thakle quote lagbe.
+// This is very useful when working with forms - no need for a separate class.
+// Trap: if the value contains a space, you need quotes.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const emailInputElement = document.querySelector('input[type="email"]');
   console.log("Email input id:", emailInputElement.id);
 
   const radioInputList = document.querySelectorAll('input[name="plan"]');
-  console.log("Radio koyta:", radioInputList.length);
+  console.log("Number of radios:", radioInputList.length);
 
   const httpsLinkList = document.querySelectorAll('a[href^="https"]');
-  console.log("https link koyta:", httpsLinkList.length);
+  console.log("Number of https links:", httpsLinkList.length);
 
   const placeholderInputList = document.querySelectorAll("input[placeholder]");
-  console.log("Placeholder ache emon input:", placeholderInputList.length);
+  console.log("Inputs with a placeholder:", placeholderInputList.length);
 }
 
 // ---- OUTPUT ----
 // Console: Email input id: emailInput
-//          Radio koyta: 2
-//          https link koyta: 1
-//          Placeholder ache emon input: 1
+//          Number of radios: 2
+//          Number of https links: 1
+//          Inputs with a placeholder: 1
 
-// ---- UTTOR (short answer) ----
-// [attr], [attr="value"], [attr^="start"] - CSS attribute selector JS-eo chole.
+// ---- ANSWER ----
+// [attr], [attr="value"], [attr^="start"] - CSS attribute selectors work in JS too.

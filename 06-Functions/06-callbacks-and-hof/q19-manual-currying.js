@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // What is currying, and how do you manually convert a three-argument function into a chain of single-argument functions?
 
-// ---- BEKKHA (Bangla) ----
-// Currying mane ekta function jeta (a, b, c) ney, take bhenge (a)(b)(c) banano.
-// Protita call ekta notun function return kore ja aager argument closure e mone rakhe.
-// Keno dorkar: aage kichu argument fix kore reusable specialised function banano jay,
-// jemon addTax(0.1) tarpor sudhu price pathalei hoy.
-// Common bug: majhkhane ek jayga te call miss kora - curriedAdd(1, 2) likhle 2 ta drop hoy
-// ar tumi function pao, number na. Sob argument alada paren e dite hobe.
+// ---- EXPLANATION ----
+// Currying means taking a function that takes (a, b, c) and breaking it into (a)(b)(c).
+// Each call returns a new function that remembers the earlier argument via closure.
+// Why it's needed: some arguments can be fixed ahead of time to create a
+// reusable specialized function, like addTax(0.1) then just passing the price.
+// Common bug: missing a call somewhere in between - writing curriedAdd(1, 2)
+// drops the 2, and you get a function back, not a number. Each argument must
+// be given in its own separate parentheses.
 
 // ---- CODE ----
 function normalAdd(firstNumber, secondNumber, thirdNumber) {
@@ -46,8 +47,15 @@ console.log("price list with tax:", [100, 200].map(applyFivePercentTax));
 console.log("typeof curriedAdd(1, 2):", typeof curriedAdd(1, 2));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// normalAdd(1, 2, 3): 6
+// curriedAdd(1)(2)(3): 6
+// curriedMultiply(2)(3)(4): 24
+// addTenTo(5)(1): 16
+// addTenTo(20)(2): 32
+// applyFivePercentTax(1000): 1050
+// price list with tax: [ 105, 210 ]
+// typeof curriedAdd(1, 2): function
 
-// ---- UTTOR (short answer) ----
-// Currying: f(a, b, c) ke f(a)(b)(c) banano, protibar closure e argument jomo hoy.
-// Ek jayga te comma diye dile baki argument drop hoy.
+// ---- ANSWER ----
+// Currying: turning f(a, b, c) into f(a)(b)(c), arguments accumulate in a closure each time.
+// Giving arguments with a comma in one spot drops the rest.

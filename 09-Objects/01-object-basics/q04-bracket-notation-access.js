@@ -5,11 +5,13 @@
 // ---- QUESTION ----
 // How does bracket notation work for accessing object properties?
 
-// ---- BEKKHA (Bangla) ----
-// Bracket notation-e obj["key"] likhi, mane bracket-er bhitor ekta STRING lage.
-// Ei string ta runtime-e toiri hote pare, tai dynamic access er jonno ei ta lage.
-// Bracket-er bhitor je expression dei, JS take string-e convert kore key banay.
-// Bhul kore obj[key] likhle key naam-er variable khoja hoy, "key" string noy.
+// ---- EXPLANATION ----
+// In bracket notation you write obj["key"], meaning a STRING is needed
+// inside the brackets.
+// This string can be built at runtime, which is why it's used for dynamic access.
+// Whatever expression you put inside the brackets, JS converts it to a
+// string to form the key.
+// If you mistakenly write obj[key], it looks for a variable named key, not the string "key".
 
 // ---- CODE ----
 const employeeRecord = {
@@ -17,14 +19,16 @@ const employeeRecord = {
   department: "Engineering",
 };
 
-console.log("string diye =", employeeRecord["department"]);
-console.log("expression diye =", employeeRecord["depart" + "ment"]);
+console.log("with a string =", employeeRecord["department"]);
+console.log("with an expression =", employeeRecord["depart" + "ment"]);
 
 const fieldToRead = "name";
-console.log("variable diye =", employeeRecord[fieldToRead]);
+console.log("with a variable =", employeeRecord[fieldToRead]);
 
 // ---- OUTPUT ----
-//__AUTO__
+// with a string = Engineering
+// with an expression = Engineering
+// with a variable = Riya
 
-// ---- UTTOR (short answer) ----
-// obj["key"] bracket-e string ney, tai runtime-e toiri kora key-o kaj kore.
+// ---- ANSWER ----
+// obj["key"] takes a string in the brackets, so a key built at runtime works too.

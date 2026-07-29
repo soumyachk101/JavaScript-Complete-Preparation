@@ -6,34 +6,34 @@
 // Are curly braces required after an `if`? If a single statement works
 // without them, why do experienced developers still always write them?
 
-// ---- BEKKHA (Bangla) ----
-// Curly brace optional, jodi if-er por MATRO EKTA statement thake.
-// Brace chhara if sudhu tar por-er EK-TA statement-ke niye ney,
-// line break ba indentation kono bhumika rakhe na.
-// Tobu brace lekha uchit: pore aro ek line add korle bug hoy (Q05 dekho).
-// Team codebase-e brace na dile review-e first comment ta oitai ashe.
+// ---- EXPLANATION ----
+// Curly braces are optional if the if is followed by ONLY ONE statement.
+// Without braces, the if only takes control of the SINGLE statement right
+// after it - line breaks or indentation don't play any role.
+// Still, you should write braces: adding another line later causes a bug (see Q05).
+// In a team codebase, not using braces is usually the first thing flagged in review.
 
 // ---- CODE ----
 const isLoggedIn = true;
 const orderCount = 3;
 
-if (isLoggedIn) console.log("Brace chhara ek line cholé");
+if (isLoggedIn) console.log("Works fine without braces for one line");
 
 if (isLoggedIn) {
-  console.log("Brace diye ek line-o cholé, ar eta safe");
+  console.log("Also works with braces for one line, and it's safer");
 }
 
 if (orderCount > 0)
-  console.log("Next line-e likheo cholé, brace lage na");
+  console.log("Works even written on the next line, no braces needed");
 
-console.log("Ei line if-er baire, sob somoy cholé");
+console.log("This line is outside the if, it always runs");
 
 // ---- OUTPUT ----
-// Brace chhara ek line cholé
-// Brace diye ek line-o cholé, ar eta safe
-// Next line-e likheo cholé, brace lage na
-// Ei line if-er baire, sob somoy cholé
+// Works fine without braces for one line
+// Also works with braces for one line, and it's safer
+// Works even written on the next line, no braces needed
+// This line is outside the if, it always runs
 
-// ---- UTTOR (short answer) ----
-// Ek statement holé brace optional, kintu tobu sob somoy brace lekho.
-// Karon pore ek line add korlei chup-chap bug dhuke jay.
+// ---- ANSWER ----
+// For a single statement, braces are optional, but always write them anyway.
+// Because adding another line later silently introduces a bug.

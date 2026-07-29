@@ -5,24 +5,27 @@
 // ---- QUESTION ----
 // How does the second argument of Array.from(text, mapFunction) transform each character?
 
-// ---- BEKKHA (Bangla) ----
-// Array.from()-er 2nd argument ekta map function - protita character-er
-// upor cholee ar transformed value array-te dhukiye dey.
-// Faida: alada kore .map() call korte hoy na, ek pass-e kaj shesh.
-// Map function (value, index) pay, tai position-o kaje lagano jay.
+// ---- EXPLANATION ----
+// Array.from()'s 2nd argument is a map function — it runs on each character
+// and puts the transformed value into the array.
+// Benefit: you don't need a separate .map() call; it's done in one pass.
+// The map function receives (value, index), so you can use the position too.
 
 // ---- CODE ----
 const codeWord = "react";
 const upperChars = Array.from(codeWord, (character) => character.toUpperCase());
 const indexedChars = Array.from(codeWord, (character, index) => index + ":" + character);
 
-console.log("mul string      :", codeWord);
-console.log("boro haate      :", JSON.stringify(upperChars));
-console.log("index soho      :", JSON.stringify(indexedChars));
-console.log("abar string kore:", upperChars.join(""));
+console.log("original string      :", codeWord);
+console.log("uppercase      :", JSON.stringify(upperChars));
+console.log("with index      :", JSON.stringify(indexedChars));
+console.log("back to a string:", upperChars.join(""));
 
 // ---- OUTPUT ----
-// placeholder
+// original string      : react
+// uppercase      : ["R","E","A","C","T"]
+// with index      : ["0:r","1:e","2:a","3:c","4:t"]
+// back to a string: REACT
 
-// ---- UTTOR (short answer) ----
-// Array.from(text, fn) proti character-e fn chaliye transformed array ek pass-e banay.
+// ---- ANSWER ----
+// Array.from(text, fn) runs fn on each character to build the transformed array in one pass.

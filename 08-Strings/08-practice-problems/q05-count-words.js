@@ -6,12 +6,12 @@
 // Write a function that counts how many words a sentence contains, handling
 // extra spaces at the start, end or in between words.
 
-// ---- BEKKHA (Bangla) ----
-// Age trim() diye dui pashe-r extra space sarao, tarpor split(/\s+/) diye
-// bhago - ei regex ek ba tar beshi whitespace-ke ekta separator dhore.
-// Empty string-er jonno alada check lagbe.
-// Trap: split(" ") likhle double space-e faka string toiri hoy ar word
-// count beshi dekhay.
+// ---- EXPLANATION ----
+// First trim() to remove extra spaces from both ends, then split with
+// /\s+/ — this regex treats one or more whitespace characters as a single separator.
+// An empty string needs a separate check.
+// Trap: writing split(" ") would create empty strings at double spaces and
+// inflate the word count.
 
 // ---- CODE ----
 function countWords(inputSentence) {
@@ -29,7 +29,10 @@ console.log("Test 3 (empty):", countWords("   "));
 console.log("Test 4 (one word):", countWords("Soumya"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (simple): 3
+// Test 2 (extra spaces): 3
+// Test 3 (empty): 0
+// Test 4 (one word): 1
 
-// ---- UTTOR (short answer) ----
-// trim() kore split(/\s+/) korle multiple space thakleo word count thik thake.
+// ---- ANSWER ----
+// trim() then split(/\s+/) keeps the word count correct even with multiple spaces.

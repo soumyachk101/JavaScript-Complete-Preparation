@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is an anonymous function and where is it normally used?
 
-// ---- BEKKHA (Bangla) ----
-// Anonymous function mane naam-chhara function - `function () {}`.
-// Eta sadharonoto callback hisebe pathano hoy, jemon map/filter/setTimeout-e.
-// Ekbar-i lagbe emon chhoto kaaj-er jonno naam deoar dorkar nei.
-// Osubidha: stack trace-e naam thake na, tai debug kora ektu kothin hoy.
-// Variable-e boshale JavaScript variable-er naam-tai function-er naam kore dey.
+// ---- EXPLANATION ----
+// An anonymous function is a function without a name - `function () {}`.
+// It is usually passed as a callback, like in map/filter/setTimeout.
+// For one-off small tasks, there's no need to give it a name.
+// Downside: the stack trace won't show a name, making debugging a bit harder.
+// When assigned to a variable, JavaScript uses the variable's name as the function's name.
 
 // ---- CODE ----
 const numberList = [4, 9, 16];
@@ -19,24 +19,24 @@ const doubledList = numberList.map(function (currentNumber) {
   return currentNumber * 2;
 });
 
-console.log("map-er bhitor anonymous ->", doubledList);
+console.log("anonymous inside map ->", doubledList);
 
 const anonymousInVariable = function (userName) {
   return "Hello " + userName;
 };
 
 console.log("call ->", anonymousInVariable("Soumya"));
-console.log("infer kora naam ->", anonymousInVariable.name);
+console.log("inferred name ->", anonymousInVariable.name);
 
 setTimeout(function () {
-  console.log("setTimeout-er anonymous callback cholechhe");
+  console.log("setTimeout anonymous callback ran");
 }, 0);
 
 // ---- OUTPUT ----
-// map-er bhitor anonymous -> [ 8, 18, 32 ]
+// anonymous inside map -> [ 8, 18, 32 ]
 // call -> Hello Soumya
-// infer kora naam -> anonymousInVariable
-// setTimeout-er anonymous callback cholechhe
+// inferred name -> anonymousInVariable
+// setTimeout anonymous callback ran
 
-// ---- UTTOR (short answer) ----
-// Naam-chhara function-i anonymous, mostly callback hisebe use hoy.
+// ---- ANSWER ----
+// A function without a name is anonymous, mostly used as a callback.

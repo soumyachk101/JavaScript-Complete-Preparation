@@ -5,32 +5,31 @@
 // ---- QUESTION ----
 // What is `document.documentElement` and what is it used for?
 
-// ---- BEKKHA (Bangla) ----
-// document.documentElement holo <html> tag-ta nije.
-// Eta beshirbhag somoy dorkar hoy: page-er scroll position pete,
-// CSS variable set korte, ba theme class ("dark") boshate.
-// Trap: theme class body-te boshale kichu CSS (jemon background on html)
-// kaj kore na - tai <html>-e boshano bhalo practice.
+// ---- EXPLANATION ----
+// document.documentElement is the <html> tag itself.
+// It's needed most often for: getting the page's scroll position, setting
+// a CSS variable, or applying a theme class ("dark").
+// Trap: applying a theme class to body means some CSS (like a background
+// on html) doesn't work - so applying it to <html> is better practice.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const rootElement = document.documentElement;
   console.log("documentElement tag:", rootElement.tagName);
   console.log("lang attribute:", rootElement.getAttribute("lang"));
-  console.log("Scroll upor theke koto:", rootElement.scrollTop);
+  console.log("scroll from the top:", rootElement.scrollTop);
 
   rootElement.style.setProperty("--main-color", "tomato");
-  console.log("CSS variable set holo:", rootElement.style.getPropertyValue("--main-color"));
+  console.log("CSS variable set to:", rootElement.style.getPropertyValue("--main-color"));
 }
 
 // ---- OUTPUT ----
 // Console: documentElement tag: HTML
 //          lang attribute: en
-//          Scroll upor theke koto: 0
-//          CSS variable set holo: tomato
+//          scroll from the top: 0
+//          CSS variable set to: tomato
 
-// ---- UTTOR (short answer) ----
-// documentElement = <html> element; theme class ar CSS variable-er jonno
-// ekhane kaj kora hoy.
+// ---- ANSWER ----
+// documentElement = the <html> element; used for theme classes and CSS variables.

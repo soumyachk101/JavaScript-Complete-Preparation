@@ -5,14 +5,14 @@
 // ---- QUESTION ----
 // What does flatMap() do and how is it different from map().flat()?
 
-// ---- BEKKHA (Bangla) ----
-// flatMap() age map() chalay, tarpor result-ke EK level flat kore - ek chaale.
-// Jokhon callback protita item theke ek-adhik item banay, tokhon eta perfect.
-// map().flat(1) er soman, kintu flatMap() ek-bar-i array traverse kore.
-// Bonus trick: callback theke [] return korle sei item bad-i chole jay (filter-er moto).
+// ---- EXPLANATION ----
+// flatMap() first runs map(), then flattens the result by ONE level - all in a single pass.
+// This is perfect when the callback produces more than one item per input item.
+// It's equivalent to map().flat(1), but flatMap() traverses the array only once.
+// Bonus trick: returning [] from the callback drops that item entirely (works like a filter).
 
 // ---- CODE ----
-const sentenceList = ["ami bhat khai", "tumi cha khao"];
+const sentenceList = ["I eat rice", "you drink tea"];
 
 const wordsWithFlatMap = sentenceList.flatMap(function (currentSentence) {
   return currentSentence.split(" ");
@@ -28,12 +28,12 @@ const onlyEvenDoubled = numberList.flatMap(function (currentNumber) {
 
 console.log("flatMap ->", wordsWithFlatMap);
 console.log("map().flat(1) ->", wordsWithMapFlat);
-console.log("[] return kore filter-er kaj ->", onlyEvenDoubled);
+console.log("returning [] acts like a filter ->", onlyEvenDoubled);
 
 // ---- OUTPUT ----
-// flatMap -> [ 'ami', 'bhat', 'khai', 'tumi', 'cha', 'khao' ]
-// map().flat(1) -> [ 'ami', 'bhat', 'khai', 'tumi', 'cha', 'khao' ]
-// [] return kore filter-er kaj -> [ 4, 8 ]
+// flatMap -> [ 'I', 'eat', 'rice', 'you', 'drink', 'tea' ]
+// map().flat(1) -> [ 'I', 'eat', 'rice', 'you', 'drink', 'tea' ]
+// returning [] acts like a filter -> [ 4, 8 ]
 
-// ---- UTTOR (short answer) ----
-// flatMap() = map() + flat(1) ek chaale; [] return korle item bad jay.
+// ---- ANSWER ----
+// flatMap() = map() + flat(1) in one pass; returning [] drops that item.

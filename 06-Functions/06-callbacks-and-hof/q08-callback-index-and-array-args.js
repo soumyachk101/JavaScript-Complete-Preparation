@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What are the three arguments that array methods pass to your callback, and what bug happens when you forget the second one?
 
-// ---- BEKKHA (Bangla) ----
-// forEach, map, filter protita callback ke tinta jinis dey: (element, index, wholeArray).
-// Tumi jotota lagbe totota parameter nite paro - baki gulo chup chap drop hoy.
-// Keno dorkar: index diye position bola jay, wholeArray diye pashe r element dekha jay.
-// Classic bug: ["10","10","10"].map(parseInt) - parseInt(value, index) hoye jay,
-// karon parseInt er second parameter radix, tai output [10, NaN, 2] ase.
+// ---- EXPLANATION ----
+// forEach, map, filter give the callback three things: (element, index, wholeArray).
+// You can take as many parameters as needed - the rest are silently dropped.
+// Why it's needed: index tells the position, wholeArray lets you look at neighboring elements.
+// Classic bug: ["10","10","10"].map(parseInt) - this becomes parseInt(value,
+// index), because parseInt's second parameter is the radix, so the output is [10, NaN, 2].
 
 // ---- CODE ----
 const studentList = ["Soumya", "Rahim", "Karim"];
@@ -38,8 +38,14 @@ const fixedParse = ["10", "10", "10"].map((textValue) => parseInt(textValue, 10)
 console.log("fixed with explicit radix:", fixedParse);
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// index 0 -> Soumya of total 3
+// index 1 -> Rahim of total 3
+// index 2 -> Karim of total 3
+// numberedList: [ '1. Soumya', '2. Rahim', '3. Karim' ]
+// prices higher than the previous one: [ 120, 150 ]
+// map(parseInt) broken result: [ 10, NaN, 2 ]
+// fixed with explicit radix: [ 10, 10, 10 ]
 
-// ---- UTTOR (short answer) ----
-// Callback pay (element, index, wholeArray) - jotota dorkar totota nao.
-// map(parseInt) bhulbe na: index radix hoye jay, tai (v) => parseInt(v, 10) likho.
+// ---- ANSWER ----
+// The callback receives (element, index, wholeArray) - take as many as you need.
+// Don't forget the map(parseInt) trap: the index becomes the radix, so write (v) => parseInt(v, 10).

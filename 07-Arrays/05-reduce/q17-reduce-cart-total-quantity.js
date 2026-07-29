@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you calculate a shopping cart total where each item has a price and quantity?
 
-// ---- BEKKHA (Bangla) ----
-// Protita item-er jonno price * quantity ber kore accumulator-e jog kori.
-// Ei jayga-tay reduce() sotti-i map+sum-er cheye porishkar, karon ek pass-e hoy.
-// Initial value 0 dile khali cart-eo total 0 pabo, crash hobe na.
-// Trap: price string hole ("250") + operator string joint kore debe - Number() koro.
+// ---- EXPLANATION ----
+// For each item, we compute price * quantity and add it to the accumulator.
+// This is exactly where reduce() is genuinely cleaner than map+sum, since it's done in one pass.
+// With an initial value of 0, even an empty cart gives a total of 0, no crash.
+// Trap: if price is a string ("250"), the + operator will do string concatenation - use Number().
 
 // ---- CODE ----
 const cartItems = [
@@ -33,5 +33,5 @@ console.log("totalQuantity ->", totalQuantity);
 // cartTotal -> 1100
 // totalQuantity -> 6
 
-// ---- UTTOR (short answer) ----
-// Cart total = reduce()-e price * quantity jog kora, initial value 0.
+// ---- ANSWER ----
+// Cart total = summing price * quantity in reduce(), starting with an initial value of 0.

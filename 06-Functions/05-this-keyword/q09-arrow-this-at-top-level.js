@@ -5,23 +5,23 @@
 // ---- QUESTION ----
 // What is `this` inside an arrow function defined at the top level of a Node module?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function nijer this banay na, outer scope theke ney. Top level-e lekha
-// arrow-er outer scope holo module scope, jekhane this === module.exports.
-// Tai arrow-er bhitore-o this hoy faka object {}. Eta bujhle bojha jay kano
-// top level arrow-ke object method banano bhul.
+// ---- EXPLANATION ----
+// An arrow function doesn't create its own this, it takes it from the outer scope.
+// For an arrow written at the top level, the outer scope is the module scope, where this === module.exports.
+// So inside the arrow too, this is an empty object {}.
+// Understanding this explains why making a top-level arrow into an object method is a mistake.
 
 // ---- CODE ----
 const showTopLevelThis = () => {
-  console.log("arrow-er this === module.exports ->", this === module.exports);
-  console.log("arrow-er this ->", this);
+  console.log("arrow's this === module.exports ->", this === module.exports);
+  console.log("arrow's this ->", this);
 };
 
 showTopLevelThis();
 
 // ---- OUTPUT ----
-// arrow-er this === module.exports -> true
-// arrow-er this -> {}
+// arrow's this === module.exports -> true
+// arrow's this -> {}
 
-// ---- UTTOR (short answer) ----
-// Top level arrow outer module scope theke this ney, mane module.exports ({}).
+// ---- ANSWER ----
+// A top-level arrow gets this from the outer module scope, which is module.exports ({}).

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Which check should you use for a property: hasOwn, in, or Object.keys().includes()?
 
-// ---- BEKKHA (Bangla) ----
-// Object.hasOwn - sudhu own property, enumerable hok ba na hok. Eta-i default choice.
-// in - own + inherited, tai method check korte (jemon "toString") kaje lage.
-// Object.keys().includes() - sudhu own ENUMERABLE key, ar O(n) slow.
-// Non-enumerable property banale keys() take dekhbe na kintu hasOwn dekhbe.
+// ---- EXPLANATION ----
+// Object.hasOwn - only own properties, whether enumerable or not. This is the default choice.
+// in - own + inherited, so it's useful for checking a method (like "toString").
+// Object.keys().includes() - only own ENUMERABLE keys, and it's O(n), slower.
+// A non-enumerable property won't show up in keys(), but hasOwn will still find it.
 
 // ---- CODE ----
 const dataHolder = { visibleKey: 1 };
@@ -23,7 +23,10 @@ console.log("child hasOwn visibleKey =", Object.hasOwn(childHolder, "visibleKey"
 console.log("child 'visibleKey' in =", "visibleKey" in childHolder);
 
 // ---- OUTPUT ----
-//__AUTO__
+// hasOwn hiddenKey = true
+// keys().includes hiddenKey = false
+// child hasOwn visibleKey = false
+// child 'visibleKey' in = true
 
-// ---- UTTOR (short answer) ----
-// Default-e Object.hasOwn; inherited-o chaile in; keys().includes shudhu enumerable dhore.
+// ---- ANSWER ----
+// By default use Object.hasOwn; for inherited too, use in; keys().includes only catches enumerable keys.

@@ -6,11 +6,11 @@
 // Write a function that converts a day number (1 to 7) into a day name using a
 // switch statement, and also says whether it is a weekend.
 
-// ---- BEKKHA (Bangla) ----
-// switch strict equality (===) use kore, tai "1" string diye match hobe na.
-// return use korle break lage na, karon return-ei function theke beriye jay.
-// Weekend check-er jonno alada ekta condition rakhlam.
-// Trap: range er baire number dile default case-ta lagbei.
+// ---- EXPLANATION ----
+// A switch uses strict equality (===), so the string "1" won't match.
+// Using return means no break is needed, because return exits the function right away.
+// A separate condition was kept for the weekend check.
+// Trap: a number outside the range will definitely hit the default case.
 
 // ---- CODE ----
 function getDayName(dayNumber) {
@@ -41,6 +41,6 @@ for (const dayNumber of daysToTest) {
 // dayNumber = 9 -> invalid day number | weekend = false
 // dayNumber = 1 -> invalid day number | weekend = false
 
-// ---- UTTOR (short answer) ----
-// switch === diye compare kore, tai string "1" number 1 er sathe match kore na.
-// return thakle break lage na.
+// ---- ANSWER ----
+// A switch compares with ===, so the string "1" doesn't match the number 1.
+// With return, no break is needed.

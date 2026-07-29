@@ -5,30 +5,30 @@
 // ---- QUESTION ----
 // What does the `defer` attribute on a <script> tag do?
 
-// ---- BEKKHA (Bangla) ----
-// <script defer src="..."> mane: file-ta download hobe HTML parse-er
-// sathe sathe, kintu RUN hobe puro HTML parse sesh hobar por.
-// Tai script <head>-e rakhleo sob element pawa jay.
-// Bonus: onek defer script thakle tara likhar order-ei chole.
-// Trap: defer sudhu external src script-e kaj kore, inline script-e noy.
+// ---- EXPLANATION ----
+// <script defer src="..."> means: the file downloads alongside HTML
+// parsing, but RUNS only after the entire HTML has finished parsing.
+// So even placing the script in <head> still gives access to every element.
+// Bonus: multiple defer scripts run in the order they're written.
+// Trap: defer only works on an external src script, not on an inline script.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const currentScriptTag = document.querySelector("script[src]");
-  console.log("Script tag paoa gelo?", currentScriptTag !== null);
-  console.log("defer on ache?", currentScriptTag.defer);
-  console.log("readyState ekhon:", document.readyState);
-  console.log("defer thakle readyState hoy 'interactive' - DOM ready.");
+  console.log("Was a script tag found?", currentScriptTag !== null);
+  console.log("Is defer on?", currentScriptTag.defer);
+  console.log("readyState right now:", document.readyState);
+  console.log("With defer, readyState becomes 'interactive' - the DOM is ready.");
 }
 
 // ---- OUTPUT ----
-// Console: Script tag paoa gelo? true
-//          defer on ache? false   (amader index.html-e defer lekha nei)
-//          readyState ekhon: interactive
-//          defer thakle readyState hoy 'interactive' - DOM ready.
-// Try: index.html-e <script defer src="..."> kore dekho, output ek-i thakbe.
+// Console: Was a script tag found? true
+//          Is defer on? false   (our index.html doesn't write defer)
+//          readyState right now: interactive
+//          With defer, readyState becomes 'interactive' - the DOM is ready.
+// Try: add <script defer src="..."> in index.html and check, the output stays the same.
 
-// ---- UTTOR (short answer) ----
-// defer = download ekhon, run HTML parse-er por - tai head-e rakhleo safe.
+// ---- ANSWER ----
+// defer = download now, run after HTML parsing - so it's safe even in head.

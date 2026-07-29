@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How do you write a higher-order function that returns another function, and why does the returned function remember the outer variable?
 
-// ---- BEKKHA (Bangla) ----
-// Jokhon ekta function er bhitor theke onno function return kora hoy, oi inner function
-// outer scope er variable mone rakhe - eta ke closure bole.
-// Tai makeGreeter("Good morning") ekta ready-made function dey jeta bar bar use kora jay.
-// Keno dorkar: configuration ekbar dile pore sudhu data pathalei hoy.
-// Common bug: return makeGreeter("hi")() likhe fela, ba var diye loop e banale sob closure
-// ek e value dhore - let use korle problem hoy na.
+// ---- EXPLANATION ----
+// When a function returns another function from inside it, that inner function
+// remembers the outer scope's variable - this is called closure.
+// So makeGreeter("Good morning") gives a ready-made function that can be used repeatedly.
+// Why it's needed: give the configuration once, then just pass data afterward.
+// Common bug: writing return makeGreeter("hi")(), or creating one in a loop
+// with var causes all closures to hold the same value - using let avoids this problem.
 
 // ---- CODE ----
 function makeGreeter(greetingWord) {
@@ -44,8 +44,16 @@ const greeterList = ["hi", "hey", "yo"].map((word) => makeGreeter(word));
 greeterList.forEach((greeterFunction) => console.log(greeterFunction("student")));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// Good morning, Soumya (call #1)
+// Good morning, Rahim (call #2)
+// Good evening, Karim (call #1)
+// two greeters keep separate counts, morning again: Good morning, Anik (call #3)
+// squareNumber(9): 81
+// cubeNumber(3): 27
+// hi, student (call #1)
+// hey, student (call #1)
+// yo, student (call #1)
 
-// ---- UTTOR (short answer) ----
-// Function return kora function closure e outer variable mone rakhe.
-// Ekbar config dao, tarpor bar bar chalao.
+// ---- ANSWER ----
+// A function that returns a function remembers the outer variable via closure.
+// Configure it once, then run it repeatedly.

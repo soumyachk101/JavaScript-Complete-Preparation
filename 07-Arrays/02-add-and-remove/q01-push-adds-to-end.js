@@ -6,12 +6,12 @@
 // Create an array of fruits, add one more fruit to the end using push(),
 // and show both the updated array and the value that push() returns.
 
-// ---- BEKKHA (Bangla) ----
-// push() array-er sesh-e notun item boshay, ar eta array return kore na.
-// push() return kore notun length (mane koyta item ache), ekta number.
-// Beginner-ra prai bhul kore likhe: fruitList = fruitList.push("mango")
-// tokhon fruitList array na hoye ekta number hoye jay - eta boro trap.
-// push() original array-ke mutate kore, tai alada kore assign korar dorkar nei.
+// ---- EXPLANATION ----
+// push() places a new item at the end of the array, and it does not return the array.
+// push() returns the new length (i.e. how many items there are now), a number.
+// Beginners often mistakenly write: fruitList = fruitList.push("mango")
+// which turns fruitList into a number instead of an array - this is a big trap.
+// push() mutates the original array, so there's no need to assign the result separately.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana"];
@@ -29,6 +29,6 @@ console.log("fruitList.length ->", fruitList.length);
 // After push fruitList -> [ 'apple', 'banana', 'mango' ]
 // fruitList.length -> 3
 
-// ---- UTTOR (short answer) ----
-// push() sesh-e add kore ebong notun length return kore, array return kore na.
-// Tai kokhono push()-er result-ke original array variable-e assign korben na.
+// ---- ANSWER ----
+// push() adds to the end and returns the new length, not the array.
+// So never assign the result of push() back into the original array variable.

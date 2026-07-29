@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Find the most frequently occurring element in an array.
 
-// ---- BEKKHA (Bangla) ----
-// Dui step: prothome frequency map banao, tarpor sei map-er upor ghure
-// sob theke boro count khojo. Trap: object-er key ALWAYS string hoye jay,
-// tai number array-te result "3" (string) ashe — number chaile Number()
-// diye ferot ano. Ar tie hole prothom-tai jite, seta clear kore rakha
-// bhalo.
+// ---- EXPLANATION ----
+// Two steps: first build a frequency map, then loop over that map to find
+// the largest count. Trap: object keys ALWAYS become strings, so for a
+// number array the result comes back as "3" (a string) — convert it back
+// with Number() if you need a number. Also, if there's a tie, the first
+// one wins — it's good to keep that clear.
 
 // ---- CODE ----
 const voteList = ["red", "blue", "red", "green", "red", "blue"];
@@ -30,19 +30,19 @@ for (const currentKey of Object.keys(countMap)) {
 }
 
 console.log("Count map:", countMap);
-console.log("Sob theke beshi:", winnerName, "-", winnerCount, "bar");
+console.log("Most frequent:", winnerName, "-", winnerCount, "times");
 
 const numberList = [3, 3, 7];
 const numberCountMap = {};
 for (const currentNumber of numberList) {
   numberCountMap[currentNumber] = (numberCountMap[currentNumber] || 0) + 1;
 }
-console.log("Key gulo string:", Object.keys(numberCountMap));
+console.log("keys become strings:", Object.keys(numberCountMap));
 
 // ---- OUTPUT ----
 // Count map: { red: 3, blue: 2, green: 1 }
-// Sob theke beshi: red - 3 bar
-// Key gulo string: [ '3', '7' ]
+// Most frequent: red - 3 times
+// keys become strings: [ '3', '7' ]
 
-// ---- UTTOR (short answer) ----
-// Age frequency map, tarpor max khojo; object key string hoye jay mone rekho.
+// ---- ANSWER ----
+// Build the frequency map first, then find the max; remember object keys become strings.

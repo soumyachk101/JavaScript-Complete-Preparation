@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Write a recursive function that returns the sum of all numbers from 1 up to n.
 
-// ---- BEKKHA (Bangla) ----
-// Idea: sumUpTo(n) = n + sumUpTo(n - 1), ar sumUpTo(0) = 0 (base case).
-// Prottek call nijer number ta rakhe ar baki jogar kaj chhoto call ke dey.
-// Return value gulo stack unwind howar somoy jog hote hote upore othe.
-// WHY: eta first example jekhane recursion sudhu print noy, value RETURN kore.
-// Common bug: recursive call er samne `return` na lekha -> undefined pawa jay.
+// ---- EXPLANATION ----
+// Idea: sumUpTo(n) = n + sumUpTo(n - 1), and sumUpTo(0) = 0 (base case).
+// Each call keeps its own number and delegates the rest of the sum to a smaller call.
+// The return values add up as the stack unwinds, climbing back up.
+// WHY: this is the first example where recursion doesn't just print, it RETURNS a value.
+// Common bug: forgetting to write `return` before the recursive call -> getting undefined.
 
 // ---- CODE ----
 function sumUpTo(lastNumber) {
@@ -31,6 +31,6 @@ for (const testNumber of testNumbers) {
 // sumUpTo(5) = 15
 // sumUpTo(10) = 55
 
-// ---- UTTOR (short answer) ----
+// ---- ANSWER ----
 // sumUpTo(n) = n + sumUpTo(n-1), base case sumUpTo(0) = 0.
-// Recursive call er samne `return` lekha bhulle undefined ase.
+// Forgetting `return` before the recursive call gives undefined.

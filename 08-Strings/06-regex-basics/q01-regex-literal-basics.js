@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is a regex literal in JavaScript and what kind of value does it create?
 
-// ---- BEKKHA (Bangla) ----
-// /cat/ ei slash-er majhe lekha jinis-ta ekta RegExp OBJECT, string noy.
-// Tai typeof dile "object" ashe ar instanceof RegExp true hoy.
-// source property-te pattern-ta thake, flags property-te i/g/m eishob thake.
-// Notun der common bhul: /cat/ ke quote diye "cat" likhe fela - tokhon
-// oita just ekta string hoye jay, regex power ta pawa jay na.
+// ---- EXPLANATION ----
+// /cat/ — the thing written between the slashes — is a RegExp OBJECT, not a string.
+// So typeof gives "object" and instanceof RegExp is true.
+// The source property holds the pattern, and the flags property holds
+// things like i/g/m.
+// A common beginner mistake: writing /cat/ in quotes as "cat" — that
+// just becomes a plain string, losing all regex power.
 
 // ---- CODE ----
 const simplePattern = /cat/;
@@ -24,7 +25,12 @@ console.log("found at index ->", sentenceText.search(simplePattern));
 console.log("not found      ->", sentenceText.search(/zebra/));
 
 // ---- OUTPUT ----
-// placeholder
+// pattern source -> cat
+// pattern flags  -> ""
+// typeof pattern -> object
+// is a RegExp    -> true
+// found at index -> 4
+// not found      -> -1
 
-// ---- UTTOR (short answer) ----
-// /cat/ ekta RegExp object banay; .source e pattern, .flags e flag thake.
+// ---- ANSWER ----
+// /cat/ creates a RegExp object; .source holds the pattern, .flags holds the flags.

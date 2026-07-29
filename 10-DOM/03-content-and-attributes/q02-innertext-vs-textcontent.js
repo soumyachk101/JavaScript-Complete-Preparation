@@ -5,16 +5,16 @@
 // ---- QUESTION ----
 // What is the difference between `innerText` and `textContent`?
 
-// ---- BEKKHA (Bangla) ----
-// textContent -> raw text, CSS-er poroa kore na, hidden element-er text-o dey,
-// ar druto.
-// innerText -> "jemon dekhachhe temon" text, display:none element skip kore,
-// extra space collapse kore, kintu layout calculate kore tai slow.
-// Niyom: 99% khetre textContent nao.
+// ---- EXPLANATION ----
+// textContent -> raw text, doesn't care about CSS, includes hidden
+// element's text too, and it's fast.
+// innerText -> "as it appears visually" text, skips display:none elements,
+// collapses extra whitespace, but calculates layout so it's slow.
+// Rule: use textContent in 99% of cases.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const hiddenPanelElement = document.getElementById("panel-about");
   console.log("Hidden panel textContent:", JSON.stringify(hiddenPanelElement.textContent));
@@ -27,9 +27,9 @@ if (typeof document === "undefined") {
 
 // ---- OUTPUT ----
 // Console: Hidden panel textContent: "About panel"
-//          Hidden panel innerText: ""            (hidden bole khali)
-//          List textContent: "\n    Learn selectors\n  "  (raw whitespace soho)
-//          List innerText: "Learn selectors\nLear..."     (porishkar, line break soho)
+//          Hidden panel innerText: ""            (empty, since it's hidden)
+//          List textContent: "\n    Learn selectors\n  "  (with raw whitespace)
+//          List innerText: "Learn selectors\nLear..."     (clean, with line breaks)
 
-// ---- UTTOR (short answer) ----
-// textContent raw ar druto; innerText dekha-jaoa text dey kintu slow.
+// ---- ANSWER ----
+// textContent is raw and fast; innerText gives the visible text but is slower.

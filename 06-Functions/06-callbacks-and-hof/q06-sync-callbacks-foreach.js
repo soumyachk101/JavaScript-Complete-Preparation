@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is a synchronous callback, and how does Array.prototype.forEach prove that the callback runs immediately, in order?
 
-// ---- BEKKHA (Bangla) ----
-// Synchronous callback mane callback ta shathe shathe, ek e tick e chole - kono wait nei.
-// forEach protita element er jonno callback ke turonto call kore, tarpor next line e jay.
-// Tai forEach er por er console.log sob element er por e ase - eta guaranteed.
-// Common bug: forEach ke async mone kore await kora, ba forEach theke value return korar
-// chesta kora - forEach sob somoy undefined return kore, value chaile map use koro.
+// ---- EXPLANATION ----
+// A synchronous callback means the callback runs immediately, in the same tick - no waiting.
+// forEach calls the callback right away for every element, then moves to the next line.
+// So the console.log after forEach always runs after all elements - this is guaranteed.
+// Common bug: thinking forEach is async and awaiting it, or trying to return a
+// value from forEach - forEach always returns undefined, use map if a value is needed.
 
 // ---- CODE ----
 const fruitList = ["apple", "banana", "mango"];
@@ -41,8 +41,17 @@ fruitList.forEach((fruitName) => {
 });
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// before forEach
+// processing fruit: apple
+// processing fruit: banana
+// processing fruit: mango
+// after forEach
+// forEach return value is always: undefined
+// totalNameLength right after forEach: 16
+// kept fruit: apple
+// skipping banana with return
+// kept fruit: mango
 
-// ---- UTTOR (short answer) ----
-// forEach er callback synchronous - shathe shathe, sequence mene chole.
-// forEach sob somoy undefined return kore, value chaile map.
+// ---- ANSWER ----
+// forEach's callback is synchronous - it runs immediately, in sequence.
+// forEach always returns undefined, use map if you need a value.

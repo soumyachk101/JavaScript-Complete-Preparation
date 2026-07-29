@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Can an inner function read and also modify a variable that belongs to its outer function?
 
-// ---- BEKKHA (Bangla) ----
-// Inner function baiirer function er variable read O update dutoi korte pare, karon se scope chain e oita pay.
-// Copy hoy na - inner function original variable er upor i kaj kore, tai change baire o dekha jay.
-// Eta i closure er base - inner function outer variable ke dhore rakhe.
-// Common bug: inner function e same naam e let/const diye dile ar bairer ta update hoy na, notun shadow variable toiri hoy.
-// Update korte hole naam re-declare korte parbe na, direct assign korte hobe.
+// ---- EXPLANATION ----
+// An inner function can both read AND update the outer function's variable, because it gets it via the scope chain.
+// There's no copy - the inner function works on the original variable, so changes are visible outside too.
+// This is the basis of closure - an inner function holds onto outer variables.
+// Common bug: declaring the same name with let/const inside the inner function
+// doesn't update the outer one, it creates a new shadow variable instead.
+// To update, you must not re-declare the name, just assign directly.
 
 // ---- CODE ----
 function orderProcessor() {
@@ -47,5 +48,5 @@ orderProcessor();
 // inside accidentalShadow, local orderStatus -> cancelled
 // outer value untouched by shadow -> shipped
 
-// ---- UTTOR (short answer) ----
-// Inner function outer variable read ar change dutoi korte pare, jodi na sei naam abar let/const diye declare kore.
+// ---- ANSWER ----
+// An inner function can both read and change an outer variable, as long as that name isn't redeclared with let/const.

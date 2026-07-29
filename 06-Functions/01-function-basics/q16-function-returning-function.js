@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What happens when a function returns another function, and how do you call it?
 
-// ---- BEKKHA (Bangla) ----
-// Function ekta value, tai return-o kora jay. Eke bole higher-order function.
-// Bahirer function ekta "factory" - setting niye notun function banay.
-// Call korte hobe duibar: `makeMultiplier(3)(10)` - prothom bracket factory-r,
-// dwitiyo bracket bhitorer function-er.
-// Bug: ekbar bracket dile function object-i pawa jay, number noy.
+// ---- EXPLANATION ----
+// A function is a value, so it can also be returned. This is called a higher-order function.
+// The outer function is a "factory" - it creates a new function based on settings.
+// It needs to be called twice: `makeMultiplier(3)(10)` - the first parentheses for the factory,
+// the second for the inner function.
+// Bug: calling parentheses only once just gives back the function object, not a number.
 
 // ---- CODE ----
 function makeMultiplier(multiplierValue) {
@@ -21,8 +21,8 @@ function makeMultiplier(multiplierValue) {
 
 const tripleNumber = makeMultiplier(3);
 console.log("triple 10 ->", tripleNumber(10));
-console.log("ek line-e ->", makeMultiplier(5)(10));
-console.log("ekbar bracket ->", typeof makeMultiplier(3));
+console.log("in one line ->", makeMultiplier(5)(10));
+console.log("single parens ->", typeof makeMultiplier(3));
 
 function makeGreeter(greetingWord) {
   return (userName) => greetingWord + ", " + userName;
@@ -33,9 +33,9 @@ console.log(greetInBangla("Soumya"));
 
 // ---- OUTPUT ----
 // triple 10 -> 30
-// ek line-e -> 50
-// ekbar bracket -> function
+// in one line -> 50
+// single parens -> function
 // Nomoshkar, Soumya
 
-// ---- UTTOR (short answer) ----
-// Function return korle duibar bracket lagbe - ekta factory-r, ekta result-er.
+// ---- ANSWER ----
+// When a function returns a function, you need two sets of parentheses - one for the factory, one for the result.

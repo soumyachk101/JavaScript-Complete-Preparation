@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does adding the g flag change what match() returns?
 
-// ---- BEKKHA (Bangla) ----
-// g flag dile match() sob match-er ekta simple array dey.
-// Kintu tokhon capture group, .index ar .input sob hariye jay.
-// Trap: student bhabe g dile beshi info pabe -- ulta, kom info pay.
-// Count dorkar hole g version-er .length use kora sob theke sohoj.
+// ---- EXPLANATION ----
+// With the g flag, match() returns a simple array of all matches.
+// But at that point the capture groups, .index, and .input are all lost.
+// The trap: students think adding g gives more info — it's actually the
+// opposite, less info. If you need a count, using .length on the g version
+// is the easiest way.
 
 // ---- CODE ----
 const fruitLine = "apple, banana, apple, cherry, apple";
@@ -29,5 +30,5 @@ console.log("without g index property ->", oneApple.index);
 // g flag index property -> undefined
 // without g index property -> 0
 
-// ---- UTTOR (short answer) ----
-// g dile sob match-er flat array ashe, kintu group ar .index thake na.
+// ---- ANSWER ----
+// With g, you get a flat array of all matches, but no groups or .index.

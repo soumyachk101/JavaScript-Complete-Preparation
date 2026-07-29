@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What does encodeURIComponent do to spaces, symbols, and non-ASCII characters?
 
-// ---- BEKKHA (Bangla) ----
-// encodeURIComponent unsafe character-ke percent-escape (%XX) kore dey,
-// jate URL-er ekta piece hisebe seta nirapade boshano jay.
-// Space -> %20, & -> %26, = -> %3D, / -> %2F.
-// Non-ASCII character age UTF-8 byte-e convert hoy, tarpor prottek byte %XX hoy -
-// tai ekta accented letter dui-ta escape group hoye ashe.
+// ---- EXPLANATION ----
+// encodeURIComponent percent-escapes (%XX) unsafe characters, so the result
+// can be safely placed as one piece of a URL.
+// A space -> %20, & -> %26, = -> %3D, / -> %2F.
+// Non-ASCII characters are first converted to UTF-8 bytes, and then each
+// byte becomes %XX — so an accented letter turns into two escape groups.
 
 // ---- CODE ----
 const searchText = "hello world & more";
@@ -35,6 +35,6 @@ console.log("safe chars stay ->", encodeURIComponent("A-Z_a-z.0~9"));
 // accented -> café -> encoded -> caf%C3%A9
 // safe chars stay -> A-Z_a-z.0~9
 
-// ---- UTTOR (short answer) ----
-// Unsafe character %XX hoye jay, space -> %20.
-// Non-ASCII age UTF-8 byte hoy, tarpor prottek byte escape hoy.
+// ---- ANSWER ----
+// Unsafe characters become %XX, spaces become %20.
+// Non-ASCII characters become UTF-8 bytes first, and then each byte is escaped.

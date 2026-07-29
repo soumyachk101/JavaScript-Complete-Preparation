@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you sum an array of numbers using reduce() with an initial value?
 
-// ---- BEKKHA (Bangla) ----
-// Second argument-ta holo initial value - sum-er khetre 0 deoa-i niyom.
-// Initial value dile accumulator sekhan theke shuru hoy ar loop index 0 theke chole.
-// Eta safe, karon khali array hole-o 0 pabo, error hobe na.
-// Habit banao: reduce() likhle initial value always dao.
+// ---- EXPLANATION ----
+// The second argument is the initial value - for summing, the convention is to pass 0.
+// With an initial value, the accumulator starts there and the loop runs from index 0.
+// This is safe, because even on an empty array you'll get 0, not an error.
+// Build the habit: whenever you write reduce(), always give an initial value.
 
 // ---- CODE ----
 const billAmounts = [199, 349, 89, 1200];
@@ -25,5 +25,5 @@ console.log("grandTotal ->", grandTotal);
 // billAmounts -> [ 199, 349, 89, 1200 ]
 // grandTotal -> 1837
 
-// ---- UTTOR (short answer) ----
-// reduce(callback, 0) diye sum kora hoy; initial value 0 dile safe thake.
+// ---- ANSWER ----
+// reduce(callback, 0) is used for summing; giving 0 as the initial value keeps it safe.

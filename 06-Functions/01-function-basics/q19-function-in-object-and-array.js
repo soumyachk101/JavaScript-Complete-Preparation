@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you store functions inside an object or an array and call them?
 
-// ---- BEKKHA (Bangla) ----
-// Function ekta value, tai object-er property ba array-er element hote pare.
-// Object-e rakhle dot ba bracket diye call: `calculator.add(2, 3)`.
-// Array-e rakhle index diye call: `stepList[0]()`.
-// Ei pattern diye if-else-er bodole ekta lookup table banano jay - onek porishkar.
-// Bug: object theke shudhu `calculator.add` nile `this` hariye jay (porer file-e).
+// ---- EXPLANATION ----
+// A function is a value, so it can be a property of an object or an element of an array.
+// Stored in an object, it's called with dot or bracket notation: `calculator.add(2, 3)`.
+// Stored in an array, it's called by index: `stepList[0]()`.
+// This pattern can be used to build a lookup table instead of if-else - much cleaner.
+// Bug: if only `calculator.add` is taken out of an object, `this` gets lost (a topic for another file).
 
 // ---- CODE ----
 const calculatorActions = {
@@ -20,11 +20,11 @@ const calculatorActions = {
   multiply: (firstNumber, secondNumber) => firstNumber * secondNumber,
 };
 
-console.log("dot diye ->", calculatorActions.add(2, 3));
-console.log("bracket diye ->", calculatorActions["multiply"](4, 5));
+console.log("via dot ->", calculatorActions.add(2, 3));
+console.log("via bracket ->", calculatorActions["multiply"](4, 5));
 
 const operationName = "add";
-console.log("dynamic key diye ->", calculatorActions[operationName](10, 20));
+console.log("via dynamic key ->", calculatorActions[operationName](10, 20));
 
 const setupSteps = [
   function loadConfig() {
@@ -40,11 +40,11 @@ for (const currentStep of setupSteps) {
 }
 
 // ---- OUTPUT ----
-// dot diye -> 5
-// bracket diye -> 20
-// dynamic key diye -> 30
+// via dot -> 5
+// via bracket -> 20
+// via dynamic key -> 30
 // step -> loadConfig | config loaded
 // step -> connectDatabase | database connected
 
-// ---- UTTOR (short answer) ----
-// Function object-er property ba array-er element hisebe rakha jay ar normal call kora jay.
+// ---- ANSWER ----
+// A function can be stored as an object's property or an array's element and called normally.

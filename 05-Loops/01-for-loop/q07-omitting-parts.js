@@ -5,25 +5,25 @@
 // ---- QUESTION ----
 // Can you leave out any of the three parts in a for loop header?
 
-// ---- BEKKHA (Bangla) ----
-// Ha, tinte part-i optional — kintu semicolon duita thakte-i hobe.
-// for (;;) mane infinite loop. Init baire likhle-o cholé, update body-r
-// bhitore likhle-o cholé.
+// ---- EXPLANATION ----
+// Yes, all three parts are optional — but the two semicolons must still be
+// there. for (;;) means an infinite loop. You can also write the init
+// outside the loop, or put the update inside the body.
 
 // ---- CODE ----
-let ticketNumber = 1;          // init baire
+let ticketNumber = 1;          // init outside
 
-for (; ticketNumber <= 3; ) {  // init ar update duitoi faka
+for (; ticketNumber <= 3; ) {  // both init and update left empty
   console.log("Ticket:", ticketNumber);
-  ticketNumber++;              // update body-r bhitore
+  ticketNumber++;              // update inside the body
 }
 
-// for (;;) { }  <- eta infinite loop, break chara thambe na
+// for (;;) { }  <- this is an infinite loop, won't stop without a break
 
 // ---- OUTPUT ----
 // Ticket: 1
 // Ticket: 2
 // Ticket: 3
 
-// ---- UTTOR (short answer) ----
-// Tinte part-i baad dewa jay, kintu duito semicolon lagbe-i. for(;;) = infinite.
+// ---- ANSWER ----
+// All three parts can be omitted, but the two semicolons are still required. for(;;) = infinite.

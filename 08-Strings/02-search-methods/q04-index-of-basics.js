@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How does indexOf() report the position of a substring inside a string?
 
-// ---- BEKKHA (Bangla) ----
-// indexOf() first match-er starting index return kore, 0 theke gona hoy.
-// Boolean noy -- number ashe, tai position dorkar hole indexOf() use koro.
-// Trap: eta first match-i dey, porer gulo dhorte hole loop lagbe.
-// Multi-character substring dile match-er prothom character-er index ashe.
+// ---- EXPLANATION ----
+// indexOf() returns the starting index of the first match, counted from 0.
+// It's not a boolean — it returns a number, so use indexOf() when you need a position.
+// The trap: it only gives the first match — to find later ones you need a loop.
+// Passing a multi-character substring gives the index of the first
+// character of that match.
 
 // ---- CODE ----
 const emailAddress = "soumya@example.com";
@@ -25,5 +26,5 @@ console.log("username part ->", emailAddress.slice(0, emailAddress.indexOf("@"))
 // index of example -> 7
 // username part -> soumya
 
-// ---- UTTOR (short answer) ----
-// indexOf() first match-er start index dey, 0-based; boolean noy.
+// ---- ANSWER ----
+// indexOf() gives the 0-based start index of the first match; it's not a boolean.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens when match() finds nothing, and how do you handle it safely?
 
-// ---- BEKKHA (Bangla) ----
-// Match na pele match() empty array noy -- null return kore.
-// null-e [0] ba .length chaile TypeError hoy, program crash kore.
-// Trap: onek code sorasori result.length likhe -- production-e ei bug bhange.
-// Safe way: || [] diye fallback dao, othoba optional chaining ?. use koro.
+// ---- EXPLANATION ----
+// When there's no match, match() doesn't return an empty array — it returns null.
+// Accessing [0] or .length on null throws a TypeError, crashing the program.
+// The trap: a lot of code directly writes result.length — this bug breaks in production.
+// Safe way: provide a fallback with || [], or use optional chaining ?.
 
 // ---- CODE ----
 const cityLine = "Dhaka is busy today";
@@ -37,5 +37,5 @@ console.log("optional chaining ->", digitMatch?.[0]);
 // safe length -> 0
 // optional chaining -> undefined
 
-// ---- UTTOR (short answer) ----
-// Match na pele null ashe; || [] ba ?. diye guard na dile TypeError hobe.
+// ---- ANSWER ----
+// When there's no match, null is returned; without a || [] or ?. guard you'll get a TypeError.

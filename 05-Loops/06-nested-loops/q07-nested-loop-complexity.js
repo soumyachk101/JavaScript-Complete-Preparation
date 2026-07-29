@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why are nested loops slow, and how can a Set replace one?
 
-// ---- BEKKHA (Bangla) ----
-// Nested loop = O(n^2). n = 1000 hole 10 lakh bar cholé — slow.
-// Set (ba object) diye khoja O(1) — tai ekta loop-e kaj sere fela jay,
-// mane O(n).
-// Niche duita version-er iteration count gone dekhano holo.
+// ---- EXPLANATION ----
+// A nested loop = O(n^2). If n = 1000, it runs a million times — slow.
+// Searching with a Set (or object) is O(1) — so the work can be done in one
+// loop, meaning O(n).
+// Below, the iteration count for both versions is measured.
 
 // ---- CODE ----
 const numberList = [1, 2, 3, 4, 5, 2];
@@ -24,7 +24,7 @@ for (let i = 0; i < numberList.length; i++) {
   }
 }
 
-// O(n) — Set diye
+// O(n) — using a Set
 let fastCheckCount = 0;
 const seenNumbers = new Set();
 let hasDuplicateFast = false;
@@ -34,12 +34,12 @@ for (const currentNumber of numberList) {
   seenNumbers.add(currentNumber);
 }
 
-console.log("nested loop:", hasDuplicateSlow, "| koto bar check:", slowCheckCount);
-console.log("Set diye   :", hasDuplicateFast, "| koto bar check:", fastCheckCount);
+console.log("nested loop:", hasDuplicateSlow, "| checks made:", slowCheckCount);
+console.log("using a Set:", hasDuplicateFast, "| checks made:", fastCheckCount);
 
 // ---- OUTPUT ----
-// nested loop: true | koto bar check: 15
-// Set diye   : true | koto bar check: 6
+// nested loop: true | checks made: 15
+// using a Set: true | checks made: 6
 
-// ---- UTTOR (short answer) ----
-// Nested loop O(n^2). Set-e "dekha hoyeche kina" rakhle O(n)-e name.
+// ---- ANSWER ----
+// Nested loops are O(n^2). Tracking "already seen" in a Set brings it down to O(n).

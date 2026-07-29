@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why is "Zebra" < "apple" true even though Z comes after a in the alphabet?
 
-// ---- BEKKHA (Bangla) ----
-// ASCII table-e uppercase A-Z hocche 65-90, ar lowercase a-z hocche 97-122.
-// Mane sob uppercase letter-er code point sob lowercase-er cheye chhoto.
-// Tai "Zebra" (Z = 90) chhoto hoy "apple" (a = 97) theke.
-// Ei trap-e user name list sort korle capital-wala name age chole ashe.
+// ---- EXPLANATION ----
+// In the ASCII table, uppercase A-Z is 65-90, and lowercase a-z is 97-122.
+// That means every uppercase letter's code point is smaller than every lowercase one's.
+// So "Zebra" (Z = 90) is smaller than "apple" (a = 97).
+// This trap causes capitalized names to sort before others when sorting a user name list.
 
 // ---- CODE ----
 const capitalWord = "Zebra";
@@ -28,6 +28,6 @@ console.log("range check -> a =", "a".charCodeAt(0), ", z =", "z".charCodeAt(0))
 // range check -> A = 65 , Z = 90
 // range check -> a = 97 , z = 122
 
-// ---- UTTOR (short answer) ----
-// Uppercase code point (65-90) lowercase (97-122) theke chhoto.
-// Tai "Zebra" < "apple" true hoy.
+// ---- ANSWER ----
+// Uppercase code points (65-90) are smaller than lowercase ones (97-122).
+// That's why "Zebra" < "apple" is true.

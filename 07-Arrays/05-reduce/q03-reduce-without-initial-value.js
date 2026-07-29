@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What happens when you call reduce() without giving an initial value?
 
-// ---- BEKKHA (Bangla) ----
-// Initial value na dile PROTHOM element-ta-i accumulator hoye jay.
-// Loop tokhon index 0 noy, index 1 theke shuru hoy - ekta step kome jay.
-// Sum-er khetre answer same ashe, tai bug ta lukiye thake.
-// Kintu callback ek bar kom chole - niche index log kore proof dekho.
+// ---- EXPLANATION ----
+// Without an initial value, the FIRST element itself becomes the accumulator.
+// The loop then starts from index 1, not index 0 - one step less.
+// For a sum, the answer comes out the same, so the bug stays hidden.
+// But the callback runs one time less - see the index logs below as proof.
 
 // ---- CODE ----
 const numberList = [5, 10, 15];
@@ -34,5 +34,5 @@ console.log("withInitial ->", withInitial, "| withoutInitial ->", withoutInitial
 // without initial -> index 2
 // withInitial -> 30 | withoutInitial -> 30
 
-// ---- UTTOR (short answer) ----
-// Initial value na dile prothom element accumulator hoy ar loop index 1 theke shuru hoy.
+// ---- ANSWER ----
+// Without an initial value, the first element becomes the accumulator and the loop starts at index 1.

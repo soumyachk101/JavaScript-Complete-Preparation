@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Print 1 to 15: "Fizz" for multiples of 3, "Buzz" for 5, "FizzBuzz" for both.
 
-// ---- BEKKHA (Bangla) ----
-// Ei problem-er asol test hocche ORDER. 15 both 3 ar 5 diye bhag jay, tai
-// 15-er check SOB AGE korte hobe. Age "% 3" check korle 15-o shudhu Fizz
-// dekhabe — eta classic interview trap. && diye dutoi ek shathe check
-// korlei kaj sesh.
+// ---- EXPLANATION ----
+// The real test in this problem is ORDER. 15 is divisible by both 3 and 5,
+// so the check for 15 must come FIRST. Checking "% 3" first would make 15
+// show only Fizz — this is a classic interview trap. Checking both with &&
+// at once solves it.
 
 // ---- CODE ----
 for (let currentNumber = 1; currentNumber <= 15; currentNumber++) {
@@ -41,5 +41,5 @@ for (let currentNumber = 1; currentNumber <= 15; currentNumber++) {
 // 14
 // FizzBuzz
 
-// ---- UTTOR (short answer) ----
-// Dui shorto-r check age likhte hobe, na hole 15 shudhu Fizz dekhabe.
+// ---- ANSWER ----
+// The combined check must come first, otherwise 15 would show only Fizz.

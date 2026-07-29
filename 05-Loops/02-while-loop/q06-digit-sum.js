@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Find the sum of the digits of a number (1234 -> 1+2+3+4 = 10).
 
-// ---- BEKKHA (Bangla) ----
-// Duita step prottek bar:
-//   n % 10       -> shesher digit dey
-//   Math.floor(n / 10) -> shesher digit sore jay
-// Ei duita bar bar korle sob digit pawa jay.
+// ---- EXPLANATION ----
+// Two steps each time:
+//   n % 10              -> gives the last digit
+//   Math.floor(n / 10)  -> removes the last digit
+// Repeating these two steps gets every digit.
 
 // ---- CODE ----
 function sumOfDigits(inputNumber) {
@@ -19,21 +19,21 @@ function sumOfDigits(inputNumber) {
   while (remainingNumber > 0) {
     const lastDigit = remainingNumber % 10;
     digitSum += lastDigit;
-    console.log("  digit paoa gelo:", lastDigit, "| ekhon sum:", digitSum);
+    console.log("  found digit:", lastDigit, "| sum now:", digitSum);
     remainingNumber = Math.floor(remainingNumber / 10);
   }
 
   return digitSum;
 }
 
-console.log("1234-er digit sum:", sumOfDigits(1234));
+console.log("digit sum of 1234:", sumOfDigits(1234));
 
 // ---- OUTPUT ----
-//   digit paoa gelo: 4 | ekhon sum: 4
-//   digit paoa gelo: 3 | ekhon sum: 7
-//   digit paoa gelo: 2 | ekhon sum: 9
-//   digit paoa gelo: 1 | ekhon sum: 10
-// 1234-er digit sum: 10
+//   found digit: 4 | sum now: 4
+//   found digit: 3 | sum now: 7
+//   found digit: 2 | sum now: 9
+//   found digit: 1 | sum now: 10
+// digit sum of 1234: 10
 
-// ---- UTTOR (short answer) ----
-// n % 10 diye shesh digit nao, Math.floor(n / 10) diye ta sorao.
+// ---- ANSWER ----
+// Use n % 10 to get the last digit, Math.floor(n / 10) to remove it.

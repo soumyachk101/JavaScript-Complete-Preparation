@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you extract just the first word of a sentence using indexOf and slice?
 
-// ---- BEKKHA (Bangla) ----
-// Prothom space-er index ber koro, tarpor slice(0, spacePosition).
-// Kintu jodi ekta-i shobdo thake, space thake na ar indexOf -1 dey -
-// tokhon slice(0, -1) hoye shesh character kete felbe. Ei trap ta khub common.
-// Tai -1 case ta alada kore handle korte hobe.
+// ---- EXPLANATION ----
+// Find the index of the first space, then slice(0, spacePosition).
+// But if there's only one word, there's no space, and indexOf returns -1
+// — then slice(0, -1) would cut off the last character. This trap is very
+// common. So the -1 case needs to be handled separately.
 
 // ---- CODE ----
 function getFirstWord(sentenceText) {
@@ -21,13 +21,13 @@ function getFirstWord(sentenceText) {
 }
 
 console.log("normal sentence ->", getFirstWord("JavaScript is fun"));
-console.log("ek shobdo ->", getFirstWord("Hello"));
-console.log("check na korle bhul ->", "Hello".slice(0, "Hello".indexOf(" ")));
+console.log("single word ->", getFirstWord("Hello"));
+console.log("wrong without the check ->", "Hello".slice(0, "Hello".indexOf(" ")));
 
 // ---- OUTPUT ----
 // normal sentence -> JavaScript
-// ek shobdo -> Hello
-// check na korle bhul -> Hell
+// single word -> Hello
+// wrong without the check -> Hell
 
-// ---- UTTOR (short answer) ----
-// Prothom space-er index ber kore slice koro, ar -1 case alada handle koro.
+// ---- ANSWER ----
+// Find the index of the first space and slice on it, handling the -1 case separately.

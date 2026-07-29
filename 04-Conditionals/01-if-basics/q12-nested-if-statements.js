@@ -6,12 +6,14 @@
 // How do nested `if` statements work, and what happens to the inner checks
 // when the outer condition is false?
 
-// ---- BEKKHA (Bangla) ----
-// Nested if mane ekta if-er block-er bhitore aro ekta if.
-// Baire-r condition true na hole bhitore-r kono if-i evaluate hoy na - pura skip.
-// Eta useful jokhon ek ta check pass korar por-i porer check-er mane thake.
-// Trap: khub gobhir nesting (3-4 level) code para kothin kore dey.
-// Ei khetre guard clause (Q21) ba && operator diye flat kora bhalo.
+// ---- EXPLANATION ----
+// Nested if means an if inside the block of another if.
+// If the outer condition isn't true, none of the inner ifs are even
+// evaluated - they're skipped entirely.
+// This is useful when the meaning of a later check depends on an earlier
+// check having passed.
+// Trap: very deep nesting (3-4 levels) makes the code hard to read.
+// In that case, use a guard clause (Q21) or flatten it with the && operator.
 
 // ---- CODE ----
 const isLoggedIn = true;
@@ -22,10 +24,10 @@ if (isLoggedIn) {
   console.log("Step 1: user logged in");
 
   if (accountBalance >= itemPrice) {
-    console.log("Step 2: balance jothesto");
+    console.log("Step 2: balance is sufficient");
 
     if (itemPrice > 500) {
-      console.log("Step 3: boro order -> free delivery");
+      console.log("Step 3: large order -> free delivery");
     }
   }
 }
@@ -33,20 +35,20 @@ if (isLoggedIn) {
 const guestUser = false;
 
 if (guestUser) {
-  console.log("Ei line chhapbe na");
+  console.log("This line won't print");
   if (accountBalance > 0) {
-    console.log("Bhitore-r line-o evaluate hobe na");
+    console.log("The inner line won't be evaluated either");
   }
 }
 
-console.log("Baire-r if false hole bhitore-r sob skip hoy");
+console.log("If the outer if is false, everything inside is skipped");
 
 // ---- OUTPUT ----
 // Step 1: user logged in
-// Step 2: balance jothesto
-// Step 3: boro order -> free delivery
-// Baire-r if false hole bhitore-r sob skip hoy
+// Step 2: balance is sufficient
+// Step 3: large order -> free delivery
+// If the outer if is false, everything inside is skipped
 
-// ---- UTTOR (short answer) ----
-// Nested if mane if-er bhitore if, bhitore-r ta bairer ta true holé tobe cholé.
-// Beshi nesting holé guard clause ba && diye flat kore felo.
+// ---- ANSWER ----
+// Nested if means if inside if - the inner one only runs when the outer one is true.
+// If nesting gets too deep, flatten it with a guard clause or &&.

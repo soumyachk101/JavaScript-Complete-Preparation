@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // When should you pick map and when should you pick forEach?
 
-// ---- BEKKHA (Bangla) ----
-// Niyom simple: notun DATA chai -> map. Shudhu ACTION (print, save, DOM
-// update) chai -> forEach. map use kore result feled dile seta waste,
-// karon engine notun array banachhe kono karon chara. Ar forEach diye
-// notun array banate hole tomake nijer hate push korte hoy — beshi code.
+// ---- EXPLANATION ----
+// Simple rule: need NEW DATA -> map. Just need an ACTION (print, save, DOM
+// update) -> forEach. Using map and discarding the result is wasteful,
+// because the engine builds a new array for no reason. And building a new
+// array with forEach requires manually pushing — more code.
 
 // ---- CODE ----
 const studentList = [
@@ -17,25 +17,25 @@ const studentList = [
   { studentName: "Arif", markObtained: 55 },
 ];
 
-// map: notun data chai
+// map: we need new data
 const nameList = studentList.map((currentStudent) => currentStudent.studentName);
-console.log("map diye names:", nameList);
+console.log("names using map:", nameList);
 
-// forEach: shudhu action chai
+// forEach: we just need an action
 studentList.forEach((currentStudent) => {
-  console.log(currentStudent.studentName, "pelo", currentStudent.markObtained);
+  console.log(currentStudent.studentName, "scored", currentStudent.markObtained);
 });
 
-// forEach diye array banano — kaj kore, kintu beshi kaj
+// building an array with forEach — works, but more effort
 const manualNameList = [];
 studentList.forEach((currentStudent) => manualNameList.push(currentStudent.studentName));
-console.log("forEach + push diye:", manualNameList);
+console.log("using forEach + push:", manualNameList);
 
 // ---- OUTPUT ----
-// map diye names: [ 'Rina', 'Arif' ]
-// Rina pelo 82
-// Arif pelo 55
-// forEach + push diye: [ 'Rina', 'Arif' ]
+// names using map: [ 'Rina', 'Arif' ]
+// Rina scored 82
+// Arif scored 55
+// using forEach + push: [ 'Rina', 'Arif' ]
 
-// ---- UTTOR (short answer) ----
-// Notun array chaile map, shudhu side effect chaile forEach.
+// ---- ANSWER ----
+// Use map when you need a new array, forEach when you only need a side effect.

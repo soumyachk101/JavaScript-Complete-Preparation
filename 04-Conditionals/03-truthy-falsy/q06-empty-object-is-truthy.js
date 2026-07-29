@@ -6,11 +6,13 @@
 // Is an empty object `{}` truthy or falsy, and why does `if (userProfile)`
 // pass even when the profile has no properties at all?
 
-// ---- BEKKHA (Bangla) ----
-// {} truthy, karon object mattroi truthy - property thakuk ba na thakuk.
-// API theke khali object ele if (userProfile) true dey, kintu data nei.
-// Ekhane .length nei, tai Object.keys(obj).length lagbe.
-// Ei fark na jana thakle "kichu nei" case ta chup kore pass kore jay.
+// ---- EXPLANATION ----
+// `{}` is truthy, because objects are always truthy - whether they have
+// properties or not.
+// If an empty object comes back from an API, `if (userProfile)` gives true,
+// even though there's no data.
+// There's no `.length` here, so `Object.keys(obj).length` is needed instead.
+// Not knowing this difference lets an "empty" case silently pass through.
 
 // ---- CODE ----
 const emptyProfile = {};
@@ -20,29 +22,29 @@ console.log("emptyProfile =", emptyProfile, "-> Boolean =", Boolean(emptyProfile
 console.log("filledProfile =", filledProfile, "-> Boolean =", Boolean(filledProfile));
 
 if (emptyProfile) {
-  console.log("Bhul way -> if (emptyProfile) true, mone hocche profile bhora");
+  console.log("Wrong way -> if (emptyProfile) is true, looks like the profile has data");
 }
 
 console.log("Object.keys(emptyProfile) =", Object.keys(emptyProfile));
 console.log("Object.keys(filledProfile) =", Object.keys(filledProfile));
 
 if (Object.keys(emptyProfile).length === 0) {
-  console.log("Thik way -> emptyProfile te kono key nei");
+  console.log("Right way -> emptyProfile has no keys");
 }
 
 if (Object.keys(filledProfile).length > 0) {
-  console.log("Thik way -> filledProfile te ache", Object.keys(filledProfile).length, "ta key");
+  console.log("Right way -> filledProfile has", Object.keys(filledProfile).length, "keys");
 }
 
 // ---- OUTPUT ----
 // emptyProfile = {} -> Boolean = true
 // filledProfile = { name: 'Soumya', city: 'Kolkata' } -> Boolean = true
-// Bhul way -> if (emptyProfile) true, mone hocche profile bhora
+// Wrong way -> if (emptyProfile) is true, looks like the profile has data
 // Object.keys(emptyProfile) = []
 // Object.keys(filledProfile) = [ 'name', 'city' ]
-// Thik way -> emptyProfile te kono key nei
-// Thik way -> filledProfile te ache 2 ta key
+// Right way -> emptyProfile has no keys
+// Right way -> filledProfile has 2 keys
 
-// ---- UTTOR (short answer) ----
-// {} truthy, karon sob object truthy.
-// Khali object dhorte Object.keys(obj).length === 0 use koro.
+// ---- ANSWER ----
+// {} is truthy, because all objects are truthy.
+// To detect an empty object, use Object.keys(obj).length === 0.

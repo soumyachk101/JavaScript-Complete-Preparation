@@ -5,23 +5,23 @@
 // ---- QUESTION ----
 // What happens if you call a function expression before its definition line?
 
-// ---- BEKKHA (Bangla) ----
-// Function expression-e shudhu variable-tai hoisted hoy, function body noy.
-// `var` diye korle variable undefined thake -> "is not a function" error.
-// `const`/`let` diye korle variable TDZ-te thake -> ReferenceError.
-// Tai expression sob somoy define korar PORE call korte hobe.
+// ---- EXPLANATION ----
+// For a function expression, only the variable is hoisted, not the function body.
+// With `var`, the variable stays undefined -> "is not a function" error.
+// With `const`/`let`, the variable stays in the TDZ -> ReferenceError.
+// So an expression must always be called AFTER it is defined.
 
 // ---- CODE ----
 try {
   console.log(varStyleGreeting("Soumya"));
 } catch (caughtError) {
-  console.log("var wala error ->", caughtError.message);
+  console.log("var error ->", caughtError.message);
 }
 
 try {
   console.log(constStyleGreeting("Soumya"));
 } catch (caughtError) {
-  console.log("const wala error ->", caughtError.message);
+  console.log("const error ->", caughtError.message);
 }
 
 var varStyleGreeting = function (userName) {
@@ -32,12 +32,12 @@ const constStyleGreeting = function (userName) {
   return "Hi " + userName;
 };
 
-console.log("ekhon shob thik ->", varStyleGreeting("Soumya"), "/", constStyleGreeting("Rahul"));
+console.log("now everything works ->", varStyleGreeting("Soumya"), "/", constStyleGreeting("Rahul"));
 
 // ---- OUTPUT ----
-// var wala error -> varStyleGreeting is not a function
-// const wala error -> Cannot access 'constStyleGreeting' before initialization
-// ekhon shob thik -> Hi Soumya / Hi Rahul
+// var error -> varStyleGreeting is not a function
+// const error -> Cannot access 'constStyleGreeting' before initialization
+// now everything works -> Hi Soumya / Hi Rahul
 
-// ---- UTTOR (short answer) ----
-// Expression-e variable hoist hoy, function value noy. Age call korle error.
+// ---- ANSWER ----
+// In an expression, the variable is hoisted, not the function value. Calling it early throws an error.

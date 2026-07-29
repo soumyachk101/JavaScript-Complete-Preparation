@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What are all the differences between slice and substring in one comparison?
 
-// ---- BEKKHA (Bangla) ----
-// Tinta parthokko: (1) negative index - slice shesh theke gone, substring
-// ke 0 kore dey. (2) start > end - slice faka string dey, substring swap kore.
-// (3) baki shob khetre duitai ek. Interview-e ei tinta-i jiggesh kore.
-// Practical advice: slice-ke default banao, predictable behaviour pabe.
+// ---- EXPLANATION ----
+// Three differences: (1) negative index — slice counts from the end,
+// substring turns it into 0. (2) start > end — slice gives an empty
+// string, substring swaps them. (3) in every other case, they behave the same.
+// These three are exactly what interviews ask about.
+// Practical advice: make slice your default, since it's more predictable.
 
 // ---- CODE ----
 const sampleText = "abcdefgh";
@@ -23,5 +24,5 @@ console.log("reversed slice(4, 1) ->", JSON.stringify(sampleText.slice(4, 1)), "
 // negative slice(-3)   -> fgh | substring(-3)   -> abcdefgh
 // reversed slice(4, 1) -> "" | substring(4, 1) -> bcd
 
-// ---- UTTOR (short answer) ----
-// slice negative bojhe ar swap kore na; substring ulta - tai slice safe default.
+// ---- ANSWER ----
+// slice understands negative indexes and doesn't swap; substring does the opposite — so slice is the safer default.

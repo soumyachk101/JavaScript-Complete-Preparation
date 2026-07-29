@@ -5,15 +5,15 @@
 // ---- QUESTION ----
 // How are call() and apply() different from bind()?
 
-// ---- BEKKHA (Bangla) ----
-// call ar apply function-take SATHE SATHE chalay, notun function dey na.
-// bind ulto - chalay na, ekta notun function ferot dey.
-// call-e argument gulo alada alada dite hoy, apply-te ekta array-te dite hoy.
-// Mone rakhar trick: call = Comma, apply = Array.
+// ---- EXPLANATION ----
+// call and apply run the function IMMEDIATELY, they don't return a new function.
+// bind is the opposite — it doesn't run it, it returns a new function.
+// With call you pass arguments individually, with apply you pass them as an array.
+// Memory trick: call = Comma, apply = Array.
 
 // ---- CODE ----
 function introduceUser(cityName, jobTitle) {
-  return this.userName + " thake " + cityName + ", kaj " + jobTitle;
+  return this.userName + " lives in " + cityName + ", works as " + jobTitle;
 }
 
 const firstPerson = { userName: "Soumya" };
@@ -23,10 +23,12 @@ console.log("call =", introduceUser.call(firstPerson, "Kolkata", "Developer"));
 console.log("apply =", introduceUser.apply(secondPerson, ["Delhi", "Designer"]));
 
 const boundIntro = introduceUser.bind(firstPerson, "Pune");
-console.log("bind pore call =", boundIntro("Tester"));
+console.log("call after bind =", boundIntro("Tester"));
 
 // ---- OUTPUT ----
-//__AUTO__
+// call = Soumya lives in Kolkata, works as Developer
+// apply = Riya lives in Delhi, works as Designer
+// call after bind = Soumya lives in Pune, works as Tester
 
-// ---- UTTOR (short answer) ----
-// call/apply ekhoni chalay (comma vs array), bind sudhu notun function ferot dey.
+// ---- ANSWER ----
+// call/apply run immediately (comma vs array), bind only returns a new function.

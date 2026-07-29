@@ -6,11 +6,11 @@
 // Write a function that counts how many vowels (a, e, i, o, u) appear in a
 // given string, counting both uppercase and lowercase vowels.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta vowel-er list rakho, tarpor string-er protita character-er upor loop
-// chalao ar list-e ache kina check koro includes() diye.
-// Character-take lowercase kore nile uppercase vowel-o dhora porbe.
-// Trap: shudhu "aeiou" check korle "APPLE"-r A miss hoye jabe.
+// ---- EXPLANATION ----
+// Keep a list of vowels, then loop over every character of the string and
+// check if it's in the list using includes().
+// Lowercasing the character first also catches uppercase vowels.
+// Trap: checking only against "aeiou" directly would miss the A in "APPLE".
 
 // ---- CODE ----
 function countVowels(inputText) {
@@ -31,7 +31,10 @@ console.log("Test 3 (rhythm):", countVowels("rhythm"));
 console.log("Test 4 (Hello World):", countVowels("Hello World"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1 (education): 5
+// Test 2 (APPLE): 2
+// Test 3 (rhythm): 0
+// Test 4 (Hello World): 3
 
-// ---- UTTOR (short answer) ----
-// Character-gulo lowercase kore "aeiou"-r sathe milao ar counter barao.
+// ---- ANSWER ----
+// Lowercase each character and check it against "aeiou", incrementing a counter.

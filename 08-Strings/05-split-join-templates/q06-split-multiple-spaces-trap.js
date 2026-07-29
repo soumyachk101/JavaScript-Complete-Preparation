@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does splitting text that has double spaces on " " produce empty strings?
 
-// ---- BEKKHA (Bangla) ----
-// Pashapashi duito space mane duita cut - majhkhane kichhu nei, tai
-// empty string "" element hisebe dhuke jay. Eta classic trap, karon
-// word count hothat beshi dekhay. Fix holo regex /\s+/ diye split kora,
-// ja ek ba tar beshi whitespace-ke ekta separator dhore.
+// ---- EXPLANATION ----
+// Two spaces next to each other means two cuts — with nothing in between,
+// so an empty string "" ends up as an element. This is a classic trap,
+// because it suddenly inflates the word count. The fix is to split with
+// the regex /\s+/, which treats one or more whitespace characters as a single separator.
 
 // ---- CODE ----
 const messyLine = "alpha   beta  gamma";
@@ -20,10 +20,14 @@ console.log("naive split     :", JSON.stringify(naiveWords));
 console.log("naive length    :", naiveWords.length);
 console.log("regex split     :", JSON.stringify(fixedWords));
 console.log("regex length    :", fixedWords.length);
-console.log("koyta empty item:", naiveWords.filter((word) => word === "").length);
+console.log("empty item count:", naiveWords.filter((word) => word === "").length);
 
 // ---- OUTPUT ----
-// placeholder
+// naive split     : ["alpha","","","beta","","gamma"]
+// naive length    : 6
+// regex split     : ["alpha","beta","gamma"]
+// regex length    : 3
+// empty item count: 3
 
-// ---- UTTOR (short answer) ----
-// Ekadhik space pashapashi thakle "" element ase; /\s+/ diye split korle problem shesh.
+// ---- ANSWER ----
+// Multiple consecutive spaces create "" elements; splitting with /\s+/ fixes the problem.

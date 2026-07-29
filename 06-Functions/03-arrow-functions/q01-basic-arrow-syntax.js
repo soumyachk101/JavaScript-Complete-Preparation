@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is the basic syntax of an arrow function and how do you call it?
 
-// ---- BEKKHA (Bangla) ----
-// Arrow function holo function bananor short syntax: (params) => body.
-// Ekhane `function` keyword lagbe na, tai code choto ar porar shuvidha hoy.
-// Body jodi ek line expression hoy, tahole `return` na likhleo value return hoy.
-// Common bug: onek beginner bhabe arrow function ekdom normal function er moto,
-// kintu `this`, `arguments`, `new` er khetre eta alada -- eta pore dekhbo.
+// ---- EXPLANATION ----
+// An arrow function is a short syntax for creating functions: (params) => body.
+// The `function` keyword isn't needed, so the code is shorter and easier to read.
+// If the body is a single-line expression, the value is returned even without writing `return`.
+// Common bug: many beginners think an arrow function behaves exactly like a
+// normal function, but it's different regarding `this`, `arguments`, `new` --
+// we'll see that later.
 
 // ---- CODE ----
 const greetUser = (userName) => "Hello, " + userName + "!";
@@ -25,6 +26,6 @@ console.log("typeof greetUser:", typeof greetUser);
 // addPrices result: 200
 // typeof greetUser: function
 
-// ---- UTTOR (short answer) ----
-// Arrow function = (params) => body, ekta choto syntax.
-// Ek line expression body hole automatic return hoye jay.
+// ---- ANSWER ----
+// Arrow function = (params) => body, a short syntax.
+// With a single-line expression body, the return happens automatically.

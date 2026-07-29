@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you read several properties when the key names come from a list at runtime?
 
-// ---- BEKKHA (Bangla) ----
-// Jokhon key gulo loop theke ashe, tokhon dot notation kaj korbe na.
-// Loop-er bhitor currentKey ekta variable, tai bracket notation lagbe.
-// Ei pattern-tai form validation, API mapping shob jaygay use hoy.
-// Mone rakho: obj[currentKey], obj.currentKey noy.
+// ---- EXPLANATION ----
+// When keys come from a loop, dot notation won't work.
+// Inside the loop, currentKey is a variable, so you need bracket notation.
+// This exact pattern is used everywhere — form validation, API mapping, and more.
+// Remember: obj[currentKey], not obj.currentKey.
 
 // ---- CODE ----
 const studentRecord = {
@@ -24,10 +24,13 @@ for (const currentKey of fieldsToPrint) {
   console.log(currentKey, "->", studentRecord[currentKey]);
 }
 
-console.log("dot dile ki hoy ->", studentRecord.currentKey);
+console.log("what happens with dot ->", studentRecord.currentKey);
 
 // ---- OUTPUT ----
-//__AUTO__
+// name -> Arjun
+// section -> B
+// roll -> 42
+// what happens with dot -> undefined
 
-// ---- UTTOR (short answer) ----
-// Runtime-e ashа key-r jonno bracket notation lagbe: obj[variableName].
+// ---- ANSWER ----
+// For a key that arrives at runtime, you need bracket notation: obj[variableName].

@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // How do you implement compose (right-to-left) and pipe (left-to-right) with reduce, and how do their results differ?
 
-// ---- BEKKHA (Bangla) ----
-// Function composition mane chhoto chhoto function jure ekta boro function banano.
-// compose(f, g, h)(value) mane f(g(h(value))) - dan theke bame, math er notation er moto.
-// pipe(f, g, h)(value) mane h(g(f(value))) - bam theke dan, porar jonno sohoj.
-// reduceRight diye compose, reduce diye pipe - duitai ek e reduce pattern.
-// Common bug: order ulto kore fela - subtract ar divide er moto non-commutative step e
-// compose ar pipe alada answer dey, ar bug dhora mushkil hoy.
+// ---- EXPLANATION ----
+// Function composition means joining small functions to build one bigger function.
+// compose(f, g, h)(value) means f(g(h(value))) - right to left, like math notation.
+// pipe(f, g, h)(value) means h(g(f(value))) - left to right, easier to read.
+// reduceRight builds compose, reduce builds pipe - both use the same reduce pattern.
+// Common bug: mixing up the order - for non-commutative steps like subtract
+// and divide, compose and pipe give different answers, and the bug is hard to catch.
 
 // ---- CODE ----
 const addTen = (inputNumber) => inputNumber + 10;
@@ -51,8 +51,13 @@ console.log("same slug from compose (reversed list):", makeSlugComposed("   Hell
 console.log("empty pipe returns the value unchanged:", pipeFunctions()(42));
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// compose(subtractThree, doubleIt, addTen)(5) = subtractThree(doubleIt(addTen(5))): 27
+// pipe(subtractThree, doubleIt, addTen)(5) = addTen(doubleIt(subtractThree(5))): 14
+// same functions, different order, different answer: true
+// slug from pipe: hello-javascript-world
+// same slug from compose (reversed list): hello-javascript-world
+// empty pipe returns the value unchanged: 42
 
-// ---- UTTOR (short answer) ----
-// compose = dan theke bame (reduceRight), pipe = bam theke dan (reduce).
-// Same function list, ulto order - answer o alada hoy.
+// ---- ANSWER ----
+// compose = right to left (reduceRight), pipe = left to right (reduce).
+// The same function list, reversed order, gives a different answer.

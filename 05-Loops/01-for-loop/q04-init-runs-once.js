@@ -5,14 +5,14 @@
 // ---- QUESTION ----
 // How many times does the initialization part of a for loop run?
 
-// ---- BEKKHA (Bangla) ----
-// Sudhu EK BAR, loop shuru hobar somoy. Tai ekhane bhari kaj korle-o khoroch
-// ek bar-er. Niche ekta function theke init kora holo — dekho seta ek bar-i
-// print korche.
+// ---- EXPLANATION ----
+// It runs only ONCE, when the loop starts. So even if it does heavy work,
+// that cost is paid only once. Below, the init is done via a function call —
+// notice that it prints only once.
 
 // ---- CODE ----
 function getStartValue() {
-  console.log("  getStartValue() call holo");
+  console.log("  getStartValue() was called");
   return 0;
 }
 
@@ -21,10 +21,10 @@ for (let index = getStartValue(); index < 3; index++) {
 }
 
 // ---- OUTPUT ----
-//   getStartValue() call holo
+//   getStartValue() was called
 // index = 0
 // index = 1
 // index = 2
 
-// ---- UTTOR (short answer) ----
-// Init ek bar-i cholé — puro loop-e ekbar.
+// ---- ANSWER ----
+// Init runs only once — a single time for the whole loop.

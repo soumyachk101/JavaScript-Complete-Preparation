@@ -6,11 +6,11 @@
 // Write a function that checks if a number is prime, using break to stop
 // early. Then find the first prime number greater than 100.
 
-// ---- BEKKHA (Bangla) ----
-// Prime check-e ekta divisor pele-i ar dekhar dorkar nei — sathe sathe
-// return/break.
-// Ar divisor sudhu sqrt(n) porjonto dekhlei hoy (i * i <= n) — karon divisor
-// jora-y ashe: 36 = 2x18 = 3x12 = 6x6.
+// ---- EXPLANATION ----
+// Once you find a single divisor, there's no need to check further — return
+// / break immediately.
+// Also, you only need to check divisors up to sqrt(n) (i * i <= n) —
+// because divisors come in pairs: 36 = 2x18 = 3x12 = 6x6.
 
 // ---- CODE ----
 function isPrime(inputNumber) {
@@ -18,7 +18,7 @@ function isPrime(inputNumber) {
 
   for (let divisor = 2; divisor * divisor <= inputNumber; divisor++) {
     if (inputNumber % divisor === 0) {
-      return false;                 // ekta divisor peyechi, sesh
+      return false;                 // found a divisor, done
     }
   }
   return true;
@@ -29,14 +29,14 @@ while (!isPrime(candidateNumber)) {
   candidateNumber++;
 }
 
-console.log("17 prime?", isPrime(17));
-console.log("18 prime?", isPrime(18));
-console.log("100-er por prothom prime:", candidateNumber);
+console.log("Is 17 prime?", isPrime(17));
+console.log("Is 18 prime?", isPrime(18));
+console.log("first prime after 100:", candidateNumber);
 
 // ---- OUTPUT ----
-// 17 prime? true
-// 18 prime? false
-// 100-er por prothom prime: 101
+// Is 17 prime? true
+// Is 18 prime? false
+// first prime after 100: 101
 
-// ---- UTTOR (short answer) ----
-// divisor * divisor <= n porjonto dekho, divisor pele sathe sathe return false.
+// ---- ANSWER ----
+// Check up to divisor * divisor <= n, return false immediately if a divisor is found.

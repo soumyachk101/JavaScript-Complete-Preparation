@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How do you write a multi-line string using template literals compared to using \n?
 
-// ---- BEKKHA (Bangla) ----
-// Template literal-e sotti sotti Enter mere notun line lekha jay, jeta
-// output-e newline hisebe-i ashe.
-// Normal quoted string-e Enter mara jay na, okhane \n likhte hoy.
-// Trap holo: template literal-e indentation-er space-gulo-o string-er
-// bhitore dhuke jay, tai bhitore extra space na dewa bhalo.
+// ---- EXPLANATION ----
+// In a template literal you can press Enter to create a real new line,
+// which shows up as a newline in the output.
+// In a normal quoted string you cannot press Enter — you have to write \n instead.
+// The trap is that in a template literal, the indentation spaces also
+// become part of the string, so it's best not to add extra spaces inside.
 
 // ---- CODE ----
 const addressWithBacktick = `Line one
@@ -23,7 +23,7 @@ console.log("backtick multi-line ->");
 console.log(addressWithBacktick);
 console.log("backslash-n multi-line ->");
 console.log(addressWithEscape);
-console.log("duita string same? ->", addressWithBacktick === addressWithEscape);
+console.log("are both strings the same? ->", addressWithBacktick === addressWithEscape);
 console.log("length ->", addressWithBacktick.length, addressWithEscape.length);
 
 // ---- OUTPUT ----
@@ -35,8 +35,8 @@ console.log("length ->", addressWithBacktick.length, addressWithEscape.length);
 // Line one
 // Line two
 // Line three
-// duita string same? -> true
+// are both strings the same? -> true
 // length -> 28 28
 
-// ---- UTTOR (short answer) ----
-// Backtick-e sorasori Enter chole, normal quote-e \n likhte hoy; result same.
+// ---- ANSWER ----
+// Backticks let you press Enter directly; normal quotes need \n; the result is the same.

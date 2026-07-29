@@ -6,12 +6,12 @@
 // Use negative indexes with slice() to grab the last two scores, the last score,
 // and everything except the last score.
 
-// ---- BEKKHA (Bangla) ----
-// slice()-e negative index sesh theke gona hoy: -1 sesh item, -2 tar age-r ta.
-// slice(-2) mane sesh 2 ta item - length jana lagbe na, khub sohoj.
-// slice(0, -1) mane sesh er ek ta bad diye baki sob - "chop the last one" pattern.
-// Trap: slice(-1, -2) khali array dey, karon start end er por-e pore jachhe.
-// Sob khetre-i original array unchanged thake, slice kokhono mutate kore na.
+// ---- EXPLANATION ----
+// With slice(), a negative index is counted from the end: -1 is the last item, -2 the one before it.
+// slice(-2) means the last 2 items - you don't need to know the length, it's very simple.
+// slice(0, -1) means everything except the last one - the "chop the last one" pattern.
+// Trap: slice(-1, -2) gives an empty array, because start ends up after end.
+// In every case the original array stays unchanged, slice never mutates.
 
 // ---- CODE ----
 const scoreList = [55, 62, 78, 90, 41];
@@ -34,6 +34,6 @@ console.log("Original still ->", scoreList);
 // Backwards range slice(-1, -2) -> []
 // Original still -> [ 55, 62, 78, 90, 41 ]
 
-// ---- UTTOR (short answer) ----
-// Negative index sesh theke gona: slice(-2) sesh duita, slice(0,-1) sesh ta bad.
-// Start end er por-e pore gele khali array pawa jay.
+// ---- ANSWER ----
+// Negative indexes are counted from the end: slice(-2) gets the last two, slice(0,-1) drops the last one.
+// If start falls after end, you get an empty array.

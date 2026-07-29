@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // How can localeCompare treat "SOUMYA" and "soumya" as equal without lowercasing?
 
-// ---- BEKKHA (Bangla) ----
-// localeCompare-er third argument-e options dewa jay, sekhane
-// sensitivity: "accent" dile case ignore hoy kintu accent difference thake.
-// sensitivity: "base" dile case ar accent duitoi ignore hoy.
-// Result 0 ele mane dui string same dhora hocche.
-// Eta toLowerCase()-er cheye correct, karon locale rule follow kore.
+// ---- EXPLANATION ----
+// localeCompare accepts options as its third argument; passing
+// sensitivity: "accent" ignores case but keeps accent differences.
+// sensitivity: "base" ignores both case and accents.
+// A result of 0 means the two strings are considered equal.
+// This is more correct than toLowerCase(), because it follows locale rules.
 
 // ---- CODE ----
 const storedName = "soumya";
@@ -32,6 +32,6 @@ console.log("sensitivity base (resume vs accented) ->", plainWord.localeCompare(
 // sensitivity accent (resume vs accented) -> -1
 // sensitivity base (resume vs accented) -> 0
 
-// ---- UTTOR (short answer) ----
-// sensitivity: "accent" case ignore kore, "base" case + accent duitoi ignore kore.
-// Return 0 mane dono string equal dhora hoyeche.
+// ---- ANSWER ----
+// sensitivity: "accent" ignores case, "base" ignores both case and accents.
+// A return of 0 means both strings are considered equal.

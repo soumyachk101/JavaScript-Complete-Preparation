@@ -6,12 +6,12 @@
 // Why does `if (parsedAge === NaN)` never run, and what is the correct way
 // to check whether a value is NaN?
 
-// ---- BEKKHA (Bangla) ----
-// NaN mane "Not a Number" - jemon Number("abc") korle ei value ashe.
-// NaN i ek matro value ja nijer sathe-o soman noy: NaN === NaN false.
-// Tai === NaN diye check korle condition kokhono true hobe na.
-// Correct way: Number.isNaN(value). Ba purono trick: value !== value.
-// Purono global isNaN() edao, karon seta age coercion kore - isNaN("abc") true dey.
+// ---- EXPLANATION ----
+// NaN means "Not a Number" - for example, `Number("abc")` produces this value.
+// NaN is the only value that is not even equal to itself: `NaN === NaN` is false.
+// So checking with `=== NaN` will never be true.
+// Correct way: `Number.isNaN(value)`. Or the old trick: `value !== value`.
+// Avoid the old global `isNaN()`, because it coerces first - `isNaN("abc")` is true.
 
 // ---- CODE ----
 const userInput = "abc";
@@ -23,18 +23,18 @@ console.log("parsedAge !== parsedAge ->", parsedAge !== parsedAge);
 console.log("Number.isNaN(parsedAge) ->", Number.isNaN(parsedAge));
 
 if (parsedAge === NaN) {
-  console.log("Ei line kokhono chhapbe na");
+  console.log("This line will never print");
 }
 
 if (Number.isNaN(parsedAge)) {
-  console.log("Correct check -> input ta number-e convert hoy ni");
+  console.log("Correct check -> the input could not be converted to a number");
 }
 
 const validAge = Number("25");
 console.log("validAge =", validAge);
 
 if (!Number.isNaN(validAge)) {
-  console.log("validAge thik ache, hisheb korte paro");
+  console.log("validAge is fine, you can calculate with it");
 }
 
 // ---- OUTPUT ----
@@ -42,10 +42,10 @@ if (!Number.isNaN(validAge)) {
 // parsedAge === NaN -> false
 // parsedAge !== parsedAge -> true
 // Number.isNaN(parsedAge) -> true
-// Correct check -> input ta number-e convert hoy ni
+// Correct check -> the input could not be converted to a number
 // validAge = 25
-// validAge thik ache, hisheb korte paro
+// validAge is fine, you can calculate with it
 
-// ---- UTTOR (short answer) ----
-// NaN === NaN false, tai === diye NaN check kora jay na.
-// Number.isNaN(value) use koro, global isNaN() noy.
+// ---- ANSWER ----
+// NaN === NaN is false, so === cannot be used to check for NaN.
+// Use Number.isNaN(value), not the global isNaN().

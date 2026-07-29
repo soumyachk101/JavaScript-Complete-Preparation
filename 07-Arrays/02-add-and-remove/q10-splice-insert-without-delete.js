@@ -6,12 +6,12 @@
 // Insert two new songs into the middle of a playlist without deleting anything,
 // using splice() with a deleteCount of 0.
 
-// ---- BEKKHA (Bangla) ----
-// splice(startIndex, 0, item1, item2) - deleteCount 0 dile kichu-i muche na, sudhu dhoke.
-// Notun item gulo startIndex-er thik AGE boshe, mane oi index-e giye boshe.
-// deleteCount 0 dite bhule gele purano item muche jabe - eta sob cheye common bhul.
-// Return value tokhon khali array [] hobe, karon kono item remove hoy ni.
-// Ei technique diye array-er jekono jaygay item dhokano jay, sudhu suru ba sesh-e na.
+// ---- EXPLANATION ----
+// splice(startIndex, 0, item1, item2) - passing a deleteCount of 0 means nothing gets removed, items are just inserted.
+// The new items get placed right BEFORE startIndex, i.e. they land at that index.
+// Forgetting to pass 0 for deleteCount will delete existing items - this is the most common mistake.
+// The return value will then be an empty array [], since no items were removed.
+// This technique lets you insert items anywhere in the array, not just at the start or end.
 
 // ---- CODE ----
 const playList = ["song-alpha", "song-beta", "song-gamma"];
@@ -37,6 +37,6 @@ console.log("Old song-beta moved to index ->", playList.indexOf("song-beta"));
 // Item at index 1 -> song-new-one
 // Old song-beta moved to index -> 3
 
-// ---- UTTOR (short answer) ----
-// deleteCount 0 dile splice() sudhu insert kore, kichu-i mochhe na.
-// Notun item gulo start index theke boshe ar baki sob dan dike sore jay.
+// ---- ANSWER ----
+// A deleteCount of 0 makes splice() only insert, nothing gets removed.
+// The new items are placed starting at the start index, and everything else shifts to the right.

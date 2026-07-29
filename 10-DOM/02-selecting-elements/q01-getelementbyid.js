@@ -5,32 +5,32 @@
 // ---- QUESTION ----
 // How do you select a single element by its id using `getElementById`?
 
-// ---- BEKKHA (Bangla) ----
-// document.getElementById("pageTitle") ekta-i element ferot dey, karon
-// ekta page-e id unique hoya uchit.
-// Bhitore "#" DEBE NA - sudhu id-r nam.
-// Eta sob theke druto selector, ar puro page-e khoje.
+// ---- EXPLANATION ----
+// document.getElementById("pageTitle") returns a single element, since an
+// id should be unique on a page.
+// Don't include a "#" inside it - just the id's name.
+// This is the fastest selector, and it searches the whole page.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const pageTitleElement = document.getElementById("pageTitle");
 
-  console.log("Ki paoa gelo:", pageTitleElement.tagName);
-  console.log("Er text:", pageTitleElement.textContent);
+  console.log("What we got:", pageTitleElement.tagName);
+  console.log("Its text:", pageTitleElement.textContent);
 
-  pageTitleElement.textContent = "getElementById kaj korche";
+  pageTitleElement.textContent = "getElementById is working";
 
   const wrongWayElement = document.getElementById("#pageTitle");
-  console.log("'#' soho dile:", wrongWayElement);
+  console.log("with a '#' included:", wrongWayElement);
 }
 
 // ---- OUTPUT ----
-// Browser: heading bodle "getElementById kaj korche" hobe.
-// Console: Ki paoa gelo: H1
-//          Er text: DOM Practice Page
-//          '#' soho dile: null
+// Browser: the heading changes to "getElementById is working".
+// Console: What we got: H1
+//          Its text: DOM Practice Page
+//          with a '#' included: null
 
-// ---- UTTOR (short answer) ----
-// getElementById("nam") ekta element dey; nam-e "#" deoa jabe na.
+// ---- ANSWER ----
+// getElementById("name") returns one element; the name should not include a "#".

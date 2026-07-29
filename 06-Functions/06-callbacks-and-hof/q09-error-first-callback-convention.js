@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // What is the Node.js error-first callback convention, and how do you write a function that follows it?
 
-// ---- BEKKHA (Bangla) ----
-// Node style e callback er first parameter sob somoy error: callback(error, data).
-// Kaj thik moto hole error hoy null, ar data thake; fail korle error ekta Error object hoy.
-// Keno ei niyom: async kaj e try/catch kaj kore na, tai error ke data er sathe pathate hoy.
-// Common bug: success path e callback(data) likhe fela - tokhon data ta error slot e chole jay
-// ar caller mone kore fail hoyeche.
-// Aro ekta bug: error pathanor por return na dile niche success callback o chole jay - double call.
+// ---- EXPLANATION ----
+// In the Node style, a callback's first parameter is always an error: callback(error, data).
+// If the work succeeds, error is null, and data is present; if it fails, error is an Error object.
+// Why this rule: try/catch doesn't work for async work, so the error has to be passed alongside the data.
+// Common bug: writing callback(data) on the success path - then data ends up
+// in the error slot and the caller thinks it failed.
+// Another bug: not returning after sending an error causes the success
+// callback below to also run - a double call.
 
 // ---- CODE ----
 const userDatabase = {
@@ -51,8 +52,12 @@ fetchUserData(99, (fetchError, userData) => {
 console.log("both requests are pending, sync code finished");
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// asking for user 1 ...
+// asking for user 99 ...
+// both requests are pending, sync code finished
+// success branch, userName is: Soumya
+// error branch: user not found for id 99
 
-// ---- UTTOR (short answer) ----
-// Node convention: callback(error, data) - success hole error null.
-// Error pathanor por return dite bhulbe na.
+// ---- ANSWER ----
+// Node convention: callback(error, data) - error is null on success.
+// Don't forget to return after sending an error.

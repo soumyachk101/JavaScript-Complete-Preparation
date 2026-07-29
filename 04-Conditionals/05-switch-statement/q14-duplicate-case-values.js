@@ -5,23 +5,23 @@
 // ---- QUESTION ----
 // What happens if the same value appears in two different `case` labels?
 
-// ---- BEKKHA (Bangla) ----
-// JS kono error dey na, duplicate case chuppi chap allow kore.
-// Match kora hoy upor theke niche, tai prothom case-tai jete.
-// Dwitiyo duplicate case kokhono chholbe na -> dead code.
-// Boro switch-e ei bug lukiye thake, tai case value gulo unique rakho.
+// ---- EXPLANATION ----
+// JS gives no error, it silently allows duplicate cases.
+// Matching happens from top to bottom, so the first case wins.
+// The second duplicate case will never run -> dead code.
+// This bug hides easily in a large switch, so keep case values unique.
 
 // ---- CODE ----
 function checkStatus(statusCode) {
   switch (statusCode) {
     case 200:
-      console.log(statusCode, "-> prothom 200 case (ei ta jete)");
+      console.log(statusCode, "-> first 200 case (this one runs)");
       break;
     case 404:
       console.log(statusCode, "-> not found");
       break;
     case 200:
-      console.log(statusCode, "-> dwitiyo 200 case (kokhono chholbe na)");
+      console.log(statusCode, "-> second 200 case (this will never run)");
       break;
     default:
       console.log(statusCode, "-> unknown status");
@@ -33,8 +33,10 @@ checkStatus(404);
 checkStatus(500);
 
 // ---- OUTPUT ----
-// PLACEHOLDER
+// 200 -> first 200 case (this one runs)
+// 404 -> not found
+// 500 -> unknown status
 
-// ---- UTTOR (short answer) ----
-// Duplicate case value-te error hoy na, prothom-tai match kore jete.
-// Porer duplicate case dead code hoye pore thake.
+// ---- ANSWER ----
+// A duplicate case value causes no error, the first matching one wins.
+// The later duplicate case becomes dead code.

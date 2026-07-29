@@ -5,17 +5,17 @@
 // ---- QUESTION ----
 // What is ES6 shorthand method syntax and how does it differ from the old style?
 
-// ---- BEKKHA (Bangla) ----
-// Purono style: greet: function () {}. Notun shorthand: greet() {}.
-// Kom lekha, ar same behaviour - this normal niyome-i kaj kore.
-// Ekta chhoto difference: shorthand method-e nijer naam automatic paoya jay,
-// ar shorthand method constructor hisebe new diye call kora jay na.
+// ---- EXPLANATION ----
+// Old style: greet: function () {}. New shorthand: greet() {}.
+// Less to write, and the same behavior — this works exactly the normal way.
+// One small difference: a shorthand method automatically gets its own
+// name, and a shorthand method cannot be called as a constructor with new.
 
 // ---- CODE ----
 const greetingService = {
   languageName: "Bangla",
   oldStyleGreet: function () {
-    return "Namaskar from " + this.languageName;
+    return "Greetings from " + this.languageName;
   },
   shortStyleGreet() {
     return "Hello from " + this.languageName;
@@ -24,10 +24,12 @@ const greetingService = {
 
 console.log(greetingService.oldStyleGreet());
 console.log(greetingService.shortStyleGreet());
-console.log("function naam =", greetingService.shortStyleGreet.name);
+console.log("function name =", greetingService.shortStyleGreet.name);
 
 // ---- OUTPUT ----
-//__AUTO__
+// Greetings from Bangla
+// Hello from Bangla
+// function name = shortStyleGreet
 
-// ---- UTTOR (short answer) ----
-// name() {} holo shorthand; kom lekha, this behaviour ek-i thake.
+// ---- ANSWER ----
+// name() {} is the shorthand; less to write, and this behaves the same way.

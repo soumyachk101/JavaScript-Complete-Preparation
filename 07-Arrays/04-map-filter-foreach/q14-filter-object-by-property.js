@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How do you filter an array of user objects to keep only the active ones?
 
-// ---- BEKKHA (Bangla) ----
-// Object array-e filter() korle callback-e puro object ashe.
-// Sekhan theke property dekhe true/false return korte hoy.
-// Boolean property hole seta soja return korlei hoy, === true lekha lagbe na.
-// Trap: property missing thakle undefined -> falsy -> chup-chap bad jabe.
+// ---- EXPLANATION ----
+// When you filter() an object array, the callback receives the whole object.
+// From there, you check a property and return true/false.
+// If it's a boolean property, you can just return it directly, no need to write === true.
+// Trap: if the property is missing it's undefined -> falsy -> silently dropped.
 
 // ---- CODE ----
 const userList = [
@@ -33,5 +33,5 @@ console.log("active user names ->", activeUserNames);
 // active user count -> 2
 // active user names -> [ 'Riya', 'Sneha' ]
 
-// ---- UTTOR (short answer) ----
-// Object array-e filter() property dekhe select kore; missing property falsy hoy.
+// ---- ANSWER ----
+// filter() on an object array selects based on a property; a missing property is falsy.

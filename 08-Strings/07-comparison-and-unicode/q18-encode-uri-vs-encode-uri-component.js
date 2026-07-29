@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is the difference between encodeURI and encodeURIComponent?
 
-// ---- BEKKHA (Bangla) ----
-// encodeURI purota URL encode korar jonno - tai eta : / ? & = # er moto
-// structure character-gulo chere dey, noile URL bhenge jabe.
-// encodeURIComponent ekta chhoto tukro (query value) encode korar jonno -
-// eta oi structure character-guloke-o escape kore dey.
-// Trap: query value-te encodeURI use korle & ba = kete giye extra parameter
-// toiri kore dey, seta injection-er moto bug.
+// ---- EXPLANATION ----
+// encodeURI is for encoding a whole URL — so it leaves structure characters
+// like : / ? & = # untouched, otherwise the URL would break.
+// encodeURIComponent is for encoding a single small piece (a query value)
+// — it escapes those structure characters too.
+// Trap: using encodeURI on a query value lets a stray & or = create an
+// extra parameter, which is an injection-like bug.
 
 // ---- CODE ----
 const fullUrl = "https://site.com/search?q=hello world&page=2";
@@ -33,6 +33,6 @@ console.log("encodeURIComponent escapes ->", encodeURIComponent("a:b/c?d=e#f"));
 // encodeURI keeps -> a:b/c?d=e#f
 // encodeURIComponent escapes -> a%3Ab%2Fc%3Fd%3De%23f
 
-// ---- UTTOR (short answer) ----
-// encodeURI pura URL-er jonno, structure character (: / ? & = #) chere dey.
-// encodeURIComponent ekta value-r jonno, oi character-gulo-o escape kore.
+// ---- ANSWER ----
+// encodeURI is for a whole URL and leaves structure characters (: / ? & = #) alone.
+// encodeURIComponent is for a single value, and escapes those characters too.

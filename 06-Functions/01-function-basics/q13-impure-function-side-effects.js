@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is a side effect and why does mutating an argument cause hidden bugs?
 
-// ---- BEKKHA (Bangla) ----
-// Side effect mane function nijer output chhara baire-r kichu bodle dey -
-// global variable, argument object/array, file, ba console.
-// Object ar array reference-e jay, tai bhitore push korle caller-er data-o bodlay.
-// Bug: caller bhabe tar array age-r motoi ache, kintu asole silent bhabe bodle geche.
-// Fix: copy banao (spread) ar notun value return koro.
+// ---- EXPLANATION ----
+// A side effect means a function changes something outside itself besides its output -
+// a global variable, an argument object/array, a file, or the console.
+// Objects and arrays are passed by reference, so pushing into them inside also changes the caller's data.
+// Bug: the caller thinks their array is unchanged, but it has actually been silently mutated.
+// Fix: make a copy (spread) and return a new value.
 
 // ---- CODE ----
 let totalApiCallCount = 0;
@@ -27,22 +27,22 @@ function addItemImpure(cartItems, newItem) {
 
 console.log(fetchUserImpure("Soumya"));
 console.log(fetchUserImpure("Rahul"));
-console.log("global counter bodle gelo ->", totalApiCallCount);
+console.log("global counter changed ->", totalApiCallCount);
 
 const originalCart = ["pen", "book"];
 const returnedCart = addItemImpure(originalCart, "bag");
 
 console.log("original cart ->", originalCart);
 console.log("returned cart ->", returnedCart);
-console.log("duto eki object ->", originalCart === returnedCart);
+console.log("both are the same object ->", originalCart === returnedCart);
 
 // ---- OUTPUT ----
 // data of Soumya
 // data of Rahul
-// global counter bodle gelo -> 2
+// global counter changed -> 2
 // original cart -> [ 'pen', 'book', 'bag' ]
 // returned cart -> [ 'pen', 'book', 'bag' ]
-// duto eki object -> true
+// both are the same object -> true
 
-// ---- UTTOR (short answer) ----
-// Baire-r data bodlano-i side effect; argument mutate korle caller-er data noshto hoy.
+// ---- ANSWER ----
+// Changing something outside is a side effect; mutating an argument corrupts the caller's data.

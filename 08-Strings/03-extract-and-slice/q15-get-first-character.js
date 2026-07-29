@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What are the different ways to get the first character of a string?
 
-// ---- BEKKHA (Bangla) ----
-// Char rokom bhabe kora jay: [0], charAt(0), at(0), slice(0, 1).
-// Sob-guloi ek-i character dey. Parthokko sudhu faka string-er khetre
-// ba out of range-e dekha jay.
-// Capitalize korar somoy ei prothom character-tai lage.
+// ---- EXPLANATION ----
+// You can do it several ways: [0], charAt(0), at(0), slice(0, 1).
+// They all give the same character. The only differences show up with an
+// empty string or an out-of-range index.
+// This first character is what you'd use when capitalizing a word.
 
 // ---- CODE ----
 const cityName = "Mumbai";
@@ -25,5 +25,5 @@ console.log("slice(0, 1) ->", cityName.slice(0, 1));
 // at(0) -> M
 // slice(0, 1) -> M
 
-// ---- UTTOR (short answer) ----
-// [0], charAt(0), at(0), slice(0,1) - shob-i prothom character dey.
+// ---- ANSWER ----
+// [0], charAt(0), at(0), slice(0,1) — all of these give the first character.

@@ -5,28 +5,28 @@
 // ---- QUESTION ----
 // What are the common mistakes that create an infinite for loop?
 
-// ---- BEKKHA (Bangla) ----
-// Tinte common bhul:
-//   1) update bhule jawa (counter kokhono bare na)
-//   2) update ulto dike (i-- likhe felá jekhane i++ dorkar)
-//   3) condition kokhono false hoy na (i != 5 kintu i 2 kore bare)
-// Niche safety counter diye dekhano holo — na hole program atke jeto.
+// ---- EXPLANATION ----
+// Three common mistakes:
+//   1) forgetting the update (the counter never increases)
+//   2) update going the wrong direction (writing i-- when i++ is needed)
+//   3) the condition never becomes false (i != 5 but i increases by 2 each time)
+// A safety counter is shown below to demonstrate this — without it, the program would hang.
 
 // ---- CODE ----
 let safetyCounter = 0;
 
 for (let value = 0; value !== 5; value += 2) {
-  // value 0, 2, 4, 6, 8 ... kokhono thik 5 hobe na -> infinite
+  // value goes 0, 2, 4, 6, 8 ... never exactly equals 5 -> infinite
   safetyCounter++;
   if (safetyCounter > 5) {
-    console.log("Infinite hoye jachhilo, break korlam. value =", value);
+    console.log("It was going infinite, breaking out. value =", value);
     break;
   }
 }
 
 // ---- OUTPUT ----
-// Infinite hoye jachhilo, break korlam. value = 12
+// It was going infinite, breaking out. value = 10
 
-// ---- UTTOR (short answer) ----
-// Update bhule gele, ulto dike gele, ba condition kokhono false na hole.
-// Number-e < ba > use koro, !== noy.
+// ---- ANSWER ----
+// It happens when the update is forgotten, goes the wrong direction, or the
+// condition never becomes false. Use < or > for numbers, not !==.

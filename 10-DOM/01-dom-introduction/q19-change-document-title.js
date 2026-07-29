@@ -5,31 +5,32 @@
 // ---- QUESTION ----
 // How do you read and change the browser tab title from JavaScript?
 
-// ---- BEKKHA (Bangla) ----
-// document.title porhleo pao, likhleo bosay - sathe sathe tab-er nam bodlay.
-// Real app-e eta kaje lage: "(3) Inbox" er moto unread count dekhate.
-// Trap: eta <title> tag bodlay, page-er <h1> heading bodlay na - duita alada.
+// ---- EXPLANATION ----
+// document.title can be both read and written - writing it changes the
+// tab's name immediately.
+// This is useful in real apps: showing an unread count like "(3) Inbox".
+// Trap: this changes the <title> tag, not the page's <h1> heading - the two are different.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const originalTitleText = document.title;
-  console.log("Age-r title:", originalTitleText);
+  console.log("Previous title:", originalTitleText);
 
   const unreadMessageCount = 3;
   document.title = "(" + unreadMessageCount + ") " + originalTitleText;
-  console.log("Notun title:", document.title);
+  console.log("New title:", document.title);
 
   const pageHeadingElement = document.getElementById("pageTitle");
-  console.log("h1 kintu ekhono:", pageHeadingElement.textContent);
+  console.log("h1 is still:", pageHeadingElement.textContent);
 }
 
 // ---- OUTPUT ----
-// Browser: tab-er nam hobe "(3) 10-DOM / 01-dom-introduction".
-// Console: Age-r title: 10-DOM / 01-dom-introduction
-//          Notun title: (3) 10-DOM / 01-dom-introduction
-//          h1 kintu ekhono: DOM Practice Page
+// Browser: the tab's name becomes "(3) 10-DOM / 01-dom-introduction".
+// Console: Previous title: 10-DOM / 01-dom-introduction
+//          New title: (3) 10-DOM / 01-dom-introduction
+//          h1 is still: DOM Practice Page
 
-// ---- UTTOR (short answer) ----
-// document.title read/write kore tab-er nam bodlay; h1 alada jinis.
+// ---- ANSWER ----
+// document.title reads/writes the tab's name; the h1 is a separate thing.

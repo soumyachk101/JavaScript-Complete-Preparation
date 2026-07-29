@@ -6,13 +6,15 @@
 // How do you destructure an array in the parameter list, and how is it
 // different from object destructuring?
 
-// ---- BEKKHA (Bangla) ----
-// Array destructuring POSITION dekhe kaj kore, naam dekhe noy -- tai [firstItem,
-// secondItem] mane index 0 ar index 1.
-// Object destructuring naam dekhe, tai order matter kore na. Array e order-i sob.
-// Comma diye position skip kora jay, ar rest diye baki gulo dhora jay.
-// Common bug: array chotto hole missing position undefined dey chup chap, ar
-// argument na dile "is not iterable" TypeError ase -- tai = [] default dorkar.
+// ---- EXPLANATION ----
+// Array destructuring works based on POSITION, not name -- so [firstItem,
+// secondItem] means index 0 and index 1.
+// Object destructuring works based on name, so order doesn't matter. For
+// arrays, order is everything.
+// A position can be skipped with a comma, and the rest can be captured with rest.
+// Common bug: if the array is shorter, a missing position silently gives
+// undefined, and calling with no argument gives an "is not iterable" TypeError
+// -- so a "= []" default is needed.
 
 // ---- CODE ----
 function showCoordinates([latitudeValue, longitudeValue]) {
@@ -66,6 +68,6 @@ priceEntries.forEach(function ([productName, unitPrice]) {
 // Book costs 250
 // Pen costs 20
 
-// ---- UTTOR (short answer) ----
-// Array destructuring position dekhe kaj kore, object destructuring naam dekhe.
-// Argument na dile "not iterable" TypeError ase, tai "= []" default dao.
+// ---- ANSWER ----
+// Array destructuring works by position, object destructuring works by name.
+// Calling with no argument gives a "not iterable" TypeError, so give it a "= []" default.

@@ -6,11 +6,13 @@
 // How do the comparison operators >, <, >= and <= behave inside an `if`
 // condition, and what boolean value does each one produce?
 
-// ---- BEKKHA (Bangla) ----
-// Comparison operator duito value milie ekta boolean return kore.
-// > mane boro, < mane choto, >= mane boro ba soman, <= mane choto ba soman.
-// Beginner trap: > ar >= gulie fela. 75 > 75 false, kintu 75 >= 75 true.
-// Condition-er value ta age console.log kore dekhe nile bug khoja shoja hoy.
+// ---- EXPLANATION ----
+// A comparison operator compares two values and returns a boolean.
+// `>` means greater than, `<` means less than, `>=` means greater than or
+// equal to, `<=` means less than or equal to.
+// Beginner trap: confusing `>` with `>=`. `75 > 75` is false, but `75 >= 75`
+// is true.
+// Logging the condition's value beforehand makes it much easier to find bugs.
 
 // ---- CODE ----
 const studentMarks = 75;
@@ -24,15 +26,15 @@ console.log("studentMarks >= 75 ->", studentMarks >= 75);
 console.log("studentMarks <= 74 ->", studentMarks <= 74);
 
 if (studentMarks > passMarks) {
-  console.log("Pass koreche");
+  console.log("Passed");
 }
 
 if (studentMarks >= 75) {
-  console.log("Distinction range-e ache");
+  console.log("In the distinction range");
 }
 
 if (studentMarks <= 74) {
-  console.log("Ei line chhapbe na");
+  console.log("This line won't print");
 }
 
 // ---- OUTPUT ----
@@ -42,9 +44,9 @@ if (studentMarks <= 74) {
 // studentMarks > 75 -> false
 // studentMarks >= 75 -> true
 // studentMarks <= 74 -> false
-// Pass koreche
-// Distinction range-e ache
+// Passed
+// In the distinction range
 
-// ---- UTTOR (short answer) ----
-// Comparison operator boolean dey, seta i if-er condition hoy.
-// >= ar > alada: soman value-te >= true, kintu > false.
+// ---- ANSWER ----
+// A comparison operator gives a boolean, and that becomes the if's condition.
+// >= and > differ: for equal values >= is true, but > is false.

@@ -6,13 +6,13 @@
 // Convert a string into an array of characters using Array.from(), and compare it
 // with split("") and the spread operator.
 
-// ---- BEKKHA (Bangla) ----
-// Array.from() je kono iterable ba array-like jinis theke real array banay.
-// String iterable, tai Array.from("Dhaka") protita character niye array dey.
-// split("") o kachakachi kaj kore, kintu split UTF-16 code unit bhange -
-// emoji ba special character-e seta bhul result dey, Array.from thik thake.
-// Trap: Array.from(someString) ar Array.of(someString) ek noy - Array.of puro string
-// ke ekta element banay, bhange na.
+// ---- EXPLANATION ----
+// Array.from() can build a real array from any iterable or array-like value.
+// A string is iterable, so Array.from("Dhaka") gives an array of its characters.
+// split("") works similarly, but split breaks on UTF-16 code units -
+// this gives a wrong result for emoji or special characters, while Array.from stays correct.
+// Trap: Array.from(someString) and Array.of(someString) are not the same - Array.of turns
+// the whole string into a single element, it doesn't split it.
 
 // ---- CODE ----
 const cityName = "Dhaka";
@@ -40,6 +40,6 @@ console.log("split emoji length ->", emojiText.split("").length);
 // Array.from emoji length -> 3
 // split emoji length -> 4
 
-// ---- UTTOR (short answer) ----
-// Array.from(string) protita character niye array banay.
-// split("") emoji bhenge fele, Array.from bhange na.
+// ---- ANSWER ----
+// Array.from(string) builds an array from its characters.
+// split("") breaks apart emoji, Array.from does not.

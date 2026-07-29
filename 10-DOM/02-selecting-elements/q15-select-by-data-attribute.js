@@ -5,34 +5,34 @@
 // ---- QUESTION ----
 // How do you select an element by a custom `data-*` attribute?
 
-// ---- BEKKHA (Bangla) ----
-// data-id="2" ke select korte likho: '[data-id="2"]'.
-// Ei technique-ta list app-e onek use hoy - kon row-e click holo seta
-// data-id diye chena jay.
-// Trap: data value SOB SOMOY string, tai number milate hole String() koro.
+// ---- EXPLANATION ----
+// To select data-id="2", write: '[data-id="2"]'.
+// This technique is used a lot in list apps - identifying which row was
+// clicked via data-id.
+// Trap: a data value is ALWAYS a string, so use String() to match against a number.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const secondTaskElement = document.querySelector('[data-id="2"]');
   console.log("data-id 2:", secondTaskElement.textContent);
 
   const wantedId = 3;
   const thirdTaskElement = document.querySelector('[data-id="' + wantedId + '"]');
-  console.log("Number theke banano selector:", thirdTaskElement.textContent);
+  console.log("selector built from a number:", thirdTaskElement.textContent);
 
   const allTaggedItemList = document.querySelectorAll("[data-id]");
-  console.log("data-id ache emon element:", allTaggedItemList.length);
+  console.log("elements with a data-id:", allTaggedItemList.length);
 
-  console.log("Card-er product id:", document.querySelector("[data-product-id]").dataset.productId);
+  console.log("Card's product id:", document.querySelector("[data-product-id]").dataset.productId);
 }
 
 // ---- OUTPUT ----
 // Console: data-id 2: Learn events
-//          Number theke banano selector: Build a todo app
-//          data-id ache emon element: 3
-//          Card-er product id: p-100
+//          selector built from a number: Build a todo app
+//          elements with a data-id: 3
+//          Card's product id: p-100
 
-// ---- UTTOR (short answer) ----
-// '[data-id="2"]' selector diye data attribute-e select koro; value string hoy.
+// ---- ANSWER ----
+// Use the '[data-id="2"]' selector to select by a data attribute; the value is a string.

@@ -6,13 +6,13 @@
 // Show the correct way to check whether an array is empty using length === 0, and
 // demonstrate the trap that an empty array is truthy in an if statement.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript-e SOB object truthy, ar array o ekta object - tai [] o truthy!
-// Tai if (someList) likhle khali array-o "ache" bole dhora hobe, eta boro bug.
-// Sothik check: someList.length === 0 mane khali, someList.length > 0 mane kichu ache.
-// Trap: [] == false true dey karon == korar somoy [] -> "" -> 0 convert hoy, kintu
-// Boolean([]) true dey - ei duita alada rasta, tai == kokhono use korbe na.
-// Nirapod version: Array.isArray(list) && list.length > 0 - null/undefined theke o bachay.
+// ---- EXPLANATION ----
+// In JavaScript, ALL objects are truthy, and an array is an object too - so [] is truthy!
+// So writing if (someList) will treat even an empty array as "present", which is a big bug.
+// The correct check: someList.length === 0 means empty, someList.length > 0 means it has items.
+// Trap: [] == false is true because during == comparison [] converts to "" then to 0, but
+// Boolean([]) is true - these are two different paths, so never use == here.
+// Safer version: Array.isArray(list) && list.length > 0 - also protects against null/undefined.
 
 // ---- CODE ----
 const emptyBasket = [];
@@ -58,6 +58,6 @@ console.log("Step 12 - describe undefined input:", describeBasket(undefined));
 // Step 11 - describe filled basket: basket has 2 items
 // Step 12 - describe undefined input: basket is empty
 
-// ---- UTTOR (short answer) ----
-// [] truthy, tai if (list) diye khali array dhora jay na - list.length === 0 lagbe.
-// Nirapod form: Array.isArray(list) && list.length > 0.
+// ---- ANSWER ----
+// [] is truthy, so if (list) cannot detect an empty array - you need list.length === 0.
+// Safe form: Array.isArray(list) && list.length > 0.

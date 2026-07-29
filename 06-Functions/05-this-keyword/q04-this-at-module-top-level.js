@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What is the value of `this` at the top level of a Node CommonJS module?
 
-// ---- BEKKHA (Bangla) ----
-// Browser-e top level `this` hoy window, kintu Node-e ekta .js file asole ekta
-// function-er bhitore wrap kora thake. Tai top level `this` hoy module.exports,
-// jeta suru-te ekta faka object {}. Onek beginner bhabe eta globalThis hobe -
-// eta-i common bhul.
+// ---- EXPLANATION ----
+// In the browser, top-level `this` is window, but in Node a .js file is
+// actually wrapped inside a function. So top-level `this` is module.exports,
+// which starts as an empty object {}. Many beginners assume it would be
+// globalThis - that's the common mistake.
 
 // ---- CODE ----
 console.log("typeof this ->", typeof this);
@@ -23,5 +23,5 @@ console.log("this-er value ->", this);
 // this === globalThis -> false
 // this-er value -> {}
 
-// ---- UTTOR (short answer) ----
-// Node module-er top level-e `this` mane module.exports, faka object {}.
+// ---- ANSWER ----
+// At the top level of a Node module, `this` means module.exports, an empty object {}.

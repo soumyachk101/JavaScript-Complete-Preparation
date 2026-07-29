@@ -6,11 +6,11 @@
 // Compute income tax using progressive slabs: nothing up to 250000, 5 percent up
 // to 500000, 20 percent up to 1000000 and 30 percent above that.
 
-// ---- BEKKHA (Bangla) ----
-// Progressive tax mane income-er prottek ongsho alada rate-e tax hoy.
-// 12 lakh income mane pura 12 lakh-e 30 percent noy, sudhu upor-er ongsho-e.
-// Prottek slab-er jonno kotota income pore ache seta ber kore tax jodo koro.
-// Ei pattern electricity bill-er slab-er ek-i, sudhu number alada.
+// ---- EXPLANATION ----
+// Progressive tax means each portion of the income is taxed at a different rate.
+// An income of 12 lakh doesn't mean the whole 12 lakh gets taxed at 30 percent, only the portion above that slab.
+// For each slab, figure out how much income falls into it and add up the tax.
+// This pattern is the same as an electricity bill's slabs, just different numbers.
 
 // ---- CODE ----
 function calculateTax(annualIncome) {
@@ -46,8 +46,8 @@ for (const annualIncome of incomesToTest) {
 // income = 200000 | tax = 0.00 | effective rate = 0.00%
 // income = 400000 | tax = 7500.00 | effective rate = 1.88%
 // income = 750000 | tax = 62500.00 | effective rate = 8.33%
-// income = 1200000 | tax = 172500.00 | effective rate = 14.38%
+// income = 1200000 | tax = 172500.00 | effective rate = 14.37%
 
-// ---- UTTOR (short answer) ----
-// Progressive tax-e prottek slab-er ongsho tar nijer rate-e tax hoy.
-// Tai effective rate sob somoy sesh slab-er rate theke kom hoy.
+// ---- ANSWER ----
+// In progressive tax, each slab's portion is taxed at its own rate.
+// So the effective rate is always lower than the last slab's rate.

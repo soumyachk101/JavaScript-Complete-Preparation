@@ -6,12 +6,12 @@
 // Inside an `if` condition, what is the difference between == and ===
 // when comparing the string "18" with the number 18?
 
-// ---- BEKKHA (Bangla) ----
-// == (loose equality) age type coercion kore, tarpor value milay.
-// === (strict equality) type ar value dutoi milay, kono coercion nei.
-// "18" == 18 -> true, karon string-ta number-e convert hoye jay.
-// "18" === 18 -> false, karon string ar number alada type.
-// Rule: sob somoy === use koro. Type convert korar dorkar hole nije Number() koro.
+// ---- EXPLANATION ----
+// `==` (loose equality) coerces types first, then compares values.
+// `===` (strict equality) compares both type and value, no coercion at all.
+// `"18" == 18` -> true, because the string gets converted to a number.
+// `"18" === 18` -> false, because a string and a number are different types.
+// Rule: always use ===. If you need to convert types, do it yourself with Number().
 
 // ---- CODE ----
 const inputAge = "18";
@@ -23,15 +23,15 @@ console.log("inputAge == requiredAge ->", inputAge == requiredAge);
 console.log("inputAge === requiredAge ->", inputAge === requiredAge);
 
 if (inputAge == requiredAge) {
-  console.log("== use korle true, karon coercion hoyeche");
+  console.log("Using == gives true, because coercion happened");
 }
 
 if (inputAge === requiredAge) {
-  console.log("Ei line chhapbe na, === type-o milay");
+  console.log("This line won't print, === compares type too");
 }
 
 if (Number(inputAge) === requiredAge) {
-  console.log("Age Number() kore tarpor === -> ei ta safe way");
+  console.log("Convert with Number() first, then === -> this is the safe way");
 }
 
 // ---- OUTPUT ----
@@ -39,9 +39,9 @@ if (Number(inputAge) === requiredAge) {
 // requiredAge = 18 -> type: number
 // inputAge == requiredAge -> true
 // inputAge === requiredAge -> false
-// == use korle true, karon coercion hoyeche
-// Age Number() kore tarpor === -> ei ta safe way
+// Using == gives true, because coercion happened
+// Convert with Number() first, then === -> this is the safe way
 
-// ---- UTTOR (short answer) ----
-// == coercion kore tulona kore, === type ar value dutoi milay.
-// Condition-e sob somoy === lekho, dorkar hole nije type convert koro.
+// ---- ANSWER ----
+// == compares after coercion, === compares both type and value.
+// Always write === in conditions, and convert types yourself when needed.

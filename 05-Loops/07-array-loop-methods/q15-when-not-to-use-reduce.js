@@ -5,36 +5,36 @@
 // ---- QUESTION ----
 // When should you NOT use reduce?
 
-// ---- BEKKHA (Bangla) ----
-// reduce powerful, kintu porar jonno kothin. Jodi kaj-ta map / filter /
-// find / some diye ek line-e hoy, tahole reduce use kora over-engineering.
-// Ar spread diye array ba object accumulate korle O(n^2) hoye jay.
-// Niyom: reduce shudhu tokhon jokhon SOTTI ekta value-te chapte hobe
-// (sum, max, group), na hole naam-wala method use koro.
+// ---- EXPLANATION ----
+// reduce is powerful, but hard to read. If the task can be done in one line
+// with map / filter / find / some, using reduce is over-engineering.
+// Also, accumulating an array or object with spread becomes O(n^2).
+// Rule: only use reduce when you genuinely need to collapse into a single
+// value (sum, max, group); otherwise use the named method.
 
 // ---- CODE ----
 const numberList = [4, 9, 2, 7];
 
-// Kharap: reduce diye filter
+// Bad: using reduce to filter
 const evenViaReduce = numberList.reduce((collected, currentNumber) => {
   return currentNumber % 2 === 0 ? [...collected, currentNumber] : collected;
 }, []);
 
-// Bhalo: filter-i to ache
+// Good: filter already exists for this
 const evenViaFilter = numberList.filter((currentNumber) => currentNumber % 2 === 0);
 
-console.log("reduce diye:", evenViaReduce);
-console.log("filter diye:", evenViaFilter);
+console.log("using reduce:", evenViaReduce);
+console.log("using filter:", evenViaFilter);
 
-// reduce sotti dorkar: ekta value chai
+// a genuine use for reduce: we need a single value
 const maximumNumber = numberList.reduce((best, cur) => (cur > best ? cur : best), numberList[0]);
-console.log("Reduce-er sothik use, max:", maximumNumber);
+console.log("correct use of reduce, max:", maximumNumber);
 
 // ---- OUTPUT ----
-// reduce diye: [ 4, 2 ]
-// filter diye: [ 4, 2 ]
-// Reduce-er sothik use, max: 9
+// using reduce: [ 4, 2 ]
+// using filter: [ 4, 2 ]
+// correct use of reduce, max: 9
 
-// ---- UTTOR (short answer) ----
-// Naam-wala method (map/filter/find) thakle setai use koro; reduce shudhu
-// ekta value-te chapar jonno.
+// ---- ANSWER ----
+// If a named method (map/filter/find) exists, use that; reduce is only for
+// collapsing into a single value.

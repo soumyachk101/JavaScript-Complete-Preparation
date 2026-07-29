@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How does returning `this` from a method enable method chaining?
 
-// ---- BEKKHA (Bangla) ----
-// Prottek method sesh-e `return this;` likhle method-ta nijer object ferot dey,
-// tai sathe sathe arekta method dot diye lagano jay. Eta-i jQuery ba query
-// builder-er chaining-er rohossho. Kono ekta method-e return this bhule gele
-// chain-er porer step-e undefined error hobe.
+// ---- EXPLANATION ----
+// Writing `return this;` at the end of each method makes that method return
+// its own object, so another method can immediately be chained with a dot.
+// This is the secret behind chaining in jQuery or query builders.
+// Forgetting return this in any one method causes an undefined error at the next step in the chain.
 
 // ---- CODE ----
 const queryBuilder = {
@@ -32,10 +32,10 @@ const queryBuilder = {
 };
 
 const finalQuery = queryBuilder.select("userName").from("users").where("age > 18").build();
-console.log("banano query ->", finalQuery);
+console.log("built query ->", finalQuery);
 
 // ---- OUTPUT ----
-// banano query -> SELECT userName FROM users WHERE age > 18
+// built query -> SELECT userName FROM users WHERE age > 18
 
-// ---- UTTOR (short answer) ----
-// Method sesh-e `return this` dile ek-i object ferot ashe, tai chaining kaaj kore.
+// ---- ANSWER ----
+// Writing `return this` at the end of a method returns the same object, making chaining work.

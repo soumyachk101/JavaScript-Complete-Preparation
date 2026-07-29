@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why is using an arrow function as an object method usually a bug?
 
-// ---- BEKKHA (Bangla) ----
-// Object method e `this` mane hoy oi object tai -- jemon `cart.showTotal()` e `this === cart`.
-// Kintu arrow function nijer `this` banay na, se outer scope er `this` ney.
-// Object literal kono notun scope toiri kore na, tai arrow er `this` module/global scope er hoye jay.
-// Common bug: `showTotal: () => this.totalPrice` likhle shob shomoy undefined ashe.
-// Fix: object method er jonno shorthand method syntax `showTotal() { ... }` use koro.
+// ---- EXPLANATION ----
+// In an object method, `this` refers to that object -- like `cart.showTotal()` where `this === cart`.
+// But an arrow function doesn't create its own `this`, it takes the outer scope's `this`.
+// An object literal doesn't create a new scope, so an arrow's `this` ends up being the module/global scope's.
+// Common bug: writing `showTotal: () => this.totalPrice` always gives undefined.
+// Fix: use the shorthand method syntax `showTotal() { ... }` for object methods.
 
 // ---- CODE ----
 const shoppingCart = {
@@ -38,6 +38,6 @@ console.log("owner still fine:", shoppingCart.ownerName);
 // function keyword sees totalPrice: 250
 // owner still fine: Soumya
 
-// ---- UTTOR (short answer) ----
-// Object method e arrow use korle `this` oi object hoy na, tai property undefined ashe.
-// Method er jonno shorthand `method() { }` syntax use koro.
+// ---- ANSWER ----
+// Using an arrow as an object method means `this` isn't that object, so properties come back undefined.
+// Use the shorthand `method() { }` syntax for methods.

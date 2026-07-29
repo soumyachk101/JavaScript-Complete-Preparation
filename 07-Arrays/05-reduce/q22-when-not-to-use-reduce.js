@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // When should you NOT use reduce(), and what reads better instead?
 
-// ---- BEKKHA (Bangla) ----
-// reduce() shokti-shali kintu porhte kothin - je kaj filter/map/some kore, seta reduce-e likho na.
-// "Ekhane ki hocche" ek nojore bojha na gele sei code maintenance-e bipod.
-// Filter, map, includes, some, every - egulor naam-i bole dey ki hocche.
-// reduce() rakho tokhon-i jokhon ek-ta value-te fold korte hobe (sum, group, lookup).
+// ---- EXPLANATION ----
+// reduce() is powerful but can be hard to read - don't write in reduce() what filter/map/some already do.
+// If you can't understand "what's happening here" at a glance, that code becomes a maintenance risk.
+// Filter, map, includes, some, every - their names already tell you what they do.
+// Keep reduce() for when you truly need to fold everything into a single value (sum, group, lookup).
 
 // ---- CODE ----
 const markList = [35, 78, 92, 40, 66];
@@ -31,16 +31,16 @@ const hasTopperWithSome = markList.some(function (currentMark) {
   return currentMark > 90;
 });
 
-console.log("reduce diye filter ->", passedWithReduce);
-console.log("filter diye ->", passedWithFilter);
-console.log("reduce diye some ->", hasTopperWithReduce);
-console.log("some diye ->", hasTopperWithSome);
+console.log("filtering with reduce ->", passedWithReduce);
+console.log("using filter ->", passedWithFilter);
+console.log("some-check with reduce ->", hasTopperWithReduce);
+console.log("using some ->", hasTopperWithSome);
 
 // ---- OUTPUT ----
-// reduce diye filter -> [ 78, 92, 66 ]
-// filter diye -> [ 78, 92, 66 ]
-// reduce diye some -> true
-// some diye -> true
+// filtering with reduce -> [ 78, 92, 66 ]
+// using filter -> [ 78, 92, 66 ]
+// some-check with reduce -> true
+// using some -> true
 
-// ---- UTTOR (short answer) ----
-// filter/map/some jei kaj kore seta reduce-e likho na; reduce shudhu fold-er jonno.
+// ---- ANSWER ----
+// filter/map/some already do the job - don't rewrite them in reduce(); reduce is only for folding.

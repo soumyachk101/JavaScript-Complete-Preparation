@@ -6,12 +6,12 @@
 // Demonstrate that indexOf() can never find NaN inside an array, while includes()
 // can find it, and explain what makes the two methods behave differently.
 
-// ---- BEKKHA (Bangla) ----
-// JavaScript-e NaN === NaN sob somoy false - NaN nijer sathe o soman noy.
-// indexOf() strict === use kore, tai NaN thakleo se kokhono khuje pay na, -1 dey.
-// includes() use kore SameValueZero algorithm, jekhane NaN nijer sathe match kore.
-// Trap: sensor ba parse kora data-te NaN dhuke jete pare, tokhon indexOf mithe bole.
-// SameValueZero-e +0 ar -0 o same dhora hoy, tai dutotei true asbe.
+// ---- EXPLANATION ----
+// In JavaScript, NaN === NaN is always false - NaN is not even equal to itself.
+// indexOf() uses strict ===, so even if NaN is present, it can never find it and returns -1.
+// includes() uses the SameValueZero algorithm, where NaN does match itself.
+// Trap: NaN can sneak into sensor or parsed data, and indexOf() will falsely say it's not there.
+// In SameValueZero, +0 and -0 are also treated as the same, so both give true.
 
 // ---- CODE ----
 const temperatureReadings = [21.5, NaN, 19.2, 0];
@@ -43,6 +43,6 @@ console.log("Step 9 - cleaned still includes NaN?", cleanedReadings.includes(NaN
 // Step 8 - readings after dropping NaN: [ 21.5, 19.2, 0 ]
 // Step 9 - cleaned still includes NaN? false
 
-// ---- UTTOR (short answer) ----
-// indexOf() === use kore tai NaN kokhono pay na (-1), includes() SameValueZero use
-// kore tai NaN o khuje pay. NaN-er index lagle findIndex(Number.isNaN) use korte hobe.
+// ---- ANSWER ----
+// indexOf() uses === so it can never find NaN (-1); includes() uses SameValueZero
+// so it can find NaN too. If you need NaN's index, use findIndex(Number.isNaN).

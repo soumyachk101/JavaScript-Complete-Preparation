@@ -6,11 +6,11 @@
 // How does a ternary operator compare with a plain if / else block when both
 // solve the same problem?
 
-// ---- BEKKHA (Bangla) ----
-// if / else holo statement, ternary holo expression.
-// Choto ek-line decision-e ternary porishkar lage, kom code.
-// Kintu branch-er bhitore onek kaj thakle if / else-i better.
-// Mone rakho: dutoi same logic, sudhu likhar style alada.
+// ---- EXPLANATION ----
+// if/else is a statement, a ternary is an expression.
+// For a small one-line decision, a ternary looks cleaner with less code.
+// But if a branch involves a lot of work, if/else is better.
+// Remember: both do the same logic, only the writing style differs.
 
 // ---- CODE ----
 const totalPrice = 1200;
@@ -29,14 +29,14 @@ console.log("if/else result   ->", shippingLabelIfElse);
 const shippingLabelTernary = totalPrice >= 1000 ? "free shipping" : "paid shipping";
 console.log("ternary result   ->", shippingLabelTernary);
 
-console.log("dutoi same?", shippingLabelIfElse === shippingLabelTernary);
+console.log("are both the same?", shippingLabelIfElse === shippingLabelTernary);
 
 // ---- OUTPUT ----
 // totalPrice = 1200
 // if/else result   -> free shipping
 // ternary result   -> free shipping
-// dutoi same? true
+// are both the same? true
 
-// ---- UTTOR (short answer) ----
-// Choto decision-e ternary chhoto ar porishkar, boro kaj hole if / else use koro.
-// Logic ek-i, sudhu expression bonam statement.
+// ---- ANSWER ----
+// For small decisions a ternary is short and clean, for bigger work use if/else.
+// The logic is identical, only expression vs statement differs.

@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // Why does reduce() throw a TypeError on an empty array with no initial value?
 
-// ---- BEKKHA (Bangla) ----
-// Initial value nei mane accumulator-ta prothom element theke ashar kotha.
-// Kintu array khali - kono prothom element nei, tai accumulator-i banano jay na.
-// Tokhon JavaScript "Reduce of empty array with no initial value" TypeError dey.
-// Real life-e API theke khali list ashlei ei crash hoy - tai initial value dao.
+// ---- EXPLANATION ----
+// Without an initial value, the accumulator is expected to come from the first element.
+// But the array is empty - there is no first element, so the accumulator can't be created at all.
+// So JavaScript throws a TypeError: "Reduce of empty array with no initial value".
+// In real life, this crash happens the moment an API returns an empty list - so always give an initial value.
 
 // ---- CODE ----
 const emptyCart = [];
@@ -28,5 +28,5 @@ try {
 // error type -> TypeError
 // error message -> Reduce of empty array with no initial value
 
-// ---- UTTOR (short answer) ----
-// Khali array + initial value nei = TypeError, karon accumulator toiri kora jay na.
+// ---- ANSWER ----
+// An empty array with no initial value = TypeError, since the accumulator cannot be created.

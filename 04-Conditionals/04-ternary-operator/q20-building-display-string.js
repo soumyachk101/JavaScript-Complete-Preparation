@@ -6,11 +6,11 @@
 // Build a complete order status line using several ternaries together for
 // pluralisation, a status label and a payment note.
 
-// ---- BEKKHA (Bangla) ----
-// Ekta line-e onek choto choto decision lage: singular / plural, label, note.
-// Prottekta-r jonno alada choto ternary rakho, boro nested ternary banio na.
-// Ternary gulo age variable-e rakhle template literal porte sohoj hoy.
-// Ei style-e code porishkar thake ar debug kora sohoj hoy.
+// ---- EXPLANATION ----
+// A single line often needs several small decisions: singular/plural, a label, a note.
+// Keep a separate small ternary for each one, don't build one giant nested ternary.
+// Storing each ternary in a variable first makes the template literal easier to read.
+// This style keeps the code clean and makes debugging easier.
 
 // ---- CODE ----
 function buildOrderLine(itemCount, isPaid, isExpress) {
@@ -31,6 +31,6 @@ console.log(buildOrderLine(12, true, true));
 // 0 items | payment pending | standard delivery
 // 12 items | paid | express delivery
 
-// ---- UTTOR (short answer) ----
-// Boro nested ternary na likhe, prottek decision-er jonno alada choto ternary
-// variable-e rakho, tarpor template literal-e jodo.
+// ---- ANSWER ----
+// Instead of one giant nested ternary, keep a separate small ternary in a
+// variable for each decision, then combine them in a template literal.

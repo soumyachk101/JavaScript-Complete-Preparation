@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // Why does putting the returned value on the next line after return break the code?
 
-// ---- BEKKHA (Bangla) ----
-// ASI mane Automatic Semicolon Insertion - JavaScript nijei semicolon boshiye dey.
-// `return` er por jodi sei line-e ar kichu na thake, engine sathe sathe
-// `return;` bhebe nay, ar niche-r line ta orphan hoye jay.
-// Tai value undefined ashe, kono error-o dekhay na - eta silent bug.
-// Solution: return-er sathe eki line-e value rakho, ba `(` sathe sathe kholo.
+// ---- EXPLANATION ----
+// ASI means Automatic Semicolon Insertion - JavaScript inserts semicolons on its own.
+// If there's nothing else on the same line after `return`, the engine immediately
+// treats it as `return;`, and the line below becomes orphaned.
+// So the value comes back as undefined, without showing any error - this is a silent bug.
+// Solution: keep the value on the same line as return, or open `(` right away.
 
 // ---- CODE ----
 function brokenTotal(unitPrice, quantity) {
@@ -37,5 +37,5 @@ console.log("object ->", correctObject("Soumya"));
 // correct -> 300
 // object -> { name: 'Soumya' }
 
-// ---- UTTOR (short answer) ----
-// return-er por line break dile ASI semicolon boshay, tai undefined ashe.
+// ---- ANSWER ----
+// A line break after return triggers ASI to insert a semicolon, so undefined is returned.

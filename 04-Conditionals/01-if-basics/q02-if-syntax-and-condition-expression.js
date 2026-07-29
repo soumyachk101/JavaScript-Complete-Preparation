@@ -6,46 +6,46 @@
 // What is the exact syntax of an `if` statement, and what kinds of things
 // can you put inside the parentheses as the condition expression?
 
-// ---- BEKKHA (Bangla) ----
-// Syntax: if keyword, tarpor bracket, bracket-er bhitore ekta expression,
-// tarpor curly brace diye block. Bracket-er bhitor-ta ekta expression -
-// mane ja evaluate hoye ekta value dey.
-// Comparison (a > b), variable (isMember), ba calculation (price + 300 > limit)
-// sob i condition hisebe boshano jay.
-// JS prothome expression-ta evaluate kore, tarpor boolean-e convert kore dekhe.
+// ---- EXPLANATION ----
+// Syntax: the `if` keyword, then parentheses, an expression inside the
+// parentheses, then a block in curly braces. What's inside the parentheses
+// is an expression - meaning something that evaluates to a value.
+// A comparison (a > b), a variable (isMember), or a calculation
+// (price + 300 > limit) can all be placed as the condition.
+// JS first evaluates the expression, then converts it to a boolean to check it.
 
 // ---- CODE ----
 const totalPrice = 250;
 const freeShippingLimit = 500;
 
 console.log("totalPrice =", totalPrice);
-console.log("Condition expression-er value:", totalPrice > freeShippingLimit);
+console.log("Value of the condition expression:", totalPrice > freeShippingLimit);
 
 if (totalPrice > freeShippingLimit) {
-  console.log("Ei line chhapbe na, 250 kokhono 500-er beshi noy");
+  console.log("This line won't print, 250 is never more than 500");
 }
 
 const isMember = true;
 console.log("isMember =", isMember);
 
 if (isMember) {
-  console.log("Sudhu variable-o condition hote pare -> member discount");
+  console.log("Just a variable can be a condition too -> member discount");
 }
 
-console.log("Calculation-o condition hoy:", totalPrice + 300 > freeShippingLimit);
+console.log("A calculation is also a condition:", totalPrice + 300 > freeShippingLimit);
 
 if (totalPrice + 300 > freeShippingLimit) {
-  console.log("Aro 300 taka add korle free shipping");
+  console.log("Adding 300 more gives free shipping");
 }
 
 // ---- OUTPUT ----
 // totalPrice = 250
-// Condition expression-er value: false
+// Value of the condition expression: false
 // isMember = true
-// Sudhu variable-o condition hote pare -> member discount
-// Calculation-o condition hoy: true
-// Aro 300 taka add korle free shipping
+// Just a variable can be a condition too -> member discount
+// A calculation is also a condition: true
+// Adding 300 more gives free shipping
 
-// ----  (short answer) ----
-// Syntax: if (expression) { block }. Bracket-e je kono expression cholé.
-// JS expression-ta age evaluate kore, tarpor boolean hisebe judge kore.
+// ---- ANSWER ----
+// Syntax: if (expression) { block }. Any expression can go in the parentheses.
+// JS evaluates the expression first, then judges it as a boolean.

@@ -6,13 +6,12 @@
 // Two loops schedule setTimeout callbacks, one using `let` and one using `var`.
 // What is the exact printed order and which values appear?
 
-// ---- BEKKHA (Bangla) ----
-// `let` proti iteration e notun binding toiri kore, tai protita callback nijer
-// copy dhore rakhe -> 1, 2, 3.
-// `var` function-scoped, ekta matro binding -> sob callback final 4 dekhe.
-// Sob setTimeout 0 ms holeo synchronous code age sesh hoy, tai "both loops
-// registered" line ta shurute chape.
-// Common bug: `let` ke shudhu "modern var" bhaba -- asol partokko holo per-iteration binding.
+// ---- EXPLANATION ----
+// `let` creates a new binding for each iteration, so each callback keeps its own copy -> 1, 2, 3.
+// `var` is function-scoped, one shared binding -> all callbacks see the final value 4.
+// Even though every setTimeout is 0 ms, sync code finishes first, so the
+// "both loops registered" line appears at the start.
+// Common bug: thinking of `let` as just "modern var" -- the real difference is per-iteration binding.
 
 // ---- CODE ----
 for (let letIndex = 1; letIndex <= 3; letIndex++) {
@@ -38,6 +37,6 @@ console.log("both loops registered");
 // var varIndex -> 4
 // var varIndex -> 4
 
-// ---- UTTOR (short answer) ----
-// let proti iteration e notun binding dey, var ekta shared binding dey.
-// Sync code sob somoy timer callback er age sesh hoy.
+// ---- ANSWER ----
+// let creates a new binding per iteration, var gives one shared binding.
+// Sync code always finishes before the timer callbacks.

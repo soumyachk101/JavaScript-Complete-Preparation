@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // How does the JavaScript engine walk the scope chain to find a variable, and what happens when it is nowhere?
 
-// ---- BEKKHA (Bangla) ----
-// Variable khujte engine age nijer scope dekhe, na pele ek step baire jay, tarpor abar baire - eta i scope chain.
-// Ekbar match pele thamiye dey, tai kacher scope er variable jito jay.
-// Pura chain e na pele ReferenceError: x is not defined.
-// Common bug: typo kora naam ("userNmae") - engine chain e khuje na peye crash kore, ar tumi bhabo data ashe ni.
-// Mone rakho: lookup shudhu baire jay, kokhono bhitore dhukey na.
+// ---- EXPLANATION ----
+// To find a variable, the engine first checks its own scope, then steps one level out, then further out - this is the scope chain.
+// It stops at the first match, so the nearest scope's variable wins.
+// If it's not found in the entire chain, it gives ReferenceError: x is not defined.
+// Common bug: a typo in a name ("userNmae") - the engine can't find it in the
+// chain and crashes, and you think no data came through.
+// Remember: lookup only goes outward, never inward.
 
 // ---- CODE ----
 const level1Value = "level-1 (file scope)";
@@ -61,5 +62,5 @@ console.log("outer still unchanged ->", searchTerm);
 // nearest scope wins -> inner term
 // outer still unchanged -> outer term
 
-// ---- UTTOR (short answer) ----
-// Engine bhitor theke baire scope chain dhore khoje, prothom match nay, kichu na pele ReferenceError dey.
+// ---- ANSWER ----
+// The engine walks the scope chain from inner to outer, takes the first match, and throws a ReferenceError if nothing is found.

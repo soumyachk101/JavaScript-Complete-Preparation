@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // What is a getter and how is it used differently from a method?
 
-// ---- BEKKHA (Bangla) ----
-// get keyword diye lekha function-take property-r moto pora jay - bracket lage na.
-// obj.fullName likhle bhitore function chole, kintu dekhte normal property-r moto.
-// Subidha: computed value-take data-r moto dekhano jay.
-// Trap: bracket dile (obj.fullName()) crash korbe, karon result already string.
+// ---- EXPLANATION ----
+// A function written with the get keyword can be read like a property — no
+// parentheses needed.
+// Writing obj.fullName runs a function internally, but looks like a normal property.
+// Benefit: a computed value can be presented as if it were plain data.
+// Trap: adding parentheses (obj.fullName()) crashes, because the result is already a string.
 
 // ---- CODE ----
 const personRecord = {
@@ -23,14 +24,16 @@ const personRecord = {
   },
 };
 
-console.log("getter (bracket nei) =", personRecord.fullName);
-console.log("method (bracket ache) =", personRecord.fullNameMethod());
+console.log("getter (no parentheses) =", personRecord.fullName);
+console.log("method (with parentheses) =", personRecord.fullNameMethod());
 
 personRecord.firstName = "Riya";
-console.log("data paltale getter-o palte jay =", personRecord.fullName);
+console.log("changing data also changes the getter =", personRecord.fullName);
 
 // ---- OUTPUT ----
-//__AUTO__
+// getter (no parentheses) = Soumya Chakraborty
+// method (with parentheses) = Soumya Chakraborty
+// changing data also changes the getter = Riya Chakraborty
 
-// ---- UTTOR (short answer) ----
-// Getter function chalay kintu property-r moto pora jay - bracket lage na.
+// ---- ANSWER ----
+// A getter runs a function but is read like a property — no parentheses needed.

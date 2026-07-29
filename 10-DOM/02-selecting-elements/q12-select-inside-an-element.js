@@ -5,34 +5,34 @@
 // ---- QUESTION ----
 // How do you search for elements only inside one specific element?
 
-// ---- BEKKHA (Bangla) ----
-// querySelector/querySelectorAll sudhu document-e noy, JE KONO element-e
-// call kora jay: cardElement.querySelector(".card-title").
-// Tokhon sudhu oi element-er bhitore khoje - boro page-e nam collision
-// theke bachay ar druto-o hoy.
-// Ei ideata component-style code-er base.
+// ---- EXPLANATION ----
+// querySelector/querySelectorAll can be called not just on document, but
+// on ANY element: cardElement.querySelector(".card-title").
+// It then only searches inside that element - avoiding name collisions on
+// large pages, and it's faster too.
+// This idea is the basis of component-style code.
 
 // ---- CODE ----
 if (typeof document === "undefined") {
-  console.log("Ei file browser-e chole. HTML-er sathe kholo, ba browser console-e code-ta paste koro.");
+  console.log("This file is meant for the browser. Open it with the index.html in this folder, or paste the code into the browser console.");
 } else {
   const productCardElement = document.getElementById("productCard");
 
   const cardTitleElement = productCardElement.querySelector(".card-title");
   const cardButtonElement = productCardElement.querySelector("button");
 
-  console.log("Card-er title:", cardTitleElement.textContent);
-  console.log("Card-er button:", cardButtonElement.textContent);
+  console.log("Card's title:", cardTitleElement.textContent);
+  console.log("Card's button:", cardButtonElement.textContent);
 
-  console.log("Card-er bhitore button koyta:", productCardElement.querySelectorAll("button").length);
-  console.log("Puro page-e button koyta:", document.querySelectorAll("button").length);
+  console.log("Buttons inside the card:", productCardElement.querySelectorAll("button").length);
+  console.log("Buttons on the whole page:", document.querySelectorAll("button").length);
 }
 
 // ---- OUTPUT ----
-// Console: Card-er title: Product Card
-//          Card-er button: Click me
-//          Card-er bhitore button koyta: 1
-//          Puro page-e button koyta: 9
+// Console: Card's title: Product Card
+//          Card's button: Click me
+//          Buttons inside the card: 1
+//          Buttons on the whole page: 9
 
-// ---- UTTOR (short answer) ----
-// element.querySelector(...) sudhu sei element-er bhitore khoje - scope chhoto hoy.
+// ---- ANSWER ----
+// element.querySelector(...) only searches inside that element - a smaller scope.

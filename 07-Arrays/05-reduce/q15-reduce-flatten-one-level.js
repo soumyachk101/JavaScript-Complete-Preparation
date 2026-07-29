@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // How can reduce() flatten a nested array by one level, and why is flat() better?
 
-// ---- BEKKHA (Bangla) ----
-// Accumulator hisebe [] niye protita inner array concat kore dile flat hoye jay.
-// Kintu concat protibar NOTUN array banay - boro data-te eta slow (O(n^2)).
-// Tar cheye push(...currentGroup) kora onek fast, karon eki array-te add hoy.
-// Aslei flat() use koro - built-in, porishkar ar optimised.
+// ---- EXPLANATION ----
+// Using [] as the accumulator, concatenating each inner array flattens it.
+// But concat creates a NEW array every time - this is slow (O(n^2)) on large data.
+// Using push(...currentGroup) instead is much faster, because it adds to the same array.
+// In practice, just use flat() - it's built-in, clean, and optimized.
 
 // ---- CODE ----
 const classGroups = [["Riya", "Arnab"], ["Sneha"], ["Bikash", "Tapas"]];
@@ -23,14 +23,14 @@ const flatWithPush = classGroups.reduce(function (collected, currentGroup) {
   return collected;
 }, []);
 
-console.log("concat diye ->", flatWithConcat);
-console.log("push diye ->", flatWithPush);
-console.log("flat() diye ->", classGroups.flat());
+console.log("using concat ->", flatWithConcat);
+console.log("using push ->", flatWithPush);
+console.log("using flat() ->", classGroups.flat());
 
 // ---- OUTPUT ----
-// concat diye -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
-// push diye -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
-// flat() diye -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
+// using concat -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
+// using push -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
+// using flat() -> [ 'Riya', 'Arnab', 'Sneha', 'Bikash', 'Tapas' ]
 
-// ---- UTTOR (short answer) ----
-// reduce + concat flat kore kintu slow; push spread faster, ar flat() sob-cheye bhalo.
+// ---- ANSWER ----
+// reduce + concat flattens but is slow; push with spread is faster, and flat() is best of all.

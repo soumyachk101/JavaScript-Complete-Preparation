@@ -5,10 +5,10 @@
 // ---- QUESTION ----
 // How do you loop over a Map and a Set with for...of?
 
-// ---- BEKKHA (Bangla) ----
-// Set   -> prottek unique value dey.
-// Map   -> prottek [key, value] jora dey — destructuring kore nao.
-// Duitoi iterable, tai for...of-e siddha cholé. for...in ekhane kaj korbe NA.
+// ---- EXPLANATION ----
+// Set   -> gives each unique value.
+// Map   -> gives each [key, value] pair — use destructuring to unpack it.
+// Both are iterable, so for...of works directly. for...in will NOT work here.
 
 // ---- CODE ----
 const visitedCitySet = new Set(["Kolkata", "Delhi", "Kolkata"]);
@@ -36,5 +36,5 @@ for (const [cityName, populationCount] of cityPopulationMap) {
 //    Kolkata -> 14000000
 //    Delhi -> 32000000
 
-// ---- UTTOR (short answer) ----
-// Set value dey, Map [key, value] jora dey — duitoi for...of-e cholé.
+// ---- ANSWER ----
+// Set gives values, Map gives [key, value] pairs — both work with for...of.

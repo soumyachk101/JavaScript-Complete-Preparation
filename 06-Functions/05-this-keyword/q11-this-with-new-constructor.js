@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does `this` point to when a function is called with the `new` keyword?
 
-// ---- BEKKHA (Bangla) ----
-// `new` likhle JavaScript ekta notun faka object banay, sei object-ke `this`
-// hishebe set kore, function-er body chalay, ar sesh-e sei object-ta return kore.
-// Tai constructor-er bhitore this.property = value likhle sob notun object-e boshe.
-// Explicit return na dile automatic sei notun object-i pawa jay.
+// ---- EXPLANATION ----
+// Writing `new` makes JavaScript create a new empty object, set it as `this`,
+// run the function's body, and return that object at the end.
+// So writing this.property = value inside a constructor sets it on the new object.
+// Without an explicit return, that new object is automatically obtained.
 
 // ---- CODE ----
 function BankAccount(ownerName, startingBalance) {
@@ -28,5 +28,5 @@ console.log("instanceof check ->", soumyaAccount instanceof BankAccount);
 // balance -> 500
 // instanceof check -> true
 
-// ---- UTTOR (short answer) ----
-// `new` notun faka object banay ar seta-ke `this` hishebe dey.
+// ---- ANSWER ----
+// `new` creates a new empty object and gives it as `this`.

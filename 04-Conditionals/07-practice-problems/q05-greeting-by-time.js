@@ -6,11 +6,11 @@
 // Write a function that returns a greeting based on the hour of the day in
 // 24-hour format, and reject invalid hours.
 
-// ---- BEKKHA (Bangla) ----
-// Hour range gulo alada alada, tai if / else if chain lage.
-// Chain-e order khub important: choto theke boro dike ba boro theke choto dike,
-// kintu mishiye felle bhul answer ashbe.
-// Age invalid hour (0 er niche ba 23 er upore) guard clause diye baad dao.
+// ---- EXPLANATION ----
+// The hour ranges are all separate, so an if / else if chain is needed.
+// Order matters a lot in the chain: going from small to large or large to small,
+// but mixing it up gives wrong answers.
+// Filter out invalid hours (below 0 or above 23) first with a guard clause.
 
 // ---- CODE ----
 function greetByHour(hourOfDay) {
@@ -43,6 +43,6 @@ for (const hourOfDay of hoursToTest) {
 // hour = 22 -> Good night
 // hour = 25 -> invalid hour
 
-// ---- UTTOR (short answer) ----
-// Range gulo choto theke boro kore if / else if chain-e sajao.
-// Invalid input age guard clause diye baad dao.
+// ---- ANSWER ----
+// Arrange the ranges from smallest to largest in an if / else if chain.
+// Filter out invalid input first with a guard clause.

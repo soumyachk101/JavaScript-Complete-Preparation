@@ -6,12 +6,12 @@
 // How do you compare string values through an `else if` chain, and what
 // traps (case sensitivity, extra spaces, `=` vs `===`) should you watch for?
 
-// ---- BEKKHA (Bangla) ----
-// String compare korte `===` use koro, eta value ar type duitai mele.
-// Trap 1: JS case sensitive -> "Admin" ar "admin" alada string.
-// Trap 2: extra space ("admin ") match korbe na, tai .trim() kore nao.
-// Trap 3: `=` ekta assignment, condition-e dile bug hoy -- `===` likho.
-// Bhalo obhyash: age input normalize koro (trim + toLowerCase), tarpor chain.
+// ---- EXPLANATION ----
+// Use `===` for string comparison, it matches both value and type.
+// Trap 1: JS is case sensitive -> "Admin" and "admin" are different strings.
+// Trap 2: extra spaces ("admin ") won't match, so use .trim().
+// Trap 3: `=` is assignment, using it in a condition is a bug -- write `===`.
+// Good practice: normalize the input first (trim + toLowerCase), then chain.
 
 // ---- CODE ----
 const rawInput = "  Admin ";
@@ -43,6 +43,6 @@ console.log('"admin " === "admin" ->', "admin " === "admin");
 // "Admin" === "admin" -> false
 // "admin " === "admin" -> false
 
-// ---- UTTOR (short answer) ----
-// String chain-e sob somoy === use koro; JS case ar space niye kothin kore dhore.
-// Compare-er age input .trim().toLowerCase() kore normalize kore nao.
+// ---- ANSWER ----
+// Always use === in a string chain; JS treats case and spaces strictly.
+// Normalize input with .trim().toLowerCase() before comparing.

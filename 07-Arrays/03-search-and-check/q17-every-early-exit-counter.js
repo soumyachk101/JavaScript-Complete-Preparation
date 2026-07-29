@@ -6,12 +6,12 @@
 // Use a counter inside the predicate to prove that every() stops iterating at the
 // first failing element, and compare that with forEach() and filter() which never stop.
 
-// ---- BEKKHA (Bangla) ----
-// every() short-circuit kore: prothom false paowa matroi loop bondho kore dey.
-// Counter diye eta proman kora jay - counter-er value array length-er cheye kom hobe.
-// forEach() ar filter() short-circuit kore na, tara sob somoy purota array ghure.
-// Trap: forEach()-e return likhle sudhu oi ekta callback theke ber hoy, loop thame na.
-// Boro array-e ei difference performance-e boro impact fele.
+// ---- EXPLANATION ----
+// every() short-circuits: as soon as it hits the first false, the loop stops.
+// A counter proves this - its value will be less than the array's length.
+// forEach() and filter() don't short-circuit, they always go through the entire array.
+// Trap: writing return inside forEach() only exits that one callback call, it doesn't stop the loop.
+// On a large array, this difference has a big performance impact.
 
 // ---- CODE ----
 const inventoryQuantities = [12, 7, 0, 25, 3, 41];
@@ -63,6 +63,6 @@ console.log("Step 7 - some() visited:", someVisitCount, "of", inventoryQuantitie
 // Step 6 - empty slots found: [ 0 ]
 // Step 7 - some() visited: 3 of 6
 
-// ---- UTTOR (short answer) ----
-// every() prothom fail-e ar some() prothom pass-e thame - dutoi short-circuit kore.
-// forEach() ar filter() kokhono thame na, tara sob somoy purota array visit kore.
+// ---- ANSWER ----
+// every() stops at the first failure and some() stops at the first success - both short-circuit.
+// forEach() and filter() never stop early, they always visit the entire array.

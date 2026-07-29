@@ -6,12 +6,12 @@
 // Use slice(start, end) to take a portion out of a list of chapters,
 // and prove that the original list is untouched.
 
-// ---- BEKKHA (Bangla) ----
-// slice(start, end) ekta NOTUN array return kore, original array-ke chhoy na.
-// end index ta EXCLUSIVE, mane oi index-er item ta NEY NA - eta boro trap.
-// slice(1, 3) mane index 1 ar 2, moot 2 ta item - (end - start) ta item pawa jay.
-// end na dile start theke sesh porjonto sob nite thake.
-// splice ar slice er nam kachakachi kintu kaj puro alada - slice safe, splice mutate kore.
+// ---- EXPLANATION ----
+// slice(start, end) returns a NEW array, it does not touch the original array.
+// The end index is EXCLUSIVE, meaning the item at that index is NOT included - this is a big trap.
+// slice(1, 3) means indexes 1 and 2, a total of 2 items - you get (end - start) items.
+// If end is omitted, it takes everything from start to the end of the array.
+// splice and slice sound similar but work completely differently - slice is safe, splice mutates.
 
 // ---- CODE ----
 const chapterList = ["intro", "loops", "arrays", "objects", "async"];
@@ -35,6 +35,6 @@ console.log("Original length unchanged ->", chapterList.length);
 // Original after all slices -> [ 'intro', 'loops', 'arrays', 'objects', 'async' ]
 // Original length unchanged -> 5
 
-// ---- UTTOR (short answer) ----
-// slice(start, end) notun array dey, end exclusive, original ekdom unchanged thake.
-// Item sonkha = end - start.
+// ---- ANSWER ----
+// slice(start, end) returns a new array, with end exclusive; the original stays completely unchanged.
+// Number of items = end - start.

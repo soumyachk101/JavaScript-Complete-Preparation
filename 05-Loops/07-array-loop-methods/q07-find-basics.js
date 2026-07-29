@@ -5,12 +5,12 @@
 // ---- QUESTION ----
 // What is the difference between find and filter?
 
-// ---- BEKKHA (Bangla) ----
-// filter SOB match return kore ekta array-te. find PROTHOM match-tai
-// return kore — element nijei, array na. Kichu na pele find dey undefined,
-// filter dey khali array []. Trap: khali array [] truthy, tai
-// "if (filterResult)" always true hoy. find prothom match paoyar por
-// baki element gulo scan-i kore na, tai eta faster.
+// ---- EXPLANATION ----
+// filter returns ALL matches in an array. find returns only the FIRST
+// match — the element itself, not an array. If nothing matches, find gives
+// undefined, filter gives an empty array []. Trap: an empty array [] is
+// truthy, so "if (filterResult)" is always true. find also stops scanning
+// as soon as it finds the first match, making it faster.
 
 // ---- CODE ----
 const userList = [
@@ -23,19 +23,19 @@ const firstAdultUser = userList.find((currentUser) => currentUser.userAge > 30);
 const allAdultUserList = userList.filter((currentUser) => currentUser.userAge > 30);
 const missingUser = userList.find((currentUser) => currentUser.userAge > 90);
 
-console.log("find dilo:", firstAdultUser);
-console.log("filter dilo:", allAdultUserList);
-console.log("Na pele find:", missingUser);
-console.log("Na pele filter:", userList.filter((currentUser) => currentUser.userAge > 90));
+console.log("find gives:", firstAdultUser);
+console.log("filter gives:", allAdultUserList);
+console.log("find when not found:", missingUser);
+console.log("filter when not found:", userList.filter((currentUser) => currentUser.userAge > 90));
 
 // ---- OUTPUT ----
-// find dilo: { userName: 'arif', userAge: 31 }
-// filter dilo: [
+// find gives: { userName: 'arif', userAge: 31 }
+// filter gives: [
 //   { userName: 'arif', userAge: 31 },
 //   { userName: 'sumi', userAge: 35 }
 // ]
-// Na pele find: undefined
-// Na pele filter: []
+// find when not found: undefined
+// filter when not found: []
 
-// ---- UTTOR (short answer) ----
-// find = prothom element ba undefined; filter = sob match-er array.
+// ---- ANSWER ----
+// find = first element or undefined; filter = an array of all matches.

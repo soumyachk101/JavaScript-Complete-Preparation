@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is the difference between passing a function reference and calling the function, and why do the extra parentheses break a callback?
 
-// ---- BEKKHA (Bangla) ----
-// functionName holo reference - manuscript ta hate dhorie dilam, ekhono chole ni.
-// functionName() holo call - ekhoni run kore tar return value diye dey.
-// Callback e amra reference chai, karon outer function decide korbe kokhon chalabe.
-// Common bug: setTimeout(sayHello(), 100) likhle sayHello ekhoni cholbe ar setTimeout
-// undefined pabe, tai 100ms pore kichui hobe na.
-// Mone rakho: paren () = "ekhoni chalao", paren chara = "eta rakho, pore chalabe".
+// ---- EXPLANATION ----
+// functionName is a reference - it's like handing over a manuscript, it hasn't run yet.
+// functionName() is a call - it runs immediately and gives its return value.
+// In a callback, we want a reference, because the outer function decides when to run it.
+// Common bug: writing setTimeout(sayHello(), 100) runs sayHello immediately and
+// setTimeout gets undefined, so nothing happens after 100ms.
+// Remember: parentheses () = "run it now", no parentheses = "keep this, run it later".
 
 // ---- CODE ----
 function sayHello() {
@@ -44,8 +44,13 @@ try {
 }
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// typeof functionReference: function
+// typeof functionResult: string
+// calling the stored reference gives: hello from sayHello
+// correct - passing reference: hello from sayHello | hello from sayHello
+// wrong - passing result: runTwice needs a function, but got: string
+// caught error: brokenCallback is not a function
 
-// ---- UTTOR (short answer) ----
-// sayHello = reference (pore chalabo), sayHello() = ekhoni chalao ar value dao.
-// Callback e sob somoy reference pathabe.
+// ---- ANSWER ----
+// sayHello = a reference (to run later), sayHello() = run it now and get the value.
+// In a callback, always pass the reference.

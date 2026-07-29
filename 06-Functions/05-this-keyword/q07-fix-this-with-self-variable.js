@@ -5,11 +5,12 @@
 // ---- QUESTION ----
 // How did older JavaScript code fix the lost-`this` problem before arrow functions existed?
 
-// ---- BEKKHA (Bangla) ----
-// Purono trick: method-er suru-te `const self = this;` likhe rakha hoto. `self`
-// ekta normal variable, tai closure-er maddhome nested function-e paowa jay ebong
-// call-site bodlaleo bodlay na. Onek purono codebase-e `self`, `that` ba `_this`
-// naam dekhbe - ei kaaj-i kore.
+// ---- EXPLANATION ----
+// An old trick was writing `const self = this;` at the start of a method.
+// `self` is just a normal variable, so it's accessible through closure in a
+// nested function and doesn't change even if the call site changes.
+// You'll see names like `self`, `that`, or `_this` in many older codebases -
+// this is exactly what they're doing.
 
 // ---- CODE ----
 const shoppingCart = {
@@ -29,5 +30,5 @@ shoppingCart.printItems();
 // Soumya cart -> pen
 // Soumya cart -> book
 
-// ---- UTTOR (short answer) ----
-// `const self = this` diye this-ke normal variable banano hoy, tarpor closure kaaj kore.
+// ---- ANSWER ----
+// `const self = this` turns this into a normal variable, then closure makes it work.

@@ -6,11 +6,11 @@
 // Write a grade calculator that turns marks out of 100 into A, B, C, D or F, and
 // rejects marks outside the valid range.
 
-// ---- BEKKHA (Bangla) ----
-// Range check-er chain-e order sob theke important.
-// Boro theke choto dike likhte hobe, na hole 95 marks-o "D" hoye jabe.
-// Karon 95 >= 60 o true, ar chain-e prothom match-tai jite jay.
-// Age validation koro: 0 er niche ba 100 er upore marks invalid.
+// ---- EXPLANATION ----
+// Order matters most in a range check's chain.
+// It has to go from largest to smallest, otherwise even 95 marks would become "D".
+// Because `95 >= 60` is also true, and the first match wins in a chain.
+// Validate first: marks below 0 or above 100 are invalid.
 
 // ---- CODE ----
 function findGrade(marksObtained) {
@@ -24,7 +24,7 @@ function findGrade(marksObtained) {
   return "F";
 }
 
-// Wrong order dekhabo: choto theke boro
+// Demonstrating the wrong order: smallest to largest
 function findGradeWrongOrder(marksObtained) {
   if (marksObtained >= 60) return "D";
   if (marksObtained >= 70) return "C";
@@ -46,5 +46,5 @@ for (const marksObtained of marksList) {
 // marks = 30 | correct = F | wrong order = F
 // marks = 105 | correct = invalid marks | wrong order = D
 
-// ---- UTTOR (short answer) ----
-// Grade chain boro theke choto order-e likhte hobe, na hole sob "D" hoye jabe.
+// ---- ANSWER ----
+// A grade chain needs to be written from largest to smallest, otherwise everything becomes "D".

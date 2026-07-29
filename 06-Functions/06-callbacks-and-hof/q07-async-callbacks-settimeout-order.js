@@ -5,13 +5,13 @@
 // ---- QUESTION ----
 // What is an asynchronous callback, and why does a setTimeout callback with 0 ms still run after all the synchronous code?
 
-// ---- BEKKHA (Bangla) ----
-// setTimeout er callback event loop er task queue te jay, ekhoni chole na.
-// Call stack fanka na hoya porjonto queue theke kichu neoa hoy na - tai 0ms diyeo
-// callback ta sob synchronous line er PORE chole.
-// Delay mane "eto ms er age chalabo na", "thik eto ms e chalabo" noy.
-// Common bug: setTimeout er por e variable read kore mone kora value ese geche -
-// oi somoy value ekhono purono thake.
+// ---- EXPLANATION ----
+// A setTimeout callback goes to the event loop's task queue, it doesn't run immediately.
+// Nothing is taken from the queue until the call stack is empty - so even with
+// 0ms, the callback runs AFTER all synchronous lines.
+// Delay means "won't run before this many ms", not "will run at exactly this many ms".
+// Common bug: reading a variable right after setTimeout and thinking the value
+// has arrived - at that point the value is still old.
 
 // ---- CODE ----
 console.log("1 - script start");
@@ -35,8 +35,13 @@ console.log("2 - synchronous work is still running");
 console.log("3 - fetchedUserName right now:", fetchedUserName);
 
 // ---- OUTPUT ----
-// __OUTPUT__
+// 1 - script start
+// 2 - synchronous work is still running
+// 3 - fetchedUserName right now: not loaded yet
+// 4 - setTimeout with 0 ms fired
+// 5 - setTimeout with 100 ms fired
+// 6 - fetchedUserName is now: Soumya
 
-// ---- UTTOR (short answer) ----
-// setTimeout callback async - sob sync code sesh hole tarpor chole, 0ms holeo.
-// Delay = minimum wait, exact time noy.
+// ---- ANSWER ----
+// A setTimeout callback is async - it runs after all sync code finishes, even with 0ms.
+// Delay = minimum wait, not the exact time.

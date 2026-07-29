@@ -6,12 +6,12 @@
 // Change one item by index using with() instead of direct assignment, support a
 // negative index, and show what happens when the index is out of range.
 
-// ---- BEKKHA (Bangla) ----
-// with(index, value) ekta notun array dey jekhane sudhu oi index-er value bodlano.
-// Direct assignment list[1] = "x" original array-ke mutate kore, with() kore na.
-// with() negative index-o bujhe: -1 mane sesh item, at()-er moto-i niyom.
-// Trap: index range-er baire dile RangeError throw kore, chup kore ignore kore na.
-// Tai user input theke asha index age validate kora ba try/catch kora bhalo.
+// ---- EXPLANATION ----
+// with(index, value) gives a new array where only that index's value is changed.
+// A direct assignment like list[1] = "x" mutates the original array; with() does not.
+// with() also understands negative indexes: -1 means the last item, the same rule as at().
+// Trap: passing an out-of-range index throws a RangeError, it doesn't silently ignore it.
+// So it's good practice to validate or try/catch an index that comes from user input.
 
 // ---- CODE ----
 const gradeList = ["A", "B", "C", "D"];
@@ -45,6 +45,6 @@ console.log("Direct assignment mutated ->", mutatedList);
 // Caught error -> Invalid index : 99
 // Direct assignment mutated -> [ 'A-plus', 'B' ]
 
-// ---- UTTOR (short answer) ----
-// with(index, value) index-e value bodle notun array dey, original mutate kore na.
-// Negative index cholbe, kintu range-er baire dile RangeError throw kore.
+// ---- ANSWER ----
+// with(index, value) returns a new array with the value at that index changed, without mutating the original.
+// A negative index works, but an out-of-range index throws a RangeError.

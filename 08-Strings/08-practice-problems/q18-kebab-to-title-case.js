@@ -6,12 +6,10 @@
 // Write a function that converts a kebab-case string into Title Case, for
 // example "my-first-blog-post" becomes "My First Blog Post".
 
-// ---- BEKKHA (Bangla) ----
-// Hyphen diye split koro, protita word-er prothom letter capital koro,
-// tarpor space diye join koro.
-// Ekhane separator bodlacche ("-" theke " "), tai split ar join-e alada
-// character debe.
-// Trap: join("-") diye rekhe dile Title Case hobe na, kebab-i theke jabe.
+// ---- EXPLANATION ----
+// Split on the hyphen, capitalize the first letter of each word, then join with a space.
+// The separator changes here (from "-" to " "), so split and join use different characters.
+// Trap: leaving it as join("-") would not give Title Case, it would stay kebab-case.
 
 // ---- CODE ----
 function kebabToTitleCase(kebabCaseText) {
@@ -31,7 +29,10 @@ console.log("Test 3:", kebabToTitleCase("JAVASCRIPT-string-METHODS"));
 console.log("Test 4 (single word):", kebabToTitleCase("dashboard"));
 
 // ---- OUTPUT ----
-// placeholder
+// Test 1: My First Blog Post
+// Test 2: Hello World
+// Test 3: Javascript String Methods
+// Test 4 (single word): Dashboard
 
-// ---- UTTOR (short answer) ----
-// split("-") -> protita word capitalize -> join(" ").
+// ---- ANSWER ----
+// split("-") -> capitalize each word -> join(" ").

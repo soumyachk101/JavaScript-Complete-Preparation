@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // Why does `const taxRate;` fail immediately, while `let taxRate;` is fine?
 
-// ---- BEKKHA (Bangla) ----
-// const mane "ei binding ar kokhono badlabe na". Tai jodi toirir somoy value
-// na dao, pore to deoa-i jabe na -- variable-ta chirokal fanka thakto.
-// Sei karone JavaScript eta PARSE korar somoy-i SyntaxError dey.
-// SyntaxError try/catch dhorte pare na (file-i load hoy na), tai ekhane
-// eval() diye dekhachchi jate file-ta chole.
+// ---- EXPLANATION ----
+// const means "this binding will never change". So if you don't give it a
+// value at creation, you'd never be able to give it one later -- the
+// variable would stay empty forever.
+// That's why JavaScript throws a SyntaxError right when it PARSES this.
+// A SyntaxError can't be caught by try/catch (the file doesn't even load),
+// so here eval() is used to demonstrate it while keeping the file running.
 
 // ---- CODE ----
 try {
@@ -32,5 +33,6 @@ console.log("const with a value works, taxRate =", taxRate);
 // let without a value is fine, discountRate = undefined
 // const with a value works, taxRate = 0.18
 
-// ---- UTTOR (short answer) ----
-// const pore assign kora jay na, tai toirir somoy value deoa BADHYOTAMULOK.
+// ---- ANSWER ----
+// const can't be assigned later, so giving it a value at creation time is
+// MANDATORY.

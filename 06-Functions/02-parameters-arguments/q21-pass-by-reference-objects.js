@@ -5,13 +5,14 @@
 // ---- QUESTION ----
 // What exactly is passed when you send an object or array to a function?
 
-// ---- BEKKHA (Bangla) ----
-// Object ar array pathale JavaScript reference er ekta COPY pathay -- ei style ke
-// bole "pass by sharing". Mane caller ar function duijoni EK-i object ke point kore.
-// Tai bhitore property change korle baire o dekha jay, kintu parameter ke puro
-// notun object diye reassign korle caller er variable bodlay na.
-// Common bug: dhore neoa je function object er ekta safe copy pay -- pay na.
-// Aro bug: === diye compare kore obak hoya -- same reference tai true ase.
+// ---- EXPLANATION ----
+// Passing an object or array sends a COPY of the reference in JavaScript --
+// this style is called "pass by sharing". This means both the caller and the
+// function point to the SAME object.
+// So changing a property inside is visible outside too, but reassigning the
+// parameter to a completely new object doesn't change the caller's variable.
+// Common bug: assuming the function gets a safe copy of the object -- it doesn't.
+// Another bug: being surprised when comparing with === -- it's true because it's the same reference.
 
 // ---- CODE ----
 const userProfile = { userName: "Soumya", cityName: "Kolkata" };
@@ -58,6 +59,6 @@ compareTwo({ id: 1 }, { id: 1 });
 // cartItems after pushItem: [ 'Book', 'Pen', 'Bag' ]
 // firstObject === secondObject ? false
 
-// ---- UTTOR (short answer) ----
-// Object/array pathale reference er copy jay, tai duijoni ek-i object share kore.
-// Property change baire dekha jay, kintu parameter reassign korle link kete jay.
+// ---- ANSWER ----
+// Passing an object/array sends a copy of the reference, so both share the same object.
+// Property changes are visible outside, but reassigning the parameter breaks that link.

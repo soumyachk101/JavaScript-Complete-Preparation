@@ -6,13 +6,13 @@
 // Show why comparing two arrays with === always returns false, then compare them with
 // JSON.stringify() and demonstrate the cases where that shortcut gives a wrong answer.
 
-// ---- BEKKHA (Bangla) ----
-// Array object, tai === reference compare kore - alada duita array kokhono === hobe na.
-// JSON.stringify() duitake string banay, tai [1,2] ar [1,2] same string hoye compare hoy.
-// Kintu eta ekta shortcut, purno solution noy - onek edge case-e bhul uttor dey.
-// Trap 1: undefined ar null dutoi "null" hoye jay, tai tara same mone hoy.
-// Trap 2: NaN o "null" hoye jay, ar order alada holei false dey (jeta thik-i, but mone rakhte hobe).
-// Trap 3: boro array-e string banano dhire, ar circular reference thakle error throw kore.
+// ---- EXPLANATION ----
+// An array is an object, so === compares by reference - two different arrays are never ===.
+// JSON.stringify() turns both into strings, so [1,2] and [1,2] become the same string and compare equal.
+// But this is a shortcut, not a complete solution - it gives wrong answers in many edge cases.
+// Trap 1: both undefined and null become "null", so they look the same.
+// Trap 2: NaN also becomes "null", and different orders give false (which is correct, but worth remembering).
+// Trap 3: stringifying a large array is slow, and a circular reference throws an error.
 
 // ---- CODE ----
 const firstColorList = ["red", "green"];
@@ -58,6 +58,6 @@ try {
 // Step 11 - stringifying a circular array...
 // Step 12 - caught error: Converting circular structure to JSON
 
-// ---- UTTOR (short answer) ----
-// === array-er reference milay, tai alada duita array kokhono === hobe na.
-// JSON.stringify() choto simple array-e chole, kintu undefined/NaN/circular-e bhul ba error dey.
+// ---- ANSWER ----
+// === compares an array's reference, so two different arrays are never ===.
+// JSON.stringify() works for small simple arrays, but gives wrong results or errors with undefined/NaN/circular references.

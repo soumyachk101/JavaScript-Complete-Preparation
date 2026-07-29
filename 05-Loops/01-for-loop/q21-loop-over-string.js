@@ -5,10 +5,11 @@
 // ---- QUESTION ----
 // How do you loop over each character of a string with a for loop?
 
-// ---- BEKKHA (Bangla) ----
-// String-eo length ache ar index diye character pawa jay — array-r moto.
-// str[index] ba str.charAt(index) duitoi cholé. Parthokko: na thaka index-e
-// str[index] dey undefined, charAt() dey faka string "".
+// ---- EXPLANATION ----
+// A string also has a length, and you can access characters by index — just
+// like an array. Both str[index] and str.charAt(index) work. The difference:
+// for a non-existent index, str[index] gives undefined, charAt() gives an
+// empty string "".
 
 // ---- CODE ----
 const languageName = "JavaScript";
@@ -18,17 +19,17 @@ for (let index = 0; index < languageName.length; index++) {
   const character = languageName[index];
   if ("aeiouAEIOU".includes(character)) {
     vowelCount++;
-    console.log("vowel paoa gelo:", character, "index", index);
+    console.log("found vowel:", character, "index", index);
   }
 }
 
-console.log("moot vowel:", vowelCount);
+console.log("total vowels:", vowelCount);
 
 // ---- OUTPUT ----
-// vowel paoa gelo: a index 1
-// vowel paoa gelo: a index 3
-// vowel paoa gelo: i index 6
-// moot vowel: 3
+// found vowel: a index 1
+// found vowel: a index 3
+// found vowel: i index 7
+// total vowels: 3
 
-// ---- UTTOR (short answer) ----
-// String-e index diye character pawa jay: str[i], condition i < str.length.
+// ---- ANSWER ----
+// Characters can be accessed by index in a string: str[i], condition i < str.length.

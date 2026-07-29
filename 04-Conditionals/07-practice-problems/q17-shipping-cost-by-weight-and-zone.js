@@ -6,11 +6,11 @@
 // Work out a shipping cost from parcel weight and destination zone, where each
 // zone has its own base rate and per-kilogram rate.
 
-// ---- BEKKHA (Bangla) ----
-// Duita input mile cost thik hocche, tai zone theke rate ber kore tarpor weight
-// diye hisheb koro. Zone-er jonno switch, weight-er jonno arithmetic.
-// Unknown zone hole null return kore agei beriye jao (guard clause).
-// Free shipping-er ekta bonus rule-o add korlam, seta && diye check hoy.
+// ---- EXPLANATION ----
+// Two inputs go into the cost, so get the rate from the zone first, then calculate with the weight.
+// A switch for the zone, arithmetic for the weight.
+// If the zone is unknown, return null and exit early (guard clause).
+// A free shipping bonus rule was also added, checked with &&.
 
 // ---- CODE ----
 function findShippingCost(weightKg, destinationZone) {
@@ -39,7 +39,7 @@ function findShippingCost(weightKg, destinationZone) {
   }
 
   const totalCost = baseCharge + perKgCharge * weightKg;
-  // local zone, halka parcel hole free
+  // local zone, free when the parcel is light
   if (destinationZone === "local" && weightKg <= 1) {
     return 0;
   }
@@ -67,6 +67,6 @@ for (const parcel of parcelsToTest) {
 // weight = 2 kg | zone = international -> cost = unknown zone
 // weight = 0 kg | zone = local -> cost = invalid weight
 
-// ---- UTTOR (short answer) ----
-// Zone theke rate ber korte switch, tarpor weight diye cost hisheb koro.
-// Unknown zone ar invalid weight guard clause diye age-i thamiye dao.
+// ---- ANSWER ----
+// Use a switch to get the rate from the zone, then calculate the cost with the weight.
+// Stop early with guard clauses for an unknown zone or invalid weight.

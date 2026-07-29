@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What goes wrong if you forget the `new` keyword when calling a constructor function?
 
-// ---- BEKKHA (Bangla) ----
-// `new` chara call korle seta sadharon function call, tai non-strict mode-e
-// this hoy globalThis. Fole property gulo global object-e leak kore ar function
-// undefined return kore - kono error-o hoy na, chup chap bug thake.
-// new.target check kore ei bug thekano jay.
+// ---- EXPLANATION ----
+// Calling without `new` makes it a plain function call, so in non-strict mode this becomes globalThis.
+// This means properties leak onto the global object and the function returns
+// undefined - no error occurs, the bug stays silent.
+// Checking new.target can prevent this bug.
 
 // ---- CODE ----
 function BankAccount(ownerName) {
@@ -18,7 +18,7 @@ function BankAccount(ownerName) {
 
 const brokenAccount = BankAccount("Soumya");
 console.log("returned value ->", brokenAccount);
-console.log("globalThis-e leak hoyeche ->", globalThis.ownerName);
+console.log("leaked onto globalThis ->", globalThis.ownerName);
 
 function SafeAccount(ownerName) {
   if (!new.target) {
@@ -31,8 +31,8 @@ console.log("safe version ->", SafeAccount("Soumya").ownerName);
 
 // ---- OUTPUT ----
 // returned value -> undefined
-// globalThis-e leak hoyeche -> Soumya
+// leaked onto globalThis -> Soumya
 // safe version -> Soumya
 
-// ---- UTTOR (short answer) ----
-// `new` bhule gele this globalThis hoy ar property global-e leak kore.
+// ---- ANSWER ----
+// Forgetting `new` makes this become globalThis, and the property leaks onto the global object.

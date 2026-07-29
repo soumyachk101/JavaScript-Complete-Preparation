@@ -5,12 +5,13 @@
 // ---- QUESTION ----
 // What is variable shadowing, and how does an inner declaration hide the outer variable of the same name?
 
-// ---- BEKKHA (Bangla) ----
-// Shadowing mane bhitorer scope e same naam e notun variable declare kora, ja bairer ta ke dhake dey.
-// Bhitore oi naam likhle bhitorer ta i pao, bairer ta ochhut thake ar block ses hole abar fire ashe.
-// Function parameter o shadow kore - parameter naam bairer variable er same hole bhitore parameter i jete.
-// Common bug: bhabo je bhitore assign korle bairer value change hobe, kintu shadow howay bairer ta same i thake.
-// Debug korar somoy eta khub confusing, tai alada meaningful naam use kora bhalo.
+// ---- EXPLANATION ----
+// Shadowing means declaring a new variable with the same name in an inner scope, which hides the outer one.
+// Writing that name inside gives you the inner one, the outer one stays untouched and comes back once the block ends.
+// A function parameter also shadows - if the parameter name matches an outer variable, the parameter wins inside.
+// Common bug: thinking that assigning inside will change the outer value, but
+// because of shadowing, the outer one stays the same.
+// This is very confusing during debugging, so it's better to use distinct, meaningful names.
 
 // ---- CODE ----
 let discountRate = 10;
@@ -47,5 +48,5 @@ console.log("after block, discountRate ->", discountRate);
 // inside block, discountRate -> 50
 // after block, discountRate -> 10
 
-// ---- UTTOR (short answer) ----
-// Same naam e bhitore declare korle bairer variable dheke jay (shadow), ar bhitorer change baire pouchay na.
+// ---- ANSWER ----
+// Declaring the same name inside hides the outer variable (shadowing), and the inner change doesn't reach outside.

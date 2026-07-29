@@ -6,12 +6,12 @@
 // What does the double bang `!!` operator do, and why do developers write
 // `!!value` instead of `Boolean(value)`?
 
-// ---- BEKKHA (Bangla) ----
-// ! (not) value-take boolean-e convert kore, tarpor ulte dey.
-// Prothom ! -> truthy hole false, falsy hole true.
-// Ditiyo ! -> abar ulte diye ashol truthiness fire ashe.
-// Tai !!value ar Boolean(value) ek-i result dey.
-// !! sudhu chhoto likha, kono magic nei. Boolean() beshi porar moto.
+// ---- EXPLANATION ----
+// `!` (not) converts a value to a boolean, then flips it.
+// First `!` -> truthy becomes false, falsy becomes true.
+// Second `!` -> flips it back, giving back the original truthiness.
+// So `!!value` and `Boolean(value)` give the exact same result.
+// `!!` is just shorter to write, there's no magic to it. Boolean() reads more clearly.
 
 // ---- CODE ----
 const userToken = "abc123";
@@ -47,6 +47,6 @@ for (let index = 0; index < testValues.length; index++) {
 // value: null -> !! = false | Boolean() = false
 // value: NaN -> !! = false | Boolean() = false
 
-// ---- UTTOR (short answer) ----
-// !! mane dui bar not -> value-ke ashol boolean banay, Boolean() er soman.
-// Result ek-i, !! sudhu chhoto; readability chaile Boolean() likho.
+// ---- ANSWER ----
+// !! means NOT applied twice -> it converts a value to a real boolean, same as Boolean().
+// The result is the same, !! is just shorter; write Boolean() if you prefer readability.

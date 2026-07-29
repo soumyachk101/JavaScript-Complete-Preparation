@@ -5,11 +5,11 @@
 // ---- QUESTION ----
 // What does forEach() itself return, and can you chain another method after it?
 
-// ---- BEKKHA (Bangla) ----
-// forEach() sob somoy undefined return kore - array noy.
-// Tai .forEach().filter() likhle undefined-er upor filter chalate giye crash korbe.
-// Chain korte hole map()/filter() use koro, egulo array ferot dey.
-// Niche error-ta try/catch diye dhora hoyeche jate file cholte pare.
+// ---- EXPLANATION ----
+// forEach() always returns undefined - not an array.
+// So writing .forEach().filter() will crash trying to call filter on undefined.
+// If you need to chain, use map()/filter() - these return arrays.
+// The error below is caught with try/catch so the file can keep running.
 
 // ---- CODE ----
 const priceList = [10, 20, 30];
@@ -17,7 +17,7 @@ const priceList = [10, 20, 30];
 const forEachResult = priceList.forEach(function (currentPrice) {
   return currentPrice * 2;
 });
-console.log("forEach ki return kore ->", forEachResult);
+console.log("what forEach returns ->", forEachResult);
 
 try {
   const chained = priceList.forEach(function (currentPrice) {
@@ -25,12 +25,12 @@ try {
   }).filter(Boolean);
   console.log("chained ->", chained);
 } catch (err) {
-  console.log("chain korte gele error ->", err.message);
+  console.log("error when trying to chain ->", err.message);
 }
 
 // ---- OUTPUT ----
-// forEach ki return kore -> undefined
-// chain korte gele error -> Cannot read properties of undefined (reading 'filter')
+// what forEach returns -> undefined
+// error when trying to chain -> Cannot read properties of undefined (reading 'filter')
 
-// ---- UTTOR (short answer) ----
-// forEach() undefined return kore, tai er por chain kora jay na.
+// ---- ANSWER ----
+// forEach() returns undefined, so you cannot chain after it.
