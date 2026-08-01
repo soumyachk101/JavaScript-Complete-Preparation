@@ -56,7 +56,14 @@ for (const problem of validateUser(brokenUser)) {
 console.log("missing country reported?", validateUser(brokenUser).some((line) => line.startsWith("country")));
 
 // ---- OUTPUT ----
-// (pending)
+// rules in the table: 4
+// complete user problems: 0
+// broken user problems: 4
+//   - name: name must be a non-empty string
+//   - age: age must be a whole number of 18 or more
+//   - email: email must contain an @ sign
+//   - country: country must be a two letter code
+// missing country reported? true
 
 // ---- ANSWER ----
 // A rules table turns validation into data plus one loop, so a new field costs

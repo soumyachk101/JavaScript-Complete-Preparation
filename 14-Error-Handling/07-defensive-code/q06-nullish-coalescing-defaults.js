@@ -33,6 +33,11 @@ console.log("zero is not nullish :", 0 ?? "fallback");
 console.log("empty text is not nullish:", JSON.stringify("" ?? "fallback"));
 
 // ---- OUTPUT ----
+// deliberate: { retryCount: 0, logPrefix: '', verbose: false }
+// empty     : { retryCount: 3, logPrefix: 'job', verbose: true }
+// null is nullish     : fallback
+// zero is not nullish : 0
+// empty text is not nullish: ""
 
 // ---- ANSWER ----
 // `??` fills in a default only for null and undefined, so a deliberate 0, "" or

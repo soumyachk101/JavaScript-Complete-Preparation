@@ -38,7 +38,13 @@ console.log("literal false stays false:", safeJsonParse("false", "fallback"));
 console.log("literal null stays null  :", safeJsonParse("null", "fallback"));
 
 // ---- OUTPUT ----
-// (pending)
+// valid theme    : dark
+// valid retries  : 3
+// broken theme   : light
+// broken retries : 0
+// fallback object reused? true
+// literal false stays false: false
+// literal null stays null  : null
 
 // ---- ANSWER ----
 // safeJsonParse wraps JSON.parse in try/catch and returns the fallback only

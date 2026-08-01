@@ -40,7 +40,16 @@ console.log('"0" || "fallback":', "0" || "fallback");
 console.log("[] || 'fallback' :", [] || "fallback");
 
 // ---- OUTPUT ----
-// PENDING
+// Hello, Ada
+// Hello, guest
+// Hello, guest
+// resolved title: Untitled
+// minimum with ||: 10
+// minimum with ??: 0
+// legend with ||  : true
+// legend with ??  : false
+// "0" || "fallback": 0
+// [] || 'fallback' : []
 
 // ---- ANSWER ----
 // || substitutes the fallback for any falsy value, which is right for blank

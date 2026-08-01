@@ -38,7 +38,13 @@ if (checkedLevel === "admin") {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// after assignment, userRole is: guest
+// userRole == "admin"  : false
+// userRole === "admin" : false
+// "5" == 5             : true
+// "5" === 5            : false
+// wrong way - branch taken, accessLevel became: admin
+// right way - branch skipped, checkedLevel stays: guest
 
 // ---- ANSWER ----
 // = stores a value, == compares after coercion, === compares value and type;

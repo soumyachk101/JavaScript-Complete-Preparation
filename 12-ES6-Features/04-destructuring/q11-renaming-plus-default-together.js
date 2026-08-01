@@ -35,7 +35,10 @@ const { portNumberTypo: prt = 9999 } = serverConfig;
 console.log("swapped colon defaults wrongly:", prt);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: 8080 localhost
+// new way: 8080 localhost
+// missing key default: 5000
+// swapped colon defaults wrongly: 9999
 
 // ---- ANSWER ----
 // Use { key: newName = fallback }; the key is always left of the colon, so

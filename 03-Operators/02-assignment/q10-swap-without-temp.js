@@ -44,7 +44,11 @@ let gammaSlot = "C";
 console.log("rotated:", alphaSlot, betaSlot, gammaSlot);
 
 // ---- OUTPUT ----
-// PENDING
+// before swap: rock / paper
+// after swap : paper / rock
+// temp-variable swap: 2 1
+// swapped array: [ 40, 20, 30, 10 ]
+// rotated: C A B
 
 // ---- ANSWER ----
 // [first, second] = [second, first] swaps in one line because the right side is

@@ -35,7 +35,18 @@ console.log("bool  :", Boolean(currentUserName || "guest"));
 console.log("bang  :", !!currentUserName);
 
 // ---- OUTPUT ----
-// PENDING
+// "a" || "b"       : a
+// "" || "fallback" : fallback
+// 0 || null        : null
+// null || 0        : 0
+// "a" && "b"       : b
+// "" && "b"        : ""
+// 1 && 0 && 3      : 0
+// 1 && 2 && 3      : 3
+// type of result   : string
+// raw   : "guest"
+// bool  : true
+// bang  : false
 
 // ---- ANSWER ----
 // || returns the first truthy operand and && the first falsy one - the operands

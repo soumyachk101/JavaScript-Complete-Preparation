@@ -35,7 +35,12 @@ console.log("copyWithConcat:", copyWithConcat);
 console.log("copyWithSpread:", copyWithSpread);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// reference is the same array: true
+// spread copy is a new array: false
+// originalScores: [ 10, 20, 30, 99 ]
+// copyWithSlice : [ 10, 20, 30 ]
+// copyWithConcat: [ 10, 20, 30 ]
+// copyWithSpread: [ 10, 20, 30, 40 ]
 
 // ---- ANSWER ----
 // Use [...source] to build a brand new array from the elements of source; it

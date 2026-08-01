@@ -51,6 +51,10 @@ for (const requestBody of incomingRequestBodies) {
 }
 
 // ---- OUTPUT ----
+// accepted: ada@example.com is 36
+// rejected at boundary: TypeError - signup email must contain @
+// rejected at boundary: RangeError - signup age must be a non-negative whole number
+// rejected at boundary: TypeError - signup body must be an object
 
 // ---- ANSWER ----
 // Check untrusted data once at the entry point; inner helpers then work with a

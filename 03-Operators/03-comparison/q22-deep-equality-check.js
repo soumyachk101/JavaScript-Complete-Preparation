@@ -59,7 +59,15 @@ try {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// === identity    : false
+// deepEquals same : true
+// deepEquals diff : false
+// JSON, key order  : false
+// deep, key order  : true
+// JSON, undefined  : true
+// deep, undefined  : false
+// deep, NaN leaves : true
+// assert caught    : ERR_ASSERTION
 
 // ---- ANSWER ----
 // Walk the structure recursively comparing keys and values with Object.is;

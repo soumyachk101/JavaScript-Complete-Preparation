@@ -33,7 +33,14 @@ console.log("wrong total:", priceFromInput + shippingCost);
 console.log("right total:", Number(priceFromInput) + shippingCost);
 
 // ---- OUTPUT ----
-// PENDING
+// "5" + 1 : 51 | type: string
+// "5" - 1 : 4 | type: number
+// "5" * 2 : 10
+// "5" / 2 : 2.5
+// "5" % 2 : 1
+// "5" ** 2: 25
+// wrong total: 205
+// right total: 25
 
 // ---- ANSWER ----
 // + concatenates when either operand is a string; all other arithmetic operators

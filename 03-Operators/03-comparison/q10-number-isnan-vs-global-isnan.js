@@ -18,7 +18,7 @@ const valuesToCheck = [NaN, "abc", "42", undefined, null, {}, "", true, Infinity
 
 for (const currentValue of valuesToCheck) {
   console.log(
-    JSON.stringify(currentValue).padEnd(12),
+    String(JSON.stringify(currentValue)).padEnd(12),
     "| isNaN:", String(isNaN(currentValue)).padEnd(5),
     "| Number.isNaN:", String(Number.isNaN(currentValue)).padEnd(5),
     "| Number.isFinite:", Number.isFinite(currentValue)
@@ -35,7 +35,21 @@ for (const inputValue of ["42", "3.5", "abc", "", "  ", "Infinity"]) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// null         | isNaN: true  | Number.isNaN: true  | Number.isFinite: false
+// "abc"        | isNaN: true  | Number.isNaN: false | Number.isFinite: false
+// "42"         | isNaN: false | Number.isNaN: false | Number.isFinite: false
+// undefined    | isNaN: true  | Number.isNaN: false | Number.isFinite: false
+// null         | isNaN: false | Number.isNaN: false | Number.isFinite: false
+// {}           | isNaN: true  | Number.isNaN: false | Number.isFinite: false
+// ""           | isNaN: false | Number.isNaN: false | Number.isFinite: false
+// true         | isNaN: false | Number.isNaN: false | Number.isFinite: false
+// null         | isNaN: false | Number.isNaN: false | Number.isFinite: false
+// isUsableNumber("42") -> true
+// isUsableNumber("3.5") -> true
+// isUsableNumber("abc") -> false
+// isUsableNumber("") -> false
+// isUsableNumber("  ") -> false
+// isUsableNumber("Infinity") -> false
 
 // ---- ANSWER ----
 // Global isNaN converts first and gives false positives; Number.isNaN checks for

@@ -45,7 +45,11 @@ emptyLabel ||= expensiveDefault();
 console.log("falsy target, label :", emptyLabel);
 
 // ---- OUTPUT ----
-// PENDING
+// after ||= : {"volume":50,"nickname":"Anonymous","theme":"dark","retries":3}
+// after ??= : {"volume":0,"nickname":"","theme":"dark","retries":3}
+// truthy target, label: already set
+//   -> expensiveDefault() ran
+// falsy target, label : computed
 
 // ---- ANSWER ----
 // ||= assigns whenever the target is falsy, so it wrongly replaces 0, "" and

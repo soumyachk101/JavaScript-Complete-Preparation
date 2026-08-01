@@ -41,7 +41,15 @@ function sameCoordinates(leftPoint, rightPoint) {
 console.log("field compare       :", sameCoordinates(firstPoint, secondPoint));
 
 // ---- OUTPUT ----
-// PENDING
+// firstPoint === secondPoint : false
+// firstPoint == secondPoint  : false
+// firstPoint === aliasOfFirst: true
+// [1,2] === [1,2]            : false
+// includes(secondPoint): false
+// includes(firstPoint) : true
+// JSON compare        : true
+// key order matters   : false
+// field compare       : true
 
 // ---- ANSWER ----
 // Objects compare by reference, not content, so build a field-by-field check

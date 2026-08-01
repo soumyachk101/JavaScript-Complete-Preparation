@@ -36,6 +36,17 @@ for (const character of "42") charactersSeen.push(character);
 console.log("unguarded for...of over '42' saw:", charactersSeen.join(" then "));
 
 // ---- OUTPUT ----
+// input [10,20,30] -> sum 60
+//   guard rejected input of type: string
+// input "42" -> sum 0
+//   guard rejected input of type: object
+// input {"0":10,"length":1} -> sum 0
+//   guard rejected input of type: object
+// input null -> sum 0
+// typeof [] is       : object
+// Array.isArray([])  : true
+// Array.isArray('42'): false
+// unguarded for...of over '42' saw: 4 then 2
 
 // ---- ANSWER ----
 // Array.isArray is the only reliable array check, and it stops iterable

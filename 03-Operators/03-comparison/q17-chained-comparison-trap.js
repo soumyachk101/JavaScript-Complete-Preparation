@@ -41,7 +41,16 @@ for (const userAge of [10, 15, 30, 99]) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// 3 > 2 > 1        : false
+// (3 > 2) > 1      : false
+// Number(true) > 1 : false
+// 1 < 2 < 3        : true
+// 3 < 2 < 1        : true
+// (3 < 2) < 1      : true
+// age 10 | buggy: true  | correct: false
+// age 15 | buggy: true  | correct: true
+// age 30 | buggy: true  | correct: false
+// age 99 | buggy: true  | correct: false
 
 // ---- ANSWER ----
 // Comparisons chain left to right and produce a boolean that is then coerced to

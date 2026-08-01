@@ -38,7 +38,12 @@ console.log("null parsed but ok is still:", parseOutcomes[1].ok);
 console.log("failure reported as:", parseOutcomes[2].error);
 
 // ---- OUTPUT ----
-// (pending)
+// ok: true | value: { id: 7 } | error: null
+// ok: true | value: null | error: null
+// ok: false | value: null | error: SyntaxError
+// id from the good parse: 7
+// null parsed but ok is still: true
+// failure reported as: SyntaxError
 
 // ---- ANSWER ----
 // Returning { ok, value, error } separates "parsed to null" from "failed to

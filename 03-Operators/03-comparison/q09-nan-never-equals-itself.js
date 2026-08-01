@@ -37,7 +37,17 @@ const uniqueValues = new Set([NaN, NaN, 1, 1]);
 console.log("set size:", uniqueValues.size);
 
 // ---- OUTPUT ----
-// PENDING
+// NaN === NaN : false
+// NaN == NaN  : false
+// NaN !== NaN : true
+// NaN > NaN   : false
+// NaN <= NaN  : false
+// value !== value -> true
+// Number.isNaN    -> true
+// indexOf(NaN) : -1
+// includes(NaN): true
+// findIndex    : 1
+// set size: 2
 
 // ---- ANSWER ----
 // NaN is defined as unequal to every value including itself, so use

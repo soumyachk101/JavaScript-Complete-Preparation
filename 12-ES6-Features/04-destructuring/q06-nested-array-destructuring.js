@@ -44,7 +44,13 @@ try {
 }
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: 1 2 3
+// new way: 1 2 3
+// middle right: 4
+// bottom rows: [ [ 5, 6 ] ]
+// missing row default: 0 0
+// error name: TypeError
+// error message: undefined is not iterable (cannot read property Symbol(Symbol.iterator))
 
 // ---- ANSWER ----
 // Nest brackets to mirror the data shape; give a nested slot a default when the

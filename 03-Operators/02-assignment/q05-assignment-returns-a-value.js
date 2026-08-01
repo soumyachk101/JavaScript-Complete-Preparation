@@ -41,7 +41,14 @@ if ((retryLimit = 3)) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// value of an assignment: pro
+// value of totalScore += 5: 15
+// value of attemptCount++ : 0 | now: 1
+// value of ++attemptCount : 2
+// parsed pair: user -> 42
+// parsed pair: action -> login
+// parsed pair: status -> ok
+// condition passed because the assignment returned: 3
 
 // ---- ANSWER ----
 // An assignment expression returns the assigned value, which enables chaining

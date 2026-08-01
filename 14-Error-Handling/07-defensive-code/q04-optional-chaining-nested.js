@@ -35,6 +35,11 @@ for (const profile of userProfiles) {
 console.log("chained result type when missing:", typeof userProfiles[1].address?.city);
 
 // ---- OUTPUT ----
+// without optional chaining: TypeError
+// Ada -> London
+// Bob -> unknown city
+// Cleo -> unknown city
+// chained result type when missing: undefined
 
 // ---- ANSWER ----
 // `a?.b` returns undefined instead of throwing when `a` is null or undefined,

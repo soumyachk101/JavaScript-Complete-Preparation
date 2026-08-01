@@ -48,7 +48,12 @@ console.log(runWithRecovery("custom", () => {
 console.log(runWithRecovery("healthy", () => "no problem"));
 
 // ---- OUTPUT ----
-// PENDING
+// parse -> SyntaxError: reject the input as unparsable
+// round -> RangeError: clamp the number into range
+// decode -> URIError: keep the raw undecoded string
+// call -> TypeError: fix the value type and retry
+// custom -> Error: log it and give up gracefully
+// healthy -> ok: no problem
 
 // ---- ANSWER ----
 // Keep a table from error constructor to recovery action, walk it from specific

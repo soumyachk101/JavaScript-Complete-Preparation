@@ -26,8 +26,14 @@ const logAdapters = [
 ];
 
 for (const adapter of logAdapters) {
-  const writeResult = adapter.write?.("deploy started");
-  console.log(adapter.label, "->", writeResult ?? "(no write method)");
+  try {
+    const writeResult = adapter.write?.("deploy started");
+    console.log(adapter.label, "->", writeResult ?? "(no write method)");
+  } catch (error) {
+    // the trap in action: write exists (it is 42) so ?. does not skip the
+    // call, and calling a non-function still throws.
+    console.log(adapter.label, "-> optional call still threw:", error.name);
+  }
 }
 
 try {
@@ -43,6 +49,11 @@ try {
 }
 
 // ---- OUTPUT ----
+// console adapter -> wrote: deploy started
+// silent adapter -> (no write method)
+// broken adapter -> optional call still threw: TypeError
+// plain call on a missing method: TypeError
+// optional call on a non-function: TypeError
 
 // ---- ANSWER ----
 // `object.method?.()` skips the call when the method is null or undefined, but

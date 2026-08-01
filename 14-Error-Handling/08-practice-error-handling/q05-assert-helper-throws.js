@@ -46,7 +46,12 @@ try {
 }
 
 // ---- OUTPUT ----
-// (pending)
+// normal call: hot
+// caught name   : AssertionError
+// caught message: celsius must be a number
+// second failure: celsius must be above absolute zero
+// still a real Error? true
+// stack first line: AssertionError: celsius must be above absolute zero
 
 // ---- ANSWER ----
 // assert(condition, message) throws a named AssertionError when an assumption

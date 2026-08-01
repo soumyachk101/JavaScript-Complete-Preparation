@@ -29,7 +29,13 @@ const numberOfPeople = 4;
 console.log("slices per person:", totalSlices / numberOfPeople);
 
 // ---- OUTPUT ----
-// PENDING
+// addition       : 9
+// subtraction    : 5
+// multiplication : 14
+// division       : 3.5
+// remainder      : 1
+// exponent       : 49
+// slices per person: 2.5
 
 // ---- ANSWER ----
 // + - * / % ** all return numbers; division keeps the decimal part instead of

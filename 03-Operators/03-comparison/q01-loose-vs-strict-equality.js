@@ -36,7 +36,14 @@ console.log('"5" != 5  :', "5" != 5);
 console.log('"5" !== 5 :', "5" !== 5);
 
 // ---- OUTPUT ----
-// PENDING
+// "5" vs 5               | == : true  | ===: false
+// 0 vs false             | == : true  | ===: false
+// "" vs false            | == : true  | ===: false
+// null vs undefined      | == : true  | ===: false
+// 1 vs true              | == : true  | ===: false
+// "abc" vs "abc"         | == : true  | ===: true
+// "5" != 5  : false
+// "5" !== 5 : true
 
 // ---- ANSWER ----
 // === compares type and value with no conversion; == converts first, so prefer

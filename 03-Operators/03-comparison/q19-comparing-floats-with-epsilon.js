@@ -45,7 +45,16 @@ console.log("relative, large     :", nearlyEqualRelative(1e9 + 0.1 + 0.2, 1e9 + 
 console.log("relative, different :", nearlyEqualRelative(1, 1.5));
 
 // ---- OUTPUT ----
-// PENDING
+// 0.1 + 0.2         : 0.30000000000000004
+// === 0.3           : false
+// difference        : 5.551115123125783e-17
+// Number.EPSILON    : 2.220446049250313e-16
+// nearlyEqualAbsolute(0.1 + 0.2, 0.3): true
+// large values equal? : false
+// absolute tolerance  : false
+// relative, small     : true
+// relative, large     : true
+// relative, different : false
 
 // ---- ANSWER ----
 // Compare the absolute difference against a tolerance scaled by the magnitude of

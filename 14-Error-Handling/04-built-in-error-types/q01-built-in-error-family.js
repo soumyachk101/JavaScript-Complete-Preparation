@@ -35,7 +35,16 @@ console.log("how many built-in error types:", builtInErrorConstructors.length);
 console.log("Error is the parent of TypeError:", Object.getPrototypeOf(TypeError) === Error);
 
 // ---- OUTPUT ----
-// PENDING
+// constructor: Error
+// constructor: EvalError
+// constructor: RangeError
+// constructor: ReferenceError
+// constructor: SyntaxError
+// constructor: TypeError
+// constructor: URIError
+// constructor: AggregateError
+// how many built-in error types: 8
+// Error is the parent of TypeError: true
 
 // ---- ANSWER ----
 // JavaScript has eight built-in error constructors, and every one of them

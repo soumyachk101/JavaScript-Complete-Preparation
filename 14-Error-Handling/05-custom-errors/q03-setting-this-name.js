@@ -41,6 +41,14 @@ console.log("named stack line 1   :", named.stack.split("\n")[0]);
 console.log("name is own property?", Object.hasOwn(named, "name"), Object.hasOwn(unnamed, "name"));
 
 // ---- OUTPUT ----
+// unnamed .name        : Error
+// named .name          : NamedTimeoutError
+// unnamed constructor  : UnnamedTimeoutError
+// unnamed as text      : Error: waited too long
+// named as text        : NamedTimeoutError: waited too long
+// unnamed stack line 1 : Error: waited too long
+// named stack line 1   : NamedTimeoutError: waited too long
+// name is own property? true false
 
 // ---- ANSWER ----
 // Without this.name the subclass inherits "Error" from Error.prototype; setting

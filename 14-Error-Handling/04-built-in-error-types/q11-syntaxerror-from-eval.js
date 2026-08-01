@@ -35,7 +35,10 @@ const workingSource = "1 + 2";
 console.log("valid eval result:", eval(workingSource));
 
 // ---- OUTPUT ----
-// PENDING
+// eval name       : SyntaxError
+// eval constructor: SyntaxError
+// new Function name: SyntaxError
+// valid eval result: 3
 
 // ---- ANSWER ----
 // A SyntaxError in your own file kills it before any code runs, but eval and

@@ -39,6 +39,15 @@ console.log("null passes a naive object check:", typeof null === "object");
 console.log("safe object check :", typeof null === "object" && null !== null);
 
 // ---- OUTPUT ----
+// "ready" -> READY
+// 42 -> (not text: number)
+// null -> (not text: object)
+// undefined -> (not text: undefined)
+// ["ready"] -> (not text: object)
+// no guard at all: TypeError
+// typeof null       : object
+// null passes a naive object check: true
+// safe object check : false
 
 // ---- ANSWER ----
 // Guard with `typeof` before using type-specific methods, and remember that

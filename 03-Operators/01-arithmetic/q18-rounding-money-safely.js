@@ -40,7 +40,15 @@ console.log("tax in cents                :", taxCents);
 console.log("grand total                 :", moneyFormatter.format((totalCents + taxCents) / 100));
 
 // ---- OUTPUT ----
-// PENDING
+// (1.005).toFixed(2)          : 1.00
+// typeof (1.005).toFixed(2)   : string
+// Math.round(1.005 * 100) / 100: 1
+// float total                 : 25.3
+// total in cents              : 2530
+// total as number             : 25.3
+// formatted for display       : $25.30
+// tax in cents                : 215
+// grand total                 : $27.45
 
 // ---- ANSWER ----
 // Keep money in integer cents, round once with Math.round, and format with

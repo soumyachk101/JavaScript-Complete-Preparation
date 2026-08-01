@@ -40,7 +40,16 @@ console.log("first code point value:", singleCodePoint.codePointAt(0));
 console.log("second binding:", secondUnit);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// characters: A B 7
+// each piece is a string: string 1
+// initial: R
+// remaining letters: [ 'a', 'v', 'i' ]
+// rejoined: Ravi
+// short string: X -
+// string .length: 2
+// code points found: 1
+// first code point value: 119070
+// second binding: undefined
 
 // ---- ANSWER ----
 // Strings are iterable, so an array pattern splits one into single-character

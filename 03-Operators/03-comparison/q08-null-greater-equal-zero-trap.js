@@ -45,7 +45,20 @@ console.log("hasStockSafe(0)         :", hasStockSafe(0));
 console.log("hasStockSafe(5)         :", hasStockSafe(5));
 
 // ---- OUTPUT ----
-// PENDING
+// null == 0  : false
+// null === 0 : false
+// null > 0   : false
+// null >= 0  : true
+// null < 1   : true
+// Number(null): 0
+// undefined >= 0 : false
+// undefined == 0 : false
+// Number(undefined): NaN
+// hasStockBuggy(null)     : true
+// hasStockBuggy(undefined): false
+// hasStockSafe(null)      : false
+// hasStockSafe(0)         : true
+// hasStockSafe(5)         : true
 
 // ---- ANSWER ----
 // Relational operators convert null to 0 while == does not, so null >= 0 is true

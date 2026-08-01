@@ -50,7 +50,16 @@ const { data: responseData } = responseBody;
 console.log("outer data:", data, "| renamed:", responseData);
 
 // ---- OUTPUT ----
-// PENDING
+// connecting to api.example.com:443
+//   -> expensiveDefaultPort() ran
+// connecting to api.example.com:8080
+//   -> expensiveDefaultPort() ran
+// connecting to localhost:8080
+// timeout (null kept): null
+// retries (0 kept)   : 0
+// label (empty kept) : ""
+// missing key        : filled in
+// outer data: already used | renamed: [ 1, 2, 3 ]
 
 // ---- ANSWER ----
 // Write { key: newName = fallback }; the fallback applies only to undefined and

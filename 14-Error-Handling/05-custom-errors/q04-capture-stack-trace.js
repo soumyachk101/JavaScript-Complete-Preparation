@@ -52,6 +52,12 @@ console.log("tidy top frame mentions the factory? ", tidyError.stack.split("\n")
 console.log("message untouched:", tidyError.message);
 
 // ---- OUTPUT ----
+// captureStackTrace available? true
+// noisy first line : NoisyError: payment declined
+// tidy first line  : TidyError: payment declined
+// noisy top frame mentions the factory? true
+// tidy top frame mentions the factory?  false
+// message untouched: payment declined
 
 // ---- ANSWER ----
 // Error.captureStackTrace(error, fn) rebuilds the stack starting below fn, so a

@@ -40,7 +40,18 @@ console.log("wrong: answerFromForm == false ->", answerFromForm == false);
 console.log("right: answerFromForm === '' ->", answerFromForm === "");
 
 // ---- OUTPUT ----
-// PENDING
+// "0" == false   : true
+// "0" === false  : false
+// Boolean("0")   : true
+// if ("0") -> branch taken, because "0" is truthy
+// "0"       | == false: true  | truthy: true  | Number(): 0
+// ""        | == false: true  | truthy: false | Number(): 0
+// "false"   | == false: false | truthy: true  | Number(): NaN
+// " "       | == false: true  | truthy: true  | Number(): 0
+// "abc"     | == false: false | truthy: true  | Number(): NaN
+// wrong: !answerFromForm      -> false
+// wrong: answerFromForm == false -> true
+// right: answerFromForm === '' -> false
 
 // ---- ANSWER ----
 // "0" == false because both convert to 0, but "0" is a non-empty string so it is

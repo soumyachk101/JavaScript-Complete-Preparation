@@ -43,7 +43,14 @@ console.log("after deep copy - original.owner.name:", originalCart.owner.name);
 console.log("nested shared?:", deepCopy.owner === originalCart.owner);
 
 // ---- OUTPUT ----
-// PENDING
+// primitive - original: 10 | copy: 15
+// reference - original.itemCount: 99
+// same object?: true
+// after shallow copy - original.itemCount: 99
+// after shallow copy - original.owner.name: Grace
+// nested shared?: true
+// after deep copy - original.owner.name: Grace
+// nested shared?: false
 
 // ---- ANSWER ----
 // Assignment copies primitives by value and objects by reference; use spread for

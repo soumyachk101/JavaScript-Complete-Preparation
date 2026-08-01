@@ -46,7 +46,15 @@ recordAudit();
 console.log("auditCounter after explicit call      :", auditCounter);
 
 // ---- OUTPUT ----
-// PENDING
+// false && checkPermission: false
+//   -> checkPermission ran for B
+// true  && checkPermission: true
+// true  || checkPermission: true
+//   -> checkPermission ran for D
+// false || checkPermission: true
+// safe length check: false
+// auditCounter after skipped side effect: 0
+// auditCounter after explicit call      : 1
 
 // ---- ANSWER ----
 // && and || stop evaluating once the result is decided, so the skipped side

@@ -50,7 +50,15 @@ try {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// start        : 100
+// after += 25  : 125
+// after -= 10  : 115
+// after *= 2   : 230
+// after /= 4   : 57.5
+// after %= 40  : 17.5
+// after **= 2  : 306.25
+// string += 1  : 31 | type: string
+// caught: TypeError: Assignment to constant variable.
 
 // ---- ANSWER ----
 // Compound operators are shorthand for "variable = variable OP value", and +=

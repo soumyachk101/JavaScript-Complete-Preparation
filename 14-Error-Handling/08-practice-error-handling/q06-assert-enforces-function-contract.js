@@ -51,7 +51,10 @@ for (const call of badCalls) {
 }
 
 // ---- OUTPUT ----
-// (pending)
+// withdraw 30 from 100 leaves: 70
+// ContractError -> precondition: amount must be positive
+// ContractError -> precondition: amount exceeds balance
+// ContractError -> precondition: balance must be finite
 
 // ---- ANSWER ----
 // Preconditions guard what the caller supplies and a postcondition guards what

@@ -42,7 +42,14 @@ remainingMonths.push(0);
 console.log("source length after push to rest:", monthlySales.length);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: 120 [ 95, 130, 88, 140 ]
+// new way: 120 [ 95, 130, 88, 140 ]
+// rest is a real array: true
+// rest total: 453
+// from third onward: [ 130, 88, 140 ]
+// single value: 7
+// empty rest: [] 0
+// source length after push to rest: 5
 
 // ---- ANSWER ----
 // ...name gathers all remaining elements into a new array; it must be last in

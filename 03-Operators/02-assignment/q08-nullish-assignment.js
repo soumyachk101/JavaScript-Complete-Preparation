@@ -53,7 +53,14 @@ missingValue ??= loadFallback();
 console.log("undefined replaced :", missingValue);
 
 // ---- OUTPUT ----
-// PENDING
+// empty config   : {"port":8080,"host":"localhost","verbose":true,"retryCount":3}
+// zero retries   : {"retryCount":0,"port":8080,"host":"localhost","verbose":true}
+// verbose false  : {"verbose":false,"port":8080,"host":"localhost","retryCount":3}
+// explicit null  : {"host":"localhost","port":8080,"verbose":true,"retryCount":3}
+// 0 ||= 99 -> 99 | 0 &&= 99 -> 0 | 0 ??= 99 -> 0
+// empty string kept  : ""
+//   -> loadFallback() ran
+// undefined replaced : fallback
 
 // ---- ANSWER ----
 // ??= fills in a value only when it is null or undefined, so real values like 0

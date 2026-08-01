@@ -46,7 +46,20 @@ console.log("[-0].includes(0)      :", [-0].includes(0));
 console.log("new Set([0, -0]).size :", new Set([0, -0]).size);
 
 // ---- OUTPUT ----
-// PENDING
+// NaN vs NaN           | ===: false  | Object.is: true
+// 0 vs 0               | ===: true   | Object.is: false
+// 1 vs 1               | ===: true   | Object.is: true
+// a vs a               | ===: true   | Object.is: true
+// null vs null         | ===: true   | Object.is: true
+// null vs undefined    | ===: false  | Object.is: false
+// 1 vs 1               | ===: false  | Object.is: false
+// negativeZero          : -0
+// negativeZero === 0    : true
+// Object.is(-0, 0)      : false
+// 1 / negativeZero      : -Infinity
+// [NaN].includes(NaN)   : true
+// [-0].includes(0)      : true
+// new Set([0, -0]).size : 1
 
 // ---- ANSWER ----
 // Object.is matches === except that NaN equals NaN and 0 does not equal -0.

@@ -41,7 +41,11 @@ console.log("both names:", primaryName, backupName);
 console.log("is usr_nm a binding?", typeof usr_nm === "undefined" ? "no" : "yes");
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: priya99
+// new way: priya99 3
+// total price: 250
+// both names: Priya Ravi
+// is usr_nm a binding? no
 
 // ---- ANSWER ----
 // Use { key: newName } - the key is on the left of the colon and the new

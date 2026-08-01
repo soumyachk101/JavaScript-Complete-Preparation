@@ -42,6 +42,12 @@ const overriddenKeys = Object.keys(requestedConfig).filter(
 console.log("settings quietly overridden by ||:", overriddenKeys.join(", "));
 
 // ---- OUTPUT ----
+// requested   : {"pageSize":0,"separator":"","cacheEnabled":false}
+// with ||     : {"pageSize":25,"separator":", ","cacheEnabled":true}
+// with ??     : {"pageSize":0,"separator":"","cacheEnabled":false}
+// missing with ||: 25
+// missing with ??: 25
+// settings quietly overridden by ||: pageSize, separator, cacheEnabled
 
 // ---- ANSWER ----
 // `||` overrides any falsy value, so use `??` for defaults unless you really do

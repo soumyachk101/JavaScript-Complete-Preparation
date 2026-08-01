@@ -36,7 +36,11 @@ console.log("optional chaining instead:", userProfile.address?.city);
 console.log("with a default value     :", userProfile.address?.city ?? "unknown");
 
 // ---- OUTPUT ----
-// PENDING
+// deep read failed with: TypeError
+// constructor          : TypeError
+// null read failed with: TypeError
+// optional chaining instead: undefined
+// with a default value     : unknown
 
 // ---- ANSWER ----
 // Reading a property of undefined or null is a TypeError; optional chaining

@@ -40,7 +40,14 @@ console.log("rejected items :", rejectedItems.map((item) => item.itemName));
 console.log("safe total     :", safeTotal);
 
 // ---- OUTPUT ----
-// PENDING
+// NaN + 1        : NaN
+// NaN * 0        : NaN
+// Number("abc")  : NaN
+// undefined * 2  : NaN
+// NaN === NaN    : false
+// naive total    : NaN
+// rejected items : [ 'mouse' ]
+// safe total     : 190
 
 // ---- ANSWER ----
 // Any operation touching NaN returns NaN, so filter inputs with

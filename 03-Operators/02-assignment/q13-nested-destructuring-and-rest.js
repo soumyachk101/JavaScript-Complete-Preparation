@@ -49,7 +49,12 @@ const cityOrFallback = brokenResponse.profile?.address?.city ?? "no city";
 console.log("optional chaining:", cityOrFallback);
 
 // ---- OUTPUT ----
-// PENDING
+// name: Ada | city: London
+// best: 90 | third: 77
+// is 'profile' a variable? -> undefined
+// caught: TypeError: Cannot read properties of undefined (reading 'displayName')
+// with defaults: unknown
+// optional chaining: no city
 
 // ---- ANSWER ----
 // Patterns nest freely, but default every intermediate level (or use ?.) so a

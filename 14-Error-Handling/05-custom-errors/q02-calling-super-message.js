@@ -41,6 +41,12 @@ console.log("forgetful as text      :", String(forgetful));
 console.log("correct as text        :", String(correct));
 
 // ---- OUTPUT ----
+// forgetful message empty? true
+// forgetful message      : ""
+// forgetful kept a copy  : database is unreachable
+// correct message        : database is unreachable
+// forgetful as text      : ForgetfulError
+// correct as text        : CorrectError: database is unreachable
 
 // ---- ANSWER ----
 // super() is required before using `this`, and only super(message) copies your

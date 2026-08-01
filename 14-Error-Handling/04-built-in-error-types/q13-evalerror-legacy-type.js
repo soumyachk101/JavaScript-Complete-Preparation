@@ -31,7 +31,13 @@ try {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// EvalError still defined: function
+// inherits from Error    : true
+// name       : EvalError
+// message    : constructed by hand, not by the engine
+// instanceof Error: true
+// bad eval source gives: SyntaxError
+// is it an EvalError?  : false
 
 // ---- ANSWER ----
 // EvalError is a legacy type that modern engines never throw; the constructor

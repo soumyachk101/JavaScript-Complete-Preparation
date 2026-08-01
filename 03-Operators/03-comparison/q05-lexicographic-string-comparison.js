@@ -36,7 +36,16 @@ const [secondMajor, secondMinor] = parseVersion("1.9.0");
 console.log("numeric compare    :", firstMajor > secondMajor || (firstMajor === secondMajor && firstMinor > secondMinor));
 
 // ---- OUTPUT ----
-// PENDING
+// "10" < "9"   : true
+// 10 < 9       : false
+// "1".charCodeAt(0): 49 | "9".charCodeAt(0): 57
+// "apple" < "banana" : true
+// "apple" < "apricot": true
+// "Zebra" < "apple"  : true
+// "Z".charCodeAt(0): 90 | "a".charCodeAt(0): 97
+// "car" < "carpet" : true
+// "1.10.0" > "1.9.0" : false
+// numeric compare    : true
 
 // ---- ANSWER ----
 // Two strings compare character by character by code unit, so "10" < "9";

@@ -38,6 +38,12 @@ try {
 }
 
 // ---- OUTPUT ----
+// found user: ada
+// caught message      : no user with id 99
+// constructor name    : NotFoundError
+// error.name          : Error
+// is a NotFoundError?  true
+// is also an Error?    true
 
 // ---- ANSWER ----
 // `class NotFoundError extends Error {}` is a complete custom error type; the

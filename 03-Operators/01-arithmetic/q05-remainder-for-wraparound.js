@@ -30,7 +30,18 @@ for (const hourOfDay of [0, 11, 12, 13, 23]) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// step 0 -> slide index 0 -> home
+// step 1 -> slide index 1 -> about
+// step 2 -> slide index 2 -> pricing
+// step 3 -> slide index 3 -> contact
+// step 4 -> slide index 0 -> home
+// step 5 -> slide index 1 -> about
+// step 6 -> slide index 2 -> pricing
+// hour  0 -> naive:  0 | correct: 12
+// hour 11 -> naive: 11 | correct: 11
+// hour 12 -> naive:  0 | correct: 12
+// hour 13 -> naive:  1 | correct: 1
+// hour 23 -> naive: 11 | correct: 11
 
 // ---- ANSWER ----
 // counter % length keeps an index inside an array forever; shift by one when the

@@ -29,7 +29,13 @@ const finalAmount = principalAmount * (1 + yearlyRate) ** numberOfYears;
 console.log("balance after 5 years:", finalAmount.toFixed(2));
 
 // ---- OUTPUT ----
-// PENDING
+// 2 ** 10  : 1024
+// 5 ** 2   : 25
+// 2 ** 0.5 : 1.4142135623730951
+// 27 ** (1/3): 3
+// 2 ** -1  : 0.5
+// 0 ** 0   : 1
+// balance after 5 years: 1402.55
 
 // ---- ANSWER ----
 // ** is the power operator; fractional exponents give roots and negative ones

@@ -49,7 +49,13 @@ let rightValue = 0;
 console.log("left:", leftValue, "| right:", rightValue);
 
 // ---- OUTPUT ----
-// PENDING
+// red: 255 | green: 128 | blue: 0
+// first: 1 | second: undefined | third (default): 99
+// null keeps null: null
+// date: 2024-01-01 | amount: 42
+// winner: Ada | rest: [ 'Grace', 'Alan', 'Edsger' ]
+// letters: J S
+// left: 10 | right: 20
 
 // ---- ANSWER ----
 // Array destructuring assigns by position, supports defaults for undefined,

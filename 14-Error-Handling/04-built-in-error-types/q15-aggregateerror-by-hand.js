@@ -49,7 +49,13 @@ try {
 console.log(validateSignupForm({ username: "ada", age: 36, email: "ada@example.com" }));
 
 // ---- OUTPUT ----
-// PENDING
+// name        : AggregateError
+// message     : signup form is invalid
+// failure count: 3
+//   TypeError: username must be a string
+//   RangeError: age must be between 0 and 130
+//   Error: email must contain @
+// form accepted
 
 // ---- ANSWER ----
 // new AggregateError(errors, message) takes the error list first, and it lets

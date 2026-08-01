@@ -31,7 +31,11 @@ for (const currentNumber of numbersToTest) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+//   4 | remainder:  0 | even: true  | odd (buggy === 1): false | odd (correct !== 0): false
+//   7 | remainder:  1 | even: false | odd (buggy === 1): true  | odd (correct !== 0): true
+//   0 | remainder:  0 | even: true  | odd (buggy === 1): false | odd (correct !== 0): false
+//  -3 | remainder: -1 | even: false | odd (buggy === 1): false | odd (correct !== 0): true
+//  -8 | remainder:  0 | even: true  | odd (buggy === 1): false | odd (correct !== 0): false
 
 // ---- ANSWER ----
 // Use value % 2 === 0 for even and value % 2 !== 0 for odd; "=== 1" breaks on

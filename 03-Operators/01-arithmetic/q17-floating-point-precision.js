@@ -37,7 +37,15 @@ console.log("close enough to 1?   :", Math.abs(runningTotal - 1) < tolerance);
 console.log("integer cents        :", (10 + 20) / 100);
 
 // ---- OUTPUT ----
-// PENDING
+// 0.1 + 0.2            : 0.30000000000000004
+// 0.1 + 0.2 === 0.3    : false
+// toFixed(20) of 0.1   : 0.10000000000000000555
+// 0.1 + 0.7            : 0.7999999999999999
+// 1.005 * 100          : 100.49999999999999
+// 0.1 added ten times  : 0.9999999999999999
+// equals 1?            : false
+// close enough to 1?   : true
+// integer cents        : 0.3
 
 // ---- ANSWER ----
 // Binary floating point cannot store 0.1 or 0.2 exactly, so compare with a

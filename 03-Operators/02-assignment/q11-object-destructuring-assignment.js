@@ -48,7 +48,12 @@ function describeUser({ userName: nameToShow, loginCount: visits }) {
 console.log(describeUser(userRecord));
 
 // ---- OUTPUT ----
-// PENDING
+// name: ada | email: ada@example.com
+// missing key: undefined
+// safe to log: {"userName":"ada","emailAddress":"ada@example.com","loginCount":12}
+// hash captured separately: secret...
+// theme: dark | language: fr
+// ada has logged in 12 times
 
 // ---- ANSWER ----
 // Object destructuring pulls values out by key name, gives undefined for missing

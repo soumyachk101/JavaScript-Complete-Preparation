@@ -39,7 +39,10 @@ try {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// var read before declaration: undefined
+// let read before declaration: ReferenceError
+// constructor                : ReferenceError
+// typeof inside the TDZ      : ReferenceError
 
 // ---- ANSWER ----
 // let and const live in a temporal dead zone until their declaration runs, and

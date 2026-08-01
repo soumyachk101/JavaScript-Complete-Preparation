@@ -30,7 +30,11 @@ try {
 console.log("typeof undeclared :", typeof neverDeclaredCounter);
 
 // ---- OUTPUT ----
-// PENDING
+// declared but empty: undefined
+// typeof it         : undefined
+// undeclared read   : ReferenceError
+// constructor       : ReferenceError
+// typeof undeclared : undefined
 
 // ---- ANSWER ----
 // An undeclared name throws a ReferenceError, while a declared empty variable

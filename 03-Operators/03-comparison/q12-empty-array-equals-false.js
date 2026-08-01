@@ -39,7 +39,20 @@ console.log("right: shoppingCart.length  ->", shoppingCart.length === 0);
 console.log("right: isArray + length     ->", Array.isArray(shoppingCart) && shoppingCart.length === 0);
 
 // ---- OUTPUT ----
-// PENDING
+// [] == false      : true
+// [] === false     : false
+// Boolean([])      : true
+// [].toString()    : ""
+// Number([])       : 0
+// if ([]) -> branch taken, arrays are always truthy
+// [0] == false     : true
+// [1] == true      : true
+// [1, 2] == "1,2"  : true
+// ({}) == false    : false
+// Number({})       : NaN
+// wrong: !shoppingCart        -> false
+// right: shoppingCart.length  -> true
+// right: isArray + length     -> true
 
 // ---- ANSWER ----
 // [] converts to "" then 0 for ==, matching false, but every object is truthy -

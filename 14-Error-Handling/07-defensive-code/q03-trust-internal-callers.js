@@ -39,6 +39,13 @@ console.log("helper called with raw text  :", formatCentsAsUsd("12.50"));
 console.log("helper called with undefined :", formatCentsAsUsd(undefined));
 
 // ---- OUTPUT ----
+// api value 19.99 -> $19.99
+// api value "12.50" -> price unavailable
+// api value null -> price unavailable
+// api value -4 -> price unavailable
+// api value 0 -> $0.00
+// helper called with raw text  : $0.13
+// helper called with undefined : $NaN
 
 // ---- ANSWER ----
 // Validate at the public boundary and let internal helpers trust their callers;

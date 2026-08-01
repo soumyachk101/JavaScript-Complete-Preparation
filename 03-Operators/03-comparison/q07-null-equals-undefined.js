@@ -39,7 +39,19 @@ function noReturnValue() {}
 console.log("function with no return:", noReturnValue());
 
 // ---- OUTPUT ----
-// PENDING
+// null == undefined  : true
+// null === undefined : false
+// typeof null        : object
+// typeof undefined   : undefined
+// null == 0              : false  | undefined == 0                : false
+// null == ""             : false  | undefined == ""               : false
+// null == false          : false  | undefined == false            : false
+// null == null           : false  | undefined == null             : false
+// null == []             : false  | undefined == []               : false
+// null == {}             : false  | undefined == {}               : false
+// missing property   : undefined
+// explicit null      : null
+// function with no return: undefined
 
 // ---- ANSWER ----
 // == treats null and undefined as equal to each other and to nothing else, while

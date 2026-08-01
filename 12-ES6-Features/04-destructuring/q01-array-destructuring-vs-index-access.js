@@ -36,7 +36,11 @@ const [onlyLatitude] = cityRecord;
 console.log("only the first element:", onlyLatitude);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: 22.57 88.36 Kolkata
+// new way: 22.57 88.36 Kolkata
+// same values: true
+// source array untouched: 3 22.57
+// only the first element: 22.57
 
 // ---- ANSWER ----
 // Array destructuring binds several array positions to names in one statement

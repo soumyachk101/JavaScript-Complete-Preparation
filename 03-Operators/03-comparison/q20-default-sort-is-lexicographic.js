@@ -39,7 +39,15 @@ originalList.sort((left, right) => left - right);
 console.log("original after sort    :", originalList);
 
 // ---- OUTPUT ----
-// PENDING
+// default sort   : [ 1, 10, 100, 25, 9 ]
+// numeric sort   : [ 1, 9, 10, 25, 100 ]
+// descending     : [ 100, 25, 10, 9, 1 ]
+// default sort   : [ -12, -5, 0, 3 ]
+// numeric sort   : [ -12, -5, 0, 3 ]
+// with undefined : [ 1, 3, undefined ]
+// original after toSorted: [ 3, 1, 2 ]
+// sorted copy            : [ 1, 2, 3 ]
+// original after sort    : [ 1, 2, 3 ]
 
 // ---- ANSWER ----
 // sort compares elements as strings unless you pass a comparator, so always give

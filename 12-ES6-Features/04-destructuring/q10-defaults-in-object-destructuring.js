@@ -37,7 +37,13 @@ const { widthInPixels = 100, heightInPixels = widthInPixels * 2 } = { widthInPix
 console.log("derived default:", widthInPixels, heightInPixels);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// theme present: dark
+// language absent, default used: en
+// volume 0 is kept: 0
+// nickname null is kept: null
+// explicit undefined takes default: unknown
+// key really exists: true
+// derived default: 30 60
 
 // ---- ANSWER ----
 // A default fires only for undefined - absent keys and explicit undefined - so

@@ -48,7 +48,14 @@ for (const problem of validateUser(youngUser)) {
 console.log("is the good user valid?", validateUser(goodUser).length === 0);
 
 // ---- OUTPUT ----
-// (pending)
+// good user problems: 0
+// empty user problems: 3
+//   - name must be a non-empty string
+//   - age must be a number
+//   - email must contain an @ sign
+// young user problems: 1
+//   - age must be at least 18
+// is the good user valid? true
 
 // ---- ANSWER ----
 // Pushing messages into an array and returning it reports every broken field

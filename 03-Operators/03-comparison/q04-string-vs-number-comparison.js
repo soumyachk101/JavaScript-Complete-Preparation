@@ -40,7 +40,18 @@ for (const inputValue of ["20", "  7 ", "abc", "", "1e3"]) {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// rawAge >= 18   : true
+// rawAge === 20  : false
+// rawAge == 20   : true
+// rawAge + 1     : 201
+// rawAge - 1     : 19
+// sorted as strings: [ '100', '25', '9' ]
+// sorted as numbers: [ '9', '25', '100' ]
+// parseAge("20") -> 20
+// parseAge("  7 ") -> 7
+// parseAge("abc") -> null
+// parseAge("") -> 0
+// parseAge("1e3") -> 1000
 
 // ---- ANSWER ----
 // Numeric strings compare like numbers with < and > but not with === or +, so

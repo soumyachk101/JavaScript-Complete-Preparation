@@ -31,7 +31,16 @@ console.log("wrong average:", firstScore + secondScore / 2);
 console.log("right average:", (firstScore + secondScore) / 2);
 
 // ---- OUTPUT ----
-// PENDING
+// 2 + 3 * 4        : 14
+// (2 + 3) * 4      : 20
+// 2 + 3 * 4 ** 2   : 50
+// ((2 + 3) * 4) ** 2: 400
+// 10 - 2 - 3       : 5
+// 12 / 3 * 2       : 8
+// 12 / (3 * 2)     : 2
+// -3 ** 2 via parens: 9
+// wrong average: 125
+// right average: 85
 
 // ---- ANSWER ----
 // Unary beats **, ** beats * / %, and those beat + -; add parentheses instead of

@@ -38,7 +38,17 @@ console.log("after normalize NFC :", precomposedCafe.normalize("NFC") === decomp
 console.log("sensitivity base:", "Apple".localeCompare("apple", undefined, { sensitivity: "base" }));
 
 // ---- OUTPUT ----
-// PENDING
+// "Apple" === "apple"        : false
+// lowercased comparison      : true
+// default sort   : [ 'Apple', 'apricot', 'banana', 'cherry' ]
+// localeCompare  : [ 'Apple', 'apricot', 'banana', 'cherry' ]
+// "a".localeCompare("b"): -1
+// "b".localeCompare("a"): 1
+// "a".localeCompare("a"): 0
+// lengths             : 4 vs 5
+// === equal?          : false
+// after normalize NFC : true
+// sensitivity base: 0
 
 // ---- ANSWER ----
 // Lowercase both sides for case-insensitive equality and use localeCompare for

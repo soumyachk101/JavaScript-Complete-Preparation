@@ -36,7 +36,11 @@ try {
 }
 
 // ---- OUTPUT ----
-// PENDING
+// name       : TypeError
+// constructor: TypeError
+// message    : retryLimit is not a function
+// typeof a missing method: undefined
+// typo call throws: TypeError
 
 // ---- ANSWER ----
 // Calling a non-function throws a TypeError, and a misspelled method name is

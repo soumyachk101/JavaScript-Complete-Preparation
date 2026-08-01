@@ -21,7 +21,7 @@ const testValues = [null, undefined, 0, "", false, NaN, [], "text"];
 for (const currentValue of testValues) {
   const longForm = currentValue === null || currentValue === undefined;
   console.log(
-    JSON.stringify(currentValue).padEnd(11),
+    String(JSON.stringify(currentValue)).padEnd(11),
     "| == null:", String(currentValue == null).padEnd(6),
     "| long form:", String(longForm).padEnd(6),
     "| same?", (currentValue == null) === longForm
@@ -40,7 +40,18 @@ console.log(describeTemperature(undefined));
 console.log(describeTemperature(-5));
 
 // ---- OUTPUT ----
-// PENDING
+// null        | == null: true   | long form: true   | same? true
+// undefined   | == null: true   | long form: true   | same? true
+// 0           | == null: false  | long form: false  | same? true
+// ""          | == null: false  | long form: false  | same? true
+// false       | == null: false  | long form: false  | same? true
+// null        | == null: false  | long form: false  | same? true
+// []          | == null: false  | long form: false  | same? true
+// "text"      | == null: false  | long form: false  | same? true
+// 0 degrees
+// no reading
+// no reading
+// -5 degrees
 
 // ---- ANSWER ----
 // Only "value == null" as a combined null/undefined check; use === everywhere

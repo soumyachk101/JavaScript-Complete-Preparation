@@ -52,6 +52,12 @@ console.log("valid call:", chargeCardEarlyCheck("cust-3", 1999));
 console.log("audit trail at the end       :", auditTrail.length, auditTrail);
 
 // ---- OUTPUT ----
+// late check threw: RangeError
+// audit trail after late check : 1 [ 'reserved stock for cust-1' ]
+// early check threw: RangeError
+// audit trail after early check: 1 [ 'reserved stock for cust-1' ]
+// valid call: charged 1999
+// audit trail at the end       : 2 [ 'reserved stock for cust-1', 'reserved stock for cust-3' ]
 
 // ---- ANSWER ----
 // Guard first, work second: failing fast at the top of a function means a bad

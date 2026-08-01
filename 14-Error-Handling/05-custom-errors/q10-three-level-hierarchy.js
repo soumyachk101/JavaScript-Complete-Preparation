@@ -61,6 +61,17 @@ while (currentPrototype && currentPrototype.constructor.name !== "Object") {
 console.log("chain     :", chainNames.join(" -> "));
 
 // ---- OUTPUT ----
+// name      : FieldError
+// message   : postcode is not valid
+// code      : VALIDATION_FAILED
+// formName  : checkout
+// fieldName : postcode
+// --- prototype chain checks ---
+// is FieldError     : true
+// is ValidationError: true
+// is AppError       : true
+// is Error          : true
+// chain     : FieldError -> ValidationError -> AppError -> Error
 
 // ---- ANSWER ----
 // Each level adds one field and passes the rest up via super(), so the leaf

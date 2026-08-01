@@ -40,7 +40,13 @@ const [presentValue = buildFallback()] = ["already here"];
 console.log("present value:", presentValue);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// theme: dark
+// fontSize (missing, default used): 14
+// null keeps null: null
+// undefined takes default: fallback
+// zero is kept: 0
+// empty string is kept: ""
+// present value: already here
 
 // ---- ANSWER ----
 // The default applies only when the position yields undefined; null, 0, "" and

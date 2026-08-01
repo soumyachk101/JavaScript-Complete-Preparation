@@ -48,6 +48,13 @@ const plainError = new Error("just an error");
 console.log("plain error is an AppError?", plainError instanceof AppError);
 
 // ---- OUTPUT ----
+// instanceof DatabaseError: true
+// instanceof AppError     : true
+// instanceof Error        : true
+// instanceof NetworkError : false
+// instanceof Object       : true
+// built by                : DatabaseError
+// plain error is an AppError? false
 
 // ---- ANSWER ----
 // A custom error is an instance of its own class, of every parent class and of

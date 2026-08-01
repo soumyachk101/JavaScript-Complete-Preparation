@@ -44,7 +44,18 @@ console.log("distinct objects ==:", firstObject == secondObject);
 console.log("same reference    ==:", firstObject == firstObject);
 
 // ---- OUTPUT ----
-// PENDING
+// "1" == 1                         -> true  | Number(left): 1      | Number(right): 1
+// true == 1                        -> true  | Number(left): 1      | Number(right): 1
+// true == "1"                      -> true  | Number(left): 1      | Number(right): 1
+// false == "0"                     -> true  | Number(left): 0      | Number(right): 0
+// false == ""                      -> true  | Number(left): 0      | Number(right): 0
+// null == 0                        -> false | Number(left): 0      | Number(right): 0
+// undefined == 0                   -> false | Number(left): NaN    | Number(right): 0
+// null == null                     -> false | Number(left): NaN    | Number(right): NaN
+// [1] == 1                         -> true  | Number(left): 1      | Number(right): 1
+// {} == "[object Object]"          -> true  | Number(left): NaN    | Number(right): NaN
+// distinct objects ==: false
+// same reference    ==: true
 
 // ---- ANSWER ----
 // == converts booleans and strings to numbers and objects to primitives before

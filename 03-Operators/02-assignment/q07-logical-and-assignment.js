@@ -47,7 +47,12 @@ falsyTarget &&= auditTrail("falsyTarget");
 console.log("falsy target  ->", falsyTarget);
 
 // ---- OUTPUT ----
-// PENDING
+// normalised: {"fullName":"Ada Lovelace","nickname":"","ageText":"36"}
+// undefined field stays: undefined
+// isEditorEnabled: false
+//   -> auditTrail ran for truthyTarget
+// truthy target -> logged
+// falsy target  -> 0
 
 // ---- ANSWER ----
 // &&= assigns only when the target is already truthy, so it transforms existing

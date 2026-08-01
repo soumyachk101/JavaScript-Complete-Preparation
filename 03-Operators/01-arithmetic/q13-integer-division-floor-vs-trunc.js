@@ -36,7 +36,14 @@ console.log("leftover items:", totalItems % itemsPerBox);
 console.log("boxes needed  :", Math.ceil(totalItems / itemsPerBox));
 
 // ---- OUTPUT ----
-// PENDING
+//   3.5 -> floor:   3 | trunc:   3 | round:   4 | ceil: 4
+//  -3.5 -> floor:  -4 | trunc:  -3 | round:  -3 | ceil: -3
+//     3 -> floor:   3 | trunc:   3 | round:   3 | ceil: 3
+//  -0.5 -> floor:  -1 | trunc:   0 | round:   0 | ceil: -0
+//   2.9 -> floor:   2 | trunc:   2 | round:   3 | ceil: 3
+// full boxes    : 3
+// leftover items: 2
+// boxes needed  : 4
 
 // ---- ANSWER ----
 // Divide then cut: Math.trunc drops decimals toward zero, Math.floor always

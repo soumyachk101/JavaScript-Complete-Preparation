@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 08-practice-widgets</title>
+<!-- Demo page for 11-Events / 08-practice-widgets.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  .scroll-box { height: 80px; overflow-y: scroll; border: 1px solid #999; padding: 8px; }
+  .scroll-content { height: 600px; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Practice Widgets</h1>
+
+<section>
+  <h2>Counter</h2>
+  <span id="counterValue">0</span>
+  <button id="incrementButton">+</button>
+  <button id="decrementButton">-</button>
+  <button id="resetButton">Reset</button>
+</section>
+
+<section>
+  <h2>Todo list</h2>
+  <input id="todoWidgetInput" type="text" placeholder="New todo">
+  <button id="todoWidgetAddButton">Add</button>
+  <ul id="todoWidgetList">
+    <li class="todo-widget-item" data-todo-id="w1"><span class="todo-widget-text">Starter todo</span>
+      <button data-action="toggle">Toggle</button>
+      <button data-action="delete">Delete</button>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2>Live search filter</h2>
+  <input id="searchFilterInput" type="text" placeholder="Filter fruits">
+  <ul id="searchFilterList">
+    <li class="filter-item">Apple</li>
+    <li class="filter-item">Banana</li>
+    <li class="filter-item">Cherry</li>
+    <li class="filter-item">Date</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Modal</h2>
+  <button id="openModalButton">Open modal</button>
+  <div id="modalOverlay" class="hidden">
+    <div id="modalBox">
+      <p>Modal content</p>
+      <button id="modalCloseButton">Close</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Tabs</h2>
+  <div id="tabList">
+    <button class="tab-button" data-tab="one">One</button>
+    <button class="tab-button" data-tab="two">Two</button>
+    <button class="tab-button" data-tab="three">Three</button>
+  </div>
+  <div id="tabPanels">
+    <div class="tab-panel" data-tab-panel="one">Panel one</div>
+    <div class="tab-panel hidden" data-tab-panel="two">Panel two</div>
+    <div class="tab-panel hidden" data-tab-panel="three">Panel three</div>
+  </div>
+</section>
+
+<section>
+  <h2>Accordion (single-open)</h2>
+  <div id="accordionSingle">
+    <div class="accordion-section">
+      <button class="accordion-header" data-panel="s1">Section 1</button>
+      <div class="accordion-panel hidden" data-panel-body="s1">Body 1</div>
+    </div>
+    <div class="accordion-section">
+      <button class="accordion-header" data-panel="s2">Section 2</button>
+      <div class="accordion-panel hidden" data-panel-body="s2">Body 2</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Accordion (multi-open)</h2>
+  <div id="accordionMulti">
+    <div class="accordion-section">
+      <button class="accordion-header" data-panel="m1">Section 1</button>
+      <div class="accordion-panel hidden" data-panel-body="m1">Body 1</div>
+    </div>
+    <div class="accordion-section">
+      <button class="accordion-header" data-panel="m2">Section 2</button>
+      <div class="accordion-panel hidden" data-panel-body="m2">Body 2</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Dropdown menu</h2>
+  <button id="dropdownToggle">Menu</button>
+  <ul id="dropdownMenu" class="hidden">
+    <li>Item A</li>
+    <li>Item B</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Drag to reorder</h2>
+  <ul id="dragList">
+    <li class="drag-item" draggable="true" data-drag-id="g1">Row G1</li>
+    <li class="drag-item" draggable="true" data-drag-id="g2">Row G2</li>
+    <li class="drag-item" draggable="true" data-drag-id="g3">Row G3</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Image gallery</h2>
+  <img id="galleryMain" width="60" height="60" alt="Main gallery image"
+       src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+  <div id="galleryThumbs">
+    <button class="gallery-thumb" data-image="one">1</button>
+    <button class="gallery-thumb" data-image="two">2</button>
+    <button class="gallery-thumb" data-image="three">3</button>
+  </div>
+</section>
+
+<section>
+  <h2>Character counter</h2>
+  <textarea id="charInput" maxlength="50"></textarea>
+  <div id="charCountDisplay"></div>
+</section>
+
+<section>
+  <h2>Multi-step form wizard</h2>
+  <div id="wizardForm">
+    <div class="wizard-step" data-step="1">Step 1</div>
+    <div class="wizard-step hidden" data-step="2">Step 2</div>
+    <div class="wizard-step hidden" data-step="3">Step 3</div>
+  </div>
+  <button id="wizardPrevButton">Back</button>
+  <button id="wizardNextButton">Next</button>
+  <div id="wizardStatus"></div>
+</section>
+
+<section>
+  <h2>Keyboard-navigable list</h2>
+  <ul id="keyNavList">
+    <li class="keynav-item" tabindex="0" data-nav-id="k1">Row K1</li>
+    <li class="keynav-item" tabindex="-1" data-nav-id="k2">Row K2</li>
+    <li class="keynav-item" tabindex="-1" data-nav-id="k3">Row K3</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Copy to clipboard</h2>
+  <span id="copyText">Copy this text</span>
+  <button id="copyButton">Copy</button>
+  <span id="copyStatus"></span>
+</section>
+
+<section>
+  <h2>Toast notifications</h2>
+  <button id="toastTriggerButton">Show toast</button>
+  <div id="toastContainer"></div>
+</section>
+
+<section>
+  <h2>Infinite scroll trigger</h2>
+  <div id="infiniteScrollBox" class="scroll-box"><div id="infiniteScrollContent" class="scroll-content">scrollable content</div></div>
+  <div id="infiniteScrollStatus"></div>
+</section>
+
+<section>
+  <h2>Star rating</h2>
+  <div id="starRating">
+    <button class="star-button" data-star="1">*</button>
+    <button class="star-button" data-star="2">*</button>
+    <button class="star-button" data-star="3">*</button>
+    <button class="star-button" data-star="4">*</button>
+    <button class="star-button" data-star="5">*</button>
+  </div>
+</section>
+
+<section>
+  <h2>Password visibility toggle</h2>
+  <input id="passwordInput" type="password" value="secret">
+  <button id="togglePasswordButton">Show</button>
+</section>
+
+<section>
+  <h2>Theme toggle</h2>
+  <button id="themeToggleButton">Toggle theme</button>
+  <span id="themeStatus"></span>
+</section>
+
+<section>
+  <h2>Collapsible sidebar</h2>
+  <div id="sidebar">sidebar content</div>
+  <button id="sidebarToggleButton">Toggle sidebar</button>
+</section>
+
+<section>
+  <h2>Sortable table</h2>
+  <table id="sortableTable">
+    <thead>
+      <tr>
+        <th data-column="name">Name</th>
+        <th data-column="score">Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Charlie</td><td>30</td></tr>
+      <tr><td>Alice</td><td>10</td></tr>
+      <tr><td>Bob</td><td>20</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Autocomplete</h2>
+  <input id="autocompleteInput" type="text" placeholder="Type a fruit">
+  <ul id="autocompleteList"></ul>
+</section>
+
+<section>
+  <h2>Confirm before delete</h2>
+  <button id="deleteButton">Delete item</button>
+  <div id="confirmBox" class="hidden">
+    <span>Are you sure?</span>
+    <button id="confirmYesButton">Yes</button>
+    <button id="confirmNoButton">No</button>
+  </div>
+</section>
+
+<section>
+  <h2>Progress bar</h2>
+  <button id="startProgressButton">Start task</button>
+  <progress id="progressBar" value="0" max="100"></progress>
+  <span id="progressStatus"></span>
+</section>
+
+<section>
+  <h2>Stopwatch</h2>
+  <span id="stopwatchDisplay">0.0s</span>
+  <button id="stopwatchStartButton">Start</button>
+  <button id="stopwatchStopButton">Stop</button>
+  <button id="stopwatchResetButton">Reset</button>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-counter-increment-decrement-reset.js"></script>
+</body>
+</html>

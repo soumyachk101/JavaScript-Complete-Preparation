@@ -55,6 +55,13 @@ const errorWithoutField = new Error("something else failed");
 console.log("missing field defaults to:", errorWithoutField.statusCode ?? 500);
 
 // ---- OUTPUT ----
+// ok: Ada
+// status 404 -> profile not found
+// status 403 -> profile is locked
+// name        : HttpError
+// statusCode  : 404
+// retryable?  : false
+// missing field defaults to: 500
 
 // ---- ANSWER ----
 // Assign extra data after super(message) - this.statusCode = 404 - and callers

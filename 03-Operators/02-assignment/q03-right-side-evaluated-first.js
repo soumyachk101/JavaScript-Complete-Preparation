@@ -46,7 +46,14 @@ priceList[nextIndex()] = nextIndex();
 console.log("priceList after assignment:", priceList);
 
 // ---- OUTPUT ----
-// PENDING
+// counter after self-reference: 2
+// before assignment
+//   -> computeShippingCost() ran
+// after assignment, shippingCost = 15
+// inventoryCount: 10
+//   -> nextIndex() ran, returning 0
+//   -> nextIndex() ran, returning 1
+// priceList after assignment: [ 1, 2, 3 ]
 
 // ---- ANSWER ----
 // The right side is evaluated completely first, then the result is stored into

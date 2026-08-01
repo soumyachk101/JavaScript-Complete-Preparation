@@ -54,7 +54,16 @@ console.log("code bug count :", results.filter((row) => row.kind === "code bug")
 console.log("distinct error types:", new Set(results.map((row) => row.errorName)).size - 1);
 
 // ---- OUTPUT ----
-// PENDING
+// symbol to string   TypeError       code bug
+// fractional length  RangeError      bad input
+// truncated escape   URIError        bad input
+// broken json        SyntaxError     bad input
+// missing binding    ReferenceError  code bug
+// runtime parse      SyntaxError     bad input
+// all good           -               success
+// bad input count: 4
+// code bug count : 2
+// distinct error types: 5
 
 // ---- ANSWER ----
 // Grouping the built-ins into "bad input" (RangeError, SyntaxError, URIError)

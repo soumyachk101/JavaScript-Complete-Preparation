@@ -34,7 +34,11 @@ try {
 console.log("Array.of(-1) is an item:", Array.of(-1));
 
 // ---- OUTPUT ----
-// PENDING
+// new Array(3) length: 3
+// negative length threw: RangeError
+// constructor          : RangeError
+// fractional length threw: RangeError
+// Array.of(-1) is an item: [ -1 ]
 
 // ---- ANSWER ----
 // The Array constructor only accepts whole lengths from 0 to 2**32 - 1, and

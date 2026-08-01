@@ -37,7 +37,16 @@ console.log("safe average (empty) :", safeAverage(emptyScoreList));
 console.log("safe average (filled):", safeAverage([80, 90, 100]));
 
 // ---- OUTPUT ----
-// PENDING
+// 1 / 0    : Infinity
+// -1 / 0   : -Infinity
+// 0 / 0    : NaN
+// 1 / -0   : -Infinity
+// 5 % 0    : NaN
+// Number.isFinite(1 / 0): false
+// typeof Infinity       : number
+// wrong average: NaN
+// safe average (empty) : 0
+// safe average (filled): 90
 
 // ---- ANSWER ----
 // Dividing by zero yields Infinity or -Infinity (0 / 0 gives NaN) with no error,

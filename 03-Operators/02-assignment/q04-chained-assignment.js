@@ -45,7 +45,11 @@ console.log("sidebarSettings:", sidebarSettings);
 console.log("same object?   :", panelSettings === sidebarSettings);
 
 // ---- OUTPUT ----
-// PENDING
+// first: 0 | second: 0 | third: 0
+// alpha: 5 | beta: 5
+// caught: ReferenceError: undeclaredTwo is not defined
+// sidebarSettings: { theme: 'dark' }
+// same object?   : true
 
 // ---- ANSWER ----
 // Chained assignment runs right to left and gives every variable the same value;

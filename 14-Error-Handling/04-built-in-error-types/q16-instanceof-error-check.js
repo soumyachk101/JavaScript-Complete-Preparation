@@ -37,7 +37,11 @@ console.log(describeThrownValue(() => {
 console.log(describeThrownValue(() => "nothing goes wrong"));
 
 // ---- OUTPUT ----
-// PENDING
+// a TypeError
+// a RangeError
+// some other Error: URIError
+// not an Error at all: string
+// no error
 
 // ---- ANSWER ----
 // instanceof identifies the caught error type; check the specific types before

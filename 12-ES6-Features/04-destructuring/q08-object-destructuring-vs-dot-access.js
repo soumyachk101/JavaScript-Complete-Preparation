@@ -44,7 +44,11 @@ console.log("only one property:", onlyDepartment);
 console.log("source still complete:", Object.keys(employeeRecord).join(","));
 
 // ---- OUTPUT ----
-// (filled by splice)
+// old way: Priya Design
+// new way: Priya Design 4
+// order does not matter: Priya 4
+// only one property: Design
+// source still complete: employeeName,department,yearsOfService
 
 // ---- ANSWER ----
 // Object destructuring pulls properties out by name rather than position, so the

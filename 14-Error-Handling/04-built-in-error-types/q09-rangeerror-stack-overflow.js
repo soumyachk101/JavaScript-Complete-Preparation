@@ -35,7 +35,10 @@ function countUpWithBaseCase(depth, limit) {
 console.log("with a base case:", countUpWithBaseCase(0, 100));
 
 // ---- OUTPUT ----
-// PENDING
+// caught     : RangeError
+// constructor: RangeError
+// is a RangeError: true
+// with a base case: 100
 
 // ---- ANSWER ----
 // Endless recursion overflows the call stack and throws a catchable RangeError;

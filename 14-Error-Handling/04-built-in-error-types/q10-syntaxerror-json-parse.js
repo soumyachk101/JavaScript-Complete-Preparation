@@ -40,7 +40,12 @@ function parseJsonOrDefault(text, fallbackValue) {
 console.log("guarded result:", parseJsonOrDefault('{"a":1,}', { a: 0 }));
 
 // ---- OUTPUT ----
-// PENDING
+// valid parse: Ada
+// name       : SyntaxError
+// constructor: SyntaxError
+// message    : Expected property name or '}' in JSON at position 2 (line 1 column 3)
+// falling back because of: SyntaxError
+// guarded result: { a: 0 }
 
 // ---- ANSWER ----
 // Malformed JSON throws a SyntaxError, so always wrap JSON.parse of untrusted

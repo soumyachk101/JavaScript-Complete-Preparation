@@ -43,7 +43,11 @@ const scoreBoard = [10, 20];
 console.log("swapped slots:", scoreBoard);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// before: spoon fork
+// after temp swap: fork spoon
+// after destructuring swap: spoon fork
+// rotated: Chandan Amit Bela
+// swapped slots: [ 20, 10 ]
 
 // ---- ANSWER ----
 // [first, second] = [second, first] builds the right side before assigning, so

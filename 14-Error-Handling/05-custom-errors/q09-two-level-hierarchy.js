@@ -45,6 +45,14 @@ console.log("child is AppError?  :", childError instanceof AppError);
 console.log("base is Validation? :", baseError instanceof ValidationError);
 
 // ---- OUTPUT ----
+// base name           : AppError
+// base code           : CONFIG_UNREADABLE
+// child name          : ValidationError
+// child code          : VALIDATION_FAILED
+// child fieldName     : price
+// child inherited flag: true
+// child is AppError?  : true
+// base is Validation? : false
 
 // ---- ANSWER ----
 // The base class carries the shared fields, the child calls super(...) and then

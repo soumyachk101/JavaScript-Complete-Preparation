@@ -40,7 +40,18 @@ console.log("has glue as a Map key:", stockByItem.has("glue"));
 console.log("size is still:", stockByItem.size);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// the map: Map(3) { 'pencil' => 12, 'eraser' => 5, 'notebook' => 30 }
+// size: 3
+// get pencil: 12
+// get stapler (missing): undefined
+// has eraser: true
+// has stapler: false
+// delete eraser: true
+// delete eraser again: false
+// size after delete: 2
+// after overwrite: Map(2) { 'pencil' => 20, 'notebook' => 30 }
+// has glue as a Map key: false
+// size is still: 2
 
 // ---- ANSWER ----
 // Use new Map() plus set/get/has/delete and read size for the count; never use

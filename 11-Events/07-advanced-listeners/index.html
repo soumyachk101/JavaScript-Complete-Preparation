@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>11-Events / 07-advanced-listeners</title>
+<!-- Demo page for 11-Events / 07-advanced-listeners.
+     Point the <script src> at the bottom at whichever qNN file you want to run,
+     then open this file in the browser and check the console. -->
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; max-width: 640px; }
+  section { margin-bottom: 20px; }
+  h2 { font-size: 16px; margin-bottom: 6px; }
+  .scroll-box { height: 80px; overflow-y: scroll; border: 1px solid #999; padding: 8px; }
+  .scroll-content { height: 600px; }
+  #outputBox { padding: 10px; border: 1px dashed #999; min-height: 20px; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Advanced Listeners</h1>
+
+<section>
+  <h2>Scroll performance (passive)</h2>
+  <div id="scrollBox" class="scroll-box"><div class="scroll-content">tall scrollable content</div></div>
+</section>
+
+<section>
+  <h2>Scroll performance ({passive:true} demo)</h2>
+  <div id="passiveScrollBox" class="scroll-box"><div class="scroll-content">tall scrollable content</div></div>
+</section>
+
+<section>
+  <h2>AbortController</h2>
+  <button id="abortDemoButton">Click me</button>
+  <button id="abortNowButton">Abort listener</button>
+</section>
+
+<section>
+  <h2>Multiple listeners, one AbortController</h2>
+  <button id="multiButtonOne">Button One</button>
+  <button id="multiButtonTwo">Button Two</button>
+  <button id="multiAbortButton">Abort both</button>
+</section>
+
+<section>
+  <h2>Custom events</h2>
+  <div id="customEventTarget">custom event target</div>
+</section>
+
+<section>
+  <h2>Debounced search</h2>
+  <input id="searchInput" type="text" placeholder="Type to search">
+  <div id="debounceOutput"></div>
+</section>
+
+<section>
+  <h2>Throttled scroll</h2>
+  <div id="throttleScrollBox" class="scroll-box"><div class="scroll-content">tall scrollable content</div></div>
+</section>
+
+<section>
+  <h2>Memory leak demo</h2>
+  <div id="leakyContainer"></div>
+  <button id="leakyAddButton">Add row</button>
+</section>
+
+<section>
+  <h2>Errors inside a handler</h2>
+  <button id="errorButton">Trigger error</button>
+</section>
+
+<section>
+  <h2>requestAnimationFrame vs raw scroll</h2>
+  <div id="rafScrollBox" class="scroll-box"><div class="scroll-content">tall scrollable content</div></div>
+</section>
+
+<section>
+  <h2>once + AbortController</h2>
+  <button id="onceAbortButton">Click me once</button>
+</section>
+
+<section>
+  <h2>Checking if a listener is attached</h2>
+  <button id="attachCheckButton">Target button</button>
+</section>
+
+<section>
+  <h2>Delegation with target vs currentTarget</h2>
+  <ul id="delegatedList">
+    <li class="delegated-item" data-item-id="d1"><span>Row one</span></li>
+    <li class="delegated-item" data-item-id="d2"><span>Row two</span></li>
+  </ul>
+  <button id="delegateAbortButton">Abort delegated listener</button>
+</section>
+
+<section>
+  <h2>Cleanup on element removal</h2>
+  <div id="removableContainer">
+    <button id="removableChild">Removable child</button>
+  </div>
+  <button id="removeElementButton">Remove the child</button>
+</section>
+
+<section>
+  <h2>Synthetic vs trusted events</h2>
+  <button id="trustButton">Click me</button>
+</section>
+
+<section>
+  <h2>Listener execution order</h2>
+  <button id="orderButton">Click me</button>
+</section>
+
+<section>
+  <h2>Options object vs boolean</h2>
+  <button id="optionsButton">Click me</button>
+</section>
+
+<section>
+  <h2>Batching custom events</h2>
+  <div id="batchTarget">batch target</div>
+</section>
+
+<section>
+  <h2>Delegated list with data-action recap</h2>
+  <input id="recapSearchInput" type="text" placeholder="Filter recap list">
+  <ul id="recapList">
+    <li class="recap-item" data-item-id="r1"><span class="recap-text">Alpha row</span><button data-action="remove">Remove</button></li>
+    <li class="recap-item" data-item-id="r2"><span class="recap-text">Beta row</span><button data-action="remove">Remove</button></li>
+    <li class="recap-item" data-item-id="r3"><span class="recap-text">Gamma row</span><button data-action="remove">Remove</button></li>
+  </ul>
+</section>
+
+<section>
+  <div id="outputBox">Output appears here.</div>
+</section>
+
+<script src="q01-passive-scroll-performance.js"></script>
+</body>
+</html>

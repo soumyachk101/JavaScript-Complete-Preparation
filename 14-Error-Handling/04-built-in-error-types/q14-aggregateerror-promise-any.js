@@ -40,7 +40,12 @@ async function fetchFromAnyMirror() {
 fetchFromAnyMirror();
 
 // ---- OUTPUT ----
-// PENDING
+// name        : AggregateError
+// constructor : AggregateError
+// reason count: 3
+//   reason 0: primary: connection refused
+//   reason 1: backup: timed out
+//   reason 2: archive: 404 not found
 
 // ---- ANSWER ----
 // When every input rejects, Promise.any rejects with an AggregateError whose

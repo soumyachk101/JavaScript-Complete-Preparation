@@ -52,7 +52,15 @@ const { displayName: otherName = "guest" } = loadProfile() || {};
 console.log("guarded with || {}:", otherName);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// present key: Report
+// missing key is undefined: undefined
+// no error was thrown for the missing key
+// null error name: TypeError
+// null error message: Cannot destructure property 'anything' of 'null' as it is null.
+// undefined error name: TypeError
+// undefined error message: Cannot destructure property 'anything' of 'undefined' as it is undefined.
+// guarded with ?? {}: guest
+// guarded with || {}: guest
 
 // ---- ANSWER ----
 // A missing key just yields undefined, but null and undefined cannot be coerced

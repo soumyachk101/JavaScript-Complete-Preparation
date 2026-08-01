@@ -35,7 +35,12 @@ console.log("previous day (raw %):", weekdayNames[(currentIndex - 1) % 5]);
 console.log("previous day (safe) :", weekdayNames[positiveModulo(currentIndex - 1, 5)]);
 
 // ---- OUTPUT ----
-// PENDING
+// 7 % 3      -> raw:  1 | positiveModulo: 1
+// -7 % 3     -> raw: -1 | positiveModulo: 2
+// 7 % -3     -> raw:  1 | positiveModulo: -2
+// -7 % -3    -> raw: -1 | positiveModulo: -1
+// previous day (raw %): undefined
+// previous day (safe) : Fri
 
 // ---- ANSWER ----
 // % takes the sign of the left operand; wrap it as ((v % d) + d) % d whenever you

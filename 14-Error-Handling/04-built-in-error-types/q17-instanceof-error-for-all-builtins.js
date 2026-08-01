@@ -36,7 +36,16 @@ console.log("how many are TypeErrors:", specificMatches.length);
 console.log("all inherit from Error :", errorSamples.every((sample) => sample instanceof Error));
 
 // ---- OUTPUT ----
-// PENDING
+// Error           instanceof Error: true
+// EvalError       instanceof Error: true
+// RangeError      instanceof Error: true
+// ReferenceError  instanceof Error: true
+// SyntaxError     instanceof Error: true
+// TypeError       instanceof Error: true
+// URIError        instanceof Error: true
+// AggregateError  instanceof Error: true
+// how many are TypeErrors: 1
+// all inherit from Error : true
 
 // ---- ANSWER ----
 // Every built-in error passes `instanceof Error`, so it belongs at the end of a

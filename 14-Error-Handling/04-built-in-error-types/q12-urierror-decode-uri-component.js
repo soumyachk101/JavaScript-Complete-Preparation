@@ -37,7 +37,12 @@ console.log("safe good input:", decodeOrKeepRaw("a%2Bb"));
 console.log("safe bad input :", decodeOrKeepRaw("100%"));
 
 // ---- OUTPUT ----
-// PENDING
+// normal decode: hello world
+// name       : URIError
+// constructor: URIError
+// message    : URI malformed
+// safe good input: a+b
+// safe bad input : 100% (kept raw after URIError)
 
 // ---- ANSWER ----
 // Broken percent escapes make the URI functions throw a URIError, so decode

@@ -41,6 +41,15 @@ const poisonedTotal = 10 + Number.NaN;
 console.log("NaN spreads silently  :", poisonedTotal, "and stays wrong:", poisonedTotal * 2);
 
 // ---- OUTPUT ----
+// 10 and 20 -> 15
+// 10 and 20 -> refused: both values must be finite numbers
+// Infinity and 20 -> refused: both values must be finite numbers
+// NaN and 20 -> refused: both values must be finite numbers
+// global isFinite('42') : true
+// Number.isFinite('42') : false
+// global isFinite(true) : true
+// Number.isFinite(true) : false
+// NaN spreads silently  : NaN and stays wrong: NaN
 
 // ---- ANSWER ----
 // Number.isFinite checks without converting, so it rejects NaN, Infinity and

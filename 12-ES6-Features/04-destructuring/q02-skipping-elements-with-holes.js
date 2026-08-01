@@ -36,7 +36,11 @@ const [, , , , fifthFinisher] = raceFinishers;
 console.log("fifth finisher:", fifthFinisher);
 
 // ---- OUTPUT ----
-// (filled by splice)
+// second place: Bela
+// third place: Chandan
+// winner and last: Amit Dipa
+// first finisher: Amit
+// fifth finisher: undefined
 
 // ---- ANSWER ----
 // Put an empty slot (a bare comma) in the pattern for every element you want to

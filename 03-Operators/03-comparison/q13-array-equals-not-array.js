@@ -32,7 +32,17 @@ console.log("[0] == ![0]         :", [0] == ![0]);
 console.log("({}) == !{}         :", {} == !{});
 
 // ---- OUTPUT ----
-// PENDING
+// step 1: Boolean([]) : true
+// step 2: ![]         : false
+// step 3: [] == false : true
+// step 4: [].toString(): ""
+// step 5: Number('')  : 0
+// result: [] == ![]   : true
+// [] === ![]          : false
+// "" == ![]           : true
+// 0 == ![]            : true
+// [0] == ![0]         : true
+// ({}) == !{}         : false
 
 // ---- ANSWER ----
 // ![] is false, [] converts to "" then 0, and false converts to 0 - so the two

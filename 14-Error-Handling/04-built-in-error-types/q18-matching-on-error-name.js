@@ -41,7 +41,13 @@ console.log("real range   ->", classifyByName(new RangeError("too big")));
 console.log("real uri     ->", classifyByName(new URIError("bad escape")));
 
 // ---- OUTPUT ----
-// PENDING
+// revived name           : TypeError
+// instanceof TypeError   : false
+// instanceof Error       : false
+// name === 'TypeError'   : true
+// revived      -> wrong type - check the value you passed
+// real range   -> value out of range - clamp it
+// real uri     -> unhandled: URIError
 
 // ---- ANSWER ----
 // Match on error.name when the error may have crossed a realm or a

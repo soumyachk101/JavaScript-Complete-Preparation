@@ -43,7 +43,17 @@ const millisecondsPerDay = 24 * 60 * 60 * 1000;
 console.log("days between        :", (deadlineDate - launchDate) / millisecondsPerDay);
 
 // ---- OUTPUT ----
-// PENDING
+// launch < deadline   : true
+// launch > deadline   : false
+// launch === same     : false
+// launch == same      : false
+// getTime() compare   : true
+// unary + compare     : true
+// Number(launchDate)  : 1704067200000
+// launch <= same      : true
+// launch >= same      : true
+// sorted: [ '2024-01-01', '2024-03-15', '2024-06-01' ]
+// days between        : 152
 
 // ---- ANSWER ----
 // Dates convert to timestamps for < > <= >= but compare by reference for === -

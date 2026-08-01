@@ -33,7 +33,12 @@ console.log("clamped digit count:", safeDigits);
 console.log("clamped call length:", cartTotal.toFixed(safeDigits).length);
 
 // ---- OUTPUT ----
-// PENDING
+// two digits : 19.50
+// zero digits: 20
+// 101 digits threw: RangeError
+// constructor     : RangeError
+// clamped digit count: 100
+// clamped call length: 103
 
 // ---- ANSWER ----
 // toFixed only accepts 0 to 100 digits, and anything outside that range is a

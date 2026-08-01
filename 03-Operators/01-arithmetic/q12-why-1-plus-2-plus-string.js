@@ -33,7 +33,14 @@ console.log('1 + 2 + Number("3") :', 1 + 2 + Number("3"));
 console.log('Number("1") + 2 + 3 :', Number("1") + 2 + 3);
 
 // ---- OUTPUT ----
-// PENDING
+// 1 + 2 + "3" : 33
+// "1" + 2 + 3 : 123
+// step 1: 1 + 2 = 3 | type: number
+// step 2: 3 + "3" = 33 | type: string
+// step 1: "1" + 2 = 12 | type: string
+// step 2: "12" + 3 = 123
+// 1 + 2 + Number("3") : 6
+// Number("1") + 2 + 3 : 6
 
 // ---- ANSWER ----
 // + evaluates left to right, so the position of the first string decides where

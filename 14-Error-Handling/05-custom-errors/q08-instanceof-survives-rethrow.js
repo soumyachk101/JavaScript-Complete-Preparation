@@ -60,6 +60,12 @@ try {
 }
 
 // ---- OUTPUT ----
+// middle layer saw: QuotaExceededError
+// after rethrow, still QuotaExceededError? true
+// after rethrow, limitPerHour: 100
+// after replace, still QuotaExceededError? false
+// after replace, limitPerHour: undefined
+// after replace, name: Error
 
 // ---- ANSWER ----
 // `throw error` passes the identical object on, so instanceof and custom fields

@@ -36,7 +36,19 @@ console.log("age >= 18 (string) :", ageFromForm >= 18);
 console.log("age >= 18 (number) :", Number(ageFromForm) >= 18);
 
 // ---- OUTPUT ----
-// PENDING
+// 5 > 3      : true
+// 5 >= 5     : true
+// 2 < -1     : false
+// typeof (5 > 3): boolean
+// "10" > 9   : true
+// "10" > "9" : false
+// true > 0   : true
+// " 7 " > 6  : true
+// NaN > 1    : false
+// NaN < 1    : false
+// NaN <= NaN : false
+// age >= 18 (string) : true
+// age >= 18 (number) : true
 
 // ---- ANSWER ----
 // Relational operators return booleans and compare as strings only when both

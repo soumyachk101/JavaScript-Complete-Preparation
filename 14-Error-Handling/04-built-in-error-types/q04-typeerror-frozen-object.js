@@ -35,7 +35,11 @@ appConfig.endpoints.api = "https://changed.example.com";
 console.log("nested still writable:", appConfig.endpoints.api);
 
 // ---- OUTPUT ----
-// PENDING
+// frozen? true
+// assignment threw: TypeError
+// constructor     : TypeError
+// value unchanged : 3
+// nested still writable: https://changed.example.com
 
 // ---- ANSWER ----
 // Writing to a frozen object throws a TypeError in strict mode, and freeze only

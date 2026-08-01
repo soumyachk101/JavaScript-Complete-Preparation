@@ -51,7 +51,11 @@ const stableSorted = [...employeeList].sort((left, right) => left.salary - right
 console.log("stable order      :", stableSorted.filter((person) => person.salary === 120).map(nameOf));
 
 // ---- OUTPUT ----
-// PENDING
+// boolean comparator: [ 'Ada', 'Grace', 'Alan', 'Edsger' ]
+// numeric comparator: [ 'Ada', 'Alan', 'Edsger', 'Grace' ]
+// by name           : [ 'Ada', 'Alan', 'Edsger', 'Grace' ]
+// dept, salary, name: [ 'eng/150/Grace', 'eng/120/Ada', 'eng/120/Edsger', 'ops/120/Alan' ]
+// stable order      : [ 'Ada', 'Alan', 'Edsger' ]
 
 // ---- ANSWER ----
 // A comparator must return a negative, zero or positive NUMBER; chain fields

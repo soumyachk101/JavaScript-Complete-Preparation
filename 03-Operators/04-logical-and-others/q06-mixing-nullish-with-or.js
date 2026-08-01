@@ -43,7 +43,13 @@ try {
 console.log("with parentheses:", (true && null) ?? "x");
 
 // ---- OUTPUT ----
-// PENDING
+// caught: SyntaxError: Unexpected token '||'
+// (a ?? b) || c : default
+// a ?? (b || c) : default
+// a ?? b ?? c   : 0
+// null ?? undefined ?? 'last': last
+// caught: SyntaxError: Unexpected token '??'
+// with parentheses: x
 
 // ---- ANSWER ----
 // ?? cannot sit next to || or && without parentheses, because the two groupings

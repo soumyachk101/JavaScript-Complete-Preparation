@@ -35,7 +35,11 @@ let stockCount = 3;
 console.log("stockCount-- returns:", stockCount--, "| variable is now:", stockCount);
 
 // ---- OUTPUT ----
-// PENDING
+// ++prefixCounter returns: 6 | variable is now: 6
+// postfixCounter++ returns: 5 | variable is now: 6
+// scoreList[readIndex++] : 10 | readIndex now: 1
+// scoreList[++writeIndex]: 20 | writeIndex now: 1
+// stockCount-- returns: 3 | variable is now: 2
 
 // ---- ANSWER ----
 // ++counter returns the new value, counter++ returns the old one; both leave the

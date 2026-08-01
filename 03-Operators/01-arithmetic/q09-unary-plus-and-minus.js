@@ -18,7 +18,7 @@ const valuesToConvert = ["42", "3.5", "", "   ", "abc", true, false, null, undef
 
 for (const currentValue of valuesToConvert) {
   console.log(
-    JSON.stringify(currentValue).padEnd(11),
+    String(JSON.stringify(currentValue)).padEnd(11),
     "-> unary + :", String(+currentValue).padEnd(6),
     "| unary - :", String(-currentValue).padEnd(6),
     "| Number() :", Number(currentValue)
@@ -31,7 +31,18 @@ console.log("string + 1 :", rawQuantityFromForm + 1);
 console.log("unary + fix:", +rawQuantityFromForm + 1);
 
 // ---- OUTPUT ----
-// PENDING
+// "42"        -> unary + : 42     | unary - : -42    | Number() : 42
+// "3.5"       -> unary + : 3.5    | unary - : -3.5   | Number() : 3.5
+// ""          -> unary + : 0      | unary - : 0      | Number() : 0
+// "   "       -> unary + : 0      | unary - : 0      | Number() : 0
+// "abc"       -> unary + : NaN    | unary - : NaN    | Number() : NaN
+// true        -> unary + : 1      | unary - : -1     | Number() : 1
+// false       -> unary + : 0      | unary - : 0      | Number() : 0
+// null        -> unary + : 0      | unary - : 0      | Number() : 0
+// undefined   -> unary + : NaN    | unary - : NaN    | Number() : NaN
+// []          -> unary + : 0      | unary - : 0      | Number() : 0
+// string + 1 : 31
+// unary + fix: 4
 
 // ---- ANSWER ----
 // Unary + is a compact Number() conversion and unary - negates the converted

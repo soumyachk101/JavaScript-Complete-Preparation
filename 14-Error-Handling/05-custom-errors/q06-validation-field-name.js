@@ -55,6 +55,9 @@ for (const submission of submissions) {
 }
 
 // ---- OUTPUT ----
+// accepted: ada@example.com
+// rejected field: email | value: "not-an-email" | reason: email must contain @
+// rejected field: age | value: 15 | reason: must be 18 or older
 
 // ---- ANSWER ----
 // A fieldName property turns a validation error into something the UI can act

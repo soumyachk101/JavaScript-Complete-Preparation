@@ -35,7 +35,14 @@ const exponentsToApply = [1, 2, 3, 4];
 console.log("2 to each power   :", exponentsToApply.map((currentExponent) => Math.pow(2, currentExponent)));
 
 // ---- OUTPUT ----
-// PENDING
+// 2 ** 8            : 256
+// Math.pow(2, 8)    : 256
+// same result?      : true
+// (-2) ** 2         : 4
+// -(2 ** 2)         : -4
+// Math.pow(-2, 2)   : 4
+// caught: SyntaxError: Unary operator used immediately before exponentiation expression. Parenthesis must be used to disambiguate operator precedence
+// 2 to each power   : [ 2, 4, 8, 16 ]
 
 // ---- ANSWER ----
 // ** and Math.pow give the same numbers, but a bare unary minus before ** is a

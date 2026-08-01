@@ -31,7 +31,14 @@ console.log("10 % 10 :", 10 % 10);
 console.log("3 % 10  :", 3 % 10);
 
 // ---- OUTPUT ----
-// PENDING
+// dividend  : 17
+// divisor   : 5
+// quotient  : 3
+// remainder : 2
+// identity check: true
+// 5.5 % 2 : 1.5
+// 10 % 10 : 0
+// 3 % 10  : 3
 
 // ---- ANSWER ----
 // % gives the leftover after truncated division and always takes the sign of the

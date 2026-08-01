@@ -15,12 +15,13 @@
 
 // ---- CODE ----
 const testValues = [0, "", false, NaN, null, undefined, "text", 42];
+const labelFor = (value) => (Number.isNaN(value) ? "NaN" : JSON.stringify(value) ?? "undefined");
 
 for (const currentValue of testValues) {
   const orResult = currentValue || "FALLBACK";
   const nullishResult = currentValue ?? "FALLBACK";
   console.log(
-    JSON.stringify(currentValue).padEnd(11),
+    labelFor(currentValue).padEnd(11),
     "| || :", String(orResult).padEnd(10),
     "| ?? :", String(nullishResult).padEnd(10),
     "| differ:", !Object.is(orResult, nullishResult)
@@ -46,7 +47,17 @@ console.log(
 );
 
 // ---- OUTPUT ----
-// PENDING
+// 0           | || : FALLBACK   | ?? : 0          | differ: true
+// ""          | || : FALLBACK   | ?? :            | differ: true
+// false       | || : FALLBACK   | ?? : false      | differ: true
+// NaN         | || : FALLBACK   | ?? : NaN        | differ: true
+// null        | || : FALLBACK   | ?? : FALLBACK   | differ: false
+// undefined   | || : FALLBACK   | ?? : FALLBACK   | differ: false
+// "text"      | || : text       | ?? : text       | differ: false
+// 42          | || : 42         | ?? : 42         | differ: false
+// volume  -> || gives 50 | ?? gives 0
+// retries -> || gives 3 | ?? gives 3
+// autoSave-> || gives true | ?? gives false
 
 // ---- ANSWER ----
 // ?? only replaces null and undefined while || replaces every falsy value; they

@@ -46,7 +46,16 @@ console.log("better              :", emptyList.length > 0 ? "has items" : "empty
 console.log("optional chaining   :", missingUser?.profile?.displayName ?? "no user");
 
 // ---- OUTPUT ----
-// PENDING
+// guarded read (present): Ada
+// guarded read (missing): null
+// caught: TypeError: Cannot read properties of null (reading 'profile')
+// saved invoice-1
+//   -> callback ran for invoice-1
+// saved invoice-2
+// length guard returns: 0
+// as a boolean        : false
+// better              : empty
+// optional chaining   : no user
 
 // ---- ANSWER ----
 // "value && value.field" avoids a crash by short-circuiting, but it returns the
